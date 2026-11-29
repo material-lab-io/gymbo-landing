@@ -7,7 +7,7 @@ export function Privacy() {
     <PageShell>
       <Prose
         title="Privacy policy"
-        updated="Last updated 26 November 2026"
+        updated="Last updated 29 November 2026"
         intro="Gymbo is made by Material Lab for independent personal trainers in India. This policy explains what we collect, why, and the choices you have. Plain language, no surprises."
       >
         <section className="flex flex-col gap-3">
@@ -23,7 +23,7 @@ export function Privacy() {
             <li><strong>Shared invoice links.</strong> When a trainer sends a client an invoice link, anyone who has the link can open a page with the trainer's name, the client's first name, the invoice number, the dates, the items and amounts, and what is still due. It shows no phone number, email or notes, and needs no sign-in. The link stops working after 30 days, when the trainer sends a new link or cancels it, or when the trainer deletes the client or their own account. Gymbo does not count or track who opens it.</li>
             <li><strong>Messages when you leave Pro.</strong> When you cancel Pro you can send Kaushik, the founder, a short message about what was missing. We keep the message and your account ID for up to 12 months, then delete them, or sooner if you delete your account. We use the message only to improve Gymbo.</li>
             <li><strong>Data you enter about your clients.</strong> Client names, contact details, notes and goals, the classes you punch, and the payments and balances you record. You enter this information, and you decide what to add.</li>
-            <li><strong>Waitlist and access requests.</strong> If you join the waitlist or request access on getgymbo.com, the name and the phone number and/or email you submit.</li>
+            <li><strong>Waitlist and access requests.</strong> If you join the waitlist or request access on getgymbo.com, the name and the phone number and/or email you submit. We also record a short source label: the campaign tag in the link you used, or the search engine or app that sent you, or "unknown" if we cannot tell. We use it to see which channels bring people to Gymbo.</li>
             <li><strong>Website analytics.</strong> Privacy-friendly, cookieless analytics (Umami) on getgymbo.com: aggregate page views and events, with no personal profiles and no cross-site tracking.</li>
             <li><strong>Product analytics in the app.</strong> We record how the app is used (screens opened, features used, and errors) with PostHog. So we can tell one trainer's sessions apart, this includes a stable user ID for your Gymbo account, plus <strong>your own</strong> name and phone number, and, when an action is about a client, figures such as the payment amount, the number of classes added, or the class balance left, but never anything that identifies that client. Your clients' names, phone numbers, contact details, notes, and internal IDs are never sent. You control this under Settings → Privacy; when it is off, we send no usage events and none of your name, phone number, or activity. The app does still briefly contact PostHog's servers at launch to fetch configuration, which shares your device's IP address but no personal or usage data.</li>
             <li><strong>Technical data.</strong> Standard logs (such as IP address and device or browser type) used to keep the service secure and working.</li>
