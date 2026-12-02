@@ -24,7 +24,7 @@ export const HOME = {
     // Same words as strings-v3 'Business App for Personal Coaches': the split is layout data, not a wording change.
     title: { left: "Business App for", right: "Personal Coaches" },
     // The sub renders `lead` in ink and `rest` muted.
-    sub: { lead: "See who owes you, how many classes each client has left, and what came in this month.", rest: "" },
+    sub: { lead: "See who owes you, how many classes each client has left, and what came in this month.", rest: " Your first 30 days of Pro are free." },
     talk: "Talk to the founder",
     // pm ruling 26 Nov 11:0xZ (gy-sk86p2.3): Damini's approved hero has no small print; strings-v4 has no such line. null = not rendered.
     smallPrint: null as string | null,
@@ -123,10 +123,10 @@ export const HOME = {
     eyebrow: null as string | null,
     heading: null as string | null,
     items: [
-      { q: "Is it free?", a: `Yes, to start. Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, paid on the web.` },
+      { q: "Is it free?", a: `Yes, to start. Every new account gets 30 days of Pro free. After that, Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, paid on the web.` },
       { q: "Do my clients need to download anything?", a: "No: you punch the class and your clients just train." },
       { q: "Can I export my clients' records?", a: "Yes: attendance and payment records, from the app, any time." },
-      { q: "Is there an iPhone app?", a: "Coming soon: until then Gymbo runs in your browser. Leave your email and we will tell you when it is in the App Store.", waitlist: true },
+      { q: "Is there an iPhone app?", a: "The iOS app is launching soon. Until then, Gymbo runs in the browser on your iPhone. Leave your email and we will tell you when it is in the App Store.", waitlist: true },
       { q: "How do payments work?", a: "You record cash and UPI payments. Gymbo keeps the running balance and never touches your money." },
       { q: "Can I import my existing clients?", a: "On Android Chrome, add clients from your contacts. On iPhone, add them by hand." },
     ] as { q: string; a: string; waitlist?: boolean }[],

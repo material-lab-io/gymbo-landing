@@ -22,7 +22,7 @@ export function FoundingPartnerTerms() {
         <section className="flex flex-col gap-3">
           <h2>What we ask in return</h2>
           <ul>
-            <li>One genuine collab reel about Gymbo, posted within one month of the issue date on your card. Your honest view, in your own words. We won't script it or ask to approve it.</li>
+            <li>One genuine collab reel about Gymbo, posted within one month of the day you redeem your code. Your honest view, in your own words. We won't script it or ask to approve it.</li>
             <li>Post it as a collab with Gymbo, or label it clearly, for example &quot;Collab with Gymbo&quot; at the start of the caption. Indian advertising rules (ASCI) ask for this whenever something is given for a post.</li>
             <li>If there is no reel within the month, we may end your Pro early. Tell us if something gets in the way and we'll work it out with you.</li>
             <li>We may reshare your reel and credit you. Ask us to stop and we'll stop new reshares.</li>
@@ -69,7 +69,7 @@ export function FoundingPartnerTerms() {
           </ul>
         </section>
 
-        <p className="text-[13px]">Terms version 1.4.0, 26 October 2026.</p>
+        <p className="text-[13px]">Terms version 1.4.1, 2 December 2026.</p>
       </Prose>
     </PageShell>
   );

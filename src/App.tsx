@@ -1,3 +1,4 @@
+import { LaunchBanner } from "./components/LaunchBanner";
 import { useEffect, useRef, useState } from "react";
 import { HomeHero } from "./components/HomeHero";
 import { Check, Plus } from "lucide-react";
@@ -179,6 +180,8 @@ export default function App() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg" style={{ background: F.amber, color: F.onCta }}>
         {HOME.nav.skip}
       </a>
+
+      <LaunchBanner />
 
       {/* ───────── nav ───────── */}
       <nav
