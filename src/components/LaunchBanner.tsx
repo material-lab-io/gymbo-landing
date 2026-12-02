@@ -3,6 +3,7 @@ import { START_FREE_LABEL } from "../lib/trialAccess";
 
 /* gm-dy8: launch banner, top of every page. Copy = content's final table (gm-nn1 rows 1-2).
    Not sticky: it scrolls away so the sticky nav keeps its offset. Tokens only (forge charcoal / bone / marigold). */
+/* banner row = py-1 (8 px) + the 44 px button; HomeHero subtracts it (--gy-banner) so the hero still fits the first screen. */
 export const LAUNCH_BANNER_TEXT_SHORT = "Gymbo is here.";
 const LAUNCH_BANNER_TEXT_REST = "Run your coaching business from any browser.";
 export const LAUNCH_BANNER_TEXT = `${LAUNCH_BANNER_TEXT_SHORT} ${LAUNCH_BANNER_TEXT_REST}`;
