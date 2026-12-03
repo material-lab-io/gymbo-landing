@@ -1,5 +1,4 @@
-import { ArrowRight } from "lucide-react";
-import type { CSSProperties, ReactNode, SyntheticEvent } from "react";
+import type { CSSProperties, SyntheticEvent } from "react";
 import { APP_LOGIN_URL, APP_SIGNUP_URL, LOG_IN_LABEL, START_FREE_LABEL } from "./lib/trialAccess";
 import { getAttributionTags } from "./lib/attribution";
 import { signupHref } from "./lib/signupHref.mjs";
