@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { F, SANS, PAGE_BLACK, StartFreeCTA, ctaVisual, scrollToId } from "../forge-ui";
 import { HOME } from "../content/home";
 
-/* gm-1jc.3 PROTOTYPE (not for ship): phone-only bottom bar under the thumb (one Start free) + a sheet of section cards. */
+/* gm-1jc.3: phone-only bottom bar under the thumb (one Start free) + a sheet of section cards. */
 const LINE = "rgba(240,240,235,0.14)";
 const CARDS = [
   { id: "why", title: HOME.nav.why, line: HOME.pillars.revenue.title },

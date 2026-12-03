@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "./theme.css";
 
-/* gm-1jc.3 prototype: on phones the bottom bar carries the one Start free; the hero gives it its height. */
+/* gm-1jc.3: on phones the bottom bar carries the one Start free; the hero gives it its height. */
 @media (max-width: 767.98px) {
   #main .gh-dock { display: none !important; }
   #main .gh-first { min-height: calc(100svh - 72px - var(--gy-banner, 44px) - 73px) !important; }

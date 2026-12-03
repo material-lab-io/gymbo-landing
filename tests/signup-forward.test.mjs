@@ -1,52 +1,37 @@
-// gy-ufxgo.11 — controls for the Start free hop (src/lib/signupHref.mjs).
-// What these catch: the visitor's source dropped at the hop (every landing sign-up stored as src=landing with
-// utm_* NULL, so Instagram and website are one row again), and the opposite failure, a raw slug-shaped value
-// (a name, a phone number, a referral code) carried into the app URL.
+// gy-ufxgo.11 + gm-1jc.3 R2 — controls for the Start free hop (src/lib/signupHref.mjs).
+// What these catch: the visit's own channel overwritten by the site tuple (Instagram and website become one row),
+// the site tuple missing when the visit had no tag, and a phone number, e-mail or referral code crossing to the app.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FORWARDED_SOURCES, signupHref } from "../src/lib/signupHref.mjs";
-import { resolveSource } from "../src/lib/sourceSlug.mjs";
+import { readFileSync } from "node:fs";
+import { pickTags, signupHref } from "../src/lib/signupHref.mjs";
 
-const BASE = "https://app.getgymbo.com/signup?src=landing";
+const BASE = readFileSync(new URL("../src/lib/trialAccess.ts", import.meta.url), "utf8").match(/APP_SIGNUP_URL = "([^"]+)"/)[1];
 const params = (href) => Object.fromEntries(new URL(href).searchParams);
+const hop = (search) => params(signupHref(BASE, pickTags(search)));
+const SITE = { src: "landing", utm_source: "getgymbo", utm_medium: "website", utm_campaign: "launch_dec26" };
 
-test("an Instagram visit forwards utm_source=instagram and keeps src=landing", () => {
-  assert.deepEqual(params(signupHref(BASE, "instagram")), { src: "landing", utm_source: "instagram" });
-});
-
-test("a no-signal visit forwards utm_source=unknown", () => {
-  const source = resolveSource({ utmSource: null, referrer: "", selfHost: "getgymbo.com" });
-  assert.equal(source, "unknown");
-  assert.deepEqual(params(signupHref(BASE, source)), { src: "landing", utm_source: "unknown" });
-});
-
-test("a visit nobody classified forwards nothing beyond src=landing", () => {
-  assert.equal(signupHref(BASE, null), BASE);
-  assert.equal(signupHref(BASE, undefined), BASE);
-});
-
-test("a referral forwards source and medium referral, never the code", () => {
-  const href = signupHref(BASE, resolveSource({ utmSource: "referral" }));
-  assert.deepEqual(params(href), { src: "landing", utm_source: "referral", utm_medium: "referral" });
-  assert.ok(!href.includes("utm_campaign"), href);
-});
-
-test("a raw slug-shaped value is never forwarded: it goes as unknown", () => {
-  for (const raw of ["damini-rathi", "9876543210", "summer20", "priya-jan", "getgymbo.com"]) {
-    const source = resolveSource({ utmSource: raw });
-    const href = signupHref(BASE, source);
-    assert.equal(params(href).utm_source, "unknown", `${raw} -> ${href}`);
-    assert.ok(!href.includes(source), `${raw} survived into ${href}`);
+test("a visit with its own tags forwards them unchanged, not the site tuple", () => {
+  for (const [source, medium, campaign] of [["instagram", "organic_social", "launch_dec26"], ["isb", "email", "launch_dec26"], ["qr", "offline", "cultfit_indiranagar"]]) {
+    assert.deepEqual(hop(`?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`), { src: "landing", utm_source: source, utm_medium: medium, utm_campaign: campaign });
   }
+  assert.deepEqual(hop("?utm_source=linkedin"), { src: "landing", utm_source: "linkedin" });
+  assert.deepEqual(hop("?ref=abc"), { src: "landing", ref: "abc" });
+  assert.deepEqual(hop("?src=poster"), { src: "poster" });
 });
 
-test("every registry source is forwarded by name, and organic search engines resolve into the list", () => {
-  for (const s of FORWARDED_SOURCES) assert.equal(params(signupHref(BASE, s)).utm_source, s);
-  for (const host of ["google.com", "google.co.in", "bing.com", "duckduckgo.com", "search.yahoo.com", "yandex.com"]) {
-    const s = resolveSource({ referrer: `https://${host}/`, selfHost: "getgymbo.com" });
-    assert.ok(FORWARDED_SOURCES.has(s), `${host} resolves to ${s}, which the hop would forward as unknown`);
+test("a visit with no tag gets the site tuple", () => {
+  for (const search of ["", "?foo=1", "?utm_source="]) assert.deepEqual(hop(search), SITE);
+  assert.deepEqual(params(signupHref(BASE, null)), SITE);
+});
+
+test("a referral forwards source and medium, never the code", () => {
+  assert.deepEqual(hop("?utm_source=referral&utm_medium=referral&utm_campaign=priya-jan"), { src: "landing", utm_source: "referral", utm_medium: "referral" });
+});
+
+test("phone numbers, e-mail addresses and free text never cross", () => {
+  for (const raw of ["9876543210", "a@b.com", "priya sharma", "x".repeat(65)]) {
+    assert.deepEqual(hop(`?utm_source=${encodeURIComponent(raw)}`), SITE, raw);
   }
-  const ig = resolveSource({ referrer: "android-app://com.instagram.android/", selfHost: "getgymbo.com" });
-  assert.equal(params(signupHref(BASE, ig)).utm_source, "instagram");
 });

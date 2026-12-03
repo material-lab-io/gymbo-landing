@@ -25,7 +25,6 @@ export const HOME = {
     title: { left: "Business App for", right: "Personal Coaches" },
     // The sub renders `lead` in ink and `rest` muted.
     sub: { lead: "See who owes you, how many classes each client has left, and what came in this month.", rest: " Your first 30 days of Pro are free." },
-    talk: "Talk to the founder",
     // pm ruling 26 Nov 11:0xZ (gy-sk86p2.3): Damini's approved hero has no small print; strings-v4 has no such line. null = not rendered.
     smallPrint: null as string | null,
     deviceAlt: "Gymbo dashboard, balances, and payment records shown across three phones.",
@@ -126,11 +125,10 @@ export const HOME = {
       { q: "Is it free?", a: `Yes, to start. Every new account gets 30 days of Pro free. After that, Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, paid on the web.` },
       { q: "Do my clients need to download anything?", a: "No: you punch the class and your clients just train." },
       { q: "Can I export my clients' records?", a: "Yes: attendance and payment records, from the app, any time." },
-      { q: "Is there an iPhone app?", a: "The iOS app is launching soon. Until then, Gymbo runs in the browser on your iPhone. Leave your email and we will tell you when it is in the App Store.", waitlist: true },
+      { q: "Is there an iPhone app?", a: "The iOS app is launching soon. Until then, Gymbo runs in the browser on your iPhone." },
       { q: "How do payments work?", a: "You record cash and UPI payments. Gymbo keeps the running balance and never touches your money." },
       { q: "Can I import my existing clients?", a: "On Android Chrome, add clients from your contacts. On iPhone, add them by hand." },
-    ] as { q: string; a: string; waitlist?: boolean }[],
-    waitlist: "Tell me when the iPhone app is out",
+    ] as { q: string; a: string }[],
     compare: "See how Gymbo compares to WellnessZ", // the arrow after it is layout (App.tsx)
   },
 
@@ -139,7 +137,6 @@ export const HOME = {
     eyebrow: null as string | null,
     heading: "You coach, Gymbo keeps your business records.",
     sub: "Start free in your browser, no payment needed.",
-    talk: "Talk to the founder",
   },
 
   footer: {
@@ -170,7 +167,6 @@ export const HOME = {
     ],
     support: "Support:",
     copyright: "© 2026 Material Lab.",
-    talk: "Talk to the founder",
     // strings-v6 [Footer]: new last line.
     madeBy: { label: "Made by Material Lab", href: "https://www.materiallab.io/" },
   },

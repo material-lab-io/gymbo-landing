@@ -18,11 +18,12 @@
 // still Instagram. Overwriting would credit the last link touched, which is the
 // one thing an acquisition-source column must not do.
 
+import { pickTags } from "./signupHref.mjs";
 import { resolveSource } from "./sourceSlug.mjs";
 
 const STORAGE_KEY = "gymbo.attribution.v1";
 
-type Stored = { source: string | null; at: string };
+type Stored = { source: string | null; at: string; tags?: Record<string, string> };
 
 // sessionStorage throws in some privacy modes and is absent during SSR /
 // prerender (scripts/prerender.mjs runs this module's importers in Node).
@@ -65,6 +66,7 @@ export function captureAttribution(): void {
   }
 
   writeStore({
+    tags: pickTags(window.location.search),
     source: resolveSource({
       utmSource,
       referrer: typeof document !== "undefined" ? document.referrer : null,
@@ -78,4 +80,10 @@ export function captureAttribution(): void {
 export function getAttributionSource(): string | null {
   if (typeof window === "undefined") return null;
   return readStore()?.source ?? null;
+}
+
+/** The arrival's own utm_*, src and ref (gm-1jc.3), for the Start free link. */
+export function getAttributionTags(): Record<string, string> | null {
+  if (typeof window === "undefined") return null;
+  return readStore()?.tags ?? null;
 }
