@@ -422,9 +422,9 @@ export function WhatsAppCTA({ dark, size = "md", location, className = "", child
 
 /**
  * gy-1vd9qy.10.4 / .11.1: every Start free click fires Umami "signup_cta_click" with { position }. waitlist_cta_click is untouched.
- * pricing-free / pricing-pro are the two pricing cards, final is the closing block; gallery is the mid-page CTA under the screens.
+ * pricing-free / pricing-pro (monthly) / pricing-pro-yearly are the three pricing cards, final is the closing block; gallery is the mid-page CTA under the screens.
  */
-export type SignupPosition = "nav" | "hero" | "gallery" | "pricing-free" | "pricing-pro" | "final" | "compare" | "compare-final" | "article" | "banner" | "footer-bar";
+export type SignupPosition = "nav" | "hero" | "gallery" | "pricing-free" | "pricing-pro" | "pricing-pro-yearly" | "final" | "compare" | "compare-final" | "article" | "banner" | "footer-bar";
 export function trackSignupCta(position: SignupPosition) {
   if (typeof window !== "undefined" && (window as any).umami) {
     (window as any).umami.track("signup_cta_click", { position });
@@ -433,7 +433,7 @@ export function trackSignupCta(position: SignupPosition) {
 /** The attributes every Start free link carries: the sign-up URL, the click event and the data attribute a test reads the position from. */
 export function signupCtaProps(position: SignupPosition) {
   // data-cta-location keeps the older placement vocabulary (pricing / cta-section) that tests/cta-hierarchy.spec.ts groups by.
-  const location = position === "pricing-free" || position === "pricing-pro" ? "pricing" : position === "final" || position === "compare-final" ? "cta-section" : position;
+  const location = position.startsWith("pricing-") ? "pricing" : position === "final" || position === "compare-final" ? "cta-section" : position;
   // gy-ufxgo.11: the prerendered href stays the site's sign-up URL (works without JS, same markup on every visit); the moment the
   // link is used (click, Enter, middle-click, right-click to copy) it carries the visit's own utm, src and ref tags instead, if it had any.
   const forward = (e: SyntheticEvent<HTMLAnchorElement>) => { e.currentTarget.href = signupHref(APP_SIGNUP_URL, getAttributionTags()); };

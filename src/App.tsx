@@ -353,7 +353,7 @@ export default function App() {
                           <p className="text-[12px] mb-4" style={{ color: F.boneLabel, fontFamily: SANS }}>{plan.note}</p>
                           {/* gy-1vd9qy.10.4: both cards say Start free and go to the app's sign-up (mt-auto pins the button to the card bottom). */}
                           <a
-                            {...signupCtaProps(free ? "pricing-free" : "pricing-pro")}
+                            {...signupCtaProps(free ? "pricing-free" : plan.highlight ? "pricing-pro-yearly" : "pricing-pro")}
                             className="mt-auto w-full inline-flex items-center justify-center h-12 rounded-full text-[14px] font-bold transition-transform duration-150 hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 gy-focus-ring-dark"
                             style={free ? { background: F.marigold, color: F.onCta, fontFamily: SANS } : { ...ctaVisual("secondary", { dark: true }).style, fontFamily: SANS }}
                           >

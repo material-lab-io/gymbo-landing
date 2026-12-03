@@ -3,13 +3,13 @@ import { test, expect } from '@playwright/test';
 /**
  * gy-1vd9qy.10.4 / .11.1 (pm scope add 22 Nov): every Start free link on the home page fires Umami "signup_cta_click" with { position },
  * goes to the app sign-up with ?src=landing and the launch utm tuple, and carries data-cta-position. waitlist_cta_click is untouched. The 8 home CTAs are banner (gm-dy8),
- * nav, hero, pricing-free, pricing-pro, final and footer-bar (the phone bar, gm-1jc.3). Below 48em the nav, hero,
+ * nav, hero, pricing-free, pricing-pro, pricing-pro-yearly, final and footer-bar (the phone bar, gm-1jc.3). Below 48em the nav, hero,
  * gallery and final ones are hidden: the phone bar carries them.
  */
 const SIGNUP = 'https://app.getgymbo.com/signup?src=landing&utm_source=getgymbo&utm_medium=website&utm_campaign=launch_dec26';
 const SITE = { src: 'landing', utm_source: 'getgymbo', utm_medium: 'website', utm_campaign: 'launch_dec26' };
 const PHONE_HIDDEN = ['nav', 'hero', 'gallery', 'final'];
-const POSITIONS = ['banner', 'nav', 'hero', 'pricing-free', 'pricing-pro', 'final', 'footer-bar'];
+const POSITIONS = ['banner', 'nav', 'hero', 'pricing-free', 'pricing-pro', 'pricing-pro-yearly', 'final', 'footer-bar'];
 const onThisScreen = (position: string, width: number) => (width < 768 ? !PHONE_HIDDEN.includes(position) : position !== 'footer-bar');
 
 test.beforeEach(async ({ page }) => {

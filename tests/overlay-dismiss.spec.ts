@@ -90,13 +90,13 @@ const visibleCaptures = (page: Page) =>
  * matched to the ground it sits on: bone on the dark Monthly card, charcoal on
  * the amber Annual card. So the COLOUR is asserted too, not just its presence.
  */
-test('B6: both pricing Start free buttons draw a focus ring in the colour of their ground', async ({ page }) => {
+test('B6: all three pricing Start free buttons draw a focus ring in the colour of their ground', async ({ page }) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   const buttons = page.locator('a[data-cta="start-free"][data-cta-location="pricing"]');
-  await expect(buttons, 'positive control: two pricing buttons').toHaveCount(2);
+  await expect(buttons, 'positive control: three pricing buttons').toHaveCount(3);
   const seen: string[] = [];
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 3; i++) {
     const b = buttons.nth(i);
     await b.scrollIntoViewIfNeeded();
     await page.keyboard.press('Shift'); // keyboard modality, so :focus-visible applies to the focus below
@@ -111,7 +111,8 @@ test('B6: both pricing Start free buttons draw a focus ring in the colour of the
   }
   expect(seen.map((s) => s.split('|').slice(0, 4).join('|'))).toEqual([
     'true|solid|true|rgb(255, 255, 255)', // Free: bone ring (--g-color-neutral-dark-fg, #fff in token set B; was #f0f0eb), dark card ground
-    'true|solid|true|rgb(255, 255, 255)', // Pro: the same bone ring: since gy-sk86p2.3 both cards are dark (a marigold edge marks Pro)
+    'true|solid|true|rgb(255, 255, 255)', // Pro monthly: the same bone ring: all cards are dark (a marigold edge marks Pro yearly)
+    'true|solid|true|rgb(255, 255, 255)', // Pro yearly
   ]);
 });
 
@@ -172,7 +173,7 @@ test.describe('B7: focus is never hidden behind the sticky bar (phone)', () => {
       if (r.inFooterForm && visited.filter((v) => v.endsWith('@footer')).length >= 4) break;
       await page.keyboard.press('Tab');
     }
-    expect(visited.filter((v) => v === 'pricing').length, `positive control: both pricing buttons visited (${visited.join(', ')})`).toBe(2);
+    expect(visited.filter((v) => v === 'pricing').length, `positive control: all three pricing buttons visited (${visited.join(', ')})`).toBe(3);
     expect(visited.some((v) => v.endsWith('@footer')), `positive control: the walk reached the footer links (${visited.join(', ')})`).toBe(true);
     expect(obscured, 'a focused control hidden behind the sticky bar fails WCAG 2.4.11').toEqual([]);
   });
