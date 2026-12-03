@@ -349,3 +349,12 @@ test('Start free is a real anchor with a full hit target, and there is no WhatsA
   expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await expect(page.locator('[data-cta="whatsapp"], a[href*="wa.me"]')).toHaveCount(0);
 });
+
+test('the launch banner Start free takes the click on a wide desktop (nothing in the hero lies over it)', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/');
+  const cta = page.locator('[data-launch-banner] a');
+  await expect(cta).toBeVisible();
+  // trial = the real actionability check (including "another element would receive the click") without leaving the page
+  await cta.click({ trial: true, timeout: 5000 });
+});
