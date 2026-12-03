@@ -8,3 +8,7 @@
   footer.gy-clear-sticky-bar { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px) !important; }
   #why, #screens, #pricing, #faq { scroll-margin-top: 81px; }
 }
+@media (max-width: 599px) {
+  /* The hero button is gone on phones: its spacing goes too, so the sentence ends above the bar. */
+  #main .gh-col { padding-top: calc(16 * var(--u)) !important; padding-bottom: calc(8 * var(--u)) !important; }
+}
