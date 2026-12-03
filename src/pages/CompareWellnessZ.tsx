@@ -2,7 +2,7 @@ import { LaunchBanner } from "../components/LaunchBanner";
 import { useEffect } from "react";
 import { Check, Plus } from "lucide-react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { F, SERIF, SANS, scrollToId, ForgeStyle, Eyebrow, StartFreeCTA, LogInLink, WhatsAppCTA, WHATSAPP_PLAIN, WhatsAppButton } from "../forge-ui";
+import { F, SERIF, SANS, scrollToId, ForgeStyle, Eyebrow, StartFreeCTA, LogInLink } from "../forge-ui";
 import { GYMBO_FREE_ROW, PRICE_MONTHLY_INR, PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR, STATUS_LANGUAGE, FINAL_CTA_SUB } from "../lib/trialAccess";
 
 /* ============================================================================
@@ -147,7 +147,6 @@ export function CompareWellnessZ() {
             <Reveal className="mt-8">
               <div className="flex flex-col sm:flex-row sm:items-center gap-3.5">
                 <StartFreeCTA size="lg" position="compare" />
-                <WhatsAppCTA size="lg" location="compare" variant="secondary" glyph={false}>Talk to the founder</WhatsAppCTA>
               </div>
             </Reveal>
           </div>
@@ -367,7 +366,6 @@ export function CompareWellnessZ() {
             </Reveal>
             <Reveal className="mt-8 w-full flex flex-col items-center gap-4">
               <StartFreeCTA dark size="lg" position="compare-final" className="w-full sm:w-auto" />
-              <WhatsAppButton location="compare">Talk to the founder</WhatsAppButton>
             </Reveal>
             <Reveal className="mt-10">
               <a href={`${HOME}#pricing`} className="text-[14px] underline underline-offset-4" style={{ color: F.boneMuted, fontFamily: SANS }}>See full Gymbo pricing →</a>
@@ -396,7 +394,6 @@ export function CompareWellnessZ() {
             <a href="mailto:damini@materiallab.io" className="inline-flex items-center min-h-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>damini@materiallab.io</a>
             <div className="flex items-center gap-4">
               <a href="https://www.linkedin.com/company/material-lab-io" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
-              <a href={WHATSAPP_PLAIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>WhatsApp</a>
               <span className="text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>© 2026 Material Lab.</span>
             </div>
           </div>

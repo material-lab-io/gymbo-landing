@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { HomeHero } from "./components/HomeHero";
 import { Check, Plus } from "lucide-react";
 import { DemoFrame, ScreenshotFrame, type ClipMap } from "./components/PhoneMockup";
-import { InlineWaitlist } from "./components/InlineWaitlist";
-import { WaitlistOverlayProvider, useWaitlistOverlayOwner } from "./lib/waitlistOverlay";
+import { BottomNavCards } from "./components/BottomNavCards";
+import { WaitlistOverlayProvider } from "./lib/waitlistOverlay";
 import { useReducedMotion } from "./hooks/useReducedMotion";
-import { F, PAGE_BLACK, SANS, WHATSAPP_PLAIN, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, WhatsAppCTA, WhatsAppButton, WaitlistPlainButton, StartFreeCTA, LogInLink } from "./forge-ui";
+import { F, PAGE_BLACK, SANS, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, StartFreeCTA, LogInLink } from "./forge-ui";
 import { FIGURE_SURFACE } from "./figure-surface";
 import { PRICE_MONTHLY_INR, START_FREE_LABEL } from "./lib/trialAccess";
 import { HOME, type PillarCopy } from "./content/home";
@@ -89,7 +89,6 @@ function Reveal({ children, className = "" }: { children: React.ReactNode; class
 
 export default function App() {
   const prefersReduced = useReducedMotion();
-  const [showStickyCTA, setShowStickyCTA] = useState(false);
   // gy-e9h9y N2: the phone bar is hidden while a section that must not share its screen is in view:
   // the closing section (its own WhatsApp link + the form) and, per designer's P1 on #316, pricing (a
   // plan choice is not the moment to push a different conversion, and amber-on-amber over the Annual card).
@@ -152,23 +151,14 @@ export default function App() {
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const inView = new Set<string>();
+    // gm-1jc.3: the bar steps aside only while a plan button is on screen (one filled CTA there), not for the whole pricing section.
+    const inView = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) (e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id));
+      for (const e of entries) (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target));
       setBarHiddenBySection(inView.size > 0);
     });
-    for (const id of ["pricing", "cta"]) {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    }
+    document.querySelectorAll('#pricing [data-cta="start-free"]').forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setShowStickyCTA(window.scrollY > window.innerHeight * 0.8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
@@ -214,7 +204,7 @@ export default function App() {
             app.getgymbo.com, so there is no reveal panel in the nav any more. */}
         <div className="flex items-center gap-1.5">
           <LogInLink location="nav" dark />
-          <StartFreeCTA position="nav" dark />
+          <StartFreeCTA position="nav" dark className="max-md:!hidden" />
         </div>
       </nav>
 
@@ -292,7 +282,7 @@ export default function App() {
         </section>
 
         {/* ───────── in-action gallery (current real-app screenshots, framed) ───────── */}
-        <section data-testid="gallery-section" aria-label={HOME.gallery.label}>
+        <section id="screens" data-testid="gallery-section" aria-label={HOME.gallery.label}>
           <div className="max-w-[1180px] mx-auto px-5 md:px-12 py-8 md:py-10">
             <Reveal className="text-center">
               {HOME.gallery.eyebrow ? <Eyebrow dark>{HOME.gallery.eyebrow}</Eyebrow> : null}
@@ -330,7 +320,7 @@ export default function App() {
             </div>
 
             <Reveal className="mt-3 flex flex-col items-center">
-              <StartFreeCTA dark size="lg" position="gallery" />
+              <StartFreeCTA dark size="lg" position="gallery" className="max-md:!hidden" />
             </Reveal>
           </div>
         </section>
@@ -412,14 +402,6 @@ export default function App() {
                       </span>
                     </summary>
                     <p className="pb-3 pr-10 text-[14px]" style={{ color: F.boneMuted, fontFamily: SANS, lineHeight: 1.6 }}>{item.a}</p>
-                    {"waitlist" in item && item.waitlist ? (
-                      // Secondary path (gy-1vd9qy.10.4): the iPhone-app email list stays reachable from this answer.
-                      <InlineWaitlist className="pb-3" reducedMotion={prefersReduced}>
-                        <WaitlistPlainButton location="cta-section" className="inline-flex items-center min-h-11 text-[14px] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 gy-focus-ring-dark" style={{ color: F.bone, fontFamily: SANS, fontWeight: 600 }}>
-                          {HOME.faq.waitlist}
-                        </WaitlistPlainButton>
-                      </InlineWaitlist>
-                    ) : null}
                   </details>
                 </Reveal>
               ))}
@@ -448,8 +430,7 @@ export default function App() {
 
             {/* Her round 2: the two buttons share one line from 640 up (iPad included). */}
             <Reveal className="mt-4 w-full flex flex-col sm:flex-row items-center justify-center gap-3">
-              <StartFreeCTA dark size="lg" position="final" className="w-full sm:w-auto" />
-              <WhatsAppButton location="cta-section">{HOME.closing.talk}</WhatsAppButton>
+              <StartFreeCTA dark size="lg" position="final" className="w-full sm:w-auto max-md:!hidden" />
             </Reveal>
           </div>
         </section>
@@ -491,7 +472,6 @@ export default function App() {
             </p>
             <div className="flex items-center gap-4">
               <a href="https://www.linkedin.com/company/material-lab-io" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
-              <a href={WHATSAPP_PLAIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>WhatsApp</a>
               <span className="text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.footer.copyright}</span>
             </div>
           </div>
@@ -503,53 +483,8 @@ export default function App() {
         </div>
       </footer>
 
-      {/* ───────── mobile sticky CTA ───────── */}
-      <StickyCtaBar show={showStickyCTA && !barHiddenBySection} />
+      <BottomNavCards hidden={barHiddenBySection} />
     </div>
     </WaitlistOverlayProvider>
-  );
-}
-
-/**
- * gy-e9h9y N2 (designer ruling + pm scope OK, 29 Oct) — THE PHONE STICKY BAR IS THE WHATSAPP PRIMARY.
- *
- * The rule is per SCREEN: at most one filled amber CTA in any viewport, and on a page whose primary
- * conversion is WhatsApp the filled one is never the waitlist when a WhatsApp CTA can hold the spot.
- * This bar is on screen for the whole page past the hero, so a filled "Request access" here put the
- * waitlist on top of every phone screen except the first. It now carries the hero's WhatsApp link
- * (amber, full glyph, real <a target=_blank>, whatsapp_cta_click). The waitlist stays reachable
- * from the nav outline button, which reveals the capture panel.
- *
- * SAME show/hide as before (hidden while the hero pair is in view), PLUS hidden while the cta-section
- * is in view (it would duplicate that section's own WhatsApp link and cover its form) and while the
- * pricing section is in view (designer P1 on #316: the Monthly plan's filled button would be a second
- * filled CTA on the screen, and the amber bar loses its edge over the full-amber Annual card).
- *
- * It is no longer a capture surface, so the D1 machinery (in-place expansion, keyboard lift, the
- * "sticky" overlay owner) is gone from here. data-cta-location stays "footer": waitlist_cta_click
- * {footer} history ENDS at the deploy of this change; whatsapp_cta_click {footer} starts there.
- *
- * data-fixed-chrome="sticky-cta" is kept: tests/visual.spec.ts hides the fixed chrome by that hook,
- * and it is deliberately NOT a style class (see D1: a gate keyed on how a value is written cannot see
- * the same value written another way).
- */
-function StickyCtaBar({ show }: { show: boolean }) {
-  // gy-w77x3 B5: while the NAV panel is open the bar is not rendered at all. Returned after the hook,
-  // so hook order never changes. It returns when the nav panel closes.
-  const overlay = useWaitlistOverlayOwner();
-  if (overlay?.open === "nav") return null;
-  return (
-    <div
-      data-fixed-chrome="sticky-cta"
-      className="md:hidden fixed left-0 right-0 bottom-0 z-50 px-4 pt-3 transition-transform duration-300"
-      style={{
-        paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)",
-        background: PAGE_BLACK,
-        borderTop: `1px solid ${CARD_LINE}`,
-        transform: show ? "translateY(0)" : "translateY(120%)",
-      }}
-    >
-      <WhatsAppCTA dark size="lg" className="w-full" location="footer">{HOME.footer.talk}</WhatsAppCTA>
-    </div>
   );
 }

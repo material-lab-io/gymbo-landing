@@ -1,2 +1,10 @@
 @import "tailwindcss";
 @import "./theme.css";
+
+/* gm-1jc.3 prototype: on phones the bottom bar carries the one Start free; the hero gives it its height. */
+@media (max-width: 767.98px) {
+  #main .gh-dock { display: none !important; }
+  #main .gh-first { min-height: calc(100svh - 72px - var(--gy-banner, 44px) - 73px) !important; }
+  footer.gy-clear-sticky-bar { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px) !important; }
+  #why, #screens, #pricing, #faq { scroll-margin-top: 81px; }
+}

@@ -419,7 +419,7 @@ export function WhatsAppCTA({ dark, size = "md", location, className = "", child
  * gy-1vd9qy.10.4 / .11.1: every Start free click fires Umami "signup_cta_click" with { position }. waitlist_cta_click is untouched.
  * pricing-free / pricing-pro are the two pricing cards, final is the closing block; gallery is the mid-page CTA under the screens.
  */
-export type SignupPosition = "nav" | "hero" | "gallery" | "pricing-free" | "pricing-pro" | "final" | "compare" | "compare-final" | "article" | "banner";
+export type SignupPosition = "nav" | "hero" | "gallery" | "pricing-free" | "pricing-pro" | "final" | "compare" | "compare-final" | "article" | "banner" | "footer-bar";
 export function trackSignupCta(position: SignupPosition) {
   if (typeof window !== "undefined" && (window as any).umami) {
     (window as any).umami.track("signup_cta_click", { position });

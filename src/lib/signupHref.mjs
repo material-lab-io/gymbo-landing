@@ -34,6 +34,7 @@ export const FORWARDED_SOURCES = new Set([
  */
 export function signupHref(base, source) {
   const url = new URL(base);
+  if (url.searchParams.has("utm_source")) return url.toString(); // gm-1jc.3 prototype: launch tuple wins
   if (source === null || source === undefined) return url.toString();
   const s = FORWARDED_SOURCES.has(source) ? source : "unknown";
   url.searchParams.set("utm_source", s);

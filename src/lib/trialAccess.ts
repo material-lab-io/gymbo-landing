@@ -60,7 +60,7 @@ export const PRICING_PAYMENT_LINE = "Pro is paid on the web with Razorpay.";
 export const START_FREE_LABEL = "Start free";
 export const LOG_IN_LABEL = "Log in";
 // Sign-up keeps ?src into the trainer row (gy-1vd9qy.10, E3.1 first-touch). One place for both app URLs.
-export const APP_SIGNUP_URL = "https://app.getgymbo.com/signup?src=landing";
+export const APP_SIGNUP_URL = "https://app.getgymbo.com/signup?src=landing&utm_source=getgymbo&utm_medium=website&utm_campaign=launch_dec26";
 export const APP_LOGIN_URL = "https://app.getgymbo.com/login";
 
 /** Gymbo's own cell in the comparison tables' trial row (src/content/alternatives/pages.ts, blog, compare page). */
