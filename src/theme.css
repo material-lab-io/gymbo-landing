@@ -99,6 +99,8 @@
   outline: 2px solid var(--g-color-neutral-dark-fg);
   outline-offset: 2px;
 }
+/* gm-1jc.3: the launch banner button touches the top of the page, so an outward ring is clipped: draw it inside. */
+[data-launch-banner] a.gy-focus-ring-dark:focus-visible { outline-offset: -4px; }
 /* gy-w77x3 B2c -- the focus ring for a CTA on a LIGHT surface.
    Found by capturing, not by the test: after a keyboard dismiss the opener
    matched :focus-visible and NOTHING was drawn. Every amber CTA carried
