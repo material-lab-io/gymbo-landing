@@ -17,7 +17,6 @@ const NAMED_OK = new Set([
   'functions/api/waitlist.js',          // comment only
   'ops/umami/README.md',                // event table, qualified below
   'SETUP-BACKEND.md',                   // qualified below
-  'tests/funnel-events.spec.ts',        // asserts the emit, not a count
   'tests/signup-event-semantics.test.mjs',
 ]);
 const SKIP = new Set(['node_modules', 'dist', 'dist-ssr', '.git', 'evidence', 'review-artifacts']);

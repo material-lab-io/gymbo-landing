@@ -467,31 +467,6 @@ jobs:
           node scripts/check-option-text-fits.mjs "$BASE/m/takedown" 390 || RC=1
           node scripts/check-option-text-fits.mjs "$BASE/m/takedown" 320 || RC=1
 
-          # gy-becxi — the inline waitlist capture, gated as BEHAVIOUR.
-          #
-          # Damini reported that tapping the waitlist CTA threw her to the page
-          # footer ("this journey is a bit annoying"), arriving from Instagram.
-          # The fix reveals the capture in place, and the ONLY assertion that can
-          # tell the fix from the defect is that the viewport does not move — a
-          # form appears and a field is focused in BOTH worlds, once the old
-          # behaviour has finished scrolling. So this is a correctness gate and
-          # it BLOCKS, alongside the smoke and console checks, not a warn-on-main
-          # change detector like the visual suite below.
-          #
-          # Mutation-checked two ways before being wired here: restore the scroll
-          # (6 of 12 cases red) and drop focus({preventScroll}) (2 of 2 red on
-          # the dedicated below-the-fold control, which was itself rewritten
-          # twice after it was caught PASSING under the mutation it exists to
-          # catch — see the comments in the spec).
-          #
-          # 🔴 NOTE FOR WHOEVER TOUCHES THIS NEXT: do not assume a spec in tests/
-          # is gating anything — check this file. Three specs sat unexecuted by CI
-          # until gy-w7x93 (smoke, overlay-dismiss, support-contact) and
-          # analytics-guard until 2026-09-18; the first time smoke ran it was red
-          # (two assertions pinned hero copy the claim-truth pass had rewritten).
-          # The client journey runs in its own step (run-client-journey.sh).
-          scripts/pw-test.sh tests/inline-waitlist.spec.ts --project=desktop --project=mobile || RC=1
-
           # gy-kzfg9 — the Umami hostname guard, gated as BEHAVIOUR.
           #
           # WHY IT BLOCKS. Without data-domains the production tracker fired from
@@ -516,29 +491,6 @@ jobs:
           # endpoint is now aborted inside the test and the containment is
           # asserted, not assumed.
           scripts/pw-test.sh tests/analytics-guard.spec.ts --project=desktop --project=mobile || RC=1
-
-          # gy-31zk5 — the waitlist contact rule as an accessible DESCRIPTION.
-          #
-          # WHY IT BLOCKS. The rule lived in the email placeholder while the
-          # input carried aria-label="Your email", and an aria-label WINS over a
-          # placeholder for the accessible NAME — so the rule reached no
-          # assistive technology at ANY width, including the clusters that
-          # measured as passing on width. The fix is an aria-describedby hint,
-          # and the thing that breaks it is invisible to review: WaitlistForm
-          # renders more than once per document, so a literal id would make one
-          # form describe its inputs with another form's node.
-          #
-          # 🔴 IT ASSERTS THE REFERENCE, NOT THE ANNOUNCED TEXT. Every form
-          # renders the same string, so a cross-form reference still announces
-          # the right words — there is no user-visible symptom, and a test on
-          # the text passes on a fully broken build.
-          #
-          # Mutation-checked before wiring: replacing useId() with a literal
-          # reports "form1:tel,form1:email". (The mutation has to BUILD to mean
-          # anything — the first attempt left an unused import, tsc failed,
-          # dist/ stayed stale, and the check "passed" against the unmutated
-          # build.)
-          scripts/pw-test.sh tests/contact-rule-a11y.spec.ts --project=desktop --project=mobile || RC=1
 
           # gm-pzp — the durable fix for the JSON-LD/App.tsx copy drift that hit
           # TWICE (#164, #174) with no automated check: this repo's static

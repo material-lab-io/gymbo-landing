@@ -51,7 +51,7 @@ test('NEGATIVE CONTROL: without umami the click is a plain navigation and nothin
 });
 
 /**
- * gm-1jc.3 R2: using a Start free link forwards the visit's own utm_*/src/ref; the site tuple only when it had none. The rendered
+ * gm-1jc.3 R2: using a Start free link forwards the visit's own utm, src and ref tags; the site tuple only when it had none. The rendered
  * href stays SIGNUP (asserted above); it is rewritten when the link is used. Each test is a fresh context, so first touch is this visit.
  */
 async function paramsAfterClick(page: import('@playwright/test').Page, path: string) {

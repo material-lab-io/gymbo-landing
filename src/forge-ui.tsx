@@ -430,7 +430,7 @@ export function signupCtaProps(position: SignupPosition) {
   // data-cta-location keeps the older placement vocabulary (pricing / cta-section) that tests/cta-hierarchy.spec.ts groups by.
   const location = position === "pricing-free" || position === "pricing-pro" ? "pricing" : position === "final" || position === "compare-final" ? "cta-section" : position;
   // gy-ufxgo.11: the prerendered href stays the site's sign-up URL (works without JS, same markup on every visit); the moment the
-  // link is used (click, Enter, middle-click, right-click to copy) it carries the visit's own utm_*/src/ref instead, if it had any.
+  // link is used (click, Enter, middle-click, right-click to copy) it carries the visit's own utm, src and ref tags instead, if it had any.
   const forward = (e: SyntheticEvent<HTMLAnchorElement>) => { e.currentTarget.href = signupHref(APP_SIGNUP_URL, getAttributionTags()); };
   return { href: APP_SIGNUP_URL, onClick: (e: SyntheticEvent<HTMLAnchorElement>) => { forward(e); trackSignupCta(position); }, onAuxClick: forward, onContextMenu: forward, "data-cta": "start-free", "data-cta-position": position, "data-cta-location": location } as const;
 }
