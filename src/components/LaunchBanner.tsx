@@ -23,7 +23,7 @@ export function LaunchBanner() {
       </span>
       <a
         {...signupCtaProps("banner")}
-        className="inline-flex items-center justify-center min-h-11 px-4 rounded-full text-[14px] font-medium transition-transform duration-150 hover:-translate-y-px focus-visible:outline-none focus-visible:ring-2 gy-focus-ring-dark"
+        className="inline-flex items-center justify-center min-h-11 px-4 rounded-full text-[14px] font-medium transition-transform duration-150 hover:-translate-y-px focus-visible:outline-none gy-focus-ring-dark"
         style={v.style}
       >
         {START_FREE_LABEL}

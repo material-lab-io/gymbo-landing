@@ -11,7 +11,7 @@
 // prefers-reduced-motion: no rise, no sweep, no moving word; the screen shows its poster (the loop's first frame).
 // Strings: src/content/home.ts (HOME.hero); the tagline halves are HOME.hero.title.left / .right, set either side of the phone.
 import { useEffect, useRef } from "react";
-import { WhatsAppCTA, StartFreeCTA } from "../forge-ui";
+import { StartFreeCTA } from "../forge-ui";
 import { HOME } from "../content/home";
 
 // Photo box and screen box in photo pixels (photo.webp is 1504 x 1002). Screen box from the homography fit (screen-box2.json, 26 Nov).
@@ -136,7 +136,6 @@ export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
           <p className="gh-body">{HOME.hero.sub.lead}{HOME.hero.sub.rest}</p>
           <div className="gh-dock">
             <StartFreeCTA size="lg" position="hero" />
-            <WhatsAppCTA dark size="lg" location="hero" variant="secondary" glyph={false} className="gh-ghost">{HOME.hero.talk}</WhatsAppCTA>
           </div>
         </div>
       </div>

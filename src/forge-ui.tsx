@@ -1,8 +1,6 @@
-import { ArrowRight } from "lucide-react";
-import type { CSSProperties, ReactNode, SyntheticEvent } from "react";
-import { useWaitlistReveal } from "./lib/waitlistReveal";
+import type { CSSProperties, SyntheticEvent } from "react";
 import { APP_LOGIN_URL, APP_SIGNUP_URL, LOG_IN_LABEL, START_FREE_LABEL } from "./lib/trialAccess";
-import { getAttributionSource } from "./lib/attribution";
+import { getAttributionTags } from "./lib/attribution";
 import { signupHref } from "./lib/signupHref.mjs";
 
 /* ============================================================================
@@ -419,7 +417,7 @@ export function WhatsAppCTA({ dark, size = "md", location, className = "", child
  * gy-1vd9qy.10.4 / .11.1: every Start free click fires Umami "signup_cta_click" with { position }. waitlist_cta_click is untouched.
  * pricing-free / pricing-pro are the two pricing cards, final is the closing block; gallery is the mid-page CTA under the screens.
  */
-export type SignupPosition = "nav" | "hero" | "gallery" | "pricing-free" | "pricing-pro" | "final" | "compare" | "compare-final" | "article" | "banner";
+export type SignupPosition = "nav" | "hero" | "gallery" | "pricing-free" | "pricing-pro" | "final" | "compare" | "compare-final" | "article" | "banner" | "footer-bar";
 export function trackSignupCta(position: SignupPosition) {
   if (typeof window !== "undefined" && (window as any).umami) {
     (window as any).umami.track("signup_cta_click", { position });
@@ -429,9 +427,9 @@ export function trackSignupCta(position: SignupPosition) {
 export function signupCtaProps(position: SignupPosition) {
   // data-cta-location keeps the older placement vocabulary (pricing / cta-section) that tests/cta-hierarchy.spec.ts groups by.
   const location = position === "pricing-free" || position === "pricing-pro" ? "pricing" : position === "final" || position === "compare-final" ? "cta-section" : position;
-  // gy-ufxgo.11: the prerendered href stays the bare sign-up URL (works without JS, same markup on every visit); the moment the
-  // link is used (click, Enter, middle-click, right-click to copy) it becomes that URL plus the visitor's resolved source.
-  const forward = (e: SyntheticEvent<HTMLAnchorElement>) => { e.currentTarget.href = signupHref(APP_SIGNUP_URL, getAttributionSource()); };
+  // gy-ufxgo.11: the prerendered href stays the site's sign-up URL (works without JS, same markup on every visit); the moment the
+  // link is used (click, Enter, middle-click, right-click to copy) it carries the visit's own utm, src and ref tags instead, if it had any.
+  const forward = (e: SyntheticEvent<HTMLAnchorElement>) => { e.currentTarget.href = signupHref(APP_SIGNUP_URL, getAttributionTags()); };
   return { href: APP_SIGNUP_URL, onClick: (e: SyntheticEvent<HTMLAnchorElement>) => { forward(e); trackSignupCta(position); }, onAuxClick: forward, onContextMenu: forward, "data-cta": "start-free", "data-cta-position": position, "data-cta-location": location } as const;
 }
 
@@ -470,85 +468,6 @@ export function LogInLink({ location, dark = false, className = "" }: { location
 }
 
 /**
- * WHAT A WAITLIST CTA DOES WHEN TAPPED (gy-becxi).
- *
- * 🔴 ONE DEFINITION, SHARED BY BOTH WAITLIST CTAs. WaitlistCTA and PrimaryCTA
- * are two VISUAL cells of the same control; before this they each carried their
- * own hand-written copy of `trackCta(...); scrollToId("cta")`. Two copies of one
- * behaviour is how a fix lands on one of them and quietly not the other — and a
- * waitlist CTA that still scrolls is indistinguishable, from the outside, from
- * one nobody got round to wrapping.
- *
- * INSIDE a cluster: reveal the capture in place. Damini's report (gy-becxi) is
- * that the scroll itself is the friction.
- * OUTSIDE one: scroll to the footer form, exactly as before. That fallback is
- * what makes this change additive — no call site this bead did not touch can
- * change behaviour — and the footer form is deliberately kept (designer's item
- * 3): people who arrive by scrolling must still find a capture there, and it is
- * the target of every existing deep link and of the prod smoke suite.
- *
- * THE TRACKING IS IDENTICAL EITHER WAY. waitlist_cta_click fires with the same
- * location whichever branch runs, so the before/after comparison Damini is
- * actually asking for — how many taps reach a submit — is a comparison of the
- * same event and not of two differently-instrumented worlds.
- */
-/**
- * gy-w77x3 D3 — the hand-styled "Request access" buttons (nav, pricing; "Get Gymbo" before gy-7vbmn) behave like
- * every other waitlist CTA: reveal inside a cluster, scroll outside one.
- *
- * 🔴 THIS REPLACED waitlistScrollCtaProps, WHICH WAS TRACKING-ONLY BY DESIGN AND
- * IS NOW GONE. That function existed for one reason, stated in its own comment:
- * "whether they should reveal instead waits on gy-w77x3 AC1 (which control
- * Damini actually tapped)". designer ruled 2026-09-16 (D5) that AC1 STOPS
- * BLOCKING — if every waitlist control reveals AND shares one label, then
- * whichever control she tapped is fixed and the ambiguity that made AC1 a
- * dependency is gone. So the reason for a separate scroll-only primitive
- * expired, and keeping it would leave an exported function that still looks
- * authoritative while nothing uses it — the hazard that removed SecondaryButton.
- *
- * SPREAD ONTO THE EXISTING ELEMENT, so the hand-styled visual treatment is
- * untouched. The tracking is byte-identical to before: same event, same
- * location, so the before/after comparison stays a comparison of one event.
- *
- * 🔴 THE FALLBACK IS THE WHOLE SAFETY ARGUMENT AND IT IS UNCHANGED. Outside a
- * cluster this still scrolls to the footer form, because useWaitlistCtaAction
- * returns that branch when the context is null. No call site this bead did not
- * touch can change behaviour, and tests/inline-waitlist.spec.ts guards the
- * fallback directly rather than by inspection.
- */
-export function useWaitlistCtaProps(location: CtaLocation) {
-  const onClick = useWaitlistCtaAction(location);
-  const reveal = useWaitlistReveal();
-  return {
-    onClick,
-    "data-cta": "waitlist",
-    "data-cta-location": location,
-    // Reports what this control WILL do, read straight from whether a cluster
-    // encloses it -- not a literal anyone has to remember to update.
-    "data-cta-behaviour": reveal ? "reveal" : "scroll",
-  } as const;
-}
-
-/**
- * gy-w77x3 D3 — a hand-styled waitlist button that can see its cluster.
- *
- * 🔴 THIS COMPONENT EXISTS FOR A REACT REASON, NOT A STYLING ONE, AND THE REASON
- * IS EASY TO GET WRONG. useWaitlistCtaProps reads the reveal context, and a hook
- * reads context AT THE POSITION OF THE COMPONENT THAT CALLS IT. Calling it in
- * <App> and spreading the result onto a button nested inside <InlineWaitlist>
- * would compile, render, and ALWAYS REPORT null -- every wrapped control would
- * quietly keep scrolling while data-cta-behaviour truthfully said "scroll", so
- * the bug would look like a deliberate decision. The call has to happen INSIDE
- * the provider, which means inside a child component.
- *
- * It also keeps the hook out of PRICING.map(): a hook in a loop is a rules-of-
- * hooks violation even when the array length happens to be constant.
- *
- * Visual treatment stays entirely at the call site -- this adds no styling of
- * its own, which is what lets the nav and pricing buttons keep their hand-built
- * appearance while gaining the behaviour.
- */
-/**
  * gy-w77x3 B2 -- the round icon button on a charcoal ground, written ONCE.
  *
  * It existed only as a hand-copied className + style on the two gallery arrows,
@@ -573,99 +492,6 @@ export function darkIconButton(size: "h-10 w-10" | "h-11 w-11") {
     className: `inline-flex ${size} items-center justify-center rounded-full transition-transform hover:-translate-y-px active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--g-color-neutral-dark-0)] gy-focus-ring-dark`,
     style: { background: F.charcoalCard2, border: "1px solid rgba(240,240,235,0.22)", color: F.bone, boxShadow: SHADOW.elevation1 } as CSSProperties,
   };
-}
-
-export function WaitlistPlainButton({
-  location,
-  className = "",
-  style,
-  children,
-}: {
-  location: CtaLocation;
-  className?: string;
-  style?: CSSProperties;
-  children: ReactNode;
-}) {
-  const props = useWaitlistCtaProps(location);
-  return (
-    <button {...props} className={className} style={style}>
-      {children}
-    </button>
-  );
-}
-
-function useWaitlistCtaAction(location: CtaLocation) {
-  const cluster = useWaitlistReveal();
-  return () => {
-    trackCta("waitlist_cta_click", location);
-    if (cluster) cluster.reveal();
-    else scrollToId("cta");
-  };
-}
-
-/**
- * SECONDARY + SCROLL — the demoted waitlist (gy-e9h9y).
- *
- * 🔴 DEMOTION MEANS LOWER VISUAL WEIGHT, NOT LOWER REACHABILITY. This stays a
- * full-size outline BUTTON with the same h-12 hit target, sitting immediately
- * beside the primary. It must never become a text link: the waitlist is still
- * the only capture we own that produces a ROW, and Damini's actual request
- * (gy-becxi) is to reduce friction on exactly that path — turning it into a text
- * link would answer her with the opposite.
- *
- * No arrow. The ArrowRight on the primary is doing hierarchy work and should not
- * be duplicated onto the secondary.
- */
-export function WaitlistCTA({ dark, size = "md", location, className = "", children = "Request access" }: { dark?: boolean; size?: "md" | "lg"; location: CtaLocation; className?: string; children?: React.ReactNode }) {
-  const v = ctaVisual("secondary", { dark, size });
-  const onClick = useWaitlistCtaAction(location);
-  const reveal = useWaitlistReveal();
-  return (
-    <button
-      onClick={onClick}
-      data-cta="waitlist"
-      data-cta-location={location}
-      data-cta-behaviour={reveal ? "reveal" : "scroll"}
-      className={`${v.className} ${className}`}
-      style={v.style}
-    >
-      {children}
-    </button>
-  );
-}
-
-/**
- * PRIMARY + SCROLL — a lone waitlist CTA.
- *
- * Kept, and kept primary, only where it is the ONLY call to action on its screen.
- * Designer ruling 29 Oct (gy-e9h9y N1/N3): the rule is per SCREEN, not per
- * placement, and the nav + gallery waitlist CTAs share a screen with the WhatsApp
- * primary, so both moved to the secondary visual. What is left is the sticky
- * footer bar (N2, waits pm scope) and the compare-page hero pair.
- * See the commit message for why a lone waitlist CTA was not converted to
- * WhatsApp: demoting the only on-site capture at a placement where nothing
- * competes with it would reduce waitlist reachability, which AC8 and Damini's
- * actual request both forbid.
- *
- * `location` is required so no CTA can ship untracked (AC6).
- */
-export function PrimaryCTA({ dark, size = "md", className = "", location, children = "Request access" }: { dark?: boolean; size?: "md" | "lg"; className?: string; location: CtaLocation; children?: React.ReactNode }) {
-  const v = ctaVisual("primary", { dark, size });
-  const onClick = useWaitlistCtaAction(location);
-  const reveal = useWaitlistReveal();
-  return (
-    <button
-      onClick={onClick}
-      data-cta="waitlist"
-      data-cta-location={location}
-      data-cta-behaviour={reveal ? "reveal" : "scroll"}
-      className={`${v.className} ${className}`}
-      style={v.style}
-    >
-      {children}
-      <ArrowRight size={16} aria-hidden="true" />
-    </button>
-  );
 }
 
 /* SecondaryButton (secondary + link) was REMOVED by gy-e9h9y.
