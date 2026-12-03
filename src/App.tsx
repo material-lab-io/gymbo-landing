@@ -5,9 +5,9 @@ import { Check, Plus } from "lucide-react";
 import { DemoFrame, ScreenshotFrame, type ClipMap } from "./components/PhoneMockup";
 import { BottomNavCards } from "./components/BottomNavCards";
 import { useReducedMotion } from "./hooks/useReducedMotion";
-import { F, PAGE_BLACK, SANS, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, StartFreeCTA, LogInLink } from "./forge-ui";
+import { F, PAGE_BLACK, SANS, ctaVisual, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, StartFreeCTA, LogInLink } from "./forge-ui";
 import { FIGURE_SURFACE } from "./figure-surface";
-import { PRICE_MONTHLY_INR, START_FREE_LABEL } from "./lib/trialAccess";
+import { PRICE_ANNUAL_INR_DISPLAY, PRICE_MONTHLY_INR, START_FREE_LABEL } from "./lib/trialAccess";
 import { HOME, type PillarCopy } from "./content/home";
 
 /* gm-1w6 slice 3 (gy-3mpvo designer ruling) — home footer link groups. Support anchors
@@ -68,7 +68,8 @@ const SCREENS = SCREEN_ORDER.map((slug) => ({ slug, ...HOME.gallery.screens[slug
 /* ── pricing ── */
 const PRICING = [
   { ...HOME.pricing.plans[0], price: "0", period: "", highlight: false },
-  { ...HOME.pricing.plans[1], price: String(PRICE_MONTHLY_INR), highlight: true },
+  { ...HOME.pricing.plans[1], price: String(PRICE_MONTHLY_INR), highlight: false },
+  { ...HOME.pricing.plans[2], price: PRICE_ANNUAL_INR_DISPLAY, highlight: true },
 ];
 
 /* ── FAQ ── */
@@ -221,17 +222,17 @@ export default function App() {
               // "Get paid for every class you teach." claim burned into its pixels. Pulled
               // entirely (no crop, no overlay) until video re-renders it under gy-7zhx1.
               return (
-                <div key={p.id} data-testid={`pillar-band-${p.id}`} className="gy-card">
-                  {/* Her round 2: a big yellow numeral sits across the join between sections, with the same top-lit fade as GYMBO.
-                      Merriweather is used for these numerals only. Half the numeral is above the card, half inside it. */}
-                  <span data-testid={`pillar-numeral-${p.id}`} aria-hidden="true" className="gy-numeral">
-                    {i + 1}
-                  </span>
-                  <div data-testid={`pillar-${p.id}`} className={`gy-card-body grid items-center md:items-start gap-4 md:gap-10 rounded-[var(--g-radius-xl)] px-5 pb-6 md:px-10 md:pb-8 md:grid-cols-[minmax(0,1fr)_minmax(0,280px)]`} style={{ background: FIGURE_SURFACE.dark, border: `1px solid ${CARD_LINE}` }}>
-                    <Reveal>
-                      <h2 className="text-[clamp(24px,3.2vw,36px)] font-black mb-3" style={{ fontFamily: SANS, letterSpacing: "-0.01em", lineHeight: 1.2, color: F.bone }}>
-                        {p.title}
-                      </h2>
+                <div key={p.id} data-testid={`pillar-band-${p.id}`} className="gy-card reveal-on-scroll">
+                  <div className="gy-head">
+                    {/* Merriweather is used for these numerals only. */}
+                    <span data-testid={`pillar-numeral-${p.id}`} aria-hidden="true" className="gy-numeral">
+                      {i + 1}
+                    </span>
+                    <h2 className="text-[clamp(24px,3.2vw,36px)] font-black" style={{ fontFamily: SANS, letterSpacing: "-0.01em", lineHeight: 1.2, color: F.bone }}>
+                      {p.title}
+                    </h2>
+                  </div>
+                  <div data-testid={`pillar-${p.id}`} className={`gy-card-body rounded-[var(--g-radius-xl)] px-5 py-5 md:px-10 md:py-8`} style={{ background: FIGURE_SURFACE.dark, border: `1px solid ${CARD_LINE}` }}>
                       <p className="text-[15px] md:text-[16px] mb-4" style={{ color: F.boneMuted, fontWeight: 400, lineHeight: 1.6, maxWidth: "52ch" }}>
                         {p.intro}
                       </p>
@@ -247,11 +248,10 @@ export default function App() {
                           </li>
                         ))}
                       </ul>
-                    </Reveal>
+                  </div>
 
-                    {/* every card has art (pm 13:4xZ) */}
-                    {(
-                      <Reveal className="w-full max-w-[240px] md:max-w-[280px] mx-auto">
+                  {/* every card has art (pm 13:4xZ) */}
+                  <div className="gy-art">
                         {p.art.kind === "screen" ? (
                           <ScreenshotFrame slug={p.art.slug} alt={(HOME.pillars[p.id] as PillarCopy).artAlt ?? p.title} screenWidth={280} style={{ width: "100%" }} />
                         ) : (
@@ -270,8 +270,6 @@ export default function App() {
                             </div>
                           </div>
                         )}
-                      </Reveal>
-                    )}
                   </div>
                 </div>
               );
@@ -316,10 +314,6 @@ export default function App() {
                 );
               })}
             </div>
-
-            <Reveal className="mt-3 flex flex-col items-center">
-              <StartFreeCTA dark size="lg" position="gallery" className="max-md:!hidden" />
-            </Reveal>
           </div>
         </section>
 
@@ -343,9 +337,11 @@ export default function App() {
                     {HOME.pricing.heading}
                   </h3>
                 </Reveal>
-                <div className="mt-4 grid sm:grid-cols-2 gap-4 items-stretch">
+                <div className="mt-4 grid sm:grid-cols-3 gap-4 items-stretch">
                   {PRICING.map((plan) => {
                     const hi = plan.highlight;
+                    // gm-1jc.4: one filled button (Free); both Pro plans take the outline variant. The amber card outline is Pro yearly only.
+                    const free = plan.price === "0";
                     return (
                       <Reveal key={plan.name} className="flex">
                         <div className="flex flex-col w-full p-5 rounded-[var(--g-radius-lg)]" style={{ background: F.charcoalCard2, border: hi ? `2px solid ${F.marigold}` : `1px solid ${CARD_LINE}` }}>
@@ -357,9 +353,9 @@ export default function App() {
                           <p className="text-[12px] mb-4" style={{ color: F.boneLabel, fontFamily: SANS }}>{plan.note}</p>
                           {/* gy-1vd9qy.10.4: both cards say Start free and go to the app's sign-up (mt-auto pins the button to the card bottom). */}
                           <a
-                            {...signupCtaProps(plan.highlight ? "pricing-pro" : "pricing-free")}
+                            {...signupCtaProps(free ? "pricing-free" : "pricing-pro")}
                             className="mt-auto w-full inline-flex items-center justify-center h-12 rounded-full text-[14px] font-bold transition-transform duration-150 hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 gy-focus-ring-dark"
-                            style={{ background: F.marigold, color: F.onCta, fontFamily: SANS }}
+                            style={free ? { background: F.marigold, color: F.onCta, fontFamily: SANS } : { ...ctaVisual("secondary", { dark: true }).style, fontFamily: SANS }}
                           >
                             {START_FREE_LABEL}
                           </a>
@@ -468,16 +464,14 @@ export default function App() {
             <p id="support" className="text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>
               {`${HOME.footer.support} `}<a href="mailto:damini@materiallab.io" className="inline-flex items-center min-h-11 underline" style={{ color: F.boneMuted }}>damini@materiallab.io</a>
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-4">
               <a href="https://www.linkedin.com/company/material-lab-io" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
-              <span className="text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.footer.copyright}</span>
+              <a data-testid="made-by" href={HOME.footer.madeBy.href} target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-11 text-[12px] underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted, fontFamily: SANS }}>
+                {HOME.footer.madeBy.label}
+              </a>
             </div>
           </div>
-          <p className="text-center">
-            <a data-testid="made-by" href={HOME.footer.madeBy.href} target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-11 px-2 text-[13px] underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted, fontFamily: SANS }}>
-              {HOME.footer.madeBy.label}
-            </a>
-          </p>
+          <p className="text-center text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.footer.copyright}</p>
         </div>
       </footer>
 
