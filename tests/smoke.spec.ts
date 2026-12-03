@@ -105,17 +105,23 @@ test('hero and all six gallery screens render approved photoreal device assets',
 // Card art since pm ruling 2 + 13:4xZ on gy-sk86p2.3 (web_designer): the phone only, no headline or caption in the image. Cards 2 and 4
 // are dark iOS captures in the photoreal frame; cards 1 (punch-a-class clip) and 3 (branded statement) are demos cropped to the phone.
 // gy-v9pwo.4: log-payment's demo (retired claim burned in) stays pulled.
-const CROPPED = [['revenue', 'punch-class'], ['brand', 'branded-statement']] as const;
-test('every card has phone-only art: two framed captures, and two demos cropped to their phone that play', async ({ page }) => {
+const CROPPED = [['brand', 'branded-statement']] as const;
+test('every card has phone-only art: a framed capture, two real clips and a demo cropped to its phone that play', async ({ page }) => {
   await page.goto('/');
-  for (const [id, slug] of [['organized', 'card-week'], ['workouts', 'card-builder']]) {
+  for (const [id, slug] of [['workouts', 'card-builder']]) {
     const art = page.getByTestId(`pillar-band-${id}`).getByTestId('gallery-device-art');
     await art.scrollIntoViewIfNeeded();
     await expect(art).toHaveCount(1);
     await expect(art.locator('img').first()).toHaveAttribute('src', `/screens/gallery/${slug}.png`);
     await expect.poll(() => art.locator('img').first().evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.getByTestId('pillar-demo')).toHaveCount(2);
+  await expect(page.getByTestId('pillar-demo')).toHaveCount(3);
+  for (const [id, clip] of [['revenue', 'clip-punch'], ['organized', 'clip-clients']]) {
+    const box = page.getByTestId(`pillar-clip-${id}`);
+    await box.scrollIntoViewIfNeeded();
+    await expect(box.locator('video source')).toHaveAttribute('src', `/clips/${clip}-dark.mp4`);
+    await expect.poll(() => box.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10000 }).toBeGreaterThan(0.05);
+  }
   await expect(page.locator('[src*="/demos/log-payment"]')).toHaveCount(0);
   for (const [id, demo] of CROPPED) {
     const crop = page.getByTestId(`pillar-art-crop-${id}`);
@@ -135,7 +141,7 @@ test('every card has phone-only art: two framed captures, and two demos cropped 
   }
 });
 
-test('reduced motion renders the cropped card demos as posters without autoplay', async ({ page }) => {
+test('reduced motion renders the card clips and demo as posters without autoplay', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.getByTestId('pillar-demo').locator('video')).toHaveCount(0);
@@ -144,9 +150,9 @@ test('reduced motion renders the cropped card demos as posters without autoplay'
   await expect(heroClip).toHaveAttribute('poster', '/hero/screen-poster.jpg');
   await expect.poll(() => heroClip.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   const posters = page.getByTestId('pillar-demo-poster');
-  await expect(posters).toHaveCount(2);
-  for (let i = 0; i < CROPPED.length; i += 1) await expect(posters.nth(i)).toHaveAttribute('src', `/demos/${CROPPED[i][1]}-dark.png`);
-  await expect(page.locator('#why [data-testid="gallery-device-art"]')).toHaveCount(2);
+  await expect(posters).toHaveCount(3);
+  for (const [i, demo] of ['clip-punch', 'clip-clients', 'branded-statement'].entries()) await expect(posters.nth(i)).toHaveAttribute('src', demo.startsWith('clip-') ? `/clips/${demo}-dark.png` : `/demos/${demo}-dark.png`);
+  await expect(page.locator('#why [data-testid="gallery-device-art"]')).toHaveCount(1);
 });
 
 test('a pre-seeded theme localStorage value is ignored — there is no theme switch (gy-uesmd)', async ({ page }) => {

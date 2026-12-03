@@ -48,7 +48,6 @@ export const HOME = {
     },
     organized: {
       title: "All your clients in one place",
-      artAlt: "Gymbo week view with time slots by day",
       intro: "Clients, classes and time slots together, not spread across WhatsApp chats and a diary.",
       bullets: [
         "Set time slots that repeat, sorted by day.",

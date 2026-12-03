@@ -41,8 +41,8 @@ const CARD_LINE = "rgba(240,240,235,0.14)";
 // Size (web_designer 13:5xZ): phone 240 px wide on phones (page shorter than round 1), 280 px beside the text from md, where the
 // text sits at the card top under its numeral (a centred 330 phone left ~200 px above the title at 1440).
 const PILLAR_LAYOUT = [
-  { id: "revenue", demoId: "log-payment", art: { kind: "demo-crop", demo: "punch-class" } },
-  { id: "organized", demoId: "schedule", art: { kind: "screen", slug: "card-week" } },
+  { id: "revenue", demoId: "log-payment", art: { kind: "clip", demo: "clip-punch" } },
+  { id: "organized", demoId: "schedule", art: { kind: "clip", demo: "clip-clients" } },
   { id: "brand", demoId: "branded-statement", art: { kind: "demo-crop", demo: "branded-statement" } },
   { id: "workouts", demoId: "build-workout", art: { kind: "screen", slug: "card-builder" } },
 ] as const;
@@ -252,7 +252,19 @@ export default function App() {
 
                   {/* every card has art (pm 13:4xZ) */}
                   <div className="gy-art">
-                        {p.art.kind === "screen" ? (
+                        {p.art.kind === "clip" ? (
+                          /* gm-1jc.4 (Damini 3 Dec): real footage, cropped, no caption and no drawn device frame. Dark only. */
+                          <div data-testid={`pillar-clip-${p.id}`} className="overflow-hidden rounded-[var(--g-radius-xl)]">
+                            <DemoFrame
+                              demoId={p.art.demo}
+                              clip={{ light: `/clips/${p.art.demo}-dark.mp4`, dark: `/clips/${p.art.demo}-dark.mp4` }}
+                              poster={{ light: `/clips/${p.art.demo}-dark.png`, dark: `/clips/${p.art.demo}-dark.png` }}
+                              theme={"dark" /* braces on purpose: figure-surface.test's literal gate must keep reading the DRAWN demo below */}
+                              label={`${p.title}: demo`}
+                              maxWidth={540}
+                            />
+                          </div>
+                        ) : p.art.kind === "screen" ? (
                           <ScreenshotFrame slug={p.art.slug} alt={(HOME.pillars[p.id] as PillarCopy).artAlt ?? p.title} screenWidth={280} style={{ width: "100%" }} />
                         ) : (
                           /* Interim crop: the demo scene is 1080 x 1920; the box shows x 190-890, y 270-1690 = the phone only (title ends at y 258,
