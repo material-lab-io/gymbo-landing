@@ -17,7 +17,7 @@
   #main .gh-stage {
     --u: min(100vw / 390, (100svh - 316px) / 500);
     width: calc(390 * var(--u)) !important; align-self: center; flex: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(#000 85%, transparent) !important; -webkit-mask-composite: source-in !important;
-    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(#000 85%, transparent) !important; mask-composite: intersect !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent), linear-gradient(var(--g-color-neutral-dark-0) 85%, transparent) !important; -webkit-mask-composite: source-in !important;
+    mask-image: linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent), linear-gradient(var(--g-color-neutral-dark-0) 85%, transparent) !important; mask-composite: intersect !important;
   }
 }
