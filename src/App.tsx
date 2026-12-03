@@ -156,7 +156,7 @@ export default function App() {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target));
       setBarHiddenBySection(inView.size > 0);
-    });
+    }, { rootMargin: "-81px 0px 0px 0px" }); // a button under the sticky nav is not on screen
     document.querySelectorAll('#pricing [data-cta="start-free"]').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
