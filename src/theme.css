@@ -99,6 +99,8 @@
   outline: 2px solid var(--g-color-neutral-dark-fg);
   outline-offset: 2px;
 }
+/* gm-1jc.3: on wide screens the hero's giant wordmark (z-index 2) reaches up over the banner and takes its clicks. */
+[data-launch-banner] { position: relative; z-index: 3; }
 /* gm-1jc.3: the launch banner button touches the top of the page, so an outward ring is clipped: draw it inside. */
 [data-launch-banner] a.gy-focus-ring-dark:focus-visible { outline-offset: -4px; }
 /* gy-w77x3 B2c -- the focus ring for a CTA on a LIGHT surface.
