@@ -109,7 +109,7 @@ const CROPPED = [['revenue', 'punch-class'], ['brand', 'branded-statement']] as 
 test('every card has phone-only art: two framed captures, and two demos cropped to their phone that play', async ({ page }) => {
   await page.goto('/');
   for (const [id, slug] of [['organized', 'card-week'], ['workouts', 'card-builder']]) {
-    const art = page.getByTestId(`pillar-${id}`).getByTestId('gallery-device-art');
+    const art = page.getByTestId(`pillar-band-${id}`).getByTestId('gallery-device-art');
     await art.scrollIntoViewIfNeeded();
     await expect(art).toHaveCount(1);
     await expect(art.locator('img').first()).toHaveAttribute('src', `/screens/gallery/${slug}.png`);
@@ -193,7 +193,7 @@ test('round 2: four numbered cards in her order, drawn on the dark art, and no t
   await page.goto('/');
   const why = page.locator('#why');
   await expect(why.getByRole('heading', { level: 2 })).toHaveText([
-    'Track your revenue', 'Your whole roster in one place', 'Build your brand', 'Build and track workouts',
+    'Track your revenue', 'All your clients in one place', 'Your logo and brand', 'Build and track workouts',
   ]);
   await expect(why.locator('[data-testid^="pillar-numeral-"]')).toHaveText(['1', '2', '3', '4']);
   for (const id of ['revenue', 'organized', 'brand', 'workouts']) {
@@ -269,19 +269,19 @@ test('retired demo-frame badges are absent', async ({ page }) => {
   await expect(why.getByText('coming soon')).toHaveCount(0);
 });
 
-test('pricing shows the Free and Pro plans and their numbers (option A, no trial)', async ({ page }) => {
+test('pricing shows the Free, Pro monthly and Pro yearly plans and their numbers (option A, no trial)', async ({ page }) => {
   await page.goto('/');
   const pricing = page.locator('#pricing');
   await pricing.scrollIntoViewIfNeeded();
   await expect(pricing.getByRole('heading', { name: 'Free', exact: true })).toBeVisible();
-  await expect(pricing.getByRole('heading', { name: 'Pro', exact: true })).toBeVisible();
+  for (const name of ['Pro monthly', 'Pro yearly']) await expect(pricing.getByRole('heading', { name, exact: true })).toBeVisible();
   // the old Monthly / Annual / Quarterly cards are gone
   for (const gone of ['Monthly', 'Annual', 'Quarterly']) await expect(pricing.getByRole('heading', { name: gone, exact: true })).toHaveCount(0);
-  for (const amount of ['₹0', '₹399']) await expect(pricing.getByText(amount, { exact: true })).toBeVisible();
-  await expect(pricing.getByText(/₹2,999 a year/)).toBeVisible();
-  await expect(pricing.getByText('Pro is paid on the web with Razorpay.')).toBeVisible();
+  for (const amount of ['₹0', '₹399', '₹2,999']) await expect(pricing.getByText(amount, { exact: true })).toBeVisible();
+  await expect(pricing.getByText('Works out to ₹250 a month. Save 37%.')).toBeVisible();
+  await expect(pricing.getByText('Pro is paid on the web with Razorpay. Prices include GST.')).toBeVisible();
   await expect(pricing.getByText(/trial/i)).toHaveCount(0);
-  await expect(pricing.locator('a[data-cta="start-free"]')).toHaveCount(2);
+  await expect(pricing.locator('a[data-cta="start-free"]')).toHaveCount(3);
 });
 
 test('gallery dots make every product screen reachable, with no "1 of 6" counter', async ({ page }) => {
