@@ -1,27 +1,42 @@
-// gy-ufxgo.11, changed by gm-1jc.3 (gymbo pm ruling R2, 3 Dec 2026): the Start free link carries the visit's own tags.
+// gy-ufxgo.11, changed by gm-1jc.3 (gtm pm rulings B-D, 3 Dec 2026): the channel the Start free link carries.
 //
-// The visit arrived with utm_*, src or ref: those are forwarded as typed (funnel v2 counts channels by them) and the
-// site's own tuple is NOT added. The visit carried none: `base` as is (src=landing + getgymbo/website/launch_dec26).
-// src=landing stays unless the visit brought its own src.
+//   1. the visit came with utm_source on the known list: its utm tags cross as typed (funnel v2 counts channels by them);
+//   2. it came with any other utm_*: dropped, the site tuple applies;
+//   3. it came with no utm_* and no ref, from a search engine or social site: that source, organic / organic_social;
+//   4. otherwise `base` as is (src=landing + getgymbo/website/launch_dec26).
 //
-// Two limits on "as typed":
-//   1. only token-shaped values cross: no spaces, no @, no run of 7+ digits (a phone number);
-//   2. a referral never carries utm_campaign, which on /r/ links is the trainer's code (registry v6, gy-ufxgo.9).
+// src=landing ALWAYS (it names the page). ref (referral code) crosses on its own. Other values must be token-shaped
+// (no spaces, no @, no run of 7+ digits) and a referral never carries utm_campaign, the trainer's code (registry v6).
 
-export const TAG_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "ref"];
+// The funnel v2 sources, plus referral (the /r/ links) and partner (approved funnel v2 row).
+export const KNOWN_SOURCES = new Set(["getgymbo", "instagram", "facebook", "linkedin", "google", "youtube", "waitlist", "isb", "qr", "partner", "referral"]);
+const SEARCH = new Set(["google", "bing", "duckduckgo", "yahoo", "yandex"]);
+const SOCIAL = new Set(["instagram", "facebook", "linkedin"]);
+const CARRIED = ["utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
 const TOKEN = /^[A-Za-z0-9_.-]{1,64}$/;
 const PHONE_LIKE = /\d{7,}/;
+const safe = (value) => Boolean(value) && TOKEN.test(value) && !PHONE_LIKE.test(value);
 
-/** The forwardable tags of an arrival's query string (location.search). */
-export function pickTags(search) {
+/** What to forward for an arrival: its query string, and the source its referrer resolves to (or null). */
+export function pickTags(search, referrerSource = null) {
   const query = new URLSearchParams(search);
   const tags = {};
-  for (const key of TAG_KEYS) {
-    const value = query.get(key);
-    if (value && TOKEN.test(value) && !PHONE_LIKE.test(value)) tags[key] = value;
+  const source = query.get("utm_source");
+  const tagged = [...query.keys()].some((key) => key.startsWith("utm_") || key === "ref");
+  if (source && KNOWN_SOURCES.has(source.toLowerCase())) {
+    tags.utm_source = source;
+    for (const key of CARRIED) if (safe(query.get(key))) tags[key] = query.get(key);
+    if (source.toLowerCase() === "referral") {
+      tags.utm_medium = "referral";
+      delete tags.utm_campaign;
+    }
+  } else if (!tagged && (SEARCH.has(referrerSource) || SOCIAL.has(referrerSource))) {
+    tags.utm_source = referrerSource;
+    tags.utm_medium = SEARCH.has(referrerSource) ? "organic" : "organic_social";
+    tags.utm_campaign = "launch_dec26";
   }
-  if (tags.utm_source?.toLowerCase() === "referral") delete tags.utm_campaign;
+  if (safe(query.get("ref"))) tags.ref = query.get("ref");
   return tags;
 }
 
@@ -30,7 +45,7 @@ export function signupHref(base, tags) {
   const entries = Object.entries(tags ?? {});
   if (entries.length === 0) return base;
   const url = new URL(base);
-  for (const key of TAG_KEYS) if (key.startsWith("utm_")) url.searchParams.delete(key);
+  if (tags.utm_source) for (const key of ["utm_source", ...CARRIED]) url.searchParams.delete(key);
   for (const [key, value] of entries) url.searchParams.set(key, value);
   return url.toString();
 }

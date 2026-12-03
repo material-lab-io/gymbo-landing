@@ -93,6 +93,15 @@ const SEARCH_ENGINE_BY_HOST = new Map([
   ["yahoo.com", "yahoo"],
   ["search.yahoo.com", "yahoo"],
   ["yandex.com", "yandex"],
+  // gm-1jc.3 (gtm pm ruling C): social referrers keep their own channel.
+  ["instagram.com", "instagram"],
+  ["l.instagram.com", "instagram"],
+  ["facebook.com", "facebook"],
+  ["l.facebook.com", "facebook"],
+  ["m.facebook.com", "facebook"],
+  ["lm.facebook.com", "facebook"],
+  ["linkedin.com", "linkedin"],
+  ["lnkd.in", "linkedin"],
 ]);
 
 // Anchored: the ENTIRE hostname must be google.<tld...>, nothing before, nothing

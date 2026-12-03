@@ -11,9 +11,7 @@ import { join } from 'node:path';
  * and every doc that names it must carry the "not a lead count" qualifier. A new consumer that reads
  * the event as a lead count (a script, report or function naming it) shows up here as an unlisted file.
  */
-const EMIT = 'src/components/WaitlistForm.tsx';
 const NAMED_OK = new Set([
-  EMIT,
   'functions/api/waitlist.js',          // comment only
   'ops/umami/README.md',                // event table, qualified below
   'SETUP-BACKEND.md',                   // qualified below

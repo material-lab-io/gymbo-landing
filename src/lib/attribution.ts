@@ -19,7 +19,7 @@
 // one thing an acquisition-source column must not do.
 
 import { pickTags } from "./signupHref.mjs";
-import { resolveSource } from "./sourceSlug.mjs";
+import { resolveSource, sourceFromReferrer } from "./sourceSlug.mjs";
 
 const STORAGE_KEY = "gymbo.attribution.v1";
 
@@ -66,7 +66,7 @@ export function captureAttribution(): void {
   }
 
   writeStore({
-    tags: pickTags(window.location.search),
+    tags: pickTags(window.location.search, sourceFromReferrer(typeof document !== "undefined" ? document.referrer : null, window.location.hostname)),
     source: resolveSource({
       utmSource,
       referrer: typeof document !== "undefined" ? document.referrer : null,

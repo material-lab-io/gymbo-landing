@@ -4,7 +4,6 @@ import { HomeHero } from "./components/HomeHero";
 import { Check, Plus } from "lucide-react";
 import { DemoFrame, ScreenshotFrame, type ClipMap } from "./components/PhoneMockup";
 import { BottomNavCards } from "./components/BottomNavCards";
-import { WaitlistOverlayProvider } from "./lib/waitlistOverlay";
 import { useReducedMotion } from "./hooks/useReducedMotion";
 import { F, PAGE_BLACK, SANS, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, StartFreeCTA, LogInLink } from "./forge-ui";
 import { FIGURE_SURFACE } from "./figure-surface";
@@ -162,8 +161,7 @@ export default function App() {
   }, []);
 
   return (
-    // gy-w77x3 B5: the ONE owner of which capture overlay (nav or sticky) is open.
-    <WaitlistOverlayProvider>
+    <>
     <div style={{ background: PAGE_BLACK, color: F.bone, fontFamily: SANS, lineHeight: 1.5 }}>
       <ForgeStyle />
 
@@ -485,6 +483,6 @@ export default function App() {
 
       <BottomNavCards hidden={barHiddenBySection} />
     </div>
-    </WaitlistOverlayProvider>
+    </>
   );
 }
