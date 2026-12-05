@@ -656,9 +656,11 @@ jobs:
           FIX=$(mktemp -d)
           mkdir -p "$FIX/wf"
           cp .github/workflows/prod-watch.yml "$FIX/wf/"
-          sed 's|cron: "30 \* \* \* \*"|cron: "30 */6 * * *"|' .github/workflows/prod-watch-console.yml > "$FIX/wf/prod-watch-console.yml"
+          sed 's|cron: "30 \*/6 \* \* \*"|cron: "30 */12 * * *"|' .github/workflows/prod-watch-console.yml > "$FIX/wf/prod-watch-console.yml"
+          # the control must really have changed the file, or it proves nothing
+          grep -q 'cron: "30 \*/12 ' "$FIX/wf/prod-watch-console.yml"
           if node scripts/check-external-watch-contract.mjs "$FIX/wf"; then
-            echo "::error::Contract gate PASSED on a six-hourly console cron — its 150-minute heartbeat would page every run."
+            echo "::error::Contract gate PASSED on a changed console cron — the external watcher is configured against every 6 h."
             exit 1
           fi
           echo "OK: contract gate correctly rejected a changed console cron."

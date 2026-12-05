@@ -29,10 +29,10 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 // The workflows the external watcher is (or must be) configured against. "Prod Watch" is configured today; "Prod Watch Console" (the browser
-// half, split out by gy-qgq5g) is pinned here so that the string the watchdog bead adds keeps matching. Both hourly, 30 minutes apart.
+// half, split out by gy-qgq5g) is on its failure list only. Prod Watch is hourly; the console check is every 6 h (gy-j7mt9n.1).
 const WATCHED = [
   { file: 'prod-watch.yml', name: 'Prod Watch', cron: '0 * * * *' },
-  { file: 'prod-watch-console.yml', name: 'Prod Watch Console', cron: '30 * * * *' },
+  { file: 'prod-watch-console.yml', name: 'Prod Watch Console', cron: '30 */6 * * *' },
 ];
 const WATCHER = 'custom-packs/gymbo-crew/orders/async-watchdog.toml (gascity repo)';
 
@@ -68,7 +68,7 @@ for (const { file: base, name: EXPECTED_NAME, cron: EXPECTED_CRON } of WATCHED) 
   if (crons.length !== 1 || crons[0] !== EXPECTED_CRON) {
     violations.push(
       `${file}: schedule is ${crons.length ? JSON.stringify(crons) : '(none)'}, expected exactly one entry ${JSON.stringify(EXPECTED_CRON)}. ` +
-      `HEARTBEAT_WORKFLOWS tolerates a 150-minute gap because this is hourly.`,
+      `The external watcher is configured against that cadence.`,
     );
   }
 }
