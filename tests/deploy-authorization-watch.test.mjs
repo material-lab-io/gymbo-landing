@@ -315,3 +315,52 @@ test('WORKFLOW PERMISSIONS: pull-requests is WRITE (a PR label needs it), issues
   assert.doesNotMatch(perms, /pull-requests: read/);
   assert.doesNotMatch(perms, /contents:\s*write/, 'this token labels and comments; it must not be able to merge or push');
 });
+
+// ===== gy-j7mt9n: a PR held on purpose is listed, not red, until the held day has passed =====
+import { activeHold, holdEndsAt } from '../scripts/deploy-authorization-watch.mjs';
+
+const HOLD = 'hold:merge-until-sun-6-dec';
+const heldIssue = (number, name = HOLD) => ({ number, labels: [{ name }] });
+const pendingFrom = labeled('2026-12-02T10:00:00Z');
+const at = (iso) => Date.parse(iso);
+
+test('hold: a held PR is HELD and GREEN, named with its label', () => {
+  const now = at('2026-12-05T00:10:00Z');
+  const r = classify(heldIssue(380), pendingFrom, now);
+  assert.equal(r.state, 'held');
+  const e = evaluate([r]);
+  assert.equal(e.exitCode, 0);
+  assert.match(e.notes[0], /HELD, not red: #380 \(hold:merge-until-sun-6-dec\)/);
+  assert.equal(shouldNotify(heldIssue(380), r), false);
+});
+
+test('hold: it lasts to the end of the day in India, and an EXPIRED hold is overdue again', () => {
+  assert.equal(classify(heldIssue(380), pendingFrom, at('2026-12-06T18:29:59Z')).state, 'held');
+  const r = classify(heldIssue(380), pendingFrom, at('2026-12-06T18:30:00Z'));
+  assert.equal(r.state, 'overdue');
+  const e = evaluate([r]);
+  assert.equal(e.exitCode, 1);
+  assert.match(e.errors[0], /OVERDUE: #380/);
+  assert.match(e.notes.join(' '), /hold nothing.*#380 hold:merge-until-sun-6-dec/);
+});
+
+test('hold: an unreadable label holds nothing, so the PR stays RED', () => {
+  const now = at('2026-12-05T00:10:00Z');
+  for (const bad of ['hold:merge-until-sunday', 'hold:merge-until-mon-6-dec', 'hold:merge-until-sun-32-dec', 'hold:merge-until-', 'hold:other']) {
+    assert.equal(classify(heldIssue(1, bad), pendingFrom, now).state, 'overdue', bad);
+  }
+});
+
+test('hold: the year is the nearest one, so a January date set in December still holds', () => {
+  const now = at('2026-12-30T00:00:00Z');
+  assert.equal(holdEndsAt('hold:merge-until-sun-3-jan', now), at('2027-01-03T18:30:00Z'));
+  assert.equal(activeHold(heldIssue(1, 'hold:merge-until-sun-3-jan'), now), 'hold:merge-until-sun-3-jan');
+});
+
+test('hold: one held PR does not cover another that is overdue', () => {
+  const now = at('2026-12-05T00:10:00Z');
+  const e = evaluate([classify(heldIssue(380), pendingFrom, now), classify({ number: 390, labels: [] }, pendingFrom, now)]);
+  assert.equal(e.exitCode, 1);
+  assert.match(e.errors[0], /OVERDUE: #390/);
+  assert.doesNotMatch(e.errors[0], /#380/);
+});
