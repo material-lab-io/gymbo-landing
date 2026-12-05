@@ -70,7 +70,7 @@ export function Privacy() {
           <h3>Ask Gymbo (AI chat): Anthropic (Claude)</h3>
           <p>We collect what you type or say, and the records you have saved in Gymbo.</p>
           <ul>
-            <li>Every message carries: your question; up to 10 earlier messages; your name, business name, tagline, currency, time zone and local time; your client count and overdue count; your top five clients by classes left or owed; today's session client names and the session client names for the next six days; collections and attendance for the last seven days; up to 20 notes you asked Gymbo to remember.</li>
+            <li>Every message carries: your question; up to 10 earlier messages; your name, business name, tagline, currency, time zone and local time; your client count and overdue count; your top five clients by classes left or owed; today's session client names and the session client names for the next six days; collections and attendance for the past week; up to 20 notes you asked Gymbo to remember.</li>
             <li>When your question needs it: a client's name, record ID and client code, classes left or owed, amount due, rate and the date it changed, prepaid credit, package size, classes taken and skipped, trial classes left, attendance, missed classes, last attended date, next class and recent payments; your schedule, totals and profile (name, business name, tagline, currency, default rate, time zone).</li>
             <li>When you ask for a change: the details of that change, such as a new client's name and phone number or a payment amount.</li>
             <li>A client lookup sends at most 25 clients. A schedule lookup sends every client booked that day. To show your client list or total what is owed, our servers read your client records and send Anthropic counts and totals.</li>
@@ -99,7 +99,7 @@ export function Privacy() {
           <h3>How long it is kept</h3>
           <ul>
             <li>Anthropic normally deletes what we send, and its replies, within 30 days. If its safety systems flag content as breaking its usage rules, it may keep that content for up to 2 years and the safety scores for up to 7 years.</li>
-            <li>Groq's published terms say it does not keep your audio or the text by default. It may log them for up to 30 days to fix faults or investigate suspected abuse, longer if the law requires. It keeps usage records that do not contain your content.</li>
+            <li>Groq's published terms say it does not keep your audio or the text by default. Groq may keep them for up to 30 days to fix faults or look into suspected abuse, longer if the law requires. It keeps usage records that do not contain your content.</li>
             <li>The record of your AI choice holds your account ID, the wording version and when you allowed it or turned it off. We keep it while AI is on and delete it one year after you turn AI off. If you delete your account, we remove your account ID, keep a coded reference, and delete the record one year after you turned AI off or deleted the account, whichever came first.</li>
             <li>Gymbo does not save a copy of your Ask Gymbo chats in its database. A change you ask for in the web app is held for a short time so you can confirm it.</li>
             <li>Notes you asked Gymbo to remember stay until you ask Gymbo to forget them, they expire or you delete your account. Deleting a client does not delete a remembered note that names them.</li>
