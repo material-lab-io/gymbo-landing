@@ -2,11 +2,11 @@ import { test, expect } from '@playwright/test';
 
 /**
  * gy-1vd9qy.10.4 / .11.1 (pm scope add 22 Nov): every Start free link on the home page fires Umami "signup_cta_click" with { position },
- * goes to the app sign-up with ?src=landing, and carries data-cta-position. waitlist_cta_click is untouched. The 6 home CTAs are
+ * goes to the app sign-up with ?src=landing, and carries data-cta-position. waitlist_cta_click is untouched. The 7 home CTAs are banner (gm-dy8),
  * nav, hero, gallery, pricing-free, pricing-pro and final.
  */
 const SIGNUP = 'https://app.getgymbo.com/signup?src=landing';
-const POSITIONS = ['nav', 'hero', 'gallery', 'pricing-free', 'pricing-pro', 'final'];
+const POSITIONS = ['banner', 'nav', 'hero', 'gallery', 'pricing-free', 'pricing-pro', 'final'];
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://app.getgymbo.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>app</title>' }));
 });
 
-test('the home page has exactly the 6 Start free CTAs, each with its position and the sign-up URL', async ({ page }) => {
+test('the home page has exactly the 7 Start free CTAs, each with its position and the sign-up URL', async ({ page }) => {
   await page.goto('/');
   const found = await page.$$eval('a[data-cta="start-free"]', (as) => as.map((a) => [a.getAttribute('data-cta-position'), a.getAttribute('href')]));
   expect(found.map((f) => f[0]).sort()).toEqual([...POSITIONS].sort());

@@ -1,3 +1,4 @@
+import { LaunchBanner } from "./LaunchBanner";
 import { F, SERIF, SANS, ForgeStyle, WHATSAPP_PLAIN, StartFreeCTA, LogInLink } from "../forge-ui";
 
 /* ============================================================================
@@ -48,6 +49,8 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg" style={{ background: F.amber, color: F.onCta }}>
         Skip to content
       </a>
+
+      <LaunchBanner />
 
       <nav
         aria-label="Main navigation"
