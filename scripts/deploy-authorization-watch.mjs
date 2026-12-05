@@ -55,11 +55,37 @@ export function pendingSince(events) {
   return labels.length ? Math.max(...labels) : null;
 }
 
+// gy-j7mt9n (pm 5 Dec): a PR held on purpose carries hold:merge-until-<weekday>-<day>-<month> (e.g. sun-6-dec). It is listed as
+// HELD, not red, through the end of that day in India (IST), and is overdue again from the next one. The label has no year:
+// the year nearest to now is taken and the weekday must match it. Anything unreadable holds nothing, so it stays red.
+export const HOLD_PREFIX = 'hold:merge-until-';
+const WEEKDAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const IST_MS = 330 * 60000;
+
+export function holdEndsAt(label, now = Date.now()) {
+  const m = /^hold:merge-until-([a-z]{3})-(\d{1,2})-([a-z]{3})$/.exec(label);
+  if (!m) return null;
+  const [weekday, day, month] = [WEEKDAYS.indexOf(m[1]), Number(m[2]), MONTHS.indexOf(m[3])];
+  if (weekday < 0 || month < 0) return null;
+  const year = new Date(now).getUTCFullYear();
+  const [date] = [year - 1, year, year + 1].map((y) => Date.UTC(y, month, day)).sort((a, b) => Math.abs(a - now) - Math.abs(b - now));
+  const d = new Date(date);
+  if (d.getUTCDate() !== day || d.getUTCDay() !== weekday) return null;
+  return date + 86400000 - IST_MS; // the first instant of the next day in India
+}
+
+// The hold label still in force on this issue, if any.
+export const activeHold = (issue, now = Date.now()) =>
+  (issue.labels ?? []).map((label) => label.name).find((name) => now < (holdEndsAt(name, now) ?? 0)) ?? null;
+
 export function classifyPending(issue, events, now = Date.now(), thresholdMs = DEFAULT_THRESHOLD_MS) {
   const since = pendingSince(events);
   if (since === null) return { issue, state: 'could-not-look', since: null, ageMs: null };
   const ageMs = now - since;
-  return { issue, state: ageMs >= thresholdMs ? 'overdue' : 'waiting', since, ageMs };
+  if (ageMs < thresholdMs) return { issue, state: 'waiting', since, ageMs };
+  const hold = activeHold(issue, now);
+  return hold ? { issue, state: 'held', since, ageMs, hold } : { issue, state: 'overdue', since, ageMs };
 }
 
 const minutes = (ms) => Math.floor(ms / 60000);
@@ -67,6 +93,7 @@ const minutes = (ms) => Math.floor(ms / 60000);
 // What the run concludes. Pure, so the red/green rule is testable without GitHub.
 //   overdue        -> RED (the signal an agent can read)
 //   could-not-look -> RED (an absence we could not observe is not an absence)
+//   held           -> green, listed with the hold label (gy-j7mt9n)
 //   waiting/empty  -> green, with the empty set called out for what it proves
 export function evaluate(rows, { thresholdMs = DEFAULT_THRESHOLD_MS } = {}) {
   const errors = [];
@@ -75,6 +102,14 @@ export function evaluate(rows, { thresholdMs = DEFAULT_THRESHOLD_MS } = {}) {
   const unknown = rows.filter((row) => row.state === 'could-not-look');
   if (overdue.length) {
     errors.push(`OVERDUE: ${overdue.map((row) => `#${row.issue.number} (${minutes(row.ageMs)} min)`).join(', ')} awaited deployment authorisation past the ${minutes(thresholdMs)} min threshold. Authorise and merge, name the performer, or close the PR; the run stays red until then (gy-e9wa6).`);
+  }
+  const held = rows.filter((row) => row.state === 'held');
+  if (held.length) {
+    notes.push(`HELD, not red: ${held.map((row) => `#${row.issue.number} (${row.hold})`).join(', ')}. Overdue again once the held day has passed (IST).`);
+  }
+  const unread = overdue.flatMap((row) => (row.issue.labels ?? []).filter((label) => label.name.startsWith(HOLD_PREFIX)).map((label) => `#${row.issue.number} ${label.name}`));
+  if (unread.length) {
+    notes.push(`Hold label(s) that hold nothing (date passed, or not readable as <weekday>-<day>-<month>): ${unread.join(', ')}.`);
   }
   if (unknown.length) {
     errors.push(`Could not determine when ${unknown.map((row) => `#${row.issue.number}`).join(', ')} entered the pending queue.`);
