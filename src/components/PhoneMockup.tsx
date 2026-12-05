@@ -63,6 +63,8 @@ export function ScreenshotFrame({
           width: `${HOLE_PCT.width}%`,
           height: `${HOLE_PCT.height}%`,
           overflow: "hidden",
+          /* gm-1jc.4: WebKit can skip a rounded overflow clip under a filtered parent; clip-path states the same shape. */
+          clipPath: `inset(0 round ${APERTURE_RADIUS_CQW}cqw)`,
           /* cqw resolves to pixels from the rendered frame width, so a mobile
              cap cannot stretch the circular radius into an ellipse. */
           borderRadius: `${APERTURE_RADIUS_CQW}cqw`,

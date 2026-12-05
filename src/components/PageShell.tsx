@@ -1,4 +1,5 @@
-import { F, SERIF, SANS, ForgeStyle, WHATSAPP_PLAIN, StartFreeCTA, LogInLink } from "../forge-ui";
+import { LaunchBanner } from "./LaunchBanner";
+import { F, SERIF, SANS, ForgeStyle, StartFreeCTA, LogInLink } from "../forge-ui";
 
 /* ============================================================================
    PageShell — shared chrome (nav + footer) for standalone content pages
@@ -31,7 +32,6 @@ function FooterNav() {
           <a href="mailto:damini@materiallab.io" className="inline-flex items-center min-h-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>damini@materiallab.io</a>
           <div className="flex items-center gap-4">
             <a href="https://www.linkedin.com/company/material-lab-io" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
-            <a href={WHATSAPP_PLAIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>WhatsApp</a>
             <span className="text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>© 2026 Material Lab.</span>
           </div>
         </div>
@@ -48,6 +48,8 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg" style={{ background: F.amber, color: F.onCta }}>
         Skip to content
       </a>
+
+      <LaunchBanner />
 
       <nav
         aria-label="Main navigation"

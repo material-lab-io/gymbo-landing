@@ -39,7 +39,10 @@ test('nav and hero render with the headline', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(nav).toBeVisible();
-  await expect(nav.getByRole('link', { name: 'Start free', exact: true })).toBeVisible();
+  // gm-1jc.3: below 48em the nav pill is hidden and the bottom bar carries Start free.
+  const phone = page.viewportSize()!.width < 768;
+  const startHome = phone ? page.locator('[data-fixed-chrome="sticky-cta"]') : nav;
+  await expect(startHome.getByRole('link', { name: 'Start free', exact: true })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Log in', exact: true })).toBeVisible();
 
   // gy-w7x93: this used to pin the words "fitness business" / "from your phone".
@@ -102,17 +105,23 @@ test('hero and all six gallery screens render approved photoreal device assets',
 // Card art since pm ruling 2 + 13:4xZ on gy-sk86p2.3 (web_designer): the phone only, no headline or caption in the image. Cards 2 and 4
 // are dark iOS captures in the photoreal frame; cards 1 (punch-a-class clip) and 3 (branded statement) are demos cropped to the phone.
 // gy-v9pwo.4: log-payment's demo (retired claim burned in) stays pulled.
-const CROPPED = [['revenue', 'punch-class'], ['brand', 'branded-statement']] as const;
-test('every card has phone-only art: two framed captures, and two demos cropped to their phone that play', async ({ page }) => {
+const CROPPED = [['brand', 'branded-statement']] as const;
+test('every card has phone-only art: a framed capture, two real clips and a demo cropped to its phone that play', async ({ page }) => {
   await page.goto('/');
-  for (const [id, slug] of [['organized', 'card-week'], ['workouts', 'card-builder']]) {
-    const art = page.getByTestId(`pillar-${id}`).getByTestId('gallery-device-art');
+  for (const [id, slug] of [['workouts', 'card-builder']]) {
+    const art = page.getByTestId(`pillar-band-${id}`).getByTestId('gallery-device-art');
     await art.scrollIntoViewIfNeeded();
     await expect(art).toHaveCount(1);
     await expect(art.locator('img').first()).toHaveAttribute('src', `/screens/gallery/${slug}.png`);
     await expect.poll(() => art.locator('img').first().evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.getByTestId('pillar-demo')).toHaveCount(2);
+  await expect(page.getByTestId('pillar-demo')).toHaveCount(3);
+  for (const [id, clip] of [['revenue', 'clip-punch'], ['organized', 'clip-clients']]) {
+    const box = page.getByTestId(`pillar-clip-${id}`);
+    await box.scrollIntoViewIfNeeded();
+    await expect(box.locator('video source')).toHaveAttribute('src', `/clips/${clip}-dark.mp4`);
+    await expect.poll(() => box.locator('video').evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10000 }).toBeGreaterThan(0.05);
+  }
   await expect(page.locator('[src*="/demos/log-payment"]')).toHaveCount(0);
   for (const [id, demo] of CROPPED) {
     const crop = page.getByTestId(`pillar-art-crop-${id}`);
@@ -132,7 +141,7 @@ test('every card has phone-only art: two framed captures, and two demos cropped 
   }
 });
 
-test('reduced motion renders the cropped card demos as posters without autoplay', async ({ page }) => {
+test('reduced motion renders the card clips and demo as posters without autoplay', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.getByTestId('pillar-demo').locator('video')).toHaveCount(0);
@@ -141,9 +150,9 @@ test('reduced motion renders the cropped card demos as posters without autoplay'
   await expect(heroClip).toHaveAttribute('poster', '/hero/screen-poster.jpg');
   await expect.poll(() => heroClip.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   const posters = page.getByTestId('pillar-demo-poster');
-  await expect(posters).toHaveCount(2);
-  for (let i = 0; i < CROPPED.length; i += 1) await expect(posters.nth(i)).toHaveAttribute('src', `/demos/${CROPPED[i][1]}-dark.png`);
-  await expect(page.locator('#why [data-testid="gallery-device-art"]')).toHaveCount(2);
+  await expect(posters).toHaveCount(3);
+  for (const [i, demo] of ['clip-punch', 'clip-clients', 'branded-statement'].entries()) await expect(posters.nth(i)).toHaveAttribute('src', demo.startsWith('clip-') ? `/clips/${demo}-dark.png` : `/demos/${demo}-dark.png`);
+  await expect(page.locator('#why [data-testid="gallery-device-art"]')).toHaveCount(1);
 });
 
 test('a pre-seeded theme localStorage value is ignored — there is no theme switch (gy-uesmd)', async ({ page }) => {
@@ -190,7 +199,7 @@ test('round 2: four numbered cards in her order, drawn on the dark art, and no t
   await page.goto('/');
   const why = page.locator('#why');
   await expect(why.getByRole('heading', { level: 2 })).toHaveText([
-    'Track your revenue', 'Your whole roster in one place', 'Build your brand', 'Build and track workouts',
+    'Track your revenue', 'All your clients in one place', 'Your logo and brand', 'Build and track workouts',
   ]);
   await expect(why.locator('[data-testid^="pillar-numeral-"]')).toHaveText(['1', '2', '3', '4']);
   for (const id of ['revenue', 'organized', 'brand', 'workouts']) {
@@ -229,22 +238,22 @@ test('round 2: no horizontal scroll, and every control is at least 44 px', async
 });
 
 // R2-E (gy-sk86p2.4): the whole phone, the line and both buttons are on the first screen, under the nav, on iPhone, iPad and laptop.
-test('round 2: the hero phone is never cut and both buttons are on the first screen', async ({ page }) => {
+test('round 2: the hero phone is never cut and Start free are on the first screen', async ({ page }) => {
   for (const [width, height] of [[390, 844], [768, 1024], [820, 1180], [1024, 1366], [1024, 768], [1180, 820], [1366, 1024], [1280, 720], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     const r = await page.evaluate((width) => {
       const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
       const nav = box('nav[aria-label="Main navigation"]'), phone = box('video.gh-scr'), line = box('.gh-body');
-      const buttons = Array.from(document.querySelectorAll('.gh-dock > a'), (a) => a.getBoundingClientRect());
+      // gm-1jc.3: one Start free: in the hero from 48em, in the bottom bar below it.
+      const button = document.querySelector(width < 768 ? '[data-fixed-chrome="sticky-cta"] a[data-cta="start-free"]' : '.gh-dock > a')!.getBoundingClientRect();
       return {
         phone: phone.height > 100 && phone.top >= nav.bottom - 0.5 && phone.bottom <= innerHeight + 0.5 && phone.left >= -0.5 && phone.right <= innerWidth + 0.5,
         line: line.top >= nav.bottom - 0.5 && line.bottom <= innerHeight + 0.5,
-        buttons: buttons.length === 2 && buttons.every((b) => b.bottom <= innerHeight + 0.5 && b.right <= innerWidth + 0.5),
-        oneLine: width < 600 || Math.abs(buttons[0].top - buttons[1].top) < 1,
+        button: button.height >= 44 && button.bottom <= innerHeight + 0.5 && button.right <= innerWidth + 0.5,
       };
     }, width);
-    expect(r, `first screen at ${width}x${height}`).toEqual({ phone: true, line: true, buttons: true, oneLine: true });
+    expect(r, `first screen at ${width}x${height}`).toEqual({ phone: true, line: true, button: true });
   }
 });
 
@@ -266,19 +275,19 @@ test('retired demo-frame badges are absent', async ({ page }) => {
   await expect(why.getByText('coming soon')).toHaveCount(0);
 });
 
-test('pricing shows the Free and Pro plans and their numbers (option A, no trial)', async ({ page }) => {
+test('pricing shows the Free, Pro monthly and Pro yearly plans and their numbers (option A, no trial)', async ({ page }) => {
   await page.goto('/');
   const pricing = page.locator('#pricing');
   await pricing.scrollIntoViewIfNeeded();
   await expect(pricing.getByRole('heading', { name: 'Free', exact: true })).toBeVisible();
-  await expect(pricing.getByRole('heading', { name: 'Pro', exact: true })).toBeVisible();
+  for (const name of ['Pro monthly', 'Pro yearly']) await expect(pricing.getByRole('heading', { name, exact: true })).toBeVisible();
   // the old Monthly / Annual / Quarterly cards are gone
   for (const gone of ['Monthly', 'Annual', 'Quarterly']) await expect(pricing.getByRole('heading', { name: gone, exact: true })).toHaveCount(0);
-  for (const amount of ['₹0', '₹399']) await expect(pricing.getByText(amount, { exact: true })).toBeVisible();
-  await expect(pricing.getByText(/₹2,999 a year/)).toBeVisible();
-  await expect(pricing.getByText('Pro is paid on the web with Razorpay.')).toBeVisible();
+  for (const amount of ['₹0', '₹399', '₹2,999']) await expect(pricing.getByText(amount, { exact: true })).toBeVisible();
+  await expect(pricing.getByText('Works out to ₹250 a month. Save 37%.')).toBeVisible();
+  await expect(pricing.getByText('Pro is paid on the web with Razorpay. Prices include GST.')).toBeVisible();
   await expect(pricing.getByText(/trial/i)).toHaveCount(0);
-  await expect(pricing.locator('a[data-cta="start-free"]')).toHaveCount(2);
+  await expect(pricing.locator('a[data-cta="start-free"]')).toHaveCount(3);
 });
 
 test('gallery dots make every product screen reachable, with no "1 of 6" counter', async ({ page }) => {
@@ -302,13 +311,14 @@ test('gallery dots make every product screen reachable, with no "1 of 6" counter
   expect(Math.abs((await page.evaluate(() => scrollY)) - pageY), 'a dot moves the strip, not the page').toBeLessThan(80);
 });
 
-test('the closing CTA section offers Start free and the founder, and carries no form', async ({ page }) => {
+test('the closing CTA section offers Start free only, and carries no form', async ({ page }) => {
   await page.goto('/');
   const cta = page.locator('#cta');
   await cta.scrollIntoViewIfNeeded();
   await expect(cta).toBeVisible();
-  await expect(cta.getByRole('link', { name: 'Start free', exact: true })).toBeVisible();
-  await expect(cta.getByText(/talk to the founder/i)).toBeVisible();
+  const home = page.viewportSize()!.width < 768 ? page.locator('[data-fixed-chrome="sticky-cta"]') : cta;
+  await expect(home.getByRole('link', { name: 'Start free', exact: true })).toBeVisible();
+  await expect(page.getByText(/talk to the founder/i)).toHaveCount(0);
   await expect(cta.locator('form')).toHaveCount(0);
 });
 
@@ -334,66 +344,23 @@ test('Merriweather is used for the card numerals only; the hero and every headin
   expect(serif).toEqual(['1', '2', '3', '4']);
 });
 
-/**
- * gy-e9h9y — THE WHATSAPP PRIMARY MUST BE A REAL LINK, NOT A FAKE ONE.
- *
- * 🔴 WHY THIS ASSERTS THE TAG NAME. Every other CTA assertion in this file
- * checks a LABEL. A <button onClick={window.open}> wearing the same amber
- * styling and the same words passes all of them, while breaking cmd/middle-click
- * "open in new tab", right-click "copy link address", and screen-reader
- * announcement — silently, because nothing visible changes.
- *
- * 🔴 AND WHY IT ADDRESSES data-cta, NOT a[href*="wa.me"]. The first version of
- * this test used the href selector and PASSED against a deliberately seeded fake
- * link, because `.first()` matched a DIFFERENT, still-real anchor further down
- * the page (the footer contact link). It was asserting "some wa.me anchor
- * exists" — true both before and after the defect. A control must fire on the
- * specific element under test, or it is measuring something else and reporting
- * it as the thing you asked about.
- *
- * It deliberately does not assert CTA wording: copy PRs #104/#121 are open and
- * this shape composes with whichever lands.
- */
-test('the hero WhatsApp CTA is a real anchor, and the hero Start free is a real anchor with a full hit target (gy-e9h9y, option A)', async ({ page }) => {
+/** gm-1jc.3 launch mode: Start free is the only CTA, a real link, and no founder / WhatsApp link is left on the page. */
+test('Start free is a real anchor with a full hit target, and there is no WhatsApp CTA', async ({ page }) => {
   await page.goto('/');
-
-  const primary = page.locator('[data-cta="whatsapp"][data-cta-location="hero"]');
-  await expect(primary).toHaveCount(1);
-  // The discriminating assertion: a fake link would be a BUTTON here.
-  expect(await primary.evaluate((el) => el.tagName)).toBe('A');
-  await expect(primary).toHaveAttribute('href', /wa\.me/);
-  await expect(primary).toHaveAttribute('target', '_blank');
-  await expect(primary).toHaveAttribute('rel', 'noopener noreferrer');
-
-  // Start free is the primary: a real link into the app sign-up, never a text link, with a full hit target.
-  const start = page.locator('a[data-cta="start-free"][data-cta-position="hero"]');
+  const position = page.viewportSize()!.width < 768 ? 'footer-bar' : 'hero';
+  const start = page.locator(`a[data-cta="start-free"][data-cta-position="${position}"]`);
   await expect(start).toHaveCount(1);
   expect(await start.evaluate((el) => el.tagName)).toBe('A');
-  await expect(start).toHaveAttribute('href', 'https://app.getgymbo.com/signup?src=landing');
-  const box = await start.boundingBox();
-  expect(box, 'Start free must render a real box, not inline text').not.toBeNull();
-  expect(box!.height, 'Start free must keep a full-size hit target').toBeGreaterThanOrEqual(44);
+  await expect(start).toHaveAttribute('href', 'https://app.getgymbo.com/signup?src=landing&utm_source=getgymbo&utm_medium=website&utm_campaign=launch_dec26');
+  expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('[data-cta="whatsapp"], a[href*="wa.me"]')).toHaveCount(0);
 });
 
-/**
- * gy-e9h9y — THE TWO WHATSAPP CTAs ON THE HOME PAGE MUST SAY THE SAME THING.
- *
- * The hero read "Talk to us" while the footer read "Talk to the founder": one
- * button, two names, and "us" does not say who answers. Content ruled the label
- * (spec on gy-e9h9y, 2026-09-21). This asserts PARITY, not the wording, on
- * purpose: the words are content-owned and will change again, and pinning them
- * here is what turned two smoke assertions red the first time CI ever ran this
- * file (gy-w7x93). What must never happen is the two drifting apart silently.
- */
-test('the hero and footer WhatsApp CTAs carry the same label (gy-e9h9y)', async ({ page }) => {
+test('launch banner Start free is on top at 1920', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto('/');
-  const hero = page.locator('[data-cta="whatsapp"][data-cta-location="hero"]');
-  const footer = page.locator('[data-cta="whatsapp"][data-cta-location="cta-section"]');
-  // Both must exist, or "equal" below would be comparing two empty locators.
-  await expect(hero).toHaveCount(1);
-  await expect(footer).toHaveCount(1);
-  const label = async (l: typeof hero) => ((await l.textContent()) ?? '').replace(/\s+/g, ' ').trim();
-  const heroLabel = await label(hero);
-  expect(heroLabel.length, 'the hero WhatsApp CTA must carry a visible label').toBeGreaterThan(0);
-  expect(heroLabel).toBe(await label(footer));
+  const cta = page.locator('[data-launch-banner] a');
+  await expect(cta).toBeVisible();
+  // no click(): Playwright scrolls until some position is uncovered, so it passes with the bug in place
+  await expect.poll(() => cta.evaluate((a) => { const r = a.getBoundingClientRect(); return scrollY === 0 && a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })).toBe(true);
 });

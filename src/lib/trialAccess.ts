@@ -55,12 +55,12 @@ export const HERO_SMALL_PRINT = `Free to start. ${RUNS_IN_BROWSER_LINE} iPhone a
 export const FINAL_CTA_SUB = `Start free in your browser. ${NO_PAYMENT_LINE}`;
 export const PRICING_HEADING = "Start free. Upgrade when you are ready.";
 export const PRICING_FREE_LINE = "Sign up, view and export your clients' records.";
-export const PRICING_PRO_ANNUAL_LINE = `Or ₹${PRICE_ANNUAL_INR_DISPLAY} a year (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month, save ${ANNUAL_SAVINGS_PERCENT}%).`;
-export const PRICING_PAYMENT_LINE = "Pro is paid on the web with Razorpay.";
+export const PRICING_PRO_ANNUAL_LINE = `Works out to ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month. Save ${ANNUAL_SAVINGS_PERCENT}%.`;
+export const PRICING_PAYMENT_LINE = "Pro is paid on the web with Razorpay. Prices include GST.";
 export const START_FREE_LABEL = "Start free";
 export const LOG_IN_LABEL = "Log in";
 // Sign-up keeps ?src into the trainer row (gy-1vd9qy.10, E3.1 first-touch). One place for both app URLs.
-export const APP_SIGNUP_URL = "https://app.getgymbo.com/signup?src=landing";
+export const APP_SIGNUP_URL = "https://app.getgymbo.com/signup?src=landing&utm_source=getgymbo&utm_medium=website&utm_campaign=launch_dec26";
 export const APP_LOGIN_URL = "https://app.getgymbo.com/login";
 
 /** Gymbo's own cell in the comparison tables' trial row (src/content/alternatives/pages.ts, blog, compare page). */

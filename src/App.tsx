@@ -1,13 +1,13 @@
+import { LaunchBanner } from "./components/LaunchBanner";
 import { useEffect, useRef, useState } from "react";
 import { HomeHero } from "./components/HomeHero";
 import { Check, Plus } from "lucide-react";
 import { DemoFrame, ScreenshotFrame, type ClipMap } from "./components/PhoneMockup";
-import { InlineWaitlist } from "./components/InlineWaitlist";
-import { WaitlistOverlayProvider, useWaitlistOverlayOwner } from "./lib/waitlistOverlay";
+import { BottomNavCards } from "./components/BottomNavCards";
 import { useReducedMotion } from "./hooks/useReducedMotion";
-import { F, PAGE_BLACK, SANS, WHATSAPP_PLAIN, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, WhatsAppCTA, WhatsAppButton, WaitlistPlainButton, StartFreeCTA, LogInLink } from "./forge-ui";
+import { F, PAGE_BLACK, SANS, ctaVisual, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, StartFreeCTA, LogInLink } from "./forge-ui";
 import { FIGURE_SURFACE } from "./figure-surface";
-import { PRICE_MONTHLY_INR, START_FREE_LABEL } from "./lib/trialAccess";
+import { PRICE_ANNUAL_INR_DISPLAY, PRICE_MONTHLY_INR, START_FREE_LABEL } from "./lib/trialAccess";
 import { HOME, type PillarCopy } from "./content/home";
 
 /* gm-1w6 slice 3 (gy-3mpvo designer ruling) — home footer link groups. Support anchors
@@ -41,8 +41,8 @@ const CARD_LINE = "rgba(240,240,235,0.14)";
 // Size (web_designer 13:5xZ): phone 240 px wide on phones (page shorter than round 1), 280 px beside the text from md, where the
 // text sits at the card top under its numeral (a centred 330 phone left ~200 px above the title at 1440).
 const PILLAR_LAYOUT = [
-  { id: "revenue", demoId: "log-payment", art: { kind: "demo-crop", demo: "punch-class" } },
-  { id: "organized", demoId: "schedule", art: { kind: "screen", slug: "card-week" } },
+  { id: "revenue", demoId: "log-payment", art: { kind: "clip", demo: "clip-punch" } },
+  { id: "organized", demoId: "schedule", art: { kind: "clip", demo: "clip-clients" } },
   { id: "brand", demoId: "branded-statement", art: { kind: "demo-crop", demo: "branded-statement" } },
   { id: "workouts", demoId: "build-workout", art: { kind: "screen", slug: "card-builder" } },
 ] as const;
@@ -68,7 +68,8 @@ const SCREENS = SCREEN_ORDER.map((slug) => ({ slug, ...HOME.gallery.screens[slug
 /* ── pricing ── */
 const PRICING = [
   { ...HOME.pricing.plans[0], price: "0", period: "", highlight: false },
-  { ...HOME.pricing.plans[1], price: String(PRICE_MONTHLY_INR), highlight: true },
+  { ...HOME.pricing.plans[1], price: String(PRICE_MONTHLY_INR), highlight: false },
+  { ...HOME.pricing.plans[2], price: PRICE_ANNUAL_INR_DISPLAY, highlight: true },
 ];
 
 /* ── FAQ ── */
@@ -88,7 +89,6 @@ function Reveal({ children, className = "" }: { children: React.ReactNode; class
 
 export default function App() {
   const prefersReduced = useReducedMotion();
-  const [showStickyCTA, setShowStickyCTA] = useState(false);
   // gy-e9h9y N2: the phone bar is hidden while a section that must not share its screen is in view:
   // the closing section (its own WhatsApp link + the form) and, per designer's P1 on #316, pricing (a
   // plan choice is not the moment to push a different conversion, and amber-on-amber over the Annual card).
@@ -151,34 +151,26 @@ export default function App() {
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const inView = new Set<string>();
+    // gm-1jc.3: the bar steps aside only while a plan button is on screen (one filled CTA there), not for the whole pricing section.
+    const inView = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) (e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id));
+      for (const e of entries) (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target));
       setBarHiddenBySection(inView.size > 0);
-    });
-    for (const id of ["pricing", "cta"]) {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    }
+    }, { rootMargin: "-81px 0px 0px 0px" }); // a button under the sticky nav is not on screen
+    document.querySelectorAll('#pricing [data-cta="start-free"]').forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setShowStickyCTA(window.scrollY > window.innerHeight * 0.8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    // gy-w77x3 B5: the ONE owner of which capture overlay (nav or sticky) is open.
-    <WaitlistOverlayProvider>
+    <>
     <div style={{ background: PAGE_BLACK, color: F.bone, fontFamily: SANS, lineHeight: 1.5 }}>
       <ForgeStyle />
 
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg" style={{ background: F.amber, color: F.onCta }}>
         {HOME.nav.skip}
       </a>
+
+      <LaunchBanner />
 
       {/* ───────── nav ───────── */}
       <nav
@@ -211,7 +203,7 @@ export default function App() {
             app.getgymbo.com, so there is no reveal panel in the nav any more. */}
         <div className="flex items-center gap-1.5">
           <LogInLink location="nav" dark />
-          <StartFreeCTA position="nav" dark />
+          <StartFreeCTA position="nav" dark className="max-md:!hidden" />
         </div>
       </nav>
 
@@ -230,17 +222,17 @@ export default function App() {
               // "Get paid for every class you teach." claim burned into its pixels. Pulled
               // entirely (no crop, no overlay) until video re-renders it under gy-7zhx1.
               return (
-                <div key={p.id} data-testid={`pillar-band-${p.id}`} className="gy-card">
-                  {/* Her round 2: a big yellow numeral sits across the join between sections, with the same top-lit fade as GYMBO.
-                      Merriweather is used for these numerals only. Half the numeral is above the card, half inside it. */}
-                  <span data-testid={`pillar-numeral-${p.id}`} aria-hidden="true" className="gy-numeral">
-                    {i + 1}
-                  </span>
-                  <div data-testid={`pillar-${p.id}`} className={`gy-card-body grid items-center md:items-start gap-4 md:gap-10 rounded-[var(--g-radius-xl)] px-5 pb-6 md:px-10 md:pb-8 md:grid-cols-[minmax(0,1fr)_minmax(0,280px)]`} style={{ background: FIGURE_SURFACE.dark, border: `1px solid ${CARD_LINE}` }}>
-                    <Reveal>
-                      <h2 className="text-[clamp(24px,3.2vw,36px)] font-black mb-3" style={{ fontFamily: SANS, letterSpacing: "-0.01em", lineHeight: 1.2, color: F.bone }}>
-                        {p.title}
-                      </h2>
+                <div key={p.id} data-testid={`pillar-band-${p.id}`} className="gy-card reveal-on-scroll">
+                  <div className="gy-head">
+                    {/* Merriweather is used for these numerals only. */}
+                    <span data-testid={`pillar-numeral-${p.id}`} aria-hidden="true" className="gy-numeral">
+                      {i + 1}
+                    </span>
+                    <h2 className="text-[clamp(24px,3.2vw,36px)] font-black" style={{ fontFamily: SANS, letterSpacing: "-0.01em", lineHeight: 1.2, color: F.bone }}>
+                      {p.title}
+                    </h2>
+                  </div>
+                  <div data-testid={`pillar-${p.id}`} className={`gy-card-body rounded-[var(--g-radius-xl)] px-5 py-5 md:px-10 md:py-8`} style={{ background: FIGURE_SURFACE.dark, border: `1px solid ${CARD_LINE}` }}>
                       <p className="text-[15px] md:text-[16px] mb-4" style={{ color: F.boneMuted, fontWeight: 400, lineHeight: 1.6, maxWidth: "52ch" }}>
                         {p.intro}
                       </p>
@@ -256,12 +248,23 @@ export default function App() {
                           </li>
                         ))}
                       </ul>
-                    </Reveal>
+                  </div>
 
-                    {/* every card has art (pm 13:4xZ) */}
-                    {(
-                      <Reveal className="w-full max-w-[240px] md:max-w-[280px] mx-auto">
-                        {p.art.kind === "screen" ? (
+                  {/* every card has art (pm 13:4xZ) */}
+                  <div className="gy-art">
+                        {p.art.kind === "clip" ? (
+                          /* gm-1jc.4 (Damini 3 Dec): real footage, cropped, no caption and no drawn device frame. Dark only. */
+                          <div data-testid={`pillar-clip-${p.id}`} className="overflow-hidden rounded-[var(--g-radius-xl)]">
+                            <DemoFrame
+                              demoId={p.art.demo}
+                              clip={{ light: `/clips/${p.art.demo}-dark.mp4`, dark: `/clips/${p.art.demo}-dark.mp4` }}
+                              poster={{ light: `/clips/${p.art.demo}-dark.png`, dark: `/clips/${p.art.demo}-dark.png` }}
+                              theme={"dark" /* braces on purpose: figure-surface.test's literal gate must keep reading the DRAWN demo below */}
+                              label={`${p.title}: demo`}
+                              maxWidth={540}
+                            />
+                          </div>
+                        ) : p.art.kind === "screen" ? (
                           <ScreenshotFrame slug={p.art.slug} alt={(HOME.pillars[p.id] as PillarCopy).artAlt ?? p.title} screenWidth={280} style={{ width: "100%" }} />
                         ) : (
                           /* Interim crop: the demo scene is 1080 x 1920; the box shows x 190-890, y 270-1690 = the phone only (title ends at y 258,
@@ -279,8 +282,6 @@ export default function App() {
                             </div>
                           </div>
                         )}
-                      </Reveal>
-                    )}
                   </div>
                 </div>
               );
@@ -289,7 +290,7 @@ export default function App() {
         </section>
 
         {/* ───────── in-action gallery (current real-app screenshots, framed) ───────── */}
-        <section data-testid="gallery-section" aria-label={HOME.gallery.label}>
+        <section id="screens" data-testid="gallery-section" aria-label={HOME.gallery.label}>
           <div className="max-w-[1180px] mx-auto px-5 md:px-12 py-8 md:py-10">
             <Reveal className="text-center">
               {HOME.gallery.eyebrow ? <Eyebrow dark>{HOME.gallery.eyebrow}</Eyebrow> : null}
@@ -325,10 +326,6 @@ export default function App() {
                 );
               })}
             </div>
-
-            <Reveal className="mt-3 flex flex-col items-center">
-              <StartFreeCTA dark size="lg" position="gallery" />
-            </Reveal>
           </div>
         </section>
 
@@ -352,9 +349,11 @@ export default function App() {
                     {HOME.pricing.heading}
                   </h3>
                 </Reveal>
-                <div className="mt-4 grid sm:grid-cols-2 gap-4 items-stretch">
+                <div className="mt-4 grid sm:grid-cols-3 gap-4 items-stretch">
                   {PRICING.map((plan) => {
                     const hi = plan.highlight;
+                    // gm-1jc.4: one filled button (Free); both Pro plans take the outline variant. The amber card outline is Pro yearly only.
+                    const free = plan.price === "0";
                     return (
                       <Reveal key={plan.name} className="flex">
                         <div className="flex flex-col w-full p-5 rounded-[var(--g-radius-lg)]" style={{ background: F.charcoalCard2, border: hi ? `2px solid ${F.marigold}` : `1px solid ${CARD_LINE}` }}>
@@ -366,9 +365,9 @@ export default function App() {
                           <p className="text-[12px] mb-4" style={{ color: F.boneLabel, fontFamily: SANS }}>{plan.note}</p>
                           {/* gy-1vd9qy.10.4: both cards say Start free and go to the app's sign-up (mt-auto pins the button to the card bottom). */}
                           <a
-                            {...signupCtaProps(plan.highlight ? "pricing-pro" : "pricing-free")}
+                            {...signupCtaProps(free ? "pricing-free" : plan.highlight ? "pricing-pro-yearly" : "pricing-pro")}
                             className="mt-auto w-full inline-flex items-center justify-center h-12 rounded-full text-[14px] font-bold transition-transform duration-150 hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 gy-focus-ring-dark"
-                            style={{ background: F.marigold, color: F.onCta, fontFamily: SANS }}
+                            style={free ? { background: F.marigold, color: F.onCta, fontFamily: SANS } : { ...ctaVisual("secondary", { dark: true }).style, fontFamily: SANS }}
                           >
                             {START_FREE_LABEL}
                           </a>
@@ -409,14 +408,6 @@ export default function App() {
                       </span>
                     </summary>
                     <p className="pb-3 pr-10 text-[14px]" style={{ color: F.boneMuted, fontFamily: SANS, lineHeight: 1.6 }}>{item.a}</p>
-                    {"waitlist" in item && item.waitlist ? (
-                      // Secondary path (gy-1vd9qy.10.4): the iPhone-app email list stays reachable from this answer.
-                      <InlineWaitlist className="pb-3" reducedMotion={prefersReduced}>
-                        <WaitlistPlainButton location="cta-section" className="inline-flex items-center min-h-11 text-[14px] underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 gy-focus-ring-dark" style={{ color: F.bone, fontFamily: SANS, fontWeight: 600 }}>
-                          {HOME.faq.waitlist}
-                        </WaitlistPlainButton>
-                      </InlineWaitlist>
-                    ) : null}
                   </details>
                 </Reveal>
               ))}
@@ -445,8 +436,7 @@ export default function App() {
 
             {/* Her round 2: the two buttons share one line from 640 up (iPad included). */}
             <Reveal className="mt-4 w-full flex flex-col sm:flex-row items-center justify-center gap-3">
-              <StartFreeCTA dark size="lg" position="final" className="w-full sm:w-auto" />
-              <WhatsAppButton location="cta-section">{HOME.closing.talk}</WhatsAppButton>
+              <StartFreeCTA dark size="lg" position="final" className="w-full sm:w-auto max-md:!hidden" />
             </Reveal>
           </div>
         </section>
@@ -486,67 +476,19 @@ export default function App() {
             <p id="support" className="text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>
               {`${HOME.footer.support} `}<a href="mailto:damini@materiallab.io" className="inline-flex items-center min-h-11 underline" style={{ color: F.boneMuted }}>damini@materiallab.io</a>
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-4">
               <a href="https://www.linkedin.com/company/material-lab-io" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
-              <a href={WHATSAPP_PLAIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>WhatsApp</a>
-              <span className="text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.footer.copyright}</span>
+              <a data-testid="made-by" href={HOME.footer.madeBy.href} target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-11 text-[12px] underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted, fontFamily: SANS }}>
+                {HOME.footer.madeBy.label}
+              </a>
             </div>
           </div>
-          <p className="text-center">
-            <a data-testid="made-by" href={HOME.footer.madeBy.href} target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-11 px-2 text-[13px] underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted, fontFamily: SANS }}>
-              {HOME.footer.madeBy.label}
-            </a>
-          </p>
+          <p className="text-center text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.footer.copyright}</p>
         </div>
       </footer>
 
-      {/* ───────── mobile sticky CTA ───────── */}
-      <StickyCtaBar show={showStickyCTA && !barHiddenBySection} />
+      <BottomNavCards hidden={barHiddenBySection} />
     </div>
-    </WaitlistOverlayProvider>
-  );
-}
-
-/**
- * gy-e9h9y N2 (designer ruling + pm scope OK, 29 Oct) — THE PHONE STICKY BAR IS THE WHATSAPP PRIMARY.
- *
- * The rule is per SCREEN: at most one filled amber CTA in any viewport, and on a page whose primary
- * conversion is WhatsApp the filled one is never the waitlist when a WhatsApp CTA can hold the spot.
- * This bar is on screen for the whole page past the hero, so a filled "Request access" here put the
- * waitlist on top of every phone screen except the first. It now carries the hero's WhatsApp link
- * (amber, full glyph, real <a target=_blank>, whatsapp_cta_click). The waitlist stays reachable
- * from the nav outline button, which reveals the capture panel.
- *
- * SAME show/hide as before (hidden while the hero pair is in view), PLUS hidden while the cta-section
- * is in view (it would duplicate that section's own WhatsApp link and cover its form) and while the
- * pricing section is in view (designer P1 on #316: the Monthly plan's filled button would be a second
- * filled CTA on the screen, and the amber bar loses its edge over the full-amber Annual card).
- *
- * It is no longer a capture surface, so the D1 machinery (in-place expansion, keyboard lift, the
- * "sticky" overlay owner) is gone from here. data-cta-location stays "footer": waitlist_cta_click
- * {footer} history ENDS at the deploy of this change; whatsapp_cta_click {footer} starts there.
- *
- * data-fixed-chrome="sticky-cta" is kept: tests/visual.spec.ts hides the fixed chrome by that hook,
- * and it is deliberately NOT a style class (see D1: a gate keyed on how a value is written cannot see
- * the same value written another way).
- */
-function StickyCtaBar({ show }: { show: boolean }) {
-  // gy-w77x3 B5: while the NAV panel is open the bar is not rendered at all. Returned after the hook,
-  // so hook order never changes. It returns when the nav panel closes.
-  const overlay = useWaitlistOverlayOwner();
-  if (overlay?.open === "nav") return null;
-  return (
-    <div
-      data-fixed-chrome="sticky-cta"
-      className="md:hidden fixed left-0 right-0 bottom-0 z-50 px-4 pt-3 transition-transform duration-300"
-      style={{
-        paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)",
-        background: PAGE_BLACK,
-        borderTop: `1px solid ${CARD_LINE}`,
-        transform: show ? "translateY(0)" : "translateY(120%)",
-      }}
-    >
-      <WhatsAppCTA dark size="lg" className="w-full" location="footer">{HOME.footer.talk}</WhatsAppCTA>
-    </div>
+    </>
   );
 }

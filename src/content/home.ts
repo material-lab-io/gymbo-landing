@@ -24,8 +24,7 @@ export const HOME = {
     // Same words as strings-v3 'Business App for Personal Coaches': the split is layout data, not a wording change.
     title: { left: "Business App for", right: "Personal Coaches" },
     // The sub renders `lead` in ink and `rest` muted.
-    sub: { lead: "See who owes you, how many classes each client has left, and what came in this month.", rest: "" },
-    talk: "Talk to the founder",
+    sub: { lead: "See who owes you, how many classes each client has left, and what came in this month.", rest: " Your first 30 days of Pro are free." },
     // pm ruling 26 Nov 11:0xZ (gy-sk86p2.3): Damini's approved hero has no small print; strings-v4 has no such line. null = not rendered.
     smallPrint: null as string | null,
     deviceAlt: "Gymbo dashboard, balances, and payment records shown across three phones.",
@@ -42,28 +41,26 @@ export const HOME = {
       title: "Track your revenue",
       intro: "Punch each class and add each payment. Gymbo shows this month's total and what each client owes or has left.",
       bullets: [
-        "You can see a client's credit update the moment you punch a class.",
-        "You can record cash and UPI payments in one place.",
-        "You can export a client's records as a PDF or CSV file.",
+        "See a client's credit update the moment you punch a class.",
+        "Record cash and UPI payments in one place.",
+        "Export a client's records as a PDF or CSV file.",
       ],
     },
     organized: {
-      title: "Your whole roster in one place",
-      artAlt: "Gymbo week view with time slots by day",
+      title: "All your clients in one place",
       intro: "Clients, classes and time slots together, not spread across WhatsApp chats and a diary.",
       bullets: [
-        "You can set recurring time slots, sorted by day.",
-        "You can save a class location and open directions from it.",
+        "Set time slots that repeat, sorted by day.",
+        "Save a class location and open directions from it.",
       ],
     },
     brand: {
-      title: "Build your brand",
-      intro: "Put your brand on your statements and profile card.",
+      title: "Your logo and brand",
+      intro: "Put your logo or brand name on your PDF statements.",
       bullets: [
-        "You can put your logo or brand name on your PDF statements.",
-        "You can send a client their statement to ask for payment.",
-        "You can share a profile card with a QR code that opens your WhatsApp or website.",
-        "You can add your bio, specialities, Instagram, YouTube and website to that card.",
+        "Send a client their statement to ask for payment.",
+        "Share a profile card with a QR code that opens your WhatsApp or website.",
+        "Add your bio, specialities, Instagram, YouTube and website to that card.",
       ],
     },
     workouts: {
@@ -71,10 +68,10 @@ export const HOME = {
       artAlt: "Building a workout in Gymbo: back squat and pushups, 3 sets of 10",
       intro: "Plan training and see each client's progress.",
       bullets: [
-        "You can build workouts from a template library and assign them to clients.",
-        "You can share a workout with a client as a link they open without signing in.",
-        "You can track each client's adherence to their plan.",
-        "You can compare a client's before and after photos side by side.",
+        "Build workouts from ready templates and assign them to clients.",
+        "Share a workout as a link your client opens without signing in.",
+        "See how closely each client follows their plan.",
+        "Compare a client's before and after photos side by side.",
       ],
     },
   } satisfies Record<string, PillarCopy>,
@@ -104,16 +101,17 @@ export const HOME = {
     label: "Why we built Gymbo",
     eyebrow: null as string | null,
     heading: "Built in India for Indian trainers",
-    body: "Trainers keep session counts in their head, payments in UPI history and schedules in WhatsApp. Classes go uncounted and payments get missed. Gymbo keeps classes, payments and schedule in one place, and lets you put your brand on your statements. Gymbo does not message your clients.",
+    body: "Trainers keep class counts in their head, payments in UPI history and schedules in WhatsApp. Classes go uncounted and payments get missed. Gymbo keeps classes, payments and schedule in one place, and lets you put your brand on your statements. Gymbo does not message your clients.",
   },
 
   pricing: {
     label: "Pricing",
     eyebrow: null as string | null,
-    heading: "Start free and upgrade when you are ready.",
+    heading: "Start free. Go Pro when you are ready.",
     plans: [
       { name: "Free", tagline: "Free", note: PRICING_FREE_LINE },
-      { name: "Pro", tagline: "Pro", period: "/month", note: PRICING_PRO_ANNUAL_LINE },
+      { name: "Pro monthly", tagline: "Pro monthly", period: "/month", note: "Pay month by month." },
+      { name: "Pro yearly", tagline: "Pro yearly", period: "/year", note: PRICING_PRO_ANNUAL_LINE },
     ],
     payment: PRICING_PAYMENT_LINE,
   },
@@ -123,14 +121,13 @@ export const HOME = {
     eyebrow: null as string | null,
     heading: null as string | null,
     items: [
-      { q: "Is it free?", a: `Yes, to start. Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, paid on the web.` },
+      { q: "Is it free?", a: `Yes, to start. Every new account gets 30 days of Pro free. After that, Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, paid on the web.` },
       { q: "Do my clients need to download anything?", a: "No: you punch the class and your clients just train." },
       { q: "Can I export my clients' records?", a: "Yes: attendance and payment records, from the app, any time." },
-      { q: "Is there an iPhone app?", a: "Coming soon: until then Gymbo runs in your browser. Leave your email and we will tell you when it is in the App Store.", waitlist: true },
+      { q: "Is there an iPhone app?", a: "The iOS app is launching soon. Until then, Gymbo runs in the browser on your iPhone." },
       { q: "How do payments work?", a: "You record cash and UPI payments. Gymbo keeps the running balance and never touches your money." },
       { q: "Can I import my existing clients?", a: "On Android Chrome, add clients from your contacts. On iPhone, add them by hand." },
-    ] as { q: string; a: string; waitlist?: boolean }[],
-    waitlist: "Tell me when the iPhone app is out",
+    ] as { q: string; a: string }[],
     compare: "See how Gymbo compares to WellnessZ", // the arrow after it is layout (App.tsx)
   },
 
@@ -139,7 +136,6 @@ export const HOME = {
     eyebrow: null as string | null,
     heading: "You coach, Gymbo keeps your business records.",
     sub: "Start free in your browser, no payment needed.",
-    talk: "Talk to the founder",
   },
 
   footer: {
@@ -170,7 +166,6 @@ export const HOME = {
     ],
     support: "Support:",
     copyright: "© 2026 Material Lab.",
-    talk: "Talk to the founder",
     // strings-v6 [Footer]: new last line.
     madeBy: { label: "Made by Material Lab", href: "https://www.materiallab.io/" },
   },
