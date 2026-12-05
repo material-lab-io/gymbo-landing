@@ -7,8 +7,8 @@ name: Prod Watch Console
 # [self-hosted, pool]; the curl half is .github/workflows/prod-watch.yml, also on [self-hosted, pool] (gy-s8rfcl: no CI on GT2; gy-3cerrq: GT3 is gone).
 #
 # EXTERNAL ALERTING: the Gas City `async-watchdog` order lists the workflows it watches. A red SCHEDULED run of this one is seen only
-# once its entry (id 401486644) is in SCHEDULED_FAILURE_WORKFLOWS there (gy-j7mt9n.1); it is not on HEARTBEAT_WORKFLOWS, so a run
-# that never arrives pages nobody. scripts/check-external-watch-contract.mjs pins this file's name and cron. Offset to :30 so the
+# once its entry (id 401486644) is placed in SCHEDULED_FAILURE_WORKFLOWS there, and a run that never arrives only once its
+# HEARTBEAT_WORKFLOWS entry (480 min) is placed too (gy-j7mt9n.1.1). scripts/check-external-watch-contract.mjs pins this file's name and cron. Offset to :30 so the
 # two halves never queue for the same slot.
 
 on:

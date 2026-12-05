@@ -29,7 +29,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 // The workflows the external watcher is (or must be) configured against. "Prod Watch" is configured today; "Prod Watch Console" (the browser
-// half, split out by gy-qgq5g) is on its failure list only. Prod Watch is hourly; the console check is every 6 h (gy-j7mt9n.1).
+// half, split out by gy-qgq5g) goes on its failure and heartbeat lists with gy-j7mt9n.1.1. Prod Watch is hourly; the console check is every 6 h.
 const WATCHED = [
   { file: 'prod-watch.yml', name: 'Prod Watch', cron: '0 * * * *' },
   { file: 'prod-watch-console.yml', name: 'Prod Watch Console', cron: '30 */6 * * *' },
