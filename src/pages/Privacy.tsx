@@ -7,7 +7,7 @@ export function Privacy() {
     <PageShell>
       <Prose
         title="Privacy policy"
-        updated="Last updated 29 November 2026"
+        updated="Last updated 5 December 2026"
         intro="Gymbo is made by Material Lab for independent personal trainers in India. This policy explains what we collect, why, and the choices you have. Plain language, no surprises."
       >
         <section className="flex flex-col gap-3">
@@ -59,50 +59,59 @@ export function Privacy() {
         </section>
 
         <section className="flex flex-col gap-3">
-          <h2>AI features and the providers behind them</h2>
-          <p>Some Gymbo features are powered by specialist AI providers. When you use these features, a limited amount of your data is sent to the provider so they can return a result. We only send what the feature needs, not your whole client list. Here is exactly who we use, for what, and what we send them.</p>
+          <h2>AI features: Anthropic and Groq</h2>
+          <p>Gymbo's AI features are Ask Gymbo (chat), client summaries and workout note reading. They use two outside companies: Anthropic (the Claude AI) and Groq (speech to text).</p>
+
+          <h3>Your permission</h3>
+          <p>The current version of the iPhone and iPad app asks before its first use of AI. It shows what is sent and to whom, and sends nothing to these AI services until you tap Allow. We record your choice, the wording you saw and the time. Earlier app versions and the web app do not show this choice: using AI features there sends the data described below.</p>
+
+          <h3>What is sent, how we collect it and why</h3>
 
           <h3>Ask Gymbo (AI chat): Anthropic (Claude)</h3>
+          <p>We collect what you type or say, and the records you have saved in Gymbo.</p>
           <ul>
-            <li><strong>What it does:</strong> answers your questions about your business inside the app.</li>
-            <li><strong>What we send:</strong> your typed question, and a short summary of your business that goes with every question. The summary has your name and business name, how many clients you have, your top five clients by balance (name and classes left), how many clients are overdue, today's session client names and the session client names for the next six days, your collections and attendance totals for the last seven days, and the notes you asked Gymbo to remember. It is the same on every question. If you use the microphone in Ask Gymbo, your speech is first turned into text by Groq (see Voice input: Groq) and then sent as your question.</li>
-            <li>
-              <strong>What Gymbo reads when a question needs more:</strong> while it answers, Gymbo reads from your account a client's name, record ID and client code, classes left or owed, prepaid credit, rate and the date it changed, package size, classes taken and skipped, trial classes left, amount due, recent payments (dates, amounts, classes added), your schedule, your totals, and your profile. When you ask from one client's screen, it also reads that client's attendance, missed classes, last attended date and next class.
-              <p className="pt-2">A client lookup sends the AI provider at most 25 clients. A schedule lookup sends every client booked on that day. To show your client list on your screen, or to total what is owed, our servers read more client records and send the AI provider only counts and totals.</p>
-              <p className="pt-2">Our servers read client phone numbers to remove opted-out clients from your remembered notes. Gymbo does not look up phone numbers for the AI provider. A number you type, or ask Gymbo to remember, is sent as part of your text.</p>
-              <p className="pt-2">Gymbo does not read client notes, health records or photos. When you ask Gymbo to make a change, such as adding a client or recording a payment, it sends the details of that change.</p>
-            </li>
-            <li><strong>Per-client control:</strong> any client you mark as opted out of AI is <strong>never</strong> included in what we send.</li>
-            <li><strong>Where it's processed:</strong> on Anthropic's infrastructure, located outside India, in the United States.</li>
-            <li><strong>Retention:</strong> your data is processed to answer your question and is handled under Anthropic's commercial terms. We are putting a formal data-processing agreement in place with Anthropic; once it is finalised we will update this notice with the specific retention terms.</li>
+            <li>Every message carries: your question; up to 10 earlier messages; your name, business name, tagline, currency, time zone and local time; your client count and overdue count; your top five clients by classes left or owed; today's session client names and the session client names for the next six days; collections and attendance for the past week; up to 20 notes you asked Gymbo to remember.</li>
+            <li>When your question needs it: a client's name, record ID and client code, classes left or owed, amount due, rate and the date it changed, prepaid credit, package size, classes taken and skipped, trial classes left, attendance, missed classes, last attended date, next class and recent payments; your schedule, totals and profile (name, business name, tagline, currency, default rate, time zone).</li>
+            <li>When you ask for a change: the details of that change, such as a new client's name and phone number or a payment amount.</li>
+            <li>A client lookup sends at most 25 clients. A schedule lookup sends every client booked that day. To show your client list or total what is owed, our servers read your client records and send Anthropic counts and totals.</li>
+            <li>Use: to answer you and make the changes you ask for.</li>
           </ul>
 
           <h3>Client summary: Anthropic (Claude)</h3>
-          <ul>
-            <li><strong>What it does:</strong> writes a short status note about one client.</li>
-            <li><strong>When it runs:</strong> when you open that client's screen, unless the client is opted out of AI.</li>
-            <li><strong>What we send:</strong> the client's name, classes left or owed, prepaid credit, rate, trial classes left, attendance and missed classes in the last 14 days, last attended date, last payment (amount, classes, date) and next class.</li>
-            <li><strong>Where it's processed:</strong> on Anthropic's infrastructure in the United States.</li>
-            <li><strong>What we keep:</strong> the summary, saved in your account and rewritten after the client's data changes.</li>
-          </ul>
-
-          <h3>Voice input: Groq</h3>
-          <ul>
-            <li><strong>What it does:</strong> turns what you speak into text (speech-to-text) so you can add notes and fill fields by voice instead of typing.</li>
-            <li><strong>What we send:</strong> the microphone audio you record for that action, which is converted to text. Voice notes, and the microphone in the web app, send your recording to our servers, which pass it to Groq to be converted to text. Our servers do not keep the recording. In the iOS app, the microphone in Ask Gymbo is different: it sends your recording from your phone straight to Groq, without passing through our servers.</li>
-            <li><strong>A note on sensitive data:</strong> voice notes can sometimes include health-related details about a client. Please avoid dictating information you would not want processed by a third-party provider.</li>
-            <li><strong>Where it's processed:</strong> on Groq's infrastructure, located outside India, in the United States.</li>
-            <li><strong>Retention:</strong> Groq has signed a zero-data-retention agreement with us. Your audio is processed to produce the transcription and is not retained or used to train models.</li>
-          </ul>
+          <p>When you open a client's screen with AI on: the client's name, classes left or owed, prepaid credit, rate, trial classes left, attendance and missed classes in the last 14 days, last attended date, last payment and next class. Use: to write a short status note.</p>
 
           <h3>Workout notes: Anthropic (Claude)</h3>
+          <p>The text of a note you type or paste, or the text made from your recording. When you change a plan, also its title, length and exercises. Use: to turn the note into exercises you review before saving.</p>
+
+          <h3>Voice input: Groq</h3>
+          <p>In the current version of the iPhone and iPad app, the Ask Gymbo microphone and the add exercise microphone turn speech into text on your device. A recorded workout note is different: its audio goes through our servers to Groq. The web app microphone also sends audio through our servers to Groq. Earlier app versions send Ask Gymbo microphone audio straight from your phone to Groq: update the app to stop this. Use: to turn speech into text.</p>
+
+          <h3>What is left out</h3>
+          <p>Gymbo does not add client phone numbers, client profile notes, health records, body measurements or photos to what it sends. Our servers read phone numbers to remove opted-out clients from your remembered notes. Anything you type, say, paste or ask Gymbo to remember is sent as written, and can include these details.</p>
+          <p>You can switch AI off for any client. Gymbo then leaves that client out of the records it adds, and removes remembered notes where it can match their name or number. It cannot remove them from words you type, say or paste, or from earlier messages in the same chat.</p>
+
+          <h3>How these companies protect the data</h3>
+          <p>Both act for us under business terms that include a data processing addendum: Anthropic's Commercial Terms and Groq's Services Agreement. Under those terms they protect your data to the same or an equal standard as this policy: they use it to run their service for us and to enforce their usage rules, must keep it secure, and may not train their AI models on it unless we allow it. We have not allowed it. We do not sell your data.</p>
+
+          <h3>Where it goes</h3>
+          <p>Anthropic stores the data in the United States. Anthropic and Groq may process it in the United States and other countries outside India. Data Groq keeps is stored in the United States.</p>
+
+          <h3>How long it is kept</h3>
           <ul>
-            <li><strong>What it does:</strong> reads a workout note you type or speak and turns it into exercises you can review and edit before you save.</li>
-            <li><strong>What we send:</strong> the text of your note (for a spoken note, the text made from your voice). When you ask to change an existing plan, we also send that plan's title, length and exercises.</li>
-            <li><strong>A note on your clients:</strong> the per-client AI opt-out does not cover what you type or say in a note. If you say a client's name or a health detail, it is sent. Please avoid dictating information you would not want processed by a third-party provider.</li>
-            <li><strong>Where it's processed:</strong> on Anthropic's infrastructure, located outside India, in the United States.</li>
-            <li><strong>Retention:</strong> we keep the note text and the result with your account so you can open and edit them, and we delete them when your account is deleted. Anthropic processes your note to read it and handles it under Anthropic's commercial terms. We are putting a formal data-processing agreement in place with Anthropic; once it is finalised we will update this notice with the specific retention terms.</li>
+            <li>Anthropic normally deletes what we send, and its replies, within 30 days. If its safety systems flag content as breaking its usage rules, it may keep that content for up to 2 years and the safety scores for up to 7 years.</li>
+            <li>Groq's published terms say it does not keep your audio or the text by default. Groq may keep them for up to 30 days to fix faults or look into suspected abuse, longer if the law requires. It keeps usage records that do not contain your content.</li>
+            <li>The record of your AI choice holds your account ID, the wording version and when you allowed it or turned it off. We keep it while AI is on and delete it one year after you turn AI off. If you delete your account, we remove your account ID, keep a coded reference, and delete the record one year after you turned AI off or deleted the account, whichever came first.</li>
+            <li>Gymbo does not save a copy of your Ask Gymbo chats in its database. A change you ask for in the web app is held for a short time so you can confirm it.</li>
+            <li>Notes you asked Gymbo to remember stay until you ask Gymbo to forget them, they expire or you delete your account. Deleting a client does not delete a remembered note that names them.</li>
+            <li>Client summaries are saved in your account and rewritten when the client's data changes.</li>
+            <li>Workout note text, transcripts and results are saved in your account until you delete it. Our servers do not keep the recording. A copy of a recording may stay on your device.</li>
           </ul>
+
+          <h3>Turning it off and deleting data</h3>
+          <p>Turn AI off in the current version of the iPhone and iPad app under Settings, Privacy. That app then stops sending data to Anthropic and Groq. It does not recall data already sent, and it does not yet stop the web app. To delete your account, use the app. To ask for deletion of specific data, including remembered notes or workout notes, email <a href="mailto:damini@materiallab.io">damini@materiallab.io</a>.</p>
+
+          <h3>Your clients</h3>
+          <p>Your clients' details are part of what these features send. Use AI for a client only if you are permitted to share their details with these companies, and switch AI off for a client who objects.</p>
 
           <h3>The rest of our infrastructure</h3>
           <ul>
@@ -144,7 +153,7 @@ export function Privacy() {
 
         <section className="flex flex-col gap-3">
           <h2>Where we operate</h2>
-          <p>Gymbo is operated from India, and your data may be processed there and by our service providers outside India. Specifically: your account and app data are stored in <strong>Singapore</strong> (Supabase); the AI features described above are processed in the <strong>United States</strong> (Anthropic, Groq); app usage analytics are processed in the <strong>European Union</strong> from the iOS app (PostHog); and login SMS is sent from <strong>India</strong> (MSG91).</p>
+          <p>Gymbo is operated from India, and your data may be processed there and by our service providers outside India. Specifically: your account and app data are stored in <strong>Singapore</strong> (Supabase); the AI features described above use Anthropic and Groq, which may process data in the United States and other countries outside India; app usage analytics are processed in the <strong>European Union</strong> from the iOS app (PostHog); and login SMS is sent from <strong>India</strong> (MSG91).</p>
         </section>
 
         <section className="flex flex-col gap-3">
