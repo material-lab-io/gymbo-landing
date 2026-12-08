@@ -41,7 +41,7 @@ export function Privacy() {
           <p>Google Tag Manager and Google Analytics run only if you press Accept in the banner. Until then Google's code is not loaded, and Google's consent settings stay at denied. If you press Decline, or ignore the banner, nothing from Google loads.</p>
           <p>If you accept, Google Analytics collects: the pages you view, the link or search that brought you here, approximate location from your IP address, your device, browser and screen size, and how long you stay. We do not send it your name, phone number or email. Google Analytics sets cookies in your browser, such as _ga and cookies that start with _ga_. They tell visits from the same browser apart.</p>
           <p>We use this to learn which pages and calls to action work, and to measure our own advertising. Our legal basis is your consent.</p>
-          <p>Google LLC acts as our processor for this data. Google may process it in the United States and other countries outside India. Google keeps Analytics event data for no longer than 14 months. Cookies expire after at most two years.</p>
+          <p>Google LLC acts as our processor for this data. Google may process it in the United States and other countries outside India. Cookies expire after at most two years.</p>
           <p>To withdraw consent, press "Cookie settings" in the footer of any page and choose Decline. We then stop loading Google's code and set Google's consent back to denied. You can also delete the cookies in your browser settings. Withdrawing is as easy as accepting, and it does not affect anything before you withdrew.</p>
           <p>Questions or complaints about this: <a href="mailto:damini@materiallab.io">damini@materiallab.io</a>.</p>
         </section>
