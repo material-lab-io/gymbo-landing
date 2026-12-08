@@ -6,6 +6,10 @@
 // tag and its source citation; the Sources list and the "how to cite" block are
 // intact because those are what earn 3rd-party citations.
 //
+// 2026-12-08 (gm-c9g.7): removed claims whose sources did not hold up (one source
+// domain now redirects elsewhere; the other page does not state the figures) and
+// restated the population estimate as the range the three methods yield.
+//
 // Byline is founder-confirmed (Kaushik Naarayan), matching the /guide/ pillars.
 // The FAQ lives in `faq` (rendered separately by ArticlePage AND mirrored verbatim
 // in the page's FAQPage JSON-LD) — it is NOT duplicated in bodyMd.
@@ -24,15 +28,14 @@ const stateOfTrainers2026: Post = {
   title: "The State of India's Independent Personal Trainers, 2026",
   dek: "An original data report on India's independent, mobile, solo personal trainers: the trainers who run a business of one from their phone, not the gym chains.",
   quickAnswer:
-    "India has an estimated 60,000–80,000 independent personal trainers: solo operators who run a business of one from their phone rather than as salaried gym staff. The fitness market was worth ₹16,200 crore in 2024 and is growing about 15% a year, yet gym-membership penetration is just 0.8%. Around 80% of new trainers quit within two years, almost always on business management, not fitness knowledge.",
+    "India has an estimated 25,000 to 45,000 independent personal trainers: solo operators who run a business of one from their phone rather than as salaried gym staff. The fitness market was worth ₹16,200 crore in 2024 and is growing about 15% a year, yet gym-membership penetration is just 0.8%.",
   date: "2026-07-15",
   metaTitle: "The State of India's Independent Personal Trainers 2026 (Data Report) | Gymbo",
   metaDescription:
-    "An original data report on India's independent, mobile, solo personal trainers, an estimated 60,000–80,000 of them: population, income, retention, geography, and the technology gap. Sourced and Verified/Estimate-tagged.",
+    "An original data report on India's independent, mobile, solo personal trainers, an estimated 25,000 to 45,000 of them: population, income, retention, geography, and the technology gap. Sourced and Verified/Estimate-tagged.",
   faq: [
-    { q: "How many independent personal trainers are there in India?", a: "An estimated 60,000–80,000 independent, mobile, solo trainers: those who train clients directly rather than as salaried gym staff. Roughly 24,000–26,000 are visible on freelance platforms; the rest operate via WhatsApp and word-of-mouth. (Triangulated estimate; see methodology.)" },
+    { q: "How many independent personal trainers are there in India?", a: "An estimated 25,000 to 45,000 independent, mobile, solo trainers: those who train clients directly rather than as salaried gym staff. Roughly 24,000–26,000 are visible on freelance platforms; others operate via WhatsApp and word-of-mouth. (Triangulated estimate; see methodology.)" },
     { q: "How much do personal trainers earn in India?", a: "Freelance trainers charge ₹500–2,500 per session; monthly packages run ₹15,000–50,000. Mid-career independents earn ₹20,000–50,000/month, and senior trainers ₹50,000–1,00,000+/month." },
-    { q: "Why do so many personal trainers fail?", a: "About 80% of new trainers quit within two years, primarily due to business-management pressure (scheduling, payments, retention, admin), not a lack of fitness knowledge. Around 60% of clients drop within 90 days." },
     { q: "What tools do independent trainers in India use to run their business?", a: "Most run on WhatsApp, spreadsheets, paper notebooks, and UPI (free but unconnected), which leads to missed renewals, payment delays, and lost records. A single system of record for sessions, payments, and balances is the main gap." },
     { q: "Which Indian cities have the most personal trainers?", a: "Demand concentrates in Delhi NCR, Mumbai, and Bengaluru; India's top 10 cities produce 56% of fitness-market revenue. Average rates run ₹940–1,060/hr in the major metros, higher in Gurugram and for online training." },
   ],
@@ -50,10 +53,8 @@ const stateOfTrainers2026: Post = {
 | Projected market (2030) | **₹37,700 crore (US$4.5B)**, 15% CAGR | Verified |
 | Fitness facility members (2024) | **12.3 million** → 23.2M by 2030 | Verified |
 | Membership penetration | **0.8%**, among the lowest globally | Verified |
-| Independent mobile trainers in India | **~60,000–80,000** | Estimate |
+| Independent mobile trainers in India | **~25,000–45,000** | Estimate |
 | Platform-listed trainers (deduplicated) | **~24,000–26,000** | Verified+Estimate |
-| New trainers who quit within 2 years | **~80%**, mostly on *business* pressure, not fitness | Verified |
-| 90-day client drop-off | **~60%** of clients | Verified |
 | Typical metro session rate | **₹500–2,500 / session** | Verified |
 | Top-10 cities' share of market revenue | **56%** (from just 31% of facilities) | Verified |
 
@@ -67,9 +68,9 @@ const stateOfTrainers2026: Post = {
 
 **Boutique fitness is the fastest-growing segment, at 18.8% CAGR through 2030.** [Verified: Deloitte–HFA 2025] Small, independent, owner-operated formats (not chains) are where the growth concentrates.
 
-## 2. The headline finding: India has an estimated 60,000–80,000 independent mobile trainers
+## 2. The headline finding: India has an estimated 25,000 to 45,000 independent mobile trainers
 
-**India has an estimated 60,000–80,000 independent personal trainers**: solo operators who train clients in homes, parks, and society gyms rather than as salaried gym staff. [Estimate: triangulated; method below]
+**India has an estimated 25,000 to 45,000 independent personal trainers**: solo operators who train clients in homes, parks, and society gyms rather than as salaried gym staff. [Estimate: triangulated; method below]
 
 This is the population almost no industry report counts, because the big reports measure *facilities and chains*. We triangulated it three ways:
 
@@ -77,7 +78,7 @@ This is the population almost no industry report counts, because the big reports
 - **Certification output (supply side):** India's certification bodies (K11 ~42,000 graduates over 22 years; IFSI 10,000+; Acfit/NASM 20,000+ educated) imply a **~80,000–100,000 total certified pool, of which ~30,000–40,000 are actively practising.** [Verified totals + Estimate active-rate]
 - **US density adjusted (benchmark):** the US has ~104,000 independent trainers (370,000 trainers × 28% self-employed); adjusting for India's lower density gives **~28,000–44,000.** [Verified inputs + Estimate adjustment]
 
-**Crucially, a large share of these trainers are invisible to every platform** (they run entirely on WhatsApp and word-of-mouth), which is why the triangulated total (60,000–80,000) sits above the ~24,000–26,000 visible on listing sites.
+**The three methods span about 24,000 to 44,000, which we round to an estimate of 25,000 to 45,000.** Platform listings are the floor: trainers who work only through WhatsApp and word-of-mouth do not appear on them.
 
 ## 3. Geography: the metros dominate
 
@@ -104,13 +105,9 @@ This is the population almost no industry report counts, because the big reports
 
 An established independent running 15–22 clients at metro rates clears a genuinely middle-class income. The gap between that potential and what most trainers actually capture is set almost entirely by *business management*, not training skill.
 
-## 5. The core problem: trainers fail at the business, not the training
+## 5. The core problem: running the business
 
-**An estimated 80% of new personal trainers quit within two years, and the primary cause is business-management pressure, not gaps in fitness knowledge.** [Verified: Striive, widely-cited industry estimate]
-
-**Around 60% of a trainer's clients drop within 90 days, and acquiring a new client costs 5–10× more than retaining one.** [Verified: FitSW citing industry data] Monthly retention typically sits at ~70–75%. (The reliable way to grow through this is covered in [how to get clients as a personal trainer in India](/guide/get-clients-personal-trainer-india/).)
-
-**The #1 reported challenge is client acquisition/retention, followed by scheduling complexity, income instability, admin/tax overhead, and no-shows.** [Verified: Quora multi-respondent business-challenge threads]
+**The #1 reported challenge is client acquisition/retention, followed by scheduling complexity, income instability, admin/tax overhead, and no-shows.** [Verified: Quora multi-respondent business-challenge threads] (The reliable way to grow through this is covered in [how to get clients as a personal trainer in India](/guide/get-clients-personal-trainer-india/).)
 
 > The pattern is consistent across every source: India's independent trainers lose income when the business side goes unmanaged: missed renewals, payment delays, forgotten balances, and scheduling chaos.
 
@@ -139,7 +136,7 @@ This report focuses on a segment most fitness-industry research overlooks: **the
 
 It was compiled by **Gymbo**, an app built specifically for the independent trainer (for the trainer, not the gym). We publish it because the data on this segment is scattered across platform listings, certification bodies, and government gig-economy figures, and nobody had pulled it into one honest picture.
 
-**Methodology & honesty note:** market and demographic figures are drawn from named primary sources (Deloitte–HFA, BLS, NITI Aayog, certification academies, freelance platforms). The independent-trainer population (60,000–80,000) is a **triangulated estimate**, not a measured census. The segment is partly invisible by nature. Figures are tagged Verified vs Estimate throughout. Corrections welcome: hello@getgymbo.com.
+**Methodology & honesty note:** market and demographic figures are drawn from named primary sources (Deloitte–HFA, BLS, NITI Aayog, certification academies, freelance platforms). The independent-trainer population (25,000 to 45,000) is a **triangulated estimate**, not a measured census. The segment is partly invisible by nature. Figures are tagged Verified vs Estimate throughout. Corrections welcome: hello@getgymbo.com.
 
 ## Sources
 - Deloitte–HFA India Fitness Report 2025, market size, members, penetration, city concentration: https://www.deloitte.com/in/en/about/press-room/indias-fitness-market-to-double-by-2030-per-a-deloitte-and-hfa-report.html
@@ -148,8 +145,6 @@ It was compiled by **Gymbo**, an app built specifically for the independent trai
 - Alpha Coach (coach profiles): https://www.alphacoach.app/evolve
 - K11 Fitness Academy (graduates + salary guide): https://www.keleven.com/ · https://www.keleven.com/fitness/how-much-do-certified-personal-trainers-earn-in-india/
 - IFSI Academy: https://ifsinstitute.com/ · Acfit Academy (NASM India): https://acfitacademy.com/
-- Striive, trainer attrition (~80% in 2 years): https://striive.co/blog/why-personal-trainers-dont-last-and-how-to-avoid-being-a-statistic
-- FitSW, retention / 90-day drop-off / acquisition cost: https://www.fitsw.com/blog/how-personal-trainer-software-affects-retention-rates/
 - NITI Aayog / Economic Survey 2024, gig workforce: https://www.businesstoday.in/union-budget/news/story/economic-survey-2024-gig-workforce-to-expand-to-235-cr-by-2029-30-form-67-of-non-agri-workforce-438117-2024-07-22
 - Trainerpreneurs Community: https://www.hindustanmetro.com/trainerpreneurs-community-offers-a-launchpad-for-indias-growing-tribe-of-freelance-trainers/
 - BLS (US benchmark): https://www.bls.gov/ooh/personal-care-and-service/fitness-trainers-and-instructors.htm · Gitnux: https://gitnux.org/personal-trainer-statistics/`,
