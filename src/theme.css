@@ -161,6 +161,10 @@
    above the banner. --consent-h is the measured height; the values here reserve it before first paint.
    The breakpoints mirror the hero's own in src/components/HomeHero.tsx. */
 html[data-consent-ask] { --consent-h: 75px; }
+/* Keyboard (WCAG 2.4.11): focus scrolling stops above the banner, and the sticky bar, which the banner
+   covers anyway, leaves the tab order until the visitor chooses. */
+html[data-consent-ask] { scroll-padding-bottom: calc(var(--consent-h) + var(--g-space-3)); }
+html[data-consent-ask] [data-fixed-chrome="sticky-cta"] { visibility: hidden; }
 html[data-consent-ask] .gh { --u: min(calc(100vw / 1440), calc((100svh - var(--nav) - var(--consent-h)) / 828)); }
 @media (max-width: 767px) {
   html[data-consent-ask] { --consent-h: 144px; }

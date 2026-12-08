@@ -129,6 +129,32 @@ for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) 
   });
 }
 
+// WCAG 2.4.11: with the banner open, Tab never lands on a control that is wholly behind it.
+for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+  test(`keyboard at ${size.width}: no focused control hides behind the open banner`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(size);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const hidden: string[] = [];
+    for (const path of ['/', '/privacy/', '/compare/gymbo-vs-wellnessz/']) {
+      await page.goto(path);
+      await expect(banner(page)).toBeVisible();
+      for (let i = 0; i < 70; i++) {
+        await page.keyboard.press('Tab');
+        await page.waitForTimeout(60);
+        const bad = await page.evaluate(() => {
+          const el = document.activeElement as HTMLElement | null;
+          const ban = document.querySelector('[data-fixed-chrome="cookie-consent"]')!;
+          if (!el || el === document.body || ban.contains(el)) return null;
+          return el.getBoundingClientRect().top >= ban.getBoundingClientRect().top - 1 ? (el.textContent ?? '').trim().slice(0, 40) : null;
+        });
+        if (bad !== null) hidden.push(`${path} ${bad}`);
+      }
+    }
+    expect(hidden, 'FOCUS-BEHIND-BANNER').toEqual([]);
+  });
+}
+
 test('GTM stays out of everything that is not a marketing page', () => {
   // Pages Functions (client workout, invoice, media) and the static auth bounce carry tokens in their
   // URLs. The signed-in app is a different repo and is not built here.
