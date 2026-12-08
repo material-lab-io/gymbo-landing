@@ -126,8 +126,6 @@ India-specific rails (UPI, WhatsApp) are now near-universal in how these trainer
 
 **India's certification ecosystem has trained well over 70,000 professionals** across K11 (42,000+), Acfit/NASM India (20,000+ educated), and IFSI (10,000+), with growing NSDC/SPEFL-SC vocational recognition. [Verified: respective academies]
 
-**The first organized independent-trainer community, the Trainerpreneurs Community (TPC), has 200+ members across 5 chapters**, small, but a signal that solo trainers are beginning to organize as businesspeople, not just coaches. [Verified: Hindustan Metro]
-
 India's broader gig workforce (**7.7 million in 2020–21, projected to reach 23.5 million by 2029–30** [Verified: NITI Aayog / Economic Survey 2024]) is the macro current the independent trainer rides.
 
 ## About this report
@@ -146,7 +144,6 @@ It was compiled by **Gymbo**, an app built specifically for the independent trai
 - K11 Fitness Academy (graduates + salary guide): https://www.keleven.com/ · https://www.keleven.com/fitness/how-much-do-certified-personal-trainers-earn-in-india/
 - IFSI Academy: https://ifsinstitute.com/ · Acfit Academy (NASM India): https://acfitacademy.com/
 - NITI Aayog / Economic Survey 2024, gig workforce: https://www.businesstoday.in/union-budget/news/story/economic-survey-2024-gig-workforce-to-expand-to-235-cr-by-2029-30-form-67-of-non-agri-workforce-438117-2024-07-22
-- Trainerpreneurs Community: https://www.hindustanmetro.com/trainerpreneurs-community-offers-a-launchpad-for-indias-growing-tribe-of-freelance-trainers/
 - BLS (US benchmark): https://www.bls.gov/ooh/personal-care-and-service/fitness-trainers-and-instructors.htm · Gitnux: https://gitnux.org/personal-trainer-statistics/`,
 };
 
