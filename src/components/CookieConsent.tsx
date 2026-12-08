@@ -1,0 +1,75 @@
+import { useEffect, useRef, useState } from "react";
+import { F, SANS, ctaVisual } from "../forge-ui";
+import { OPEN_CONSENT_EVENT, accept, decline, loadGtm, readChoice } from "../lib/consent";
+
+// Wording from compliance, gy-2vvvgl.2. Changing it means bumping CONSENT_COPY_VERSION.
+const TEXT = "We use Google Analytics on this website to see which pages help visitors. It runs only if you accept.";
+
+/** Footer link that reopens the banner. */
+export function CookieSettingsButton({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <button type="button" data-testid="cookie-settings" onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))} className={`inline-flex items-center min-h-11 rounded-md focus-visible:outline-none gy-focus-ring-dark ${className}`} style={{ fontFamily: SANS, ...style }}>
+      Cookie settings
+    </button>
+  );
+}
+
+/** The one consent banner. Rendered by every page shell; shows after mount, never in the prerendered HTML. */
+export function CookieConsent() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const reopened = useRef(false);
+
+  useEffect(() => {
+    const choice = readChoice();
+    if (choice === "granted") loadGtm();
+    if (choice === null) setOpen(true);
+    const reopen = () => {
+      reopened.current = true;
+      setOpen(true);
+      ref.current?.focus();
+    };
+    window.addEventListener(OPEN_CONSENT_EVENT, reopen);
+    return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
+  }, []);
+
+  // While open, pad the page by the banner's height so the last lines stay reachable.
+  useEffect(() => {
+    const el = ref.current;
+    if (!open || !el) return;
+    const pad = () => { document.body.style.paddingBottom = `${el.offsetHeight}px`; };
+    pad();
+    const observer = new ResizeObserver(pad);
+    observer.observe(el);
+    if (reopened.current) el.focus();
+    return () => {
+      observer.disconnect();
+      document.body.style.paddingBottom = "";
+    };
+  }, [open]);
+
+  if (!open) return null;
+  const button = ctaVisual("secondary", { dark: true });
+  const choose = (act: () => void) => () => { act(); setOpen(false); };
+  return (
+    <section
+      ref={ref}
+      tabIndex={-1}
+      aria-label="Cookie choice"
+      data-fixed-chrome="cookie-consent"
+      className="fixed left-0 right-0 bottom-0 z-[60] px-4 pt-3 focus:outline-none"
+      style={{ background: F.charcoalCard, borderTop: "1px solid rgba(240,240,235,0.14)", paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
+    >
+      <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <p className="text-[13px] m-0" style={{ color: F.bone, fontFamily: SANS, lineHeight: 1.5 }}>
+          {TEXT}{" "}
+          <a href="/privacy/#analytics-and-cookies" className="underline underline-offset-4" style={{ color: F.boneMuted }}>Read the privacy policy</a>
+        </p>
+        <div className="grid grid-cols-2 gap-3 md:shrink-0 md:w-[300px]">
+          <button type="button" onClick={choose(accept)} className={button.className} style={button.style}>Accept</button>
+          <button type="button" onClick={choose(decline)} className={button.className} style={button.style}>Decline</button>
+        </div>
+      </div>
+    </section>
+  );
+}

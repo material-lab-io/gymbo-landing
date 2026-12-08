@@ -1,0 +1,82 @@
+/**
+ * gy-2vvvgl.1: Google Tag Manager behind consent.
+ *
+ * NOTHING from Google loads until the visitor presses Accept: no gtm.js, no cookie, no ping.
+ * The standard <noscript> iframe is left out on purpose: a visitor without JavaScript cannot
+ * consent, and the iframe would call Google anyway.
+ */
+export const GTM_ID = "GTM-M9DFKW9H";
+export const CONSENT_KEY = "gymbo-cookie-consent";
+/** Bump when the banner sentence changes: an older choice is then asked again. */
+export const CONSENT_COPY_VERSION = "2026-12-08";
+export const OPEN_CONSENT_EVENT = "gymbo:cookie-settings";
+const SCRIPT_ID = "gymbo-gtm";
+
+export type Choice = "granted" | "denied";
+
+export function readChoice(): Choice | null {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(CONSENT_KEY) ?? "null");
+    if (saved?.version !== CONSENT_COPY_VERSION) return null;
+    return saved.choice === "granted" || saved.choice === "denied" ? saved.choice : null;
+  } catch {
+    return null; // unreadable storage means "not asked", which loads nothing
+  }
+}
+
+function saveChoice(choice: Choice) {
+  try {
+    window.localStorage.setItem(CONSENT_KEY, JSON.stringify({ choice, version: CONSENT_COPY_VERSION, at: new Date().toISOString() }));
+  } catch {
+    /* storage blocked: the choice holds for this page view only */
+  }
+}
+
+// Consent Mode reads the `arguments` object itself, so this cannot be a rest-parameter array.
+function gtag(..._args: unknown[]) {
+  // eslint-disable-next-line prefer-rest-params
+  (window as any).dataLayer.push(arguments);
+}
+
+const DENIED = { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" } as const;
+
+export function loadGtm() {
+  if (document.getElementById(SCRIPT_ID)) return;
+  const w = window as any;
+  w.dataLayer = w.dataLayer || [];
+  gtag("consent", "default", DENIED);
+  // The banner asks about Google Analytics only, so only analytics storage is granted.
+  gtag("consent", "update", { analytics_storage: "granted" });
+  w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+  const s = document.createElement("script");
+  s.id = SCRIPT_ID;
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  document.head.appendChild(s);
+}
+
+function deleteGoogleCookies() {
+  const parts = window.location.hostname.split(".");
+  // GA sets its cookie on the widest domain it can, so expire every suffix of the hostname.
+  const domains = ["", ...parts.map((_, i) => parts.slice(i).join(".")).flatMap((d) => [d, `.${d}`])];
+  for (const name of document.cookie.split(";").map((c) => c.split("=")[0].trim())) {
+    if (!/^(_ga|_gid|_gat|_gcl)/.test(name)) continue;
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ""}`;
+    }
+  }
+}
+
+export function accept() {
+  saveChoice("granted");
+  loadGtm();
+}
+
+export function decline() {
+  saveChoice("denied");
+  const loaded = !!document.getElementById(SCRIPT_ID);
+  if (loaded) gtag("consent", "update", DENIED);
+  deleteGoogleCookies();
+  // Loaded code cannot be unloaded: reload so the page runs without it.
+  if (loaded) window.location.reload();
+}

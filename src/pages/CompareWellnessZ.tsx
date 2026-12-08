@@ -1,3 +1,4 @@
+import { CookieConsent, CookieSettingsButton } from "../components/CookieConsent";
 import { useEffect } from "react";
 import { Check, Plus } from "lucide-react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -387,6 +388,7 @@ export function CompareWellnessZ() {
               <a href="/terms/" className="inline-flex items-center min-h-11 text-[13px] transition-colors" style={{ color: F.boneMuted, fontFamily: SANS }}>Terms</a>
               <a href="/m/takedown" className="inline-flex items-center min-h-11 text-[13px] transition-colors" style={{ color: F.boneMuted, fontFamily: SANS }}>Request video removal</a>
               <a href="mailto:damini@materiallab.io" className="inline-flex items-center min-h-11 text-[13px] transition-colors" style={{ color: F.boneMuted, fontFamily: SANS }}>Contact</a>
+              <CookieSettingsButton className="text-[13px]" style={{ color: F.boneMuted }} />
             </nav>
           </div>
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 mt-5 pt-4" style={{ borderTop: "1px solid rgba(240,240,235,0.05)" }}>
@@ -399,6 +401,7 @@ export function CompareWellnessZ() {
           </div>
         </div>
       </footer>
+      <CookieConsent />
     </div>
   );
 }

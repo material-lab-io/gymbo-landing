@@ -17,6 +17,12 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     trace: 'on-first-retry',
+    // gy-2vvvgl.1: every spec starts as a visitor who declined cookies, so the banner does not
+    // cover what other specs measure. tests/consent.spec.ts clears this and starts fresh.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: BASE_URL, localStorage: [{ name: 'gymbo-cookie-consent', value: JSON.stringify({ choice: 'denied', version: '2026-12-08' }) }] }],
+    },
   },
   projects: [
     {
