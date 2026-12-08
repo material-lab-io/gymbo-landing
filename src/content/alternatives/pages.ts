@@ -155,7 +155,7 @@ const trainerize: Post = {
 | Class punches | A couple of taps, balance updates itself | Programming-led; heavier flow |
 | AI | Ask Gymbo + workout builder | Mature AI Workout Builder |
 | Exercise/content library | Growing | Large, established |
-| Branded client app | Not yet | ✅ (paid add-on) |
+| Branded client app | No | ✅ (paid add-on) |
 | Free trial | ${GYMBO_FREE_ROW} | 30 days, no card |
 
 *Trainerize figures read from trainerize.com/pricing on 28 October 2026 (per-month rates on annual billing; monthly billing is about 10% higher; ${FX_FOOTNOTE}). Re-check trainerize.com/pricing for current numbers.*

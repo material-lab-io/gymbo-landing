@@ -21,7 +21,7 @@ import { HOME } from "../content/home";
 const SCREEN = { left: 35.7048, top: 2.1956, width: 20.2128, height: 79.2415 };
 
 const CSS = `
-.gh{--nav:81px;--u:min(calc(100vw / 1440),calc((100svh - var(--nav)) / 828));position:relative;z-index:1;background:#0f0f0f;color:var(--g-color-neutral-dark-fg);height:max(calc(940*var(--u)),calc(100svh - var(--nav)));overflow-x:clip;overflow-y:visible}
+.gh{--nav:calc(81px + var(--gy-banner,44px));--u:min(calc(100vw / 1440),calc((100svh - var(--nav)) / 828));position:relative;z-index:1;background:#0f0f0f;color:var(--g-color-neutral-dark-fg);height:max(calc(940*var(--u)),calc(100svh - var(--nav)));overflow-x:clip;overflow-y:visible}
 .gh-first{position:relative;height:calc(828*var(--u));width:calc(1440*var(--u));margin:0 auto}
 .gh-stage{position:absolute;inset:0;overflow:visible}
 .gh-photo,.gh-fg{position:absolute;left:calc(167.6*var(--u));top:calc(215.9*var(--u));width:calc(1116*var(--u));height:calc(743.5*var(--u));will-change:transform;backface-visibility:hidden}
@@ -60,7 +60,7 @@ html.gh-scrolling .gh-shine{visibility:hidden}
 }
 @media (max-width:599px){
  .gh{--u:calc(100vw / 390);height:auto;overflow:visible}
- .gh-first{width:auto;height:auto;min-height:calc(100svh - 72px);display:flex;flex-direction:column}
+ .gh-first{width:auto;height:auto;min-height:calc(100svh - 72px - var(--gy-banner,44px));display:flex;flex-direction:column}
  .gh-h1{position:relative;order:0;top:auto;padding:calc(18*var(--u)) calc(24*var(--u)) 0;font-size:calc(17.7991*var(--u));text-shadow:none;white-space:nowrap}
  .gh-h1 span{position:static}
  .gh-stage{position:relative;inset:auto;order:1;width:100%;height:calc(500*var(--u));overflow:hidden;-webkit-mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(100% - calc(70*var(--u))),transparent);mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(100% - calc(70*var(--u))),transparent)}
