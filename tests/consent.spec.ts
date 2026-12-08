@@ -123,6 +123,9 @@ for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) 
     expect(axe.violations).toEqual([]);
     await info.attach(`banner-${size.width}`, { body: await page.screenshot(), contentType: 'image/png' });
     if (process.env.CONSENT_SHOTS) await page.screenshot({ path: `${process.env.CONSENT_SHOTS}/banner-${size.width}-${info.project.name}.png` });
+    // The room the hero gave up comes back once the visitor chooses.
+    await banner(page).getByRole('button', { name: 'Decline' }).click();
+    expect(await page.evaluate(() => [document.documentElement.style.getPropertyValue('--consent-h'), document.documentElement.hasAttribute('data-consent-ask')])).toEqual(['', false]);
   });
 }
 

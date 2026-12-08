@@ -24,6 +24,7 @@ export function CookieConsent() {
     const choice = readChoice();
     if (choice === "granted") loadGtm();
     if (choice === null) setOpen(true);
+    else document.documentElement.removeAttribute("data-consent-ask");
     const reopen = () => {
       reopened.current = true;
       setOpen(true);
@@ -33,11 +34,17 @@ export function CookieConsent() {
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, reopen);
   }, []);
 
-  // While open, pad the page by the banner's height so the last lines stay reachable.
+  // While open, pad the page by the banner's height so the last lines stay reachable, and publish
+  // that height as --consent-h: the home hero shrinks by it so its buttons stay above the banner.
   useEffect(() => {
     const el = ref.current;
     if (!open || !el) return;
-    const pad = () => { document.body.style.paddingBottom = `${el.offsetHeight}px`; };
+    const root = document.documentElement;
+    const pad = () => {
+      document.body.style.paddingBottom = `${el.offsetHeight}px`;
+      root.style.setProperty("--consent-h", `${el.offsetHeight}px`);
+      root.setAttribute("data-consent-ask", "");
+    };
     pad();
     const observer = new ResizeObserver(pad);
     observer.observe(el);
@@ -45,6 +52,8 @@ export function CookieConsent() {
     return () => {
       observer.disconnect();
       document.body.style.paddingBottom = "";
+      root.style.removeProperty("--consent-h");
+      root.removeAttribute("data-consent-ask");
     };
   }, [open]);
 

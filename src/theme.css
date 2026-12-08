@@ -156,3 +156,24 @@
 .gy-text-balance {
   text-wrap: balance;
 }
+
+/* Cookie banner open (data-consent-ask): the home hero gives up the banner's height, so its buttons stay
+   above the banner. --consent-h is the measured height; the values here reserve it before first paint.
+   The breakpoints mirror the hero's own in src/components/HomeHero.tsx. */
+html[data-consent-ask] { --consent-h: 75px; }
+html[data-consent-ask] .gh { --u: min(calc(100vw / 1440), calc((100svh - var(--nav) - var(--consent-h)) / 828)); }
+@media (max-width: 767px) {
+  html[data-consent-ask] { --consent-h: 144px; }
+}
+@media (min-width: 600px) and (orientation: portrait) {
+  html[data-consent-ask] .gh { --u: min(calc(100vw / 820), calc((100svh - var(--nav) - var(--consent-h)) / 1056)); }
+}
+@media (max-width: 599px) {
+  html[data-consent-ask] .gh { --u: calc(100vw / 390); }
+  html[data-consent-ask] .gh-first { min-height: calc(100svh - 72px - var(--consent-h)); }
+  /* The whole composition scales down around the centre line: nothing is cropped. */
+  html[data-consent-ask] .gh-stage { --su: calc(var(--u) - var(--consent-h) / 500); height: calc(500 * var(--su)); -webkit-mask-image: linear-gradient(var(--g-color-neutral-dark-0) calc(100% - 70 * var(--su)), transparent); mask-image: linear-gradient(var(--g-color-neutral-dark-0) calc(100% - 70 * var(--su)), transparent); }
+  html[data-consent-ask] .gh-mq { left: calc(12 * var(--su)); top: calc(-10 * var(--su)); }
+  html[data-consent-ask] .gh-track span { font-size: calc(180 * var(--su)); padding-right: calc(64 * var(--su)); }
+  html[data-consent-ask] :is(.gh-photo, .gh-fg) { left: calc(50vw - 330.18 * var(--su)); top: calc(74 * var(--su)); width: calc(705.38 * var(--su)); height: calc(469.94 * var(--su)); }
+}
