@@ -12,8 +12,6 @@
 // Strings: src/content/home.ts (HOME.hero); the tagline halves are HOME.hero.title.left / .right, set either side of the phone.
 import { useEffect, useRef } from "react";
 import { WhatsAppCTA, StartFreeCTA } from "../forge-ui";
-import { AppStoreBadge } from "./AppStoreBadge";
-import { ANDROID_SOON_LINE } from "../lib/trialAccess";
 import { HOME } from "../content/home";
 
 // Photo box and screen box in photo pixels (photo.webp is 1504 x 1002). Screen box from the homography fit (screen-box2.json, 26 Nov).
@@ -139,11 +137,6 @@ export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
           <div className="gh-dock">
             <StartFreeCTA size="lg" position="hero" />
             <WhatsAppCTA dark size="lg" location="hero" variant="secondary" glyph={false} className="gh-ghost">{HOME.hero.talk}</WhatsAppCTA>
-          </div>
-          {/* gm-vps: App Store badge beside the Android line (text only, nothing to link yet). */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3">
-            <AppStoreBadge location="hero" />
-            <span className="text-[13px]" style={{ opacity: 0.7 }}>{ANDROID_SOON_LINE}</span>
           </div>
         </div>
       </div>
