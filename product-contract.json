@@ -39,7 +39,7 @@
   },
   "not_yet_populated": {
     "features": "here_now / coming_soon lists — needs marketer's already-built round-4 feature-box content as the rendered ground truth; filing separately rather than guessing (gy-csrt8 follow-up)",
-    "links": "App Store / TestFlight URLs — not present anywhere in this repo; needs the live URLs from whoever holds App Store Connect access",
+    "links": "App Store: https://apps.apple.com/app/id6760103629 (live 9 Dec, gy-pedlp6; src/lib/trialAccess.ts APP_STORE_URL). TestFlight URL still not in this repo",
     "brand": "wordmark asset + colourway rule — depends on gy-c571s (brand mark single-source-of-truth), which is still open"
   }
 }

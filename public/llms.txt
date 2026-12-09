@@ -28,5 +28,5 @@ Gymbo is built for the independent personal trainer, not a gym chain or dietitia
 
 ## Notes
 
-- Status: live on the web at app.getgymbo.com. The iPhone app is coming soon.
+- Status: live on the web at app.getgymbo.com. Gymbo for iPhone is on the App Store (https://apps.apple.com/app/id6760103629). The Android app is coming soon.
 - Made by Material Lab (https://materiallab.io). Contact: damini@materiallab.io

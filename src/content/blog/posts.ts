@@ -143,7 +143,7 @@ const roundupBestApps: Post = {
     },
     {
       q: "Do these apps work on Android?",
-      a: "Most do: Akton, WellnessZ, Trainerize, and TrueCoach all offer Android and iOS apps. Gymbo runs in your browser, and an iPhone app is coming soon.",
+      a: "Most do: Akton, WellnessZ, Trainerize, and TrueCoach all offer Android and iOS apps. Gymbo runs in your browser and has an iPhone app on the App Store. An Android app is coming soon.",
     },
   ],
   bodyMd: `## a note on honesty (read this first)
@@ -170,7 +170,7 @@ The honest truth is that these tools are built for **different people**. The rig
 
 | App | Best for | Built for the solo trainer? | India-native (UPI/WhatsApp) | Platform | Entry price | Free trial |
 |---|---|---|---|---|---|---|
-| **Gymbo** | The independent trainer in India | ✅ Yes, it's the whole point | ✅ Yes | Web (iPhone app coming soon) | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo on annual) | ${GYMBO_FREE_ROW} |
+| **Gymbo** | The independent trainer in India | ✅ Yes, it's the whole point | ✅ Yes | Web, iPhone (Android app coming soon) | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo on annual) | ${GYMBO_FREE_ROW} |
 | **Akton** | Gyms & multi-branch studios | ➖ It's gym-management software | ✅ Yes | iPhone, Android, web | See akton.in | Not stated |
 | **WellnessZ** | Dietitians & nutrition-led coaches | ➖ Nutrition-first, not session-first | ✅ Yes | iPhone, Android, web | **₹499/mo** (40 clients) | 14 days |
 | **Trainerize** | Global online coaching at scale | ✅ but Western-priced | ❌ No | iPhone, Android, web | $9/mo on annual billing (~₹${inrFromUsd(9)}), 2 clients | 30 days |
@@ -186,7 +186,7 @@ The honest truth is that these tools are built for **different people**. The rig
 
 **Where it's strong:** Speed and focus. It does one job, running a one-person training business in India, and does it without the weight of a gym suite or a Western coaching platform. UPI payment records and an Indian price are built in, not bolted on.
 
-**Be aware:** It runs in your browser (an iPhone app is coming soon). It doesn't generate workouts with AI; it gives you a builder. And it's genuinely not for gyms: no multi-branch, staff payroll, or member-facing app.
+**Be aware:** It runs in your browser and on iPhone (an Android app is coming soon). It doesn't generate workouts with AI; it gives you a builder. And it's genuinely not for gyms: no multi-branch, staff payroll, or member-facing app.
 
 ### Akton: for gyms and multi-branch studios
 

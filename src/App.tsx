@@ -7,7 +7,8 @@ import { WaitlistOverlayProvider, useWaitlistOverlayOwner } from "./lib/waitlist
 import { useReducedMotion } from "./hooks/useReducedMotion";
 import { F, PAGE_BLACK, SANS, WHATSAPP_PLAIN, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, WhatsAppCTA, WhatsAppButton, WaitlistPlainButton, StartFreeCTA, LogInLink } from "./forge-ui";
 import { FIGURE_SURFACE } from "./figure-surface";
-import { PRICE_MONTHLY_INR, START_FREE_LABEL } from "./lib/trialAccess";
+import { PRICE_MONTHLY_INR, START_FREE_LABEL, ANDROID_SOON_LINE } from "./lib/trialAccess";
+import { AppStoreBadge } from "./components/AppStoreBadge";
 import { HOME, type PillarCopy } from "./content/home";
 
 /* gm-1w6 slice 3 (gy-3mpvo designer ruling) — home footer link groups. Support anchors
@@ -409,6 +410,9 @@ export default function App() {
                       </span>
                     </summary>
                     <p className="pb-3 pr-10 text-[14px]" style={{ color: F.boneMuted, fontFamily: SANS, lineHeight: 1.6 }}>{item.a}</p>
+                    {"store" in item && item.store ? (
+                      <div className="pb-2"><AppStoreBadge location="faq" /></div>
+                    ) : null}
                     {"waitlist" in item && item.waitlist ? (
                       // Secondary path (gy-1vd9qy.10.4): the iPhone-app email list stays reachable from this answer.
                       <InlineWaitlist className="pb-3" reducedMotion={prefersReduced}>
@@ -447,6 +451,11 @@ export default function App() {
             <Reveal className="mt-4 w-full flex flex-col sm:flex-row items-center justify-center gap-3">
               <StartFreeCTA dark size="lg" position="final" className="w-full sm:w-auto" />
               <WhatsAppButton location="cta-section">{HOME.closing.talk}</WhatsAppButton>
+            </Reveal>
+            {/* gy-pedlp6: the iPhone app is live. Badge as supplied by Apple; the Android line is plain text (nothing to link yet). */}
+            <Reveal className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <AppStoreBadge location="closing" />
+              <span className="text-[14px]" style={{ color: F.boneMuted, fontFamily: SANS }}>{ANDROID_SOON_LINE}</span>
             </Reveal>
           </div>
         </section>
