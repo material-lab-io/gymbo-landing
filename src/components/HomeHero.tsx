@@ -80,6 +80,7 @@ html.gh-scrolling .gh-shine{visibility:hidden}
     stage (phone + word) scales: its own --u shrinks so nav + line + stage + column = 100svh, the phone staying centred (322.85u = the phone's
     centre inside the photo). Where the screen is tall enough, --u stays 100vw/390 and the stage is unchanged. */
  .gh-stage{--u:min(calc(100vw / 390),calc((100svh - 80px - 42px - 270px) / 500))}
+ @media (max-width:380px){.gh-dock{gap:8px}.gh-dock > a{padding-left:16px;padding-right:16px}}
  @media (max-height:800px){
   .gh-body{display:none}
   .gh-col{padding-top:calc(14*var(--u));padding-bottom:calc(16*var(--u))}
