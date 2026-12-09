@@ -20,7 +20,7 @@
 // so tests/copy-facts.spec.ts cross-checks it against these constants instead.
 
 // gy-1vd9qy.10.4 (Kaushik ruling 22 Nov, option A): Gymbo is on the web, Free + Pro, NO trial, Pro is paid on the web with Razorpay,
-// the iPhone app is "coming soon". The trial / App Store billing / iPhone-only / private-alpha facts that lived here are gone on purpose:
+// the iPhone app is on the App Store since 9 Dec (gy-pedlp6), the Android app is "coming soon". The trial / App Store billing / iPhone-only / private-alpha facts that lived here are gone on purpose:
 // scripts/check-trial-eligibility.mjs and the price gate (gy-76z5i) now fail the build if a trial or App Store billing claim comes back.
 export const STATUS_LANGUAGE = "Now on the web";
 export const PLATFORM = "iPhone";
@@ -51,7 +51,11 @@ export const ACCESS_SUCCESS_MESSAGE_PHONE_ONLY = "Request received. We'll WhatsA
 // Landing copy v1 (marketer gy-1vd9qy.10.2, claim-truth read owed there): each claim is ONE constant, so dropping one is a one-line change.
 export const NO_PAYMENT_LINE = "No payment needed to start.";
 export const RUNS_IN_BROWSER_LINE = "Runs in your browser on your phone or laptop.";
-export const HERO_SMALL_PRINT = `Free to start. ${RUNS_IN_BROWSER_LINE} iPhone app coming soon.`;
+// gy-pedlp6 (Kaushik 9 Dec): the iPhone app is live. Region-neutral link (no /in/ segment); sold in India only, so no country claim is made anywhere.
+export const APP_STORE_URL = "https://apps.apple.com/app/id6760103629";
+export const IPHONE_LIVE_LINE = "Gymbo for iPhone is on the App Store.";
+export const ANDROID_SOON_LINE = "Android app coming soon.";
+export const HERO_SMALL_PRINT = `Free to start. ${RUNS_IN_BROWSER_LINE} ${IPHONE_LIVE_LINE} ${ANDROID_SOON_LINE}`;
 export const FINAL_CTA_SUB = `Start free in your browser. ${NO_PAYMENT_LINE}`;
 export const PRICING_HEADING = "Start free. Upgrade when you are ready.";
 export const PRICING_FREE_LINE = "Sign up, view and export your clients' records.";

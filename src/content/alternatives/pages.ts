@@ -242,7 +242,7 @@ Both are made in India, for India. The real question isn't features or price. It
 | Client scale | A roster you know by name | Hundreds of gym members |
 | India-native (UPI / GST / WhatsApp) | ✅ | ✅ |
 | Setup | No setup, nothing to configure | Onboard a facility: branches, staff, members |
-| Platform | Web (iPhone app coming soon) | iPhone, Android, web |
+| Platform | Web, iPhone (Android app coming soon) | iPhone, Android, web |
 | Price | ₹${PRICE_MONTHLY_INR}/mo (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo annual) | See akton.in (gym suite, unlimited members) |
 | Free trial | ${GYMBO_FREE_ROW} | Not clearly stated |
 
