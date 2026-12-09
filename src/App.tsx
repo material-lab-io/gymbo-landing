@@ -189,9 +189,12 @@ export default function App() {
         data-cta="app-store"
         data-cta-location="banner"
         className="flex items-center justify-center min-h-11 px-5 py-2 text-[14px] text-center focus-visible:outline-none gy-focus-ring-dark"
-        style={{ background: F.amber, color: F.onCta, fontFamily: SANS, fontWeight: 500 }}
+        style={{ background: PAGE_BLACK, color: F.bone, borderBottom: `1px solid ${CARD_LINE}`, fontFamily: SANS, fontWeight: 500 }}
       >
-        Gymbo is now on the App Store. Get the iPhone app.
+        {/* gm-vps: dark ground, amber text only. A filled amber band broke the one-amber-CTA-per-screen rule (gy-e9h9y) and the all-black page (round 2). */}
+        <span>
+          Gymbo is now on the App Store. <span className="underline underline-offset-4" style={{ color: F.amber }}>Get the iPhone app.</span>
+        </span>
       </a>
 
       {/* ───────── nav ───────── */}
