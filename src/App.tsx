@@ -7,7 +7,7 @@ import { WaitlistOverlayProvider, useWaitlistOverlayOwner } from "./lib/waitlist
 import { useReducedMotion } from "./hooks/useReducedMotion";
 import { F, PAGE_BLACK, SANS, WHATSAPP_PLAIN, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, WhatsAppCTA, WhatsAppButton, WaitlistPlainButton, StartFreeCTA, LogInLink } from "./forge-ui";
 import { FIGURE_SURFACE } from "./figure-surface";
-import { PRICE_MONTHLY_INR, START_FREE_LABEL, ANDROID_SOON_LINE } from "./lib/trialAccess";
+import { PRICE_MONTHLY_INR, START_FREE_LABEL, ANDROID_SOON_LINE, APP_STORE_URL } from "./lib/trialAccess";
 import { AppStoreBadge } from "./components/AppStoreBadge";
 import { HOME, type PillarCopy } from "./content/home";
 
@@ -179,6 +179,19 @@ export default function App() {
 
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg" style={{ background: F.amber, color: F.onCta }}>
         {HOME.nav.skip}
+      </a>
+
+      {/* gm-vps: the one news line (no other banner exists). Links to the App Store listing; kpi counts data-cta="app-store". */}
+      <a
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener"
+        data-cta="app-store"
+        data-cta-location="banner"
+        className="flex items-center justify-center min-h-11 px-5 py-2 text-[14px] text-center focus-visible:outline-none gy-focus-ring-dark"
+        style={{ background: F.amber, color: F.onCta, fontFamily: SANS, fontWeight: 500 }}
+      >
+        Gymbo is now on the App Store. Get the iPhone app.
       </a>
 
       {/* ───────── nav ───────── */}
@@ -471,6 +484,10 @@ export default function App() {
               into the content estate: four labelled groups, no SEO links in the top nav,
               no in-page band. 2 cols below 1024 (2x2 from 640), 4 at >=1024. Research
               links the deep slug on purpose: /research/ has no index and 404s. */}
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <AppStoreBadge location="footer" />
+            <span className="text-[13px]" style={{ color: F.boneMuted, fontFamily: SANS }}>{ANDROID_SOON_LINE}</span>
+          </div>
           <nav aria-label={HOME.footer.nav} className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4">
             {FOOTER_GROUPS.map((g) => (
               <div key={g.label}>
