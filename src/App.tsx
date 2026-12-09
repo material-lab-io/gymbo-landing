@@ -410,9 +410,6 @@ export default function App() {
                       </span>
                     </summary>
                     <p className="pb-3 pr-10 text-[14px]" style={{ color: F.boneMuted, fontFamily: SANS, lineHeight: 1.6 }}>{item.a}</p>
-                    {"store" in item && item.store ? (
-                      <div className="pb-2"><AppStoreBadge location="faq" /></div>
-                    ) : null}
                     {"waitlist" in item && item.waitlist ? (
                       // Secondary path (gy-1vd9qy.10.4): the iPhone-app email list stays reachable from this answer.
                       <InlineWaitlist className="pb-3" reducedMotion={prefersReduced}>
@@ -420,6 +417,9 @@ export default function App() {
                           {HOME.faq.waitlist}
                         </WaitlistPlainButton>
                       </InlineWaitlist>
+                    ) : null}
+                    {"store" in item && item.store ? (
+                      <div className="pb-2"><AppStoreBadge location="faq" /></div>
                     ) : null}
                   </details>
                 </Reveal>
