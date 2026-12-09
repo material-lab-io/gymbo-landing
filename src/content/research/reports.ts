@@ -32,7 +32,7 @@ const stateOfTrainers2026: Post = {
   date: "2026-07-15",
   metaTitle: "The State of India's Independent Personal Trainers 2026 (Data Report) | Gymbo",
   metaDescription:
-    "An original data report on India's independent, mobile, solo personal trainers, an estimated 25,000 to 45,000 of them: population, income, retention, geography, and the technology gap. Sourced and Verified/Estimate-tagged.",
+    "An original data report on India's independent, mobile, solo personal trainers, an estimated 25,000 to 45,000 of them: population, income, geography, and the technology gap. Sourced and Verified/Estimate-tagged.",
   faq: [
     { q: "How many independent personal trainers are there in India?", a: "An estimated 25,000 to 45,000 independent, mobile, solo trainers: those who train clients directly rather than as salaried gym staff. Roughly 24,000–26,000 are visible on freelance platforms; others operate via WhatsApp and word-of-mouth. (Triangulated estimate; see methodology.)" },
     { q: "How much do personal trainers earn in India?", a: "Freelance trainers charge ₹500–2,500 per session; monthly packages run ₹15,000–50,000. Mid-career independents earn ₹20,000–50,000/month, and senior trainers ₹50,000–1,00,000+/month." },
@@ -74,7 +74,7 @@ const stateOfTrainers2026: Post = {
 
 This is the population almost no industry report counts, because the big reports measure *facilities and chains*. We triangulated it three ways:
 
-- **Platform listings (the floor):** Superprof (~21,370 listings), UrbanPro (~10,500+ across metros), and Alpha Coach (~5,500 profiles) yield **~24,000–26,000 unique trainers after de-duplicating ~30–35% cross-platform overlap.** [Verified listings + Estimate dedup]
+- **Platform listings (the floor):** Superprof (~21,370 listings), UrbanPro (~10,700 across Mumbai, Delhi and Bengaluru), and Alpha Coach (~5,500 profiles) yield **~24,000–26,000 unique trainers after de-duplicating ~30–35% cross-platform overlap.** [Verified listings + Estimate dedup]
 - **Certification output (supply side):** India's certification bodies (K11 ~42,000 graduates over 22 years; IFSI 10,000+; Acfit/NASM 20,000+ educated) imply a **~80,000–100,000 total certified pool, of which ~30,000–40,000 are actively practising.** [Verified totals + Estimate active-rate]
 - **US density adjusted (benchmark):** the US has ~104,000 independent trainers (370,000 trainers × 28% self-employed); adjusting for India's lower density gives **~28,000–44,000.** [Verified inputs + Estimate adjustment]
 
@@ -88,13 +88,13 @@ This is the population almost no industry report counts, because the big reports
 
 | City | Avg rate | Listed trainers |
 |---|---|---|
-| Mumbai | ₹1,056/hr | ~3,900 (UrbanPro) |
+| Mumbai | ₹1,056/hr | ~2,950 (UrbanPro) |
 | Gurugram | ₹1,004–1,500/hr (highest) | N/A |
-| Delhi | ₹942/hr | ~5,051 (UrbanPro) |
-| Bengaluru | ₹965/hr | ~4,853 (UrbanPro) |
+| Delhi | ₹942/hr | ~3,800 (UrbanPro) |
+| Bengaluru | ₹965/hr | ~4,000 (UrbanPro) |
 | **Online** | **₹1,808/hr** (premium for virtual) | N/A |
 
-## 4. Income and rates: a real, earnable living, for those who survive
+## 4. Income and rates: a real, earnable living
 
 **Freelance trainers in metros charge ₹500–2,500 per session; monthly personal-training packages run ₹15,000–50,000.** [Verified: Quora multi-respondent reports; K11 salary guide; Superprof] (For how to set your own rate, see [how much to charge as a personal trainer in India](/guide/how-much-to-charge-personal-trainer-india/).)
 
@@ -109,7 +109,7 @@ An established independent running 15–22 clients at metro rates clears a genui
 
 **The #1 reported challenge is client acquisition/retention, followed by scheduling complexity, income instability, admin/tax overhead, and no-shows.** [Verified: Quora multi-respondent business-challenge threads] (The reliable way to grow through this is covered in [how to get clients as a personal trainer in India](/guide/get-clients-personal-trainer-india/).)
 
-> The pattern is consistent across every source: India's independent trainers lose income when the business side goes unmanaged: missed renewals, payment delays, forgotten balances, and scheduling chaos.
+> The Quora threads point the same way: India's independent trainers lose income when the business side goes unmanaged: missed renewals, payment delays, forgotten balances, and scheduling chaos.
 
 ## 6. The technology gap: the business runs on WhatsApp, a notebook, and memory
 
@@ -139,7 +139,7 @@ It was compiled by **Gymbo**, an app built specifically for the independent trai
 ## Sources
 - Deloitte–HFA India Fitness Report 2025, market size, members, penetration, city concentration: https://www.deloitte.com/in/en/about/press-room/indias-fitness-market-to-double-by-2030-per-a-deloitte-and-hfa-report.html
 - Superprof India (platform listings + city rates): https://www.superprof.co.in/lessons/sports-coach/india/
-- UrbanPro (city trainer counts + rates): https://www.urbanpro.com/personal-trainer
+- UrbanPro (city listing counts as of 9 Dec 2026 + rates): https://www.urbanpro.com/personal-trainer
 - Alpha Coach (coach profiles): https://www.alphacoach.app/evolve
 - K11 Fitness Academy (graduates + salary guide): https://www.keleven.com/ · https://www.keleven.com/fitness/how-much-do-certified-personal-trainers-earn-in-india/
 - IFSI Academy: https://ifsinstitute.com/ · Acfit Academy (NASM India): https://acfitacademy.com/
