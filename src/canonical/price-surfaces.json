@@ -71,6 +71,18 @@
     "alternatives/coachfit/index.html": [
       "monthlyINR",
       "annualINR"
+    ],
+    "alternatives/everfit/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "alternatives/my-pt-hub/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "alternatives/fitbudd/index.html": [
+      "monthlyINR",
+      "annualINR"
     ]
   },
   "thirdPartyAmounts": {
@@ -662,6 +674,26 @@
         "kind": "competitor",
         "competitor": "CoachFit",
         "source": "https://www.coachfit.in/pricing",
+        "asOf": "2026-12-10"
+      },
+      {
+        "file": "alternatives/my-pt-hub/index.html",
+        "amount": 25,
+        "currency": "USD",
+        "reason": "My PT Hub Starter monthly price, US dollars as shown to visitors in India ('$25 a month'), gm-c9g.3.1",
+        "kind": "competitor",
+        "competitor": "My PT Hub",
+        "source": "https://www.mypthub.net/pricing",
+        "asOf": "2026-12-10"
+      },
+      {
+        "file": "alternatives/my-pt-hub/index.html",
+        "amount": 22.5,
+        "currency": "USD",
+        "reason": "My PT Hub Starter price on the annual plan, paid monthly, US dollars as shown to visitors in India ('$22.50 a month on the annual plan, paid monthly'), gm-c9g.3.1",
+        "kind": "competitor",
+        "competitor": "My PT Hub",
+        "source": "https://www.mypthub.net/pricing",
         "asOf": "2026-12-10"
       }
     ]

@@ -39,8 +39,10 @@ test('nav and hero render with the headline', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
   await expect(nav).toBeVisible();
-  await expect(nav.getByRole('link', { name: 'Start free', exact: true })).toBeVisible();
   await expect(nav.getByRole('link', { name: 'Log in', exact: true })).toBeVisible();
+  // gm-cz1.22: on phones the nav Start free waits until the hero's has scrolled away; on wider screens it is there from the start.
+  if ((page.viewportSize()?.width ?? 1440) >= 600) await expect(nav.getByRole('link', { name: 'Start free', exact: true })).toBeVisible();
+  else await expect(page.locator('[data-testid="hero-section"] a[data-cta="start-free"]')).toBeVisible();
 
   // gy-w7x93: this used to pin the words "fitness business" / "from your phone".
   // Hero copy is content-owned and was rewritten by the claim-truth pass
@@ -51,8 +53,10 @@ test('nav and hero render with the headline', async ({ page }) => {
   const h1 = page.locator('h1');
   await expect(h1).toHaveCount(1);
   // gy-sk86p2.2: the hero sets the h1 in two halves either side of the phone, so the h1 box itself has no height: its halves are what a reader sees.
-  for (const half of await h1.locator('span').all()) await expect(half).toBeVisible();
-  await expect(h1.locator('span')).toHaveCount(2);
+  // gm-cz1.22 (gm-cz1.20): the visible GYMBO word joined the h1 ahead of the two halves; all three are on screen.
+  for (const half of await h1.locator('.gh-tl > span').all()) await expect(half).toBeVisible();
+  await expect(h1.locator('.gh-tl > span')).toHaveCount(2);
+  await expect(h1.locator('.gh-big')).toBeVisible();
   const headline = ((await h1.textContent()) ?? '').trim();
   expect(headline.length, 'the hero h1 must carry a real headline, not an empty or stub node').toBeGreaterThan(20);
 });
