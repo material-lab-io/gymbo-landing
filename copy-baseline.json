@@ -376,9 +376,9 @@
       ["JSON-LD $.@type","FAQPage","observed"],
       ["JSON-LD $.mainEntity[].@type","Question","observed"],
       ["JSON-LD $.mainEntity[].acceptedAnswer.@type","Answer","observed"],
-      ["JSON-LD $.mainEntity[].acceptedAnswer.text","Add them from contacts on Android Chrome, or by hand on iPhone.","observed"],
       ["JSON-LD $.mainEntity[].acceptedAnswer.text","No. You send statements yourself.","observed"],
       ["JSON-LD $.mainEntity[].acceptedAnswer.text","Not by the month: CoachFit lists ₹299 and Gymbo Pro is ₹399. Both list ₹2,999 a year.","observed"],
+      ["JSON-LD $.mainEntity[].acceptedAnswer.text","Yes. Add them from your phone's contacts, or type them in.","observed"],
       ["JSON-LD $.mainEntity[].name","Can I move my clients to Gymbo?","observed"],
       ["JSON-LD $.mainEntity[].name","Does Gymbo message my clients?","observed"],
       ["JSON-LD $.mainEntity[].name","Is Gymbo cheaper than CoachFit?","observed"],
@@ -401,7 +401,6 @@
       ["visible block","₹299","observed"],
       ["visible block","₹399, GST included","observed"],
       ["visible block","5 days free, no card to start","observed"],
-      ["visible block","Add them from contacts on Android Chrome, or by hand on iPhone.","observed"],
       ["visible block","Akton alternative→","observed"],
       ["visible block","Best apps for independent personal trainers in India→","observed"],
       ["visible block","Can I move my clients to Gymbo?","observed"],
@@ -445,6 +444,7 @@
       ["visible block","Which to pick","observed"],
       ["visible block","Why Gymbo","observed"],
       ["visible block","Yearly price","observed"],
+      ["visible block","Yes. Add them from your phone's contacts, or type them in.","observed"],
       ["visible block","You send statements yourself","observed"]
     ],
     "/alternatives/trainerize/": [
@@ -3204,7 +3204,7 @@
       ["JSON-LD $.mainEntity[].acceptedAnswer.@type","Answer","observed"],
       ["JSON-LD $.mainEntity[].acceptedAnswer.text","Free to start. Pro is ₹399 a month or ₹2,999 a year.","observed"],
       ["JSON-LD $.mainEntity[].acceptedAnswer.text","No: you punch the class and your clients just train.","observed"],
-      ["JSON-LD $.mainEntity[].acceptedAnswer.text","On Android Chrome, add them from your contacts. On iPhone, add them by hand.","observed"],
+      ["JSON-LD $.mainEntity[].acceptedAnswer.text","Yes. Add them from your phone's contacts, or type them in.","observed"],
       ["JSON-LD $.mainEntity[].acceptedAnswer.text","Yes. Export it as a PDF or CSV file and send it to them.","observed"],
       ["JSON-LD $.mainEntity[].name","Can I add my existing clients?","observed"],
       ["JSON-LD $.mainEntity[].name","Can I show a client their record?","observed"],
@@ -3242,7 +3242,6 @@
       ["visible block","LinkedIn","observed"],
       ["visible block","Log in","observed"],
       ["visible block","No: you punch the class and your clients just train.","observed"],
-      ["visible block","On Android Chrome, add them from your contacts. On iPhone, add them by hand.","observed"],
       ["visible block","Pricing","observed"],
       ["visible block","Pricing→","observed"],
       ["visible block","Privacy","observed"],
@@ -3260,6 +3259,7 @@
       ["visible block","What does it cost?","observed"],
       ["visible block","WhatsApp","observed"],
       ["visible block","Why Gymbo","observed"],
+      ["visible block","Yes. Add them from your phone's contacts, or type them in.","observed"],
       ["visible block","Yes. Export it as a PDF or CSV file and send it to them.","observed"]
     ],
     "/sitemap.xml": [
