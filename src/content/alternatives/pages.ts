@@ -384,7 +384,7 @@ const myPtHub: Post = {
   ],
   bodyMd: `| | Gymbo | My PT Hub |
 |---|---|---|
-| Price | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included | Starter $25 a month, or $22.50 a month billed annually, for 3 clients |
+| Price | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included | Starter $25 a month, or $22.50 a month on the annual plan, paid monthly, for 3 clients |
 | Client limit | One price, no per-client tiers | 3 clients on Starter, unlimited on Premium and up |
 | Free plan | View and export your records | Lite: 1 client |
 | Rupee pricing | Yes | Not listed on their site |

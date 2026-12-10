@@ -690,7 +690,7 @@
         "file": "alternatives/my-pt-hub/index.html",
         "amount": 22.5,
         "currency": "USD",
-        "reason": "My PT Hub Starter price billed annually, US dollars as shown to visitors in India ('$22.50 a month billed annually'), gm-c9g.3.1",
+        "reason": "My PT Hub Starter price on the annual plan, paid monthly, US dollars as shown to visitors in India ('$22.50 a month on the annual plan, paid monthly'), gm-c9g.3.1",
         "kind": "competitor",
         "competitor": "My PT Hub",
         "source": "https://www.mypthub.net/pricing",
