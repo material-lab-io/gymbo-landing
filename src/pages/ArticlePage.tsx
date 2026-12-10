@@ -45,11 +45,14 @@ export function ArticlePage({
   back = { href: "/blog/", label: "← all articles" },
   showDate = true,
   related,
+  ctaTop = false,
 }: {
   post: Post;
   back?: { href: string; label: string };
   showDate?: boolean;
   related?: { href: string; label: string }[];
+  /** gm-cz1.13 buyer pages: repeat the same sign-up CTA under the dek, above the body. */
+  ctaTop?: boolean;
 }) {
   const html = marked.parse(post.bodyMd) as string;
   return (
@@ -67,6 +70,13 @@ export function ArticlePage({
           </div>
         )}
         {post.dek && <p className="mt-5 text-[17px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.6 }}>{post.dek}</p>}
+        {ctaTop && (
+          <div className="mt-7">
+            <a {...signupCtaProps("article-top")} className="inline-flex items-center justify-center gap-2 h-14 px-7 rounded-full font-bold text-[15px] transition-transform duration-150 hover:-translate-y-px active:scale-[0.97]" style={{ background: F.amber, color: F.onCta, boxShadow: SHADOW.cta, fontFamily: SANS }}>
+              Start free →
+            </a>
+          </div>
+        )}
 
         <div className="article-prose mt-8" style={{ color: F.inkMuted, fontFamily: SANS, fontSize: "15.5px", lineHeight: 1.75 }} dangerouslySetInnerHTML={{ __html: html }} />
 

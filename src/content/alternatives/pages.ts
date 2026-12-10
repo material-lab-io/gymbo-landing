@@ -302,7 +302,49 @@ Akton may well list a lower number. But it's pricing a gym's operating system, w
 Gymbo is one flat plan from ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo (₹${PRICE_MONTHLY_INR}/mo billed monthly) for a tool built to do one job (run your one-person training business) well. That's less than the cost of a single recovered no-show. The question isn't which number is smaller; it's which tool fits the business you actually run.`,
 };
 
-export const ALTERNATIVES: Post[] = [truecoach, trainerize, akton];
+// gm-cz1.13 batch 1: CoachFit comparison. Copy: gymbo_gtm pm growth/pages-batch1/coachfit-alternative.md.
+// CoachFit facts re-read on coachfit.in/pricing and coachfit.in on 10 Dec 2026: ₹299/month, ₹2999/year,
+// "For one gym", "Free for 5 days, and no card to start", WhatsApp "₹0.28 a message", reminders
+// "go out on their own". GST not stated on their pages, so no GST claim is made for them.
+const coachfit: Post = {
+  slug: "coachfit",
+  title: "CoachFit alternative for personal trainers",
+  dek: "Gymbo is for independent trainers who want to punch classes, record payments and send statements themselves.",
+  date: "2026-12-10",
+  metaTitle: "CoachFit alternative for personal trainers | Gymbo",
+  metaDescription: "Comparing CoachFit and Gymbo: price, trial and fee reminders. CoachFit details read on their site on 10 December 2026.",
+  faq: [
+    { q: "Is Gymbo cheaper than CoachFit?", a: `Not by the month: CoachFit lists ₹299 and Gymbo Pro is ₹${PRICE_MONTHLY_INR}. Both list ₹${PRICE_ANNUAL_INR_DISPLAY} a year.` },
+    { q: "Does Gymbo message my clients?", a: "No. You send statements yourself." },
+    { q: "Can I move my clients to Gymbo?", a: "Add them from contacts on Android Chrome, or by hand on iPhone." },
+  ],
+  bodyMd: `| | Gymbo | CoachFit |
+|---|---|---|
+| Monthly price | ₹${PRICE_MONTHLY_INR}, GST included | ₹299 |
+| Yearly price | ₹${PRICE_ANNUAL_INR_DISPLAY}, GST included | ₹2,999 |
+| What the price covers | Per trainer account | For one gym, as listed |
+| To try it | Free plan: view and export records | 5 days free, no card to start |
+| Fee reminders | You send statements yourself | Sent on WhatsApp automatically, ₹0.28 a message |
+
+CoachFit details are from coachfit.in, read on 10 December 2026. Check their site for current terms.
+
+## Which to pick
+
+Pick CoachFit if you want reminders sent for you, or a lower monthly price.
+
+Pick Gymbo if you want to decide what your clients receive, and, with Pro, your logo or brand name on each PDF statement.`,
+};
+
+export const ALTERNATIVES: Post[] = [truecoach, trainerize, akton, coachfit];
+
+/** Related links rendered under an alternatives page (only pages live in the same build). */
+export const ALT_RELATED: Record<string, { href: string; label: string }[]> = {
+  coachfit: [
+    { href: "/pricing/", label: "Pricing" },
+    { href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/", label: "Best apps for independent personal trainers in India" },
+    { href: "/alternatives/akton/", label: "Akton alternative" },
+  ],
+};
 
 export function alternativeBySlug(slug: string): Post | undefined {
   return ALTERNATIVES.find((p) => p.slug === slug);

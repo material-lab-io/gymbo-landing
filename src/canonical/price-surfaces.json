@@ -56,6 +56,21 @@
       "monthlyINR",
       "annualINR",
       "annualMonthlyEquivalentINR"
+    ],
+    "pricing/index.html": [
+      "freeINR",
+      "monthlyINR",
+      "annualINR",
+      "annualMonthlyEquivalentINR",
+      "annualSavingsPercent"
+    ],
+    "session-pack-tracker/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "alternatives/coachfit/index.html": [
+      "monthlyINR",
+      "annualINR"
     ]
   },
   "thirdPartyAmounts": {
@@ -603,6 +618,12 @@
         "amount": 5000,
         "kind": "editorial",
         "reason": "entry-level gym-employed income range start, K11 Academy salary guide (research page), not a Gymbo price"
+      },
+      {
+        "file": "alternatives/coachfit/index.html",
+        "amount": 299,
+        "reason": "CoachFit's listed monthly price ('₹299/ month', 'For one gym'), coachfit.in/pricing read 10 Dec 2026 (gm-cz1.13), not a Gymbo price",
+        "kind": "competitor"
       }
     ]
   },
