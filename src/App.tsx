@@ -8,7 +8,8 @@ import { WaitlistOverlayProvider, useWaitlistOverlayOwner } from "./lib/waitlist
 import { useReducedMotion } from "./hooks/useReducedMotion";
 import { F, PAGE_BLACK, SANS, WHATSAPP_PLAIN, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, WhatsAppCTA, WhatsAppButton, WaitlistPlainButton, StartFreeCTA, LogInLink } from "./forge-ui";
 import { FIGURE_SURFACE } from "./figure-surface";
-import { PRICE_MONTHLY_INR, START_FREE_LABEL } from "./lib/trialAccess";
+import { PRICE_MONTHLY_INR, START_FREE_LABEL, ANDROID_SOON_LINE, APP_STORE_URL } from "./lib/trialAccess";
+import { AppStoreBadge } from "./components/AppStoreBadge";
 import { HOME, type PillarCopy } from "./content/home";
 
 /* gm-1w6 slice 3 (gy-3mpvo designer ruling) — home footer link groups. Support anchors
@@ -223,6 +224,22 @@ export default function App() {
             stacks below the copy on mobile/tablet. */}
         <HomeHero prefersReduced={prefersReduced} />
 
+        {/* gm-vps (pm ruling C): the one news line, first band after the hero, so the hero fold is untouched. Links to the App Store listing; kpi counts data-cta="app-store". */}
+        <a
+          href={APP_STORE_URL}
+          target="_blank"
+          rel="noopener"
+          data-cta="app-store"
+          data-cta-location="banner"
+          className="flex items-center justify-center min-h-11 px-5 py-2 text-[14px] text-center focus-visible:outline-none gy-focus-ring-dark"
+          style={{ background: PAGE_BLACK, color: F.bone, borderBottom: `1px solid ${CARD_LINE}`, fontFamily: SANS, fontWeight: 500 }}
+        >
+          {/* gm-vps: dark ground, amber text only. A filled amber band broke the one-amber-CTA-per-screen rule (gy-e9h9y) and the all-black page (round 2). */}
+          <span>
+            Gymbo is now on the App Store. <span className="underline underline-offset-4 whitespace-nowrap" style={{ color: F.amber }}>Get the iPhone app.</span>
+          </span>
+        </a>
+
         {/* ───────── the four feature cards ───────── */}
         <section id="why" aria-label={HOME.why.label}>
           <div className="max-w-[1180px] mx-auto px-5 md:px-12 pt-2 pb-4 md:pb-6 flex flex-col gap-2 md:gap-4">
@@ -418,6 +435,9 @@ export default function App() {
                         </WaitlistPlainButton>
                       </InlineWaitlist>
                     ) : null}
+                    {"store" in item && item.store ? (
+                      <div className="pb-2"><AppStoreBadge location="faq" /></div>
+                    ) : null}
                   </details>
                 </Reveal>
               ))}
@@ -449,6 +469,11 @@ export default function App() {
               <StartFreeCTA dark size="lg" position="final" className="w-full sm:w-auto" />
               <WhatsAppButton location="cta-section">{HOME.closing.talk}</WhatsAppButton>
             </Reveal>
+            {/* gy-pedlp6: the iPhone app is live. Badge as supplied by Apple; the Android line is plain text (nothing to link yet). */}
+            <Reveal className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <AppStoreBadge location="closing" />
+              <span className="text-[14px]" style={{ color: F.boneMuted, fontFamily: SANS }}>{ANDROID_SOON_LINE}</span>
+            </Reveal>
           </div>
         </section>
       </main>
@@ -463,6 +488,10 @@ export default function App() {
               into the content estate: four labelled groups, no SEO links in the top nav,
               no in-page band. 2 cols below 1024 (2x2 from 640), 4 at >=1024. Research
               links the deep slug on purpose: /research/ has no index and 404s. */}
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <AppStoreBadge location="footer" />
+            <span className="text-[13px]" style={{ color: F.boneMuted, fontFamily: SANS }}>{ANDROID_SOON_LINE}</span>
+          </div>
           <nav aria-label={HOME.footer.nav} className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4">
             {FOOTER_GROUPS.map((g) => (
               <div key={g.label}>

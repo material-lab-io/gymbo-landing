@@ -264,6 +264,14 @@ const EXEMPTIONS = [
     reason: 'the colours baked into the demo art, not a design decision; gated against the art pixels by tests/figure-surface.test.mjs',
     test: (f) => f === join(ROOT, 'src/figure-surface.ts'),
   },
+  {
+    name: 'apple-app-store-badge',
+    // FOR: public/badges/download-on-the-app-store-black.svg only (gy-pedlp6). Apple's official "Download on the App Store" badge, used exactly as supplied. Its one grey
+    // outline (#a6a6a6) is Apple's, and Apple's marketing guidelines forbid recolouring, cropping or restyling the badge, so it cannot point at a Forge token.
+    // NOT FOR: any other SVG or any other file. A different asset, or an edited copy of this one, is still scanned (the exemption matches the exact path).
+    reason: "Apple's official App Store badge, as supplied; Apple forbids restyling it, so its colours cannot be Forge tokens",
+    test: (f) => f === join(ROOT, 'public/badges/download-on-the-app-store-black.svg'),
+  },
 ];
 const exemptedBy = new Map();
 
@@ -304,6 +312,12 @@ for (const dir of ASSET_SCAN) {
   for (const f of walkMatching(dir, ASSET_EXT)) {
     assetFiles++;
     const rel = relative(ROOT, f);
+    // A named exemption (EXEMPTIONS above) also covers a committed asset: today only Apple's App Store badge (gy-pedlp6), matched by exact path.
+    const assetExemption = EXEMPTIONS.find((e) => e.test(f));
+    if (assetExemption) {
+      exemptedBy.set(assetExemption.name, (exemptedBy.get(assetExemption.name) || 0) + 1);
+      continue;
+    }
     const lines = readFileSync(f, 'utf8').split('\n');
     lines.forEach((line, i) => {
       for (const m of line.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
