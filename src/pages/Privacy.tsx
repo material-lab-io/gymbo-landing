@@ -132,7 +132,7 @@ export function Privacy() {
           <ul>
             <li><strong>Supabase</strong>: hosts our database, sign-in, and backend services. Your clients, schedule, payments, and attendance records are stored here, on infrastructure located outside India, in Singapore.</li>
             <li><strong>Resend</strong>: delivers the emails we send you (sign-in codes, PIN-reset codes, reminders and account notices).</li>
-            <li><strong>Google</strong>: used only for Google Sign-In, if you choose it, to authenticate your account.</li>
+            <li><strong>Google</strong>: Google Sign-In, if you choose it, to authenticate your account; and on getgymbo.com, only if you accept, Google Analytics and Google Ads (see Analytics and cookies).</li>
             <li><strong>Razorpay</strong>: takes the payment when you subscribe to Gymbo Pro on the web. See "Payments for Gymbo Pro" above.</li>
             <li><strong>PostHog</strong>: product analytics. The iOS app sends this to PostHog's European Union region, so that data is processed in the EU. A data-processing agreement with PostHog is in place.</li>
           </ul>

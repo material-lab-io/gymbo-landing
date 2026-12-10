@@ -2861,7 +2861,7 @@
       ["visible block","Google Analytics and Google Ads set cookies in your browser, such as _ga and _gcl_au. Google may also read cookies it already set on its own sites.","observed"],
       ["visible block","Google LLC and its affiliates may process this data in the United States and other countries outside India, and use it under","observed"],
       ["visible block","Google Tag Manager, Google Analytics and Google Ads run only if you press Accept in the banner. Until then Google's code is not loaded, and Google's consent settings stay at denied. If you press Decline, or ignore the banner, nothing from Google loads.","observed"],
-      ["visible block","Google: used only for Google Sign-In, if you choose it, to authenticate your account.","observed"],
+      ["visible block","Google: Google Sign-In, if you choose it, to authenticate your account; and on getgymbo.com, only if you accept, Google Analytics and Google Ads (see Analytics and cookies).","observed"],
       ["visible block","Google's privacy policy","observed"],
       ["visible block","Groq's published terms say it does not keep your audio or the text by default. Groq may keep them for up to 30 days to fix faults or look into suspected abuse, longer if the law requires. It keeps usage records that do not contain your content.","observed"],
       ["visible block","Gymbo does not add client phone numbers, client profile notes, health records, body measurements or photos to what it sends. Our servers read phone numbers to remove opted-out clients from your remembered notes. Anything you type, say, paste or ask Gymbo to remember is sent as written, and can include these details.","observed"],
