@@ -183,6 +183,12 @@ html[data-consent-ask] .gh { --u: min(calc(100vw / 1440), calc((100svh - var(--n
   html[data-consent-ask] .gh-mq { left: calc(12 * var(--su)); top: calc(-10 * var(--su)); }
   html[data-consent-ask] .gh-track span { font-size: calc(180 * var(--su)); padding-right: calc(64 * var(--su)); }
   html[data-consent-ask] :is(.gh-photo, .gh-fg) { left: calc(50vw - 330.18 * var(--su)); top: calc(74 * var(--su)); width: calc(705.38 * var(--su)); height: calc(469.94 * var(--su)); }
+  /* The shrunk photo is narrower than the screen: fade its sides so no box edge shows. */
+  html[data-consent-ask] .gh-photo { -webkit-mask-image: linear-gradient(transparent, var(--g-color-neutral-dark-0) calc(40 * var(--su)), var(--g-color-neutral-dark-0) calc(100% - 60 * var(--su)), transparent), linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, var(--g-color-neutral-dark-0) calc(40 * var(--su)), var(--g-color-neutral-dark-0) calc(100% - 60 * var(--su)), transparent), linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent); mask-composite: intersect; }
+}
+@media (max-width: 380px) {
+  html[data-consent-ask] .gh-dock { gap: 8px; }
+  html[data-consent-ask] .gh-dock > a { padding-left: 16px; padding-right: 16px; }
 }
 /* Short phones and in-app browsers: the paragraph waits until the visitor has chosen. */
 @media (max-width: 599px) and (max-height: 800px) {

@@ -148,6 +148,7 @@ for (const size of [{ width: 360, height: 560 }, { width: 390, height: 664 }, { 
       expect(box.y + box.height, 'the banner covers a hero button').toBeLessThanOrEqual(top);
     }
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), 'the page scrolls sideways').toBeLessThanOrEqual(size.width);
     await info.attach(`banner-${size.width}x${size.height}`, { body: await page.screenshot(), contentType: 'image/png' });
     if (process.env.CONSENT_SHOTS) await page.screenshot({ path: `${process.env.CONSENT_SHOTS}/banner-${size.width}x${size.height}-${info.project.name}.png` });
   });
