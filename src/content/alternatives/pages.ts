@@ -335,10 +335,122 @@ Pick CoachFit if you want reminders sent for you, or a lower monthly price.
 Pick Gymbo if you want to decide what your clients receive, and, with Pro, your logo or brand name on each PDF statement.`,
 };
 
-export const ALTERNATIVES: Post[] = [truecoach, trainerize, akton, coachfit];
+// gm-c9g.3: Everfit, My PT Hub, FitBudd comparisons. Copy: landing draft approved by pm 10 Dec 05:1xZ
+// (/home/kanaba/gymbo-evidence/gm-c9g.3/draft-copy.md), facts from gymbo_gtm growth/competitors/
+// comparison-facts-20261208.md, prices re-read on each vendor's pricing page on 10 Dec 2026. Vendor site only,
+// "not listed on their site" never "not supported", no rupee conversion of their prices.
+const everfit: Post = {
+  slug: "everfit",
+  title: "Everfit alternative for personal trainers in India",
+  dek: "Everfit is built for online coaching, priced in dollars by client count. Gymbo is for independent trainers in India who punch classes, record UPI and cash payments and send statements themselves.",
+  date: "2026-12-10",
+  metaTitle: "Everfit alternative for personal trainers in India | Gymbo",
+  metaDescription: "Comparing Everfit and Gymbo: price, client limits, payments and reminders. Everfit details read on their site on 10 December 2026.",
+  faq: [
+    { q: "Is Gymbo cheaper than Everfit?", a: `For a trainer with more than 5 clients, Everfit's Pro price rises with each client tier. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year for any number of clients.` },
+    { q: "Does Everfit take UPI?", a: `Their site does not list UPI. Gymbo records UPI and cash payments you receive.` },
+    { q: "Can I use Gymbo on my phone?", a: `Yes. Gymbo for iPhone is on the App Store. Android app coming soon: until then Gymbo runs in your Android browser.` },
+  ],
+  bodyMd: `| | Gymbo | Everfit |
+|---|---|---|
+| Price | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included | Pro from $19 a month billed monthly, $16 billed annually, for 5 clients |
+| Client limit | One price, no per-client tiers | Price rises with clients: 10 clients $29, 20 clients $49 a month |
+| Free plan | View and export your records | Up to 5 clients |
+| Rupee pricing | Yes | Not listed on their site |
+| UPI or cash payments | Record them against each client's balance | Online payments add-on from $9 a month. UPI not listed on their site |
+| WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
+| Apps | Web, iPhone app on the App Store, Android app coming soon | iOS and Android apps |
+
+Everfit details are from everfit.io, read on 10 December 2026. Prices shown in dollars. Check their site for current terms.
+
+## Which to pick
+
+Pick Everfit if you coach clients online, build programs and meal plans for them, and bill in dollars.
+
+Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.`,
+};
+
+const myPtHub: Post = {
+  slug: "my-pt-hub",
+  title: "My PT Hub alternative for personal trainers in India",
+  dek: "My PT Hub is priced in euros and takes payments through Stripe. Gymbo is for independent trainers in India who punch classes, record UPI and cash payments and send statements themselves.",
+  date: "2026-12-10",
+  metaTitle: "My PT Hub alternative for personal trainers in India | Gymbo",
+  metaDescription: "Comparing My PT Hub and Gymbo: price, client limits, payments and reminders. My PT Hub details read on their site on 10 December 2026.",
+  faq: [
+    { q: "Is Gymbo cheaper than My PT Hub?", a: `Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included, for any number of clients. My PT Hub prices in euros; its Starter plan covers 3 clients.` },
+    { q: "Does My PT Hub take UPI?", a: `Their site lists card payments through Stripe and does not list UPI. Gymbo records UPI and cash payments you receive.` },
+    { q: "Can I use Gymbo on my phone?", a: `Yes. Gymbo for iPhone is on the App Store. Android app coming soon: until then Gymbo runs in your Android browser.` },
+  ],
+  bodyMd: `| | Gymbo | My PT Hub |
+|---|---|---|
+| Price | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included | Starter €22.50 to €25 a month for 3 clients, by billing option |
+| Client limit | One price, no per-client tiers | 3 clients on Starter, unlimited on Premium and up |
+| Free plan | View and export your records | Lite: 1 client |
+| Rupee pricing | Yes | Not listed on their site |
+| UPI or cash payments | Record them against each client's balance | Card payments through Stripe. UPI not listed on their site |
+| WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
+| Apps | Web, iPhone app on the App Store, Android app coming soon | Client app on iOS and Android |
+
+My PT Hub details are from mypthub.net, read on 10 December 2026. Prices shown in euros; their page lists two billing options. Check their site for current terms.
+
+## Which to pick
+
+Pick My PT Hub if you bill clients by card in euros and want a branded client app.
+
+Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.`,
+};
+
+const fitbudd: Post = {
+  slug: "fitbudd",
+  title: "FitBudd alternative for personal trainers in India",
+  dek: "FitBudd prices in dollars by client count and sells a white-label app on its higher plans. Gymbo is for independent trainers in India who punch classes, record UPI and cash payments and send statements themselves.",
+  date: "2026-12-10",
+  metaTitle: "FitBudd alternative for personal trainers in India | Gymbo",
+  metaDescription: "Comparing FitBudd and Gymbo: price, client limits, payments and reminders. FitBudd details read on their site on 10 December 2026.",
+  faq: [
+    { q: "Is Gymbo cheaper than FitBudd?", a: `FitBudd Starter is $15 a month for 2 clients, plus $4 a month for each extra client. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year for any number of clients.` },
+    { q: "Does FitBudd have a free plan?", a: `No free plan is listed. FitBudd offers a 30-day trial with no card. Gymbo has a Free plan where you view and export your records.` },
+    { q: "Can I use Gymbo on my phone?", a: `Yes. Gymbo for iPhone is on the App Store. Android app coming soon: until then Gymbo runs in your Android browser.` },
+  ],
+  bodyMd: `| | Gymbo | FitBudd |
+|---|---|---|
+| Price | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included | Starter $15 a month or $159 a year for 2 clients |
+| Client limit | One price, no per-client tiers | Starter: 2 clients, then $4 a month per extra client |
+| Free plan | View and export your records | No free plan listed. 30-day trial, no card |
+| Rupee pricing | Yes | Not listed on their site |
+| UPI or cash payments | Record them against each client's balance | Stripe, Razorpay, PayPal and Apple Pay shown on their site. |
+| WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
+| Apps | Web, iPhone app on the App Store, Android app coming soon | Client app on iOS and Android |
+
+FitBudd details are from fitbudd.com, read on 10 December 2026. Prices shown in dollars. Check their site for current terms.
+
+## Which to pick
+
+Pick FitBudd if you want a white-label app under your own brand and bill clients online.
+
+Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.`,
+};
+
+export const ALTERNATIVES: Post[] = [truecoach, trainerize, akton, coachfit, everfit, myPtHub, fitbudd];
 
 /** Related links rendered under an alternatives page (only pages live in the same build). */
 export const ALT_RELATED: Record<string, { href: string; label: string }[]> = {
+  "everfit": [
+    { href: "/pricing/", label: "Pricing" },
+    { href: "/alternatives/truecoach/", label: "TrueCoach alternative" },
+    { href: "/alternatives/trainerize/", label: "Trainerize alternative" },
+  ],
+  "my-pt-hub": [
+    { href: "/pricing/", label: "Pricing" },
+    { href: "/alternatives/truecoach/", label: "TrueCoach alternative" },
+    { href: "/alternatives/trainerize/", label: "Trainerize alternative" },
+  ],
+  "fitbudd": [
+    { href: "/pricing/", label: "Pricing" },
+    { href: "/alternatives/truecoach/", label: "TrueCoach alternative" },
+    { href: "/alternatives/trainerize/", label: "Trainerize alternative" },
+  ],
   coachfit: [
     { href: "/pricing/", label: "Pricing" },
     { href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/", label: "Best apps for independent personal trainers in India" },

@@ -71,6 +71,18 @@
     "alternatives/coachfit/index.html": [
       "monthlyINR",
       "annualINR"
+    ],
+    "alternatives/everfit/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "alternatives/my-pt-hub/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "alternatives/fitbudd/index.html": [
+      "monthlyINR",
+      "annualINR"
     ]
   },
   "thirdPartyAmounts": {
