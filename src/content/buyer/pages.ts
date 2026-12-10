@@ -56,7 +56,7 @@ const sessionPackTracker: Post = {
   faq: [
     { q: "Do my clients need an app?", a: "No: you punch the class and your clients just train." },
     { q: "Can I show a client their record?", a: "Yes. Export it as a PDF or CSV file and send it to them." },
-    { q: "Can I add my existing clients?", a: "On Android Chrome, add them from your contacts. On iPhone, add them by hand." },
+    { q: "Can I add my existing clients?", a: "Yes. Add them from your phone's contacts, or type them in." },
     { q: "What does it cost?", a: `Free to start. ${PRO_PRICE_SENTENCE}.` },
   ],
   bodyMd: `## How it works

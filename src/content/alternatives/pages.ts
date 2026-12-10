@@ -316,7 +316,7 @@ const coachfit: Post = {
   faq: [
     { q: "Is Gymbo cheaper than CoachFit?", a: `Not by the month: CoachFit lists ₹299 and Gymbo Pro is ₹${PRICE_MONTHLY_INR}. Both list ₹${PRICE_ANNUAL_INR_DISPLAY} a year.` },
     { q: "Does Gymbo message my clients?", a: "No. You send statements yourself." },
-    { q: "Can I move my clients to Gymbo?", a: "Add them from contacts on Android Chrome, or by hand on iPhone." },
+    { q: "Can I move my clients to Gymbo?", a: "Yes. Add them from your phone's contacts, or type them in." },
   ],
   bodyMd: `| | Gymbo | CoachFit |
 |---|---|---|
