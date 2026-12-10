@@ -7,7 +7,7 @@ export function Privacy() {
     <PageShell>
       <Prose
         title="Privacy policy"
-        updated="Last updated 8 December 2026"
+        updated="Last updated 10 December 2026"
         intro="Gymbo is made by Material Lab for independent personal trainers in India. This policy explains what we collect, why, and the choices you have. Plain language, no surprises."
       >
         <section className="flex flex-col gap-3">
@@ -24,7 +24,7 @@ export function Privacy() {
             <li><strong>Messages when you leave Pro.</strong> When you cancel Pro you can send Kaushik, the founder, a short message about what was missing. We keep the message and your account ID for up to 12 months, then delete them, or sooner if you delete your account. We use the message only to improve Gymbo.</li>
             <li><strong>Data you enter about your clients.</strong> Client names, contact details, notes and goals, the classes you punch, and the payments and balances you record. You enter this information, and you decide what to add.</li>
             <li><strong>Waitlist and access requests.</strong> If you join the waitlist or request access on getgymbo.com, the name and the phone number and/or email you submit. We also record a short source label: the campaign tag in the link you used, or the search engine or app that sent you, or "unknown" if we cannot tell. We use it to see which channels bring people to Gymbo.</li>
-            <li><strong>Website analytics.</strong> Privacy-friendly, cookieless analytics (Umami) on getgymbo.com: aggregate page views and events, with no personal profiles and no cross-site tracking. If you accept cookies, Google Analytics also runs; see <a href="#analytics-and-cookies">Analytics and cookies</a> below.</li>
+            <li><strong>Website analytics.</strong> Privacy-friendly, cookieless analytics (Umami) on getgymbo.com: aggregate page views and events, with no personal profiles and no cross-site tracking. If you accept cookies, Google Analytics and Google Ads measurement also run; see <a href="#analytics-and-cookies">Analytics and cookies</a> below.</li>
             <li><strong>Product analytics in the app.</strong> We record how the app is used (screens opened, features used, and errors) with PostHog. So we can tell one trainer's sessions apart, this includes a stable user ID for your Gymbo account, plus <strong>your own</strong> name and phone number, and, when an action is about a client, figures such as the payment amount, the number of classes added, or the class balance left, but never anything that identifies that client. Your clients' names, phone numbers, contact details, notes, and internal IDs are never sent. You control this under Settings → Privacy; when it is off, we send no usage events and none of your name, phone number, or activity. The app does still briefly contact PostHog's servers at launch to fetch configuration, which shares your device's IP address but no personal or usage data.</li>
             <li><strong>Technical data.</strong> Standard logs (such as IP address and device or browser type) used to keep the service secure and working.</li>
             {/* DEPENDANT: the takedown form (functions/m/takedown.js, gy-wwr2e.57) points readers HERE for
@@ -36,12 +36,13 @@ export function Privacy() {
         <section id="analytics-and-cookies" className="flex flex-col gap-3" style={{ scrollMarginTop: 88 }}>
           <h2>Analytics and cookies</h2>
           <p>This section covers the public website getgymbo.com only. The Gymbo web app at app.getgymbo.com sends no analytics. The iPhone app's usage analytics are described under "What we collect".</p>
-          <p>Two tools measure visits to getgymbo.com.</p>
+          <p>Umami and Google's tags measure visits to getgymbo.com.</p>
           <p>Umami runs on our own domain, sets no cookies and builds no visitor profile. It counts page views and events in aggregate.</p>
-          <p>Google Tag Manager and Google Analytics run only if you press Accept in the banner. Until then Google's code is not loaded, and Google's consent settings stay at denied. If you press Decline, or ignore the banner, nothing from Google loads.</p>
-          <p>If you accept, Google Analytics collects: the pages you view, the link or search that brought you here, approximate location from your IP address, your device, browser and screen size, and how long you stay. We do not send it your name, phone number or email. Google Analytics sets cookies in your browser, such as _ga and cookies that start with _ga_. They tell visits from the same browser apart.</p>
-          <p>We use this to learn which pages and calls to action work, and to measure our own advertising. Our legal basis is your consent.</p>
-          <p>Google LLC acts as our processor for this data. Google may process it in the United States and other countries outside India. Cookies expire after at most two years.</p>
+          <p>Google Tag Manager, Google Analytics and Google Ads run only if you press Accept in the banner. Until then Google's code is not loaded, and Google's consent settings stay at denied. If you press Decline, or ignore the banner, nothing from Google loads.</p>
+          <p>If you accept, Google receives: the pages you view, the ad, link or search that brought you here (including Google's ad click ID), your IP address and approximate location, your device, browser and screen size, how long you stay, and actions such as scrolling, link clicks, downloads, video plays and form use. We do not send Google your name, phone number or email.</p>
+          <p>Google Analytics and Google Ads set cookies in your browser, such as _ga and _gcl_au. Google may also read cookies it already set on its own sites.</p>
+          <p>We use this to learn which pages and buttons work and which of our ads bring visitors. We do not use it to show you ads based on your visit. Our legal basis is your consent.</p>
+          <p>Google LLC and its affiliates may process this data in the United States and other countries outside India, and use it under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. The _ga and _gcl cookies on getgymbo.com expire after at most two years.</p>
           <p>To withdraw consent, press "Cookie settings" in the footer of any page and choose Decline. We then stop loading Google's code and set Google's consent back to denied. You can also delete the cookies in your browser settings. Withdrawing is as easy as accepting, and it does not affect anything before you withdrew.</p>
           <p>Questions or complaints about this: <a href="mailto:damini@materiallab.io">damini@materiallab.io</a>.</p>
         </section>
@@ -68,7 +69,7 @@ export function Privacy() {
 
         <section className="flex flex-col gap-3">
           <h2>How we share it</h2>
-          <p>We do not sell your data. We share it only with service providers who help us run Gymbo: our cloud database and hosting (Supabase), email delivery (Resend), sign-in (Google), login SMS (MSG91), payment collection for Gymbo Pro on the web (Razorpay), analytics (Umami on the website, Google Analytics on the website only after consent, PostHog in the app), and the AI providers described below, under appropriate confidentiality terms, and where required by law. <strong>Gymbo does not send messages to your clients.</strong></p>
+          <p>We do not sell your data. We share it only with service providers who help us run Gymbo: our cloud database and hosting (Supabase), email delivery (Resend), sign-in (Google), login SMS (MSG91), payment collection for Gymbo Pro on the web (Razorpay), analytics (Umami on the website, Google Analytics and Google Ads on the website only after consent, PostHog in the app), and the AI providers described below, under appropriate confidentiality terms, and where required by law. <strong>Gymbo does not send messages to your clients.</strong></p>
         </section>
 
         <section className="flex flex-col gap-3">
@@ -131,7 +132,7 @@ export function Privacy() {
           <ul>
             <li><strong>Supabase</strong>: hosts our database, sign-in, and backend services. Your clients, schedule, payments, and attendance records are stored here, on infrastructure located outside India, in Singapore.</li>
             <li><strong>Resend</strong>: delivers the emails we send you (sign-in codes, PIN-reset codes, reminders and account notices).</li>
-            <li><strong>Google</strong>: used only for Google Sign-In, if you choose it, to authenticate your account.</li>
+            <li><strong>Google</strong>: Google Sign-In, if you choose it, to authenticate your account; and on getgymbo.com, only if you accept, Google Analytics and Google Ads (see Analytics and cookies).</li>
             <li><strong>Razorpay</strong>: takes the payment when you subscribe to Gymbo Pro on the web. See "Payments for Gymbo Pro" above.</li>
             <li><strong>PostHog</strong>: product analytics. The iOS app sends this to PostHog's European Union region, so that data is processed in the EU. A data-processing agreement with PostHog is in place.</li>
           </ul>
