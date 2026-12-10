@@ -16,7 +16,7 @@ const ROWS = [
   [ALT, "You need GST-ready statements (once you add your GSTIN), WhatsApp reminders, and a real schedule.", "You need to track UPI and cash payments, send your own WhatsApp reminders, and run a real schedule.", "row 7"],
   [ALT, "(UPI payments, INR pricing, GST-ready invoices, WhatsApp reminders, and built-in scheduling)", "(payments in UPI or cash, INR pricing, reminders you send yourself on WhatsApp, and built-in scheduling)", "row 8"],
   [ALT, "or GST compliance. Gymbo is.", "or GST compliance. Gymbo records UPI and cash payments in rupees.", "row 9"],
-  [ALT, "and during onboarding we help set up your client list and first sessions", "Gymbo cannot import from another app. You add clients by hand. On Android Chrome you can add them from your contacts.", "row 10"],
+  [ALT, "and during onboarding we help set up your client list and first sessions", "Gymbo cannot import from another app. Add clients from your phone's contacts, or type them in.", "row 10"],
   [ALT, "Gymbo is built for UPI and GST from the ground up.", "Gymbo records UPI and cash payments in rupees.", "row 12"],
   [ALT, "GST-ready statements (once you add your GSTIN) and UPI", "UPI and cash payments", "akton row 9"],
   [ALT, "Both support UPI payments and GST invoicing and are built", "Both record UPI payments and are built", "akton row 10"],
