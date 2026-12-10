@@ -28,6 +28,10 @@ for (const position of POSITIONS) {
   test(`clicking the ${position} Start free fires signup_cta_click { position: "${position}" } and no waitlist event`, async ({ page }) => {
     await page.goto('/');
     const cta = page.locator(`a[data-cta="start-free"][data-cta-position="${position}"]`);
+    // gm-cz1.22: on phones the nav pill shows once the hero Start free has scrolled away.
+    if (position === 'nav' && (page.viewportSize()?.width ?? 1440) < 600) {
+      await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-testid="hero-section"]')!.getBoundingClientRect().bottom + 200));
+    }
     await cta.scrollIntoViewIfNeeded();
     // keep the page (and its tracked list): the click handler has already run by the time this document-level listener cancels the navigation
     await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));

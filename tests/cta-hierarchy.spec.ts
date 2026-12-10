@@ -64,6 +64,11 @@ test('nav: Log in is a plain text link (no fill, no border) and Start free is th
   const start = nav.locator('a[data-cta="start-free"]');
   await expect(login).toHaveCount(1);
   await expect(start).toHaveCount(1);
+  // gm-cz1.22 (gymbo designer gy-d0yoac): on phones the nav pill waits until the hero Start free has scrolled away, so measure it there.
+  if ((page.viewportSize()?.width ?? 1440) < 600) {
+    await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-testid="hero-section"]')!.getBoundingClientRect().bottom + 200));
+    await expect(start).toBeVisible();
+  }
   const l = await login.evaluate((el) => { const cs = getComputedStyle(el); return { bg: cs.backgroundColor, border: cs.borderTopWidth, h: el.getBoundingClientRect().height }; });
   expect(l.bg, 'Log in has no fill').toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
   expect(l.border, 'Log in has no border').toBe('0px');
@@ -154,6 +159,8 @@ for (const where of ['top', 'middle', 'pricing', 'closing section'] as const) {
 }
 
 test('planted control: a second filled CTA on the first screen (the hero outline WhatsApp filled amber) would be caught by the same probe', async ({ page }) => {
+  // gm-cz1.22: phones no longer show the hero WhatsApp (Kaushik 10 Dec), so the plant runs where it is drawn. The probe is the same at every width.
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await settle(page);
   await page.evaluate(() => {
