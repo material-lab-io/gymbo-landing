@@ -129,6 +129,30 @@ for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) 
   });
 }
 
+// pm 10 Dec: on a first visit the banner leaves the hero buttons on the first screen of short phones too.
+// The App Store badge joins the hero with gy-hh1ily (#391); it is measured wherever it is rendered.
+for (const size of [{ width: 360, height: 560 }, { width: 390, height: 664 }, { width: 412, height: 780 }]) {
+  test(`short phone ${size.width}x${size.height}: hero buttons sit above the open banner, no scroll`, async ({ page }, info) => {
+    await watchGoogle(page);
+    await page.setViewportSize(size);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(banner(page)).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const top = (await banner(page).boundingBox())!.y;
+    const targets = page.locator('[data-testid="hero-section"]').locator('[data-cta="start-free"], [data-cta="app-store"]');
+    expect(await targets.count(), 'no Start free button in the hero').toBeGreaterThan(0);
+    for (const cta of await targets.all()) {
+      const box = (await cta.boundingBox())!;
+      expect(box.y, 'a hero button is above the screen').toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height, 'the banner covers a hero button').toBeLessThanOrEqual(top);
+    }
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await info.attach(`banner-${size.width}x${size.height}`, { body: await page.screenshot(), contentType: 'image/png' });
+    if (process.env.CONSENT_SHOTS) await page.screenshot({ path: `${process.env.CONSENT_SHOTS}/banner-${size.width}x${size.height}-${info.project.name}.png` });
+  });
+}
+
 // WCAG 2.4.11: with the banner open, Tab never lands on a control that is wholly behind it.
 for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
   test(`keyboard at ${size.width}: no focused control hides behind the open banner`, async ({ page }) => {

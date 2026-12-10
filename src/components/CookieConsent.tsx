@@ -66,11 +66,11 @@ export function CookieConsent() {
       tabIndex={-1}
       aria-label="Cookie choice"
       data-fixed-chrome="cookie-consent"
-      className="fixed left-0 right-0 bottom-0 z-[60] px-4 pt-3 focus:outline-none"
-      style={{ background: F.charcoalCard, borderTop: "1px solid rgba(240,240,235,0.14)", paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
+      className="fixed left-0 right-0 bottom-0 z-[60] px-4 pt-2 md:pt-3 focus:outline-none"
+      style={{ background: F.charcoalCard, borderTop: "1px solid rgba(240,240,235,0.14)", paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 8px)" }}
     >
-      <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <p className="text-[13px] m-0" style={{ color: F.bone, fontFamily: SANS, lineHeight: 1.5 }}>
+      <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
+        <p className="text-[12px] md:text-[13px] m-0" style={{ color: F.bone, fontFamily: SANS, lineHeight: 1.45 }}>
           {TEXT}{" "}
           <a href="/privacy/#analytics-and-cookies" className="underline underline-offset-4" style={{ color: F.boneMuted }}>Read the privacy policy</a>
         </p>
