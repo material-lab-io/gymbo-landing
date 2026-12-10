@@ -229,6 +229,25 @@ test('round 2: no horizontal scroll, and every control is at least 44 px', async
 });
 
 // R2-E (gy-sk86p2.4): the whole phone, the line and both buttons are on the first screen, under the nav, on iPhone, iPad and laptop.
+test.describe('gm-cz1.21: first visit, banner OPEN', () => {
+  // Every other smoke case starts with a stored choice, so the banner is shut. A first-time visitor sees it
+  // open: its own controls must meet the same 44 px rule (the 10 Dec red run found the privacy link at 34 px).
+  test.use({ storageState: { cookies: [], origins: [] } });
+  test('every banner control is at least 44 px tall and wide at 320 and 375', async ({ page }) => {
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/');
+      const banner = page.getByRole('region', { name: 'Cookie choice' });
+      await expect(banner).toBeVisible();
+      const sizes = await banner.locator('a[href], button').evaluateAll((els) =>
+        els.map((el) => { const r = el.getBoundingClientRect(); return { name: (el.textContent ?? '').trim(), w: Math.round(r.width), h: Math.round(r.height) }; }),
+      );
+      expect(sizes.map((s) => s.name), `banner controls at ${width}`).toEqual(['Read the privacy policy', 'Accept', 'Decline']);
+      expect(sizes.filter((s) => s.w < 44 || s.h < 44).map((s) => `${s.name} ${s.w}x${s.h}`), `banner targets under 44 px at ${width}`).toEqual([]);
+    }
+  });
+});
+
 test('round 2: the hero phone is never cut and both buttons are on the first screen', async ({ page }) => {
   for (const [width, height] of [[390, 844], [768, 1024], [820, 1180], [1024, 1366], [1024, 768], [1180, 820], [1366, 1024], [1280, 720], [1440, 900]]) {
     await page.setViewportSize({ width, height });

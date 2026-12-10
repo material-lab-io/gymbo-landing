@@ -72,7 +72,7 @@ export function CookieConsent() {
       <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
         <p className="text-[12px] md:text-[13px] m-0" style={{ color: F.bone, fontFamily: SANS, lineHeight: 1.45 }}>
           {TEXT}{" "}
-          <a href="/privacy/#analytics-and-cookies" className="underline underline-offset-4" style={{ color: F.boneMuted }}>Read the privacy policy</a>
+          <a href="/privacy/#analytics-and-cookies" className="inline-flex items-center min-h-11 align-middle underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted }}>Read the privacy policy</a>
         </p>
         <div className="grid grid-cols-2 gap-3 md:shrink-0 md:w-[300px]">
           <button type="button" onClick={choose(accept)} className={button.className} style={button.style}>Accept</button>
