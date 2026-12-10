@@ -21,7 +21,7 @@ export default defineConfig({
     // cover what other specs measure. tests/consent.spec.ts clears this and starts fresh.
     storageState: {
       cookies: [],
-      origins: [{ origin: BASE_URL, localStorage: [{ name: 'gymbo-cookie-consent', value: JSON.stringify({ choice: 'denied', version: '2026-12-08' }) }] }],
+      origins: [{ origin: BASE_URL, localStorage: [{ name: 'gymbo-cookie-consent', value: JSON.stringify({ choice: 'denied', version: '2026-12-10' }) }] }],
     },
   },
   projects: [
