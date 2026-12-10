@@ -21,6 +21,7 @@ import { POSTS } from "./content/blog/posts";
 import { ALTERNATIVES } from "./content/alternatives/pages";
 import { REPORTS } from "./content/research/reports";
 import { ALL_GUIDES } from "./content/guide/pillars";
+import { BUYER_PAGES } from "./content/buyer/pages";
 
 const STATIC_ROUTES: RouteDef[] = [
   { key: "main", entry: "index.html", url: "/", priority: "1.0", changefreq: "weekly" },
@@ -70,4 +71,14 @@ const RESEARCH_ROUTES: RouteDef[] = REPORTS.map((p) => ({
   changefreq: "monthly",
 }));
 
-export const ROUTES: RouteDef[] = [...STATIC_ROUTES, ...POST_ROUTES, ...ALT_ROUTES, ...GUIDE_ROUTES, ...RESEARCH_ROUTES];
+// gm-cz1.13: one route per buyer-search page at the site root (/pricing/, /session-pack-tracker/, ...).
+// Each needs a matching <slug>/index.html carrying its meta + FAQPage JSON-LD.
+const BUYER_ROUTES: RouteDef[] = BUYER_PAGES.map((p) => ({
+  key: `buyer-${p.slug}`,
+  entry: `${p.slug}/index.html`,
+  url: `/${p.slug}/`,
+  priority: "0.8",
+  changefreq: "monthly",
+}));
+
+export const ROUTES: RouteDef[] = [...STATIC_ROUTES, ...POST_ROUTES, ...ALT_ROUTES, ...GUIDE_ROUTES, ...RESEARCH_ROUTES, ...BUYER_ROUTES];
