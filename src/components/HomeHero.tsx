@@ -13,6 +13,7 @@
 import { useEffect, useRef } from "react";
 import { WhatsAppCTA, StartFreeCTA } from "../forge-ui";
 import { HOME } from "../content/home";
+import { AppStoreBadge } from "./AppStoreBadge";
 
 // Photo box and screen box in photo pixels (photo.webp is 1504 x 1002). Screen box from the homography fit (screen-box2.json, 26 Nov).
 // R2-D: the video box is 4 photo px bigger than the glass on every side (screen-box3.json) and the video is drawn UNDER phone-frame.webp
@@ -45,6 +46,7 @@ html.gh-scrolling .gh-shine{visibility:hidden}
 .gh-body{margin:0;font-family:"Open Sans",system-ui,sans-serif;font-size:calc(24*var(--u));line-height:1.4;font-weight:600;max-width:calc(380*var(--u));text-shadow:0 1px 12px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)}
 .gh-dock{display:flex;gap:14px;margin-top:calc(24*var(--u))}
 .gh-dock > a{white-space:nowrap}
+.gh-plat{margin-top:calc(14*var(--u))}
 .gh-dock .gh-ghost{background:rgba(15,15,15,.86)}
 @keyframes gh-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (min-width:600px) and (orientation:portrait){
@@ -68,12 +70,22 @@ html.gh-scrolling .gh-shine{visibility:hidden}
  .gh-mq{display:block;position:absolute;z-index:2;left:calc(12*var(--u));top:calc(-10*var(--u))}
  .gh-track{display:flex;width:max-content;animation:gh-slide 16s linear infinite;will-change:transform}
  .gh-track span{font-size:calc(180*var(--u));padding-right:calc(64*var(--u))}
- .gh-photo,.gh-fg{left:calc(-135.18*var(--u));top:calc(74*var(--u));width:calc(705.38*var(--u));height:calc(469.94*var(--u))}
+ .gh-photo,.gh-fg{left:calc(50% - 322.85*var(--u));top:calc(74*var(--u));width:calc(705.38*var(--u));height:calc(469.94*var(--u))}
  .gh-photo{-webkit-mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(100% - calc(60*var(--u))),transparent);mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(100% - calc(60*var(--u))),transparent)}
  .gh-fg .gh-base{filter:drop-shadow(0 calc(12*var(--u)) calc(16*var(--u)) rgba(0,0,0,.78)) drop-shadow(0 0 calc(10*var(--u)) rgba(0,0,0,.7))}
  .gh-col{position:static;order:2;width:auto;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(36*var(--u)) calc(24*var(--u)) calc(24*var(--u))}
  .gh-body{font-size:calc(16*var(--u));max-width:none;text-shadow:none}
  .gh-dock{margin-top:calc(20*var(--u));gap:10px}
+ /* gy-hh1ily: Start free + the App Store badge fit on the FIRST screen with no scroll, also in in-app browsers (Instagram ~360x560). Only the
+    stage (phone + word) scales: its own --u shrinks so nav + line + stage + column = 100svh, the phone staying centred (322.85u = the phone's
+    centre inside the photo). Where the screen is tall enough, --u stays 100vw/390 and the stage is unchanged. */
+ .gh-stage{--u:min(calc(100vw / 390),calc((100svh - 80px - 42px - 270px) / 500))}
+ @media (max-width:380px){.gh-dock{gap:8px}.gh-dock > a{padding-left:16px;padding-right:16px}}
+ @media (max-height:800px){
+  .gh-body{display:none}
+  .gh-col{padding-top:calc(14*var(--u));padding-bottom:calc(16*var(--u))}
+  .gh-stage{--u:min(calc(100vw / 390),calc((100svh - 80px - 42px - 176px) / 500))}
+ }
 }
 @media (prefers-reduced-motion:reduce){.gh-track{animation:none}.gh-shine{display:none}}
 `;
@@ -138,6 +150,8 @@ export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
             <StartFreeCTA size="lg" position="hero" />
             <WhatsAppCTA dark size="lg" location="hero" variant="secondary" glyph={false} className="gh-ghost">{HOME.hero.talk}</WhatsAppCTA>
           </div>
+          {/* gy-hh1ily (Kaushik 9 Dec): Start free + the App Store badge on the first screen without scrolling. */}
+          <div className="gh-plat"><AppStoreBadge location="hero" /></div>
         </div>
       </div>
     </header>
