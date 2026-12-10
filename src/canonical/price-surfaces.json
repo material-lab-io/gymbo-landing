@@ -56,6 +56,21 @@
       "monthlyINR",
       "annualINR",
       "annualMonthlyEquivalentINR"
+    ],
+    "pricing/index.html": [
+      "freeINR",
+      "monthlyINR",
+      "annualINR",
+      "annualMonthlyEquivalentINR",
+      "annualSavingsPercent"
+    ],
+    "session-pack-tracker/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "alternatives/coachfit/index.html": [
+      "monthlyINR",
+      "annualINR"
     ]
   },
   "thirdPartyAmounts": {
@@ -603,6 +618,51 @@
         "amount": 5000,
         "kind": "editorial",
         "reason": "entry-level gym-employed income range start, K11 Academy salary guide (research page), not a Gymbo price"
+      },
+      {
+        "file": "alternatives/coachfit/index.html",
+        "amount": 299,
+        "reason": "CoachFit's listed monthly price ('₹299/ month', 'For one gym'), gm-cz1.13",
+        "kind": "competitor",
+        "competitor": "CoachFit",
+        "source": "https://www.coachfit.in/pricing",
+        "asOf": "2026-12-10"
+      },
+      {
+        "file": "alternatives/coachfit/index.html",
+        "amount": 0.28,
+        "reason": "CoachFit's WhatsApp reminder price ('₹0.28 a message'), gm-cz1.13",
+        "kind": "competitor",
+        "competitor": "CoachFit",
+        "source": "https://www.coachfit.in/pricing",
+        "asOf": "2026-12-10"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 299,
+        "reason": "bundle copy of the page text for a competitor price already declared on the page (CoachFit)",
+        "kind": "competitor",
+        "competitor": "CoachFit",
+        "source": "https://www.coachfit.in/pricing",
+        "asOf": "2026-12-10"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 0.28,
+        "reason": "bundle copy of the page text for a competitor price already declared on the page (CoachFit)",
+        "kind": "competitor",
+        "competitor": "CoachFit",
+        "source": "https://www.coachfit.in/pricing",
+        "asOf": "2026-12-10"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 2999,
+        "reason": "bundle copy of CoachFit's listed yearly price ('₹2999/ year'); equals Gymbo's annual price by coincidence (CoachFit)",
+        "kind": "competitor",
+        "competitor": "CoachFit",
+        "source": "https://www.coachfit.in/pricing",
+        "asOf": "2026-12-10"
       }
     ]
   },

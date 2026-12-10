@@ -126,9 +126,9 @@ export const HOME = {
       { q: "Is it free?", a: `Yes, to start. Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, paid on the web.` },
       { q: "Do my clients need to download anything?", a: "No: you punch the class and your clients just train." },
       { q: "Can I export my clients' records?", a: "Yes: attendance and payment records, from the app, any time." },
-      { q: "Is there an iPhone app?", a: "Yes. Gymbo for iPhone is on the App Store, free to download. Android app coming soon: until then Gymbo runs in your Android browser. Leave your email and we will tell you when it is out.", waitlist: true, store: true },
+      { q: "Is there an iPhone app?", a: "Yes. Gymbo for iPhone is on the App Store, free to download. Android app coming soon: until then Gymbo runs in your Android browser.", waitlist: true, store: true },
       { q: "How do payments work?", a: "You record cash and UPI payments. Gymbo keeps the running balance and never touches your money." },
-      { q: "Can I import my existing clients?", a: "On Android Chrome, add clients from your contacts. On iPhone, add them by hand." },
+      { q: "Can I import my existing clients?", a: "Yes. Add them from your phone's contacts, or type them in." },
     ] as { q: string; a: string; waitlist?: boolean; store?: boolean }[],
     waitlist: "Tell me when the Android app is out",
     compare: "See how Gymbo compares to WellnessZ", // the arrow after it is layout (App.tsx)

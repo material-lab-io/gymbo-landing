@@ -8,7 +8,8 @@ import { Blog } from "./pages/Blog";
 import { GuideIndex } from "./pages/GuideIndex";
 import { ArticlePage } from "./pages/ArticlePage";
 import { POSTS } from "./content/blog/posts";
-import { ALTERNATIVES } from "./content/alternatives/pages";
+import { ALTERNATIVES, ALT_RELATED } from "./content/alternatives/pages";
+import { BUYER_PAGES, BUYER_RELATED } from "./content/buyer/pages";
 import { ALL_GUIDES, relatedFor, pillarLinks, RESEARCH_LINK } from "./content/guide/pillars";
 import { REPORTS, reportRelated } from "./content/research/reports";
 import { ROUTES } from "./routes";
@@ -35,7 +36,10 @@ for (const p of POSTS) {
   ELEMENTS[`blog-${p.slug}`] = <ArticlePage post={p} related={p.slug === CORNERSTONE_SLUG ? [...pillarLinks(), RESEARCH_LINK] : undefined} />;
 }
 for (const p of ALTERNATIVES) {
-  ELEMENTS[`alt-${p.slug}`] = <ArticlePage post={p} back={{ href: "/", label: "← gymbo" }} showDate={false} />;
+  ELEMENTS[`alt-${p.slug}`] = <ArticlePage post={p} back={{ href: "/", label: "← gymbo" }} showDate={false} related={ALT_RELATED[p.slug]} />;
+}
+for (const p of BUYER_PAGES) {
+  ELEMENTS[`buyer-${p.slug}`] = <ArticlePage post={p} back={{ href: "/", label: "← gymbo" }} showDate={false} related={BUYER_RELATED[p.slug]} ctaTop />;
 }
 for (const p of ALL_GUIDES) {
   ELEMENTS[`guide-${p.slug}`] = <ArticlePage post={p} back={{ href: "/guide/", label: "← all guides" }} showDate={false} related={relatedFor(p.slug)} />;
