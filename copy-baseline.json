@@ -74,7 +74,7 @@
       ["JSON-LD $.operatingSystem","Web","observed"],
       ["JSON-LD $.parentOrganization.@type","Organization","observed"],
       ["JSON-LD $.parentOrganization.name","Material Lab","observed"],
-      ["JSON-LD $.parentOrganization.sameAs[]","https://www.linkedin.com/company/material-lab-io","observed"],
+      ["JSON-LD $.parentOrganization.sameAs[]","https://www.linkedin.com/company/materiallab-io/","observed"],
       ["JSON-LD $.parentOrganization.url","https://materiallab.io","observed"],
       ["JSON-LD $.publisher.@id","https://getgymbo.com/#organization","observed"],
       ["JSON-LD $.url","https://getgymbo.com","observed"],
