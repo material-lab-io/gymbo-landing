@@ -6,6 +6,7 @@
 // No trial line on these pages (pm ruling 8 Dec 12:5xZ, until gy-d3ovrn (c) closes).
 import type { Post } from "../blog/posts";
 import {
+  PRICE_FREE_INR,
   PRICE_MONTHLY_INR,
   PRICE_ANNUAL_INR_DISPLAY,
   PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR,
@@ -34,7 +35,7 @@ const pricing: Post = {
   ],
   bodyMd: `| Plan | Price | What to know |
 |---|---|---|
-| Free | ₹0 | ${PRICING_FREE_LINE} |
+| Free | ₹${PRICE_FREE_INR} | ${PRICING_FREE_LINE} |
 | Pro monthly | ₹${PRICE_MONTHLY_INR} a month | Pay month by month. |
 | Pro yearly | ₹${PRICE_ANNUAL_INR_DISPLAY} a year | Works out to ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month. Save ${ANNUAL_SAVINGS_PERCENT}%. |
 
