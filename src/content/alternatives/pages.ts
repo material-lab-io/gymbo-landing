@@ -373,18 +373,18 @@ Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and
 const myPtHub: Post = {
   slug: "my-pt-hub",
   title: "My PT Hub alternative for personal trainers in India",
-  dek: "My PT Hub is priced in euros and takes payments through Stripe. Gymbo is for independent trainers in India who punch classes, record UPI and cash payments and send statements themselves.",
+  dek: "My PT Hub is priced in US dollars and takes payments through Stripe. Gymbo is for independent trainers in India who punch classes, record UPI and cash payments and send statements themselves.",
   date: "2026-12-10",
   metaTitle: "My PT Hub alternative for personal trainers in India | Gymbo",
   metaDescription: "Comparing My PT Hub and Gymbo: price, client limits, payments and reminders. My PT Hub details read on their site on 10 December 2026.",
   faq: [
-    { q: "Is Gymbo cheaper than My PT Hub?", a: `Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included, for any number of clients. My PT Hub prices in euros; its Starter plan covers 3 clients.` },
+    { q: "Is Gymbo cheaper than My PT Hub?", a: `Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included, for any number of clients. My PT Hub prices in US dollars; its Starter plan covers 3 clients.` },
     { q: "Does My PT Hub take UPI?", a: `Their site lists card payments through Stripe and does not list UPI. Gymbo records UPI and cash payments you receive.` },
     { q: "Can I use Gymbo on my phone?", a: `Yes. Gymbo for iPhone is on the App Store. Android app coming soon: until then Gymbo runs in your Android browser.` },
   ],
   bodyMd: `| | Gymbo | My PT Hub |
 |---|---|---|
-| Price | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included | Starter €22.50 to €25 a month for 3 clients, by billing option |
+| Price | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included | Starter $25 a month, or $22.50 a month billed annually, for 3 clients |
 | Client limit | One price, no per-client tiers | 3 clients on Starter, unlimited on Premium and up |
 | Free plan | View and export your records | Lite: 1 client |
 | Rupee pricing | Yes | Not listed on their site |
@@ -392,11 +392,11 @@ const myPtHub: Post = {
 | WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
 | Apps | Web, iPhone app on the App Store, Android app coming soon | Client app on iOS and Android |
 
-My PT Hub details are from mypthub.net, read on 10 December 2026. Prices shown in euros; their page lists two billing options. Check their site for current terms.
+My PT Hub details are from mypthub.net. Prices as shown to visitors in India, read 10 December 2026. Check their site for current terms.
 
 ## Which to pick
 
-Pick My PT Hub if you bill clients by card in euros and want a branded client app.
+Pick My PT Hub if you bill clients by card and want a branded client app.
 
 Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.`,
 };
