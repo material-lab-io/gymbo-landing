@@ -30,3 +30,43 @@ test('planted control: a badge pushed below the fold is caught by the same probe
   await page.evaluate(() => { const d = document.createElement('div'); d.style.height = '400px'; document.querySelector('.gh-plat')!.before(d); });
   expect((await firstScreen(page)).badge, 'the probe sees the badge pushed off screen').toBe(false);
 });
+
+/** gm-cz1.22 (gymbo designer gy-d0yoac + Kaushik 10 Dec 09:50Z): the cleaner phone first screen, and the H1 that names Gymbo. */
+test('the H1 names the product: the visible GYMBO word is part of it (gm-cz1.20)', async ({ page }) => {
+  await page.goto('/');
+  const h1 = page.locator('h1');
+  await expect(h1).toHaveCount(1);
+  const text = ((await h1.textContent()) ?? '').replace(/\s+/g, ' ').trim();
+  expect(text.toLowerCase()).toBe('gymbo business app for personal coaches');
+  // No hidden copy: every part of the H1 is drawn on screen.
+  expect(await h1.locator('[aria-hidden="true"], .sr-only').count()).toBe(0);
+  await expect(h1.locator('.gh-big')).toBeVisible();
+});
+for (const [w, h] of [[320, 568], [360, 560], [375, 667], [390, 664]] as const) {
+  test(`phone ${w}x${h}: the first screen asks for Start free + App Store only, one still GYMBO`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto('/');
+    await settle(page);
+    const hero = page.locator('[data-testid="hero-section"]');
+    await expect(hero.locator('[data-cta="whatsapp"]'), 'Talk to the founder is off the phone first screen').toBeHidden();
+    await expect(page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]'), 'one Start free at a time: the nav one waits').toBeHidden();
+    const row = await page.evaluate(() => {
+      const box = (s: string) => document.querySelector(`[data-testid="hero-section"] ${s}`)!.getBoundingClientRect();
+      const a = box('[data-cta="start-free"]'), b = box('[data-cta="app-store"]'), img = box('[data-cta="app-store"] img');
+      return { sameRow: Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) <= 2, gap: Math.round(b.left - a.right), badgeH: Math.round(img.height), centred: Math.abs((a.left + b.right) / 2 - innerWidth / 2) <= 2 };
+    });
+    expect(row).toEqual({ sameRow: true, gap: 10, badgeH: 48, centred: true });
+    const words = await page.locator('[data-testid="hero-section"] .gh-word').evaluateAll((els) => els.filter((e) => e.getClientRects().length > 0).map((e) => [(e.textContent ?? '').trim(), getComputedStyle(e).animationName]));
+    expect(words, 'one whole, still word').toEqual([['GYMBO', 'none']]);
+    // The nav Start free comes back once the hero's has scrolled away.
+    await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-testid="hero-section"]')!.getBoundingClientRect().bottom + 200));
+    await expect(page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]')).toBeVisible();
+  });
+}
+test('desktop 1440x900 keeps Talk to the founder and the nav Start free (spec is phones only)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await settle(page);
+  await expect(page.locator('[data-testid="hero-section"] [data-cta="whatsapp"]')).toBeVisible();
+  await expect(page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]')).toBeVisible();
+});

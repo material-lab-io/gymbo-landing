@@ -38,44 +38,53 @@ const CSS = `
 html.gh-scrolling .gh-shine{visibility:hidden}
 .gh-word{font-family:"Open Sans",system-ui,sans-serif;font-weight:800;line-height:1;white-space:nowrap;color:var(--g-color-neutral-dark-fg);background:radial-gradient(ellipse 62% 150% at 50% -25%,var(--g-color-neutral-dark-fg) 0%,#f4f4f4 42%,#b4b4b4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .gh-big{position:absolute;z-index:2;margin:0;left:calc(38.246*var(--u));top:calc(-45.9722*var(--u));font-size:calc(355.08*var(--u))}
-.gh-mq{display:none}
-.gh-h1{position:absolute;z-index:4;margin:0;left:0;top:calc(292*var(--u));width:100%;font-family:"Open Sans",system-ui,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.1;letter-spacing:0;font-size:calc(52.201*var(--u));text-shadow:0 1px 12px rgba(0,0,0,.85)}
-.gh-h1 span{position:absolute;top:0;white-space:nowrap}
+/* gm-cz1.22 (growth, gm-cz1.20): the visible GYMBO is part of the H1 ("GYMBO Business App for Personal Coaches"). The H1 itself draws no
+   box (display:contents), so the word keeps its place behind the phone and the tagline keeps its own box (.gh-tl): desktop does not move. */
+.gh-h1{display:contents;font-weight:400}
+.gh-tl{position:absolute;z-index:4;margin:0;left:0;top:calc(292*var(--u));width:100%;font-family:"Open Sans",system-ui,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.1;letter-spacing:0;font-size:calc(52.201*var(--u));text-shadow:0 1px 12px rgba(0,0,0,.85)}
+.gh-tl > span{position:absolute;top:0;white-space:nowrap}
 .gh-ta{left:calc(50.7799*var(--u))} .gh-tb{left:calc(842*var(--u))}
 .gh-col{position:absolute;z-index:4;left:calc(56*var(--u));bottom:calc(40*var(--u));width:calc(420*var(--u))}
 .gh-body{margin:0;font-family:"Open Sans",system-ui,sans-serif;font-size:calc(24*var(--u));line-height:1.4;font-weight:600;max-width:calc(380*var(--u));text-shadow:0 1px 12px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)}
-.gh-dock{display:flex;gap:14px;margin-top:calc(24*var(--u))}
+.gh-dock{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:calc(24*var(--u))}
 .gh-dock > a{white-space:nowrap}
-.gh-plat{margin-top:calc(14*var(--u))}
+/* The badge sits in the dock (so phones can put it beside Start free) but takes its own line here, as before. */
+.gh-plat{flex-basis:100%;margin-top:calc(14*var(--u))}
 .gh-dock .gh-ghost{background:rgba(15,15,15,.86)}
-@keyframes gh-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (min-width:600px) and (orientation:portrait){
  .gh{--u:min(calc(100vw / 820),calc((100svh - var(--nav)) / 1056));height:max(calc(1056*var(--u)),calc(100svh - var(--nav)))}
  .gh-first{width:calc(820*var(--u));height:calc(1056*var(--u))}
  .gh-big{left:50%;transform:translateX(-50%);top:calc(64*var(--u));font-size:calc(196*var(--u))}
- .gh-h1{top:calc(28*var(--u));font-size:calc(34*var(--u));text-align:center;white-space:nowrap}
- .gh-h1 span{position:static}
+ .gh-tl{top:calc(28*var(--u));font-size:calc(34*var(--u));text-align:center;white-space:nowrap}
+ .gh-tl > span{position:static}
  .gh-photo,.gh-fg{left:calc(-135.8*var(--u));top:calc(205.3*var(--u));width:calc(1166*var(--u));height:calc(776.8*var(--u))}
  .gh-col{left:0;right:0;width:auto;top:calc(808*var(--u));bottom:0;padding:calc(36*var(--u)) calc(48*var(--u)) 0;text-align:center;background:linear-gradient(rgba(15,15,15,0),rgba(15,15,15,.94) calc(40*var(--u)))}
  .gh-body{font-size:calc(22*var(--u));max-width:calc(600*var(--u));margin:0 auto}
  .gh-dock{justify-content:center;margin-top:calc(20*var(--u))}
 }
 @media (max-width:599px){
- .gh{--u:calc(100vw / 390);height:auto;overflow:visible}
+ /* --su: the stage's own unit (it shrinks on short phones, below). The word above the stage uses it too, so word and phone scale together. */
+ .gh{--u:calc(100vw / 390);--su:min(calc(100vw / 390),calc((100svh - 80px - 42px - 270px) / 500));--gw:min(25vw,calc(180*var(--su)));height:auto;overflow:visible}
  .gh-first{width:auto;height:auto;min-height:calc(100svh - 72px);display:flex;flex-direction:column}
- .gh-h1{position:relative;order:0;top:auto;padding:calc(18*var(--u)) calc(24*var(--u)) 0;font-size:calc(17.7991*var(--u));text-shadow:none;white-space:nowrap}
- .gh-h1 span{position:static}
- .gh-stage{position:relative;inset:auto;order:1;width:100%;height:calc(500*var(--u));overflow:hidden;-webkit-mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(100% - calc(70*var(--u))),transparent);mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(100% - calc(70*var(--u))),transparent)}
- .gh-big{display:none}
- .gh-mq{display:block;position:absolute;z-index:2;left:calc(12*var(--u));top:calc(-10*var(--u))}
- .gh-track{display:flex;width:max-content;animation:gh-slide 16s linear infinite;will-change:transform}
- .gh-track span{font-size:calc(180*var(--u));padding-right:calc(64*var(--u))}
+ /* gm-cz1.22 (gymbo designer, gy-d0yoac): the tagline on top, then ONE whole, still GYMBO, centred, with the phone in front of its foot. */
+ .gh-h1{display:flex;flex-direction:column;order:0}
+ .gh-tl{position:relative;order:0;top:auto;padding:calc(18*var(--u)) 16px 0;font-size:calc(17.7991*var(--u));text-shadow:none;white-space:nowrap;text-align:center}
+ .gh-tl > span{position:static}
+ .gh-big{position:static;order:1;display:block;left:auto;top:auto;transform:none;width:100%;text-align:center;font-size:var(--gw)}
+ .gh-stage{position:relative;inset:auto;order:1;width:100%;margin-top:calc(-1 * var(--gw));height:calc(500*var(--u));overflow:hidden;-webkit-mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(100% - calc(70*var(--u))),transparent);mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(100% - calc(70*var(--u))),transparent)}
  .gh-photo,.gh-fg{left:calc(50% - 322.85*var(--u));top:calc(74*var(--u));width:calc(705.38*var(--u));height:calc(469.94*var(--u))}
  .gh-photo{-webkit-mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(100% - calc(60*var(--u))),transparent);mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(100% - calc(60*var(--u))),transparent)}
  .gh-fg .gh-base{filter:drop-shadow(0 calc(12*var(--u)) calc(16*var(--u)) rgba(0,0,0,.78)) drop-shadow(0 0 calc(10*var(--u)) rgba(0,0,0,.7))}
  .gh-col{position:static;order:2;width:auto;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(36*var(--u)) calc(24*var(--u)) calc(24*var(--u))}
  .gh-body{font-size:calc(16*var(--u));max-width:none;text-shadow:none}
- .gh-dock{margin-top:calc(20*var(--u));gap:10px}
+ /* Start free + the App Store badge in one centred row, 10 px apart, badge 48 px high (artwork unmodified). Talk to the founder is not on
+    the phone first screen (Kaushik 10 Dec 09:50Z); it stays on iPad and desktop, and the WhatsApp bar below the hero is unchanged. */
+ .gh-dock{margin-top:calc(20*var(--u));gap:6px 10px;justify-content:center;align-items:center}
+ .gh-dock .gh-ghost{display:none}
+ .gh-plat{flex-basis:auto;margin:0}
+ .gh-plat img{height:48px!important;width:auto!important}
+ /* The nav Start free hides while the hero's is on screen (one ask at a time); HomeHero sets gh-past-hero once it scrolls away. */
+ html:not(.gh-past-hero) nav [data-cta="start-free"][data-cta-position="nav"]{display:none}
  /* gy-hh1ily: Start free + the App Store badge fit on the FIRST screen with no scroll, also in in-app browsers (Instagram ~360x560). Only the
     stage (phone + word) scales: its own --u shrinks so nav + line + stage + column = 100svh, the phone staying centred (322.85u = the phone's
     centre inside the photo). Where the screen is tall enough, --u stays 100vw/390 and the stage is unchanged. */
@@ -85,9 +94,10 @@ html.gh-scrolling .gh-shine{visibility:hidden}
   .gh-body{display:none}
   .gh-col{padding-top:calc(14*var(--u));padding-bottom:calc(16*var(--u))}
   .gh-stage{--u:min(calc(100vw / 390),calc((100svh - 80px - 42px - 176px) / 500))}
+  .gh{--su:min(calc(100vw / 390),calc((100svh - 80px - 42px - 176px) / 500));--gw:min(25vw,calc(180*var(--su)))}
  }
 }
-@media (prefers-reduced-motion:reduce){.gh-track{animation:none}.gh-shine{display:none}}
+@media (prefers-reduced-motion:reduce){.gh-shine{display:none}}
 `;
 
 export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
@@ -103,6 +113,16 @@ export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
     if (prefersReduced) { v.pause(); return; }
     v.play().catch(() => { /* autoplay refused: the poster stays */ });
   }, [prefersReduced]);
+
+  // gm-cz1.22: on phones the nav Start free waits until the hero's has scrolled away (CSS reads html.gh-past-hero).
+  useEffect(() => {
+    const cta = root.current?.querySelector('[data-cta="start-free"]');
+    const h = document.documentElement;
+    if (!cta || typeof IntersectionObserver === "undefined") { h.classList.add("gh-past-hero"); return; }
+    const io = new IntersectionObserver(([e]) => h.classList.toggle("gh-past-hero", !e.isIntersecting));
+    io.observe(cta);
+    return () => { io.disconnect(); h.classList.remove("gh-past-hero"); };
+  }, []);
 
   // The sweep repaints the masked phone layer every frame, so it hides while the page scrolls.
   useEffect(() => {
@@ -130,8 +150,6 @@ export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="gh-first">
         <div className="gh-stage">
-          <p className="gh-big gh-word" aria-hidden="true">{word}</p>
-          <div className="gh-mq" aria-hidden="true"><div className="gh-track"><span className="gh-word">{word}</span><span className="gh-word">{word}</span></div></div>
           <div className="gh-photo"><img src="/hero/photo.webp" alt={HOME.hero.deviceAlt} width={1504} height={1002} decoding="async" {...{ fetchpriority: "high" as const }} /></div>
           <div className="gh-fg" aria-hidden="true">
             <img className="gh-base" src="/hero/phone.webp" alt="" width={1504} height={1002} decoding="async" />
@@ -143,15 +161,15 @@ export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
             {prefersReduced ? null : <div className="gh-shine" />}
           </div>
         </div>
-        <h1 className="gh-h1"><span className="gh-ta">{left}</span>{right ? " " : null}{right ? <span className="gh-tb">{right}</span> : null}</h1>
+        <h1 className="gh-h1">{word ? <><span className="gh-big gh-word">{word}</span>{" "}</> : null}<span className="gh-tl"><span className="gh-ta">{left}</span>{right ? " " : null}{right ? <span className="gh-tb">{right}</span> : null}</span></h1>
         <div className="gh-col">
           <p className="gh-body">{HOME.hero.sub.lead}{HOME.hero.sub.rest}</p>
           <div className="gh-dock">
             <StartFreeCTA size="lg" position="hero" />
             <WhatsAppCTA dark size="lg" location="hero" variant="secondary" glyph={false} className="gh-ghost">{HOME.hero.talk}</WhatsAppCTA>
+            {/* gy-hh1ily (Kaushik 9 Dec): Start free + the App Store badge on the first screen without scrolling. */}
+            <div className="gh-plat"><AppStoreBadge location="hero" /></div>
           </div>
-          {/* gy-hh1ily (Kaushik 9 Dec): Start free + the App Store badge on the first screen without scrolling. */}
-          <div className="gh-plat"><AppStoreBadge location="hero" /></div>
         </div>
       </div>
     </header>
