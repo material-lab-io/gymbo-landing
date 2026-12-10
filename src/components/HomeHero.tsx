@@ -32,6 +32,7 @@ const CSS = `
 .gh-fg .gh-base{filter:drop-shadow(0 calc(26*var(--u)) calc(34*var(--u)) rgba(0,0,0,.78)) drop-shadow(0 0 calc(22*var(--u)) rgba(0,0,0,.7))}
 .gh-scr{position:absolute;left:${SCREEN.left}%;top:${SCREEN.top}%;width:${SCREEN.width}%;height:${SCREEN.height}%;object-fit:fill;-webkit-mask:url(/hero/screen-mask.png) 0 0/100% 100% no-repeat;mask:url(/hero/screen-mask.png) 0 0/100% 100% no-repeat}
 .gh-frame{position:absolute;inset:0}
+.gh-fgm{position:absolute;inset:0}
 .gh-shine{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(/hero/phone.webp) 0 0/100% 100% no-repeat;mask:url(/hero/phone.webp) 0 0/100% 100% no-repeat}
 .gh-shine::before{content:"";will-change:transform;position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(105deg,transparent,rgb(255 255 255 / .26) 50%,transparent);transform:translateX(-120%);animation:gh-sheen 7s cubic-bezier(.22,.9,.3,1) infinite 1.2s}
 @keyframes gh-sheen{0%{transform:translateX(-120%)}16%{transform:translateX(260%)}100%{transform:translateX(260%)}}
@@ -77,8 +78,12 @@ html.gh-scrolling .gh-shine{visibility:hidden}
  /* gm-cz1.22 (qa FAIL gm-cz1.22.1): the stage carries no mask, so it is not a stacking context and the order is photo < GYMBO (z2, in the H1)
     < phone cutout (z3). The stage's bottom fade (the last 70 of its 500 units) moves onto the two layers, in their own coordinates (top 74). */
  .gh-photo{-webkit-mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)));mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)))}
- .gh-fg{-webkit-mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)));mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)))}
- .gh-fg .gh-base{filter:drop-shadow(0 calc(12*var(--u)) calc(16*var(--u)) rgba(0,0,0,.78)) drop-shadow(0 0 calc(10*var(--u)) rgba(0,0,0,.7))}
+ /* gm-cz1.22 (designer FAIL @9f334ec8): a mask clips everything outside its own box, so a mask on .gh-fg cut the phone's shadow into a hard
+    edge across GYMBO. The fade sits on the inner .gh-fgm, and the shadow is drawn by .gh-fg around the faded phone: soft above, fading below. */
+ .gh-fgm{-webkit-mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)));mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)))}
+ .gh-fg .gh-base{filter:none}
+ .gh-fg{filter:drop-shadow(0 calc(12*var(--u)) calc(16*var(--u)) rgba(0,0,0,.78)) drop-shadow(0 0 calc(10*var(--u)) rgba(0,0,0,.7))}
+
  .gh-col{position:static;order:2;width:auto;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(36*var(--u)) calc(24*var(--u)) calc(24*var(--u))}
  .gh-body{font-size:calc(16*var(--u));max-width:none;text-shadow:none}
  /* Start free + the App Store badge in one centred row, 10 px apart, badge 48 px high (artwork unmodified). Talk to the founder is not on
@@ -156,6 +161,7 @@ export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
         <div className="gh-stage">
           <div className="gh-photo"><img src="/hero/photo.webp" alt={HOME.hero.deviceAlt} width={1504} height={1002} decoding="async" {...{ fetchpriority: "high" as const }} /></div>
           <div className="gh-fg" aria-hidden="true">
+            <div className="gh-fgm">
             <img className="gh-base" src="/hero/phone.webp" alt="" width={1504} height={1002} decoding="async" />
             <video ref={video} className="gh-scr" muted loop playsInline autoPlay={!prefersReduced} preload="metadata" poster="/hero/screen-poster.jpg" width={608} height={1588}>
               <source src="/hero/screen-loop.webm" type="video/webm" />
@@ -163,6 +169,7 @@ export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
             </video>
             <img className="gh-frame" src="/hero/phone-frame.webp" alt="" width={1504} height={1002} decoding="async" />
             {prefersReduced ? null : <div className="gh-shine" />}
+            </div>
           </div>
         </div>
         <h1 className="gh-h1">{word ? <><span className="gh-big gh-word">{word}</span>{" "}</> : null}<span className="gh-tl"><span className="gh-ta">{left}</span>{right ? " " : null}{right ? <span className="gh-tb">{right}</span> : null}</span></h1>

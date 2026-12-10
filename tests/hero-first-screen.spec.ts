@@ -64,9 +64,11 @@ for (const [w, h] of [[320, 568], [360, 560], [375, 667], [390, 664]] as const) 
       const cs = (s: string) => getComputedStyle(document.querySelector(`[data-testid="hero-section"] ${s}`)!);
       const st = cs('.gh-stage');
       const stageIsContext = (st.maskImage && st.maskImage !== 'none') || (st.webkitMaskImage && st.webkitMaskImage !== 'none') || st.filter !== 'none' || st.opacity !== '1' || st.transform !== 'none' || st.zIndex !== 'auto';
-      return { stageIsContext, photo: cs('.gh-photo').zIndex, word: cs('.gh-big').zIndex, cutout: cs('.gh-fg').zIndex };
+      // designer FAIL @9f334ec8: a mask on .gh-fg itself clips the phone's shadow to a hard edge across GYMBO; the fade lives on .gh-fgm.
+      const fg = cs('.gh-fg'); const fgMasked = (!!fg.maskImage && fg.maskImage !== 'none') || (!!fg.webkitMaskImage && fg.webkitMaskImage !== 'none');
+      return { stageIsContext, fgMasked, photo: cs('.gh-photo').zIndex, word: cs('.gh-big').zIndex, cutout: cs('.gh-fg').zIndex };
     });
-    expect(layers, 'photo < GYMBO < phone cutout').toEqual({ stageIsContext: false, photo: 'auto', word: '2', cutout: '3' });
+    expect(layers, 'photo < GYMBO < phone cutout').toEqual({ stageIsContext: false, fgMasked: false, photo: 'auto', word: '2', cutout: '3' });
     // The nav Start free comes back once the hero's has scrolled away.
     await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-testid="hero-section"]')!.getBoundingClientRect().bottom + 200));
     await expect(page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]')).toBeVisible();
