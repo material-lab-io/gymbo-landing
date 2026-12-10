@@ -131,7 +131,7 @@ const trainerize: Post = {
     },
     {
       q: "Can I move my client list from Trainerize to Gymbo?",
-      a: "Gymbo cannot import from another app. You add clients by hand. On Android Chrome you can add them from your contacts.",
+      a: "Gymbo cannot import from another app. Add clients from your phone's contacts, or type them in.",
     },
     {
       q: "Is Gymbo cheaper than Trainerize?",
