@@ -39,9 +39,9 @@ const CSS = `
 html.gh-scrolling .gh-shine{visibility:hidden}
 .gh-word{font-family:"Open Sans",system-ui,sans-serif;font-weight:800;line-height:1;white-space:nowrap;color:var(--g-color-neutral-dark-fg);background:radial-gradient(ellipse 62% 150% at 50% -25%,var(--g-color-neutral-dark-fg) 0%,#f4f4f4 42%,#b4b4b4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .gh-big{position:absolute;z-index:2;margin:0;left:calc(38.246*var(--u));top:calc(-45.9722*var(--u));font-size:calc(355.08*var(--u))}
-/* gm-cz1.22 (growth, gm-cz1.20): the visible GYMBO is part of the H1 ("GYMBO Business App for Personal Coaches"). The H1 itself draws no
-   box (display:contents), so the word keeps its place behind the phone and the tagline keeps its own box (.gh-tl): desktop does not move. */
-.gh-h1{display:contents;font-weight:400}
+/* gm-cz1.22 (growth, gm-cz1.20): the visible GYMBO is part of the H1 ("GYMBO Business App for Personal Coaches"). The H1 is a plain block
+   whose children are all positioned (display:contents left a 175x19 px hard shadow patch on the M at 1440, designer @9f334ec8), so the word keeps its place behind the phone and the tagline keeps its own box (.gh-tl): desktop does not move. */
+.gh-h1{display:block;font-weight:400}
 .gh-tl{position:absolute;z-index:4;margin:0;left:0;top:calc(292*var(--u));width:100%;font-family:"Open Sans",system-ui,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.1;letter-spacing:0;font-size:calc(52.201*var(--u));text-shadow:0 1px 12px rgba(0,0,0,.85)}
 .gh-tl > span{position:absolute;top:0;white-space:nowrap}
 .gh-ta{left:calc(50.7799*var(--u))} .gh-tb{left:calc(842*var(--u))}
