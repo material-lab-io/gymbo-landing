@@ -46,10 +46,11 @@ html.gh-scrolling .gh-shine{visibility:hidden}
 .gh-ta{left:calc(50.7799*var(--u))} .gh-tb{left:calc(842*var(--u))}
 .gh-col{position:absolute;z-index:4;left:calc(56*var(--u));bottom:calc(40*var(--u));width:calc(420*var(--u))}
 .gh-body{margin:0;font-family:"Open Sans",system-ui,sans-serif;font-size:calc(24*var(--u));line-height:1.4;font-weight:600;max-width:calc(380*var(--u));text-shadow:0 1px 12px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)}
-.gh-dock{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:calc(24*var(--u))}
+/* Two columns that never wrap (as the old flex row): Start free + Talk to the founder side by side, the badge on its own row below. */
+.gh-dock{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:14px;margin-top:calc(24*var(--u))}
 .gh-dock > a{white-space:nowrap}
 /* The badge sits in the dock (so phones can put it beside Start free) but takes its own line here, as before. */
-.gh-plat{flex-basis:100%;margin-top:calc(14*var(--u))}
+.gh-plat{grid-column:1 / -1;margin-top:calc(14*var(--u))}
 .gh-dock .gh-ghost{background:rgba(15,15,15,.86)}
 @media (min-width:600px) and (orientation:portrait){
  .gh{--u:min(calc(100vw / 820),calc((100svh - var(--nav)) / 1056));height:max(calc(1056*var(--u)),calc(100svh - var(--nav)))}
@@ -79,9 +80,9 @@ html.gh-scrolling .gh-shine{visibility:hidden}
  .gh-body{font-size:calc(16*var(--u));max-width:none;text-shadow:none}
  /* Start free + the App Store badge in one centred row, 10 px apart, badge 48 px high (artwork unmodified). Talk to the founder is not on
     the phone first screen (Kaushik 10 Dec 09:50Z); it stays on iPad and desktop, and the WhatsApp bar below the hero is unchanged. */
- .gh-dock{margin-top:calc(20*var(--u));gap:6px 10px;justify-content:center;align-items:center}
+ .gh-dock{display:flex;flex-wrap:wrap;margin-top:calc(20*var(--u));gap:6px 10px;justify-content:center;align-items:center}
  .gh-dock .gh-ghost{display:none}
- .gh-plat{flex-basis:auto;margin:0}
+ .gh-plat{grid-column:auto;display:flex;margin:0}
  .gh-plat img{height:48px!important;width:auto!important}
  /* The nav Start free hides while the hero's is on screen (one ask at a time); HomeHero sets gh-past-hero once it scrolls away. */
  html:not(.gh-past-hero) nav [data-cta="start-free"][data-cta-position="nav"]{display:none}
@@ -89,7 +90,7 @@ html.gh-scrolling .gh-shine{visibility:hidden}
     stage (phone + word) scales: its own --u shrinks so nav + line + stage + column = 100svh, the phone staying centred (322.85u = the phone's
     centre inside the photo). Where the screen is tall enough, --u stays 100vw/390 and the stage is unchanged. */
  .gh-stage{--u:min(calc(100vw / 390),calc((100svh - 80px - 42px - 270px) / 500))}
- @media (max-width:380px){.gh-dock{gap:8px}.gh-dock > a{padding-left:16px;padding-right:16px}}
+ @media (max-width:380px){.gh-dock{gap:6px 10px}.gh-dock > a{padding-left:16px;padding-right:16px}}
  @media (max-height:800px){
   .gh-body{display:none}
   .gh-col{padding-top:calc(14*var(--u));padding-bottom:calc(16*var(--u))}
