@@ -178,14 +178,17 @@ html[data-consent-ask] .gh { --u: min(calc(100vw / 1440), calc((100svh - var(--n
 @media (max-width: 599px) {
   html[data-consent-ask] .gh { --u: calc(100vw / 390); }
   html[data-consent-ask] .gh-first { min-height: 0; height: max(calc(100svh - 72px - var(--consent-h)), 300px); }
-  html[data-consent-ask] .gh-stage { container-type: size; flex: 0 1 calc(500 * var(--u)); height: auto; min-height: 96px; --su: min(var(--u), 0.2cqh); -webkit-mask-image: linear-gradient(var(--g-color-neutral-dark-0) 86%, transparent); mask-image: linear-gradient(var(--g-color-neutral-dark-0) 86%, transparent); }
+  html[data-consent-ask] .gh-stage { container-type: size; flex: 0 1 calc(500 * var(--u)); height: auto; min-height: 96px; --su: min(var(--u), 0.2cqh); }
   html[data-consent-ask] .gh-col { flex: 1 0 auto; }
   /* gm-cz1.22: GYMBO now sits in the H1 above the stage, so it cannot read the stage's cqh. Its unit is the stage's expected
      scale: what the banner leaves, minus nav, tagline and button column, over the stage's 500 units. */
   html[data-consent-ask] .gh { --su: min(calc(100vw / 390), calc((100svh - 72px - var(--consent-h) - 42px - 270px) / 500)); --gw: min(25vw, calc(180 * var(--su))); }
   html[data-consent-ask] :is(.gh-photo, .gh-fg) { left: calc(50vw - 330.18 * var(--su)); top: calc(74 * var(--su)); width: calc(705.38 * var(--su)); height: calc(469.94 * var(--su)); }
   /* The shrunk photo is narrower than the screen: fade its sides so no box edge shows. */
-  html[data-consent-ask] .gh-photo { -webkit-mask-image: linear-gradient(transparent, var(--g-color-neutral-dark-0) calc(40 * var(--su)), var(--g-color-neutral-dark-0) calc(100% - 60 * var(--su)), transparent), linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, var(--g-color-neutral-dark-0) calc(40 * var(--su)), var(--g-color-neutral-dark-0) calc(100% - 60 * var(--su)), transparent), linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent); mask-composite: intersect; }
+  /* gm-cz1.22: the stage's 86% bottom fade now sits on the photo and the phone cutout (in their own coordinates, top 74su), so the
+     stage is no stacking context and GYMBO stays between them. */
+  html[data-consent-ask] .gh-fg { -webkit-mask-image: linear-gradient(var(--g-color-neutral-dark-0) calc(86cqh - 74 * var(--su)), transparent calc(100cqh - 74 * var(--su))); mask-image: linear-gradient(var(--g-color-neutral-dark-0) calc(86cqh - 74 * var(--su)), transparent calc(100cqh - 74 * var(--su))); }
+  html[data-consent-ask] .gh-photo { -webkit-mask-image: linear-gradient(transparent, var(--g-color-neutral-dark-0) calc(40 * var(--su)), var(--g-color-neutral-dark-0) calc(86cqh - 74 * var(--su)), transparent calc(100cqh - 74 * var(--su))), linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, var(--g-color-neutral-dark-0) calc(40 * var(--su)), var(--g-color-neutral-dark-0) calc(86cqh - 74 * var(--su)), transparent calc(100cqh - 74 * var(--su))), linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent); mask-composite: intersect; }
 }
 @media (max-width: 380px) {
   html[data-consent-ask] .gh-dock { gap: 6px 10px; }

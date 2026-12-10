@@ -58,6 +58,15 @@ for (const [w, h] of [[320, 568], [360, 560], [375, 667], [390, 664]] as const) 
     expect(row).toEqual({ sameRow: true, gap: 10, badgeH: 48, centred: true });
     const words = await page.locator('[data-testid="hero-section"] .gh-word').evaluateAll((els) => els.filter((e) => e.getClientRects().length > 0).map((e) => [(e.textContent ?? '').trim(), getComputedStyle(e).animationName]));
     expect(words, 'one whole, still word').toEqual([['GYMBO', 'none']]);
+    // gm-cz1.22.1 (qa FAIL): the phone is IN FRONT of GYMBO, GYMBO in front of the photo. That holds only if the stage is not its own
+    // stacking context (no mask/filter/opacity/transform/z-index on it) and word z (2) sits between photo (auto) and cutout (3).
+    const layers = await page.evaluate(() => {
+      const cs = (s: string) => getComputedStyle(document.querySelector(`[data-testid="hero-section"] ${s}`)!);
+      const st = cs('.gh-stage');
+      const stageIsContext = (st.maskImage && st.maskImage !== 'none') || (st.webkitMaskImage && st.webkitMaskImage !== 'none') || st.filter !== 'none' || st.opacity !== '1' || st.transform !== 'none' || st.zIndex !== 'auto';
+      return { stageIsContext, photo: cs('.gh-photo').zIndex, word: cs('.gh-big').zIndex, cutout: cs('.gh-fg').zIndex };
+    });
+    expect(layers, 'photo < GYMBO < phone cutout').toEqual({ stageIsContext: false, photo: 'auto', word: '2', cutout: '3' });
     // The nav Start free comes back once the hero's has scrolled away.
     await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-testid="hero-section"]')!.getBoundingClientRect().bottom + 200));
     await expect(page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]')).toBeVisible();

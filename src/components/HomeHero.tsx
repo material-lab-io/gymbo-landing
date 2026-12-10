@@ -72,9 +72,12 @@ html.gh-scrolling .gh-shine{visibility:hidden}
  .gh-tl{position:relative;order:0;top:auto;padding:calc(18*var(--u)) 16px 0;font-size:calc(17.7991*var(--u));text-shadow:none;white-space:nowrap;text-align:center}
  .gh-tl > span{position:static}
  .gh-big{position:static;order:1;display:block;left:auto;top:auto;transform:none;width:100%;text-align:center;font-size:var(--gw)}
- .gh-stage{position:relative;inset:auto;order:1;width:100%;margin-top:calc(-1 * var(--gw));height:calc(500*var(--u));overflow:hidden;-webkit-mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(100% - calc(70*var(--u))),transparent);mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(100% - calc(70*var(--u))),transparent)}
+ .gh-stage{position:relative;inset:auto;order:1;width:100%;margin-top:calc(-1 * var(--gw));height:calc(500*var(--u));overflow:hidden}
  .gh-photo,.gh-fg{left:calc(50% - 322.85*var(--u));top:calc(74*var(--u));width:calc(705.38*var(--u));height:calc(469.94*var(--u))}
- .gh-photo{-webkit-mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(100% - calc(60*var(--u))),transparent);mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(100% - calc(60*var(--u))),transparent)}
+ /* gm-cz1.22 (qa FAIL gm-cz1.22.1): the stage carries no mask, so it is not a stacking context and the order is photo < GYMBO (z2, in the H1)
+    < phone cutout (z3). The stage's bottom fade (the last 70 of its 500 units) moves onto the two layers, in their own coordinates (top 74). */
+ .gh-photo{-webkit-mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)));mask-image:linear-gradient(transparent,var(--g-color-neutral-dark-0) calc(40*var(--u)),var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)))}
+ .gh-fg{-webkit-mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)));mask-image:linear-gradient(var(--g-color-neutral-dark-0) calc(356*var(--u)),transparent calc(426*var(--u)))}
  .gh-fg .gh-base{filter:drop-shadow(0 calc(12*var(--u)) calc(16*var(--u)) rgba(0,0,0,.78)) drop-shadow(0 0 calc(10*var(--u)) rgba(0,0,0,.7))}
  .gh-col{position:static;order:2;width:auto;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(36*var(--u)) calc(24*var(--u)) calc(24*var(--u))}
  .gh-body{font-size:calc(16*var(--u));max-width:none;text-shadow:none}
