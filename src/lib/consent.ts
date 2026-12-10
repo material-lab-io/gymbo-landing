@@ -8,7 +8,7 @@
 export const GTM_ID = "GTM-M9DFKW9H";
 export const CONSENT_KEY = "gymbo-cookie-consent";
 /** Bump when the banner sentence changes: an older choice is then asked again. */
-export const CONSENT_COPY_VERSION = "2026-12-10";
+export const CONSENT_COPY_VERSION = "2026-12-10.2";
 export const OPEN_CONSENT_EVENT = "gymbo:cookie-settings";
 const SCRIPT_ID = "gymbo-gtm";
 
@@ -45,9 +45,10 @@ export function loadGtm() {
   const w = window as any;
   w.dataLayer = w.dataLayer || [];
   gtag("consent", "default", DENIED);
-  // The banner names Analytics and Ads cookies, so those two storages are granted. No user data is shared
-  // for ads and there is no ad personalisation: neither is disclosed (gy-2vvvgl.4).
-  gtag("consent", "update", { analytics_storage: "granted", ad_storage: "granted" });
+  // The banner names Analytics and Ads cookies and the hashed form email or phone, so those storages and
+  // ad_user_data are granted (gm-cz1.21, compliance text on gy-rmdtke). There is no ad personalisation:
+  // it is not disclosed, so ad_personalization stays denied.
+  gtag("consent", "update", { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted" });
   w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
   const s = document.createElement("script");
   s.id = SCRIPT_ID;

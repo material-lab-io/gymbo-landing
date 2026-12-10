@@ -66,7 +66,7 @@ test('Accept loads the container with denied defaults, and the choice holds on t
   const layer = await page.evaluate(() => (window as any).dataLayer.map((e: any) => (e.event ? { event: e.event } : Array.from(e))));
   expect(layer.slice(0, 3)).toEqual([
     ['consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }],
-    ['consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted' }],
+    ['consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' }],
     { event: 'gtm.js' },
   ]);
   seen.length = 0;
@@ -82,6 +82,18 @@ test('Decline keeps Google out after a reload', async ({ page }) => {
   await page.reload();
   await expect(banner(page)).toHaveCount(0);
   await assertNothingFromGoogle(page, seen, 'reload after Decline');
+});
+
+test('an Accept stored under the old wording ("2026-12-10") is asked again and loads nothing (gm-cz1.21)', async ({ page }) => {
+  // Visitors who accepted on 10 Dec were told no email or phone goes to Google. The new wording says it can,
+  // so their old Accept must not carry over: the banner shows again and Google stays out until they choose.
+  const seen = await watchGoogle(page);
+  await page.addInitScript(() => {
+    window.localStorage.setItem('gymbo-cookie-consent', JSON.stringify({ choice: 'granted', version: '2026-12-10', at: '2026-12-10T08:00:00.000Z' }));
+  });
+  await page.goto('/');
+  await expect(banner(page)).toBeVisible();
+  await assertNothingFromGoogle(page, seen, 'old-version Accept');
 });
 
 test('Cookie settings then Decline withdraws: cookies deleted, nothing loads again', async ({ page }) => {
