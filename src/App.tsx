@@ -1,3 +1,4 @@
+import { CookieConsent, CookieSettingsButton } from "./components/CookieConsent";
 import { useEffect, useRef, useState } from "react";
 import { HomeHero } from "./components/HomeHero";
 import { Check, Plus } from "lucide-react";
@@ -515,9 +516,10 @@ export default function App() {
             <p id="support" className="text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>
               {`${HOME.footer.support} `}<a href="mailto:damini@materiallab.io" className="inline-flex items-center min-h-11 underline" style={{ color: F.boneMuted }}>damini@materiallab.io</a>
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-4">
               <a href="https://www.linkedin.com/company/material-lab-io" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
               <a href={WHATSAPP_PLAIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>WhatsApp</a>
+              <CookieSettingsButton className="text-[12px]" style={{ color: F.boneLabel }} />
               <span className="text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.footer.copyright}</span>
             </div>
           </div>
@@ -531,6 +533,7 @@ export default function App() {
 
       {/* ───────── mobile sticky CTA ───────── */}
       <StickyCtaBar show={showStickyCTA && !barHiddenBySection} />
+      <CookieConsent />
     </div>
     </WaitlistOverlayProvider>
   );

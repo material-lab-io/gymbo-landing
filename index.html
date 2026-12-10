@@ -149,6 +149,9 @@
     <link rel="preload" href="/fonts/open-sans-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fonts/fonts.css" />
 
+    <!-- Reserve the cookie banner's room before first paint, so a first visit does not jump. -->
+    <script>try{localStorage.getItem("gymbo-cookie-consent")||document.documentElement.setAttribute("data-consent-ask","")}catch(e){}</script>
+
     <!-- Analytics (Umami website id from ops/umami/wrangler.toml) -->
     <script async src="https://analytics.getgymbo.com/script.js" data-website-id="36b8e820-a50a-44b3-a57b-5ee37f719916" data-domains="getgymbo.com,www.getgymbo.com"></script>
   </head>

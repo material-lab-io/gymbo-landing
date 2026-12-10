@@ -1,4 +1,5 @@
 import { F, SERIF, SANS, ForgeStyle, WHATSAPP_PLAIN, StartFreeCTA, LogInLink } from "../forge-ui";
+import { CookieConsent, CookieSettingsButton } from "./CookieConsent";
 
 /* ============================================================================
    PageShell — shared chrome (nav + footer) for standalone content pages
@@ -25,6 +26,7 @@ function FooterNav() {
             <a href="/terms/" className="inline-flex items-center min-h-11 text-[13px]" style={link}>Terms</a>
             <a href="/m/takedown" className="inline-flex items-center min-h-11 text-[13px]" style={link}>Request video removal</a>
             <a href="mailto:damini@materiallab.io" className="inline-flex items-center min-h-11 text-[13px]" style={link}>Contact</a>
+            <CookieSettingsButton className="text-[13px]" style={link} />
           </nav>
         </div>
         <div className="flex flex-col md:flex-row items-center justify-between gap-3 mt-5 pt-4" style={{ borderTop: "1px solid rgba(240,240,235,0.05)" }}>
@@ -78,6 +80,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       <main id="main">{children}</main>
 
       <FooterNav />
+      <CookieConsent />
     </div>
   );
 }

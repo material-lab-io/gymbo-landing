@@ -156,3 +156,42 @@
 .gy-text-balance {
   text-wrap: balance;
 }
+
+/* Cookie banner open (data-consent-ask): the home hero gives up the banner's height, so its buttons stay
+   above the banner. --consent-h is the measured height; the values here reserve it before first paint.
+   The breakpoints mirror the hero's own in src/components/HomeHero.tsx. */
+html[data-consent-ask] { --consent-h: 75px; }
+/* Keyboard (WCAG 2.4.11): focus scrolling stops above the banner, and the sticky bar, which the banner
+   covers anyway, leaves the tab order until the visitor chooses. */
+html[data-consent-ask] { scroll-padding-bottom: calc(var(--consent-h) + var(--g-space-3)); }
+html[data-consent-ask] [data-fixed-chrome="sticky-cta"] { visibility: hidden; }
+html[data-consent-ask] .gh { --u: min(calc(100vw / 1440), calc((100svh - var(--nav) - var(--consent-h)) / 828)); }
+@media (max-width: 767px) {
+  html[data-consent-ask] { --consent-h: 124px; }
+}
+@media (min-width: 600px) and (orientation: portrait) {
+  html[data-consent-ask] .gh { --u: min(calc(100vw / 820), calc((100svh - var(--nav) - var(--consent-h)) / 1056)); }
+}
+/* Phones: the first screen is exactly what the banner leaves free. The words and buttons keep their size;
+   the picture stage takes the rest and the phone in it scales with the stage height (cqh), so nothing under it
+   is pushed behind the banner, whatever the column holds. */
+@media (max-width: 599px) {
+  html[data-consent-ask] .gh { --u: calc(100vw / 390); }
+  html[data-consent-ask] .gh-first { min-height: 0; height: max(calc(100svh - 72px - var(--consent-h)), 300px); }
+  html[data-consent-ask] .gh-stage { container-type: size; flex: 0 1 calc(500 * var(--u)); height: auto; min-height: 96px; --su: min(var(--u), 0.2cqh); -webkit-mask-image: linear-gradient(var(--g-color-neutral-dark-0) 86%, transparent); mask-image: linear-gradient(var(--g-color-neutral-dark-0) 86%, transparent); }
+  html[data-consent-ask] .gh-col { flex: 1 0 auto; }
+  html[data-consent-ask] .gh-mq { left: calc(12 * var(--su)); top: calc(-10 * var(--su)); }
+  html[data-consent-ask] .gh-track span { font-size: calc(180 * var(--su)); padding-right: calc(64 * var(--su)); }
+  html[data-consent-ask] :is(.gh-photo, .gh-fg) { left: calc(50vw - 330.18 * var(--su)); top: calc(74 * var(--su)); width: calc(705.38 * var(--su)); height: calc(469.94 * var(--su)); }
+  /* The shrunk photo is narrower than the screen: fade its sides so no box edge shows. */
+  html[data-consent-ask] .gh-photo { -webkit-mask-image: linear-gradient(transparent, var(--g-color-neutral-dark-0) calc(40 * var(--su)), var(--g-color-neutral-dark-0) calc(100% - 60 * var(--su)), transparent), linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, var(--g-color-neutral-dark-0) calc(40 * var(--su)), var(--g-color-neutral-dark-0) calc(100% - 60 * var(--su)), transparent), linear-gradient(90deg, transparent, var(--g-color-neutral-dark-0) 12%, var(--g-color-neutral-dark-0) 88%, transparent); mask-composite: intersect; }
+}
+@media (max-width: 380px) {
+  html[data-consent-ask] .gh-dock { gap: 8px; }
+  html[data-consent-ask] .gh-dock > a { padding-left: 16px; padding-right: 16px; }
+}
+/* Short phones and in-app browsers: the paragraph waits until the visitor has chosen. */
+@media (max-width: 599px) and (max-height: 800px) {
+  html[data-consent-ask] .gh-body { display: none; }
+  html[data-consent-ask] .gh-col { padding-top: calc(14 * var(--u)); padding-bottom: calc(16 * var(--u)); }
+}
