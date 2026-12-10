@@ -66,7 +66,7 @@ test('Accept loads the container with denied defaults, and the choice holds on t
   const layer = await page.evaluate(() => (window as any).dataLayer.map((e: any) => (e.event ? { event: e.event } : Array.from(e))));
   expect(layer.slice(0, 3)).toEqual([
     ['consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }],
-    ['consent', 'update', { analytics_storage: 'granted' }],
+    ['consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted' }],
     { event: 'gtm.js' },
   ]);
   seen.length = 0;

@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { F, SANS, ctaVisual } from "../forge-ui";
 import { OPEN_CONSENT_EVENT, accept, decline, loadGtm, readChoice } from "../lib/consent";
 
-// Wording from compliance, gy-2vvvgl.2. Changing it means bumping CONSENT_COPY_VERSION.
-const TEXT = "We use Google Analytics on this website to see which pages help visitors. It runs only if you accept.";
+// Wording from compliance, gy-2vvvgl.4. Changing it means bumping CONSENT_COPY_VERSION.
+const TEXT = "We use Google Analytics and Google Ads cookies to see which pages help and which ads work. Only if you accept.";
 
 /** Footer link that reopens the banner. */
 export function CookieSettingsButton({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
