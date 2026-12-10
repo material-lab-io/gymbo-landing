@@ -211,10 +211,11 @@ const IMPORT_SURFACES: Record<string, string> = {
   'src/pages/CompareWellnessZ.tsx': compareSource,
   'compare/gymbo-vs-wellnessz/index.html': compareHtml,
 };
+// gm-cz1.18 (pm ruling 10 Dec 05:1xZ): device-neutral, true for the iPhone app, iPhone in a browser and Android Chrome.
 const HOME_IMPORT_ANSWER =
-  "On Android Chrome, add clients from your contacts. On iPhone, add them by hand.";
+  "Yes. Add them from your phone's contacts, or type them in.";
 const COMPARE_IMPORT_ANSWER =
-  "Not directly. Gymbo can't import from WellnessZ or a spreadsheet. On Android Chrome you can add clients from your contacts. On iPhone, add them by hand.";
+  "Not directly. Gymbo can't import from WellnessZ or a spreadsheet. Add clients from your phone's contacts, or type them in.";
 
 function offendingImportPhrases(surfaces: Record<string, string>): string[] {
   const hits: string[] = [];
@@ -231,7 +232,7 @@ test.describe('gm-t0e.7: no bulk-import overclaim on the home or /compare/gymbo-
     expect(offendingImportPhrases(IMPORT_SURFACES)).toEqual([]);
   });
 
-  test('home FAQ answer is the contacts answer (Android Chrome only, marketer claim-truth 22 Nov), byte-identical in App.tsx and JSON-LD', () => {
+  test('home FAQ answer is the contacts answer (device-neutral, gm-cz1.18), byte-identical in App.tsx and JSON-LD', () => {
     expect(FAQ.find((f) => f.q === 'Can I import my existing clients?')!.a).toBe(HOME_IMPORT_ANSWER);
     const faqPage = extractJsonLdBlocks(indexHtml).find((b) => b['@type'] === 'FAQPage') as any;
     const ld = (faqPage.mainEntity as any[]).find((q) => q.name === 'Can I import my existing clients?');
