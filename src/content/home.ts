@@ -60,7 +60,7 @@ export const HOME = {
       title: "Build your brand",
       intro: "Put your brand on your statements and profile card.",
       bullets: [
-        "You can put your logo or brand name on your PDF statements.",
+        "With Pro, you can put your logo or brand name on your PDF statements.",
         "You can send a client their statement to ask for payment.",
         "You can share a profile card with a QR code that opens your WhatsApp or website.",
         "You can add your bio, specialities, Instagram, YouTube and website to that card.",

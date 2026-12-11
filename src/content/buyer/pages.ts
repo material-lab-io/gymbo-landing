@@ -219,7 +219,7 @@ ${RENEW_LINE} Adding clients, punching classes and recording payments are part o
 
 ## Your brand, on what clients see
 
-Put your logo or brand name on your PDF statements. Share a profile card with a QR code that opens your WhatsApp or website, with your bio, specialities and links.
+With Pro, put your logo or brand name on your PDF statements. Share a profile card with a QR code that opens your WhatsApp or website, with your bio, specialities and links.
 
 ${PAGE_END_LINE}`,
 };
