@@ -738,6 +738,12 @@
         "kind": "editorial"
       },
       {
+        "file": "tools/session-punch-card/index.html",
+        "amount": 6000,
+        "reason": "example value prefilled in a free tool's form field (gm-c9g.10 punch card), the trainer overwrites it; not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
         "file": "assets/research-state-of-indias-independent-trainers-2026.js",
         "amount": 1,
         "kind": "editorial",
