@@ -499,6 +499,63 @@ test('the hero WhatsApp CTA is a real anchor, and the hero Start free is a real 
   expect(box!.height, 'Start free must keep a full-size hit target').toBeGreaterThanOrEqual(44);
 });
 
+// gm-krg: the page's own utm tags cross to sign-up only when source + medium + campaign are one complete row of the Gymbo
+// acquisition-source registry (v7 AC2; /ig's instagram/social/bio crosses as organic_social, pm option B). Anything else, a raw name or a paid tag the registry has no row for yet, leaves the link as
+// it was: the resolved source only. Each case is a fresh page in this context's session, so first touch is that visit.
+test('gm-krg: Start free forwards a complete registry row from the page URL, and nothing raw', async ({ browser }) => {
+  const cases: Array<[string, Record<string, string>]> = [
+    ['/?utm_source=directory&utm_medium=listing&utm_campaign=capterra', { src: 'landing', utm_source: 'directory', utm_medium: 'listing', utm_campaign: 'capterra' }],
+    ['/?utm_source=instagram&utm_medium=organic_social&utm_campaign=bio', { src: 'landing', utm_source: 'instagram', utm_medium: 'organic_social', utm_campaign: 'bio' }],
+    ['/?utm_source=damini-rathi&utm_medium=organic_social&utm_campaign=bio', { src: 'landing', utm_source: 'unknown' }],
+    ['/?utm_source=google&utm_medium=cpc&utm_campaign=x', { src: 'landing', utm_source: 'google' }],
+    ['/?utm_source=instagram&utm_medium=social&utm_campaign=bio', { src: 'landing', utm_source: 'instagram', utm_medium: 'organic_social', utm_campaign: 'bio' }],
+    ['/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=founder_post', { src: 'landing', utm_source: 'linkedin', utm_medium: 'organic_social', utm_campaign: 'founder_post' }],
+    ['/?utm_source=google&utm_medium=cpc&utm_campaign=brand', { src: 'landing', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'brand' }],
+    ['/?utm_source=google&utm_medium=cpc&utm_campaign=nonbrand', { src: 'landing', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'nonbrand' }],
+    ['/?utm_source=chatgpt.com', { src: 'landing', utm_source: 'chatgpt', utm_medium: 'ai_answer' }],
+    ['/', { src: 'landing', utm_source: 'unknown' }],
+  ];
+  for (const [path, want] of cases) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(path);
+    const start = page.locator('a[data-cta="start-free"][data-cta-position="hero"]');
+    await expect(start).toHaveAttribute('href', 'https://app.getgymbo.com/signup?src=landing');
+    await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
+    await start.click();
+    const href = (await start.getAttribute('href'))!;
+    expect(Object.fromEntries(new URL(href).searchParams), path).toEqual(want);
+    expect(href, path).not.toContain('damini');
+    await context.close();
+  }
+});
+
+// gm-cz1.28: every page entry classifies the arrival, not only home. Before, an inner-page landing sent a bare
+// /signup?src=landing (no source at all), so ChatGPT and search visits that land on the answering page read as nothing.
+// The chatgpt/google-referrer and no-signal cases fail on a build where only src/main.tsx captures; the cpc row passes
+// either way (it is read from the URL) and is here because the bead asks for it.
+test('gm-cz1.28: an inner-page landing carries its source to sign-up', async ({ browser }) => {
+  const cases: Array<[string, string | undefined, Record<string, string>]> = [
+    ['/trainer-crm/?utm_source=google&utm_medium=cpc&utm_campaign=brand', undefined, { src: 'landing', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'brand' }],
+    ['/tools/session-punch-card/', 'https://chatgpt.com/', { src: 'landing', utm_source: 'chatgpt', utm_medium: 'ai_answer' }],
+    ['/trainer-crm/?utm_source=chatgpt.com', undefined, { src: 'landing', utm_source: 'chatgpt', utm_medium: 'ai_answer' }],
+    ['/pricing/', 'https://www.google.co.in/', { src: 'landing', utm_source: 'google' }],
+    ['/session-pack-tracker/', undefined, { src: 'landing', utm_source: 'unknown' }],
+  ];
+  for (const [path, referer, want] of cases) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(path, referer ? { referer } : undefined);
+    const start = page.locator('a[data-cta="start-free"][data-cta-position="article"]');
+    await expect(start).toHaveCount(1);
+    await expect(start).toHaveAttribute('href', 'https://app.getgymbo.com/signup?src=landing');
+    await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
+    await start.dispatchEvent('click');
+    expect(Object.fromEntries(new URL((await start.getAttribute('href'))!).searchParams), `${path} ref=${referer}`).toEqual(want);
+    await context.close();
+  }
+});
+
 /**
  * gy-e9h9y — THE TWO WHATSAPP CTAs ON THE HOME PAGE MUST SAY THE SAME THING.
  *

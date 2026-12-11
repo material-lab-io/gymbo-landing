@@ -155,8 +155,16 @@ export function sourceFromReferrer(referrer, selfHost) {
   const bare = host.replace(/^www\./, "");
   if (selfHost && bare === String(selfHost).toLowerCase()) return null;
   if (GOOGLE_REGIONAL.test(bare)) return "google";
+  // gm-krg / registry v7 (Gymbo-v1 #3930): a ChatGPT answer link, host exactly chatgpt.com after the www strip.
+  if (bare === CHATGPT_HOST) return SOURCE_CHATGPT;
   return SEARCH_ENGINE_BY_HOST.get(bare) ?? null;
 }
+
+// gm-krg / registry v7 (Gymbo-v1 #3930, gy-9h39z9): ChatGPT adds utm_source=chatgpt.com to the links it shows, and a
+// visit with no tag can still carry the chatgpt.com referrer. Both resolve to ONE source, "chatgpt" (row chatgpt /
+// ai_answer / NULL). The alias is exact: "chatgpt.com" only; the shape rule would otherwise store it as "chatgpt-com".
+export const SOURCE_CHATGPT = "chatgpt";
+const CHATGPT_HOST = "chatgpt.com";
 
 // gy-ufxgo registry v2 (marketer, 2026-09-12) — THE VALUE FOR "MEASURED, AND
 // THERE WAS NO SIGNAL".
@@ -188,5 +196,6 @@ export const SOURCE_UNKNOWN = "unknown";
  * functions/api/waitlist.js, where an absent body.source stays null on purpose.
  */
 export function resolveSource({ utmSource, referrer, selfHost } = {}) {
+  if (utmSource !== null && utmSource !== undefined && String(utmSource).trim().toLowerCase() === CHATGPT_HOST) return SOURCE_CHATGPT;
   return sourceSlug(utmSource) ?? sourceFromReferrer(referrer, selfHost) ?? SOURCE_UNKNOWN;
 }
