@@ -72,8 +72,8 @@ export function ArticlePage({
         <h1 className="mt-4 text-[clamp(28px,4.6vw,44px)] font-black" style={{ fontFamily: SERIF, letterSpacing: "-0.02em", lineHeight: 1.08, color: F.ink }}>
           {post.title}
         </h1>
-        {/* gm-cz1.27 (designer option 2): under 600 px the top Start free sits straight under the H1, above the dek, so the open consent
-            banner never covers it (320x568: up to 56 px hidden before). One copy shows per width (theme.css .article-cta-top--*); the other is
+        {/* gm-cz1.27: on short phones (< 600 wide and <= 600 tall) the top Start free sits straight under the H1, above the dek, so the open
+            consent banner never covers it (320x568: up to 56 px hidden before). One copy shows per screen (theme.css .article-cta-top--*); the other is
             display:none, so it is neither read out nor focusable, and the DOM order always matches what is on screen. */}
         {ctaTop && <TopCta placement="phone" />}
         {showDate && <p className="mt-3 text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>{formatDate(post.date)}</p>}

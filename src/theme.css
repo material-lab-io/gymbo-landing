@@ -211,10 +211,11 @@ html[data-consent-ask] .gh { --u: min(calc(100vw / 1440), calc((100svh - var(--n
   html[data-consent-ask] .gh-col { padding-top: calc(14 * var(--u)); padding-bottom: calc(16 * var(--u)); }
 }
 
-/* gm-cz1.27: ArticlePage's top Start free. Under 600 px it sits under the H1, above the dek (about 20 px above and below), so the
-   open consent banner (147 px at 320) never covers it; 600 px and up it stays under the dek. Exactly one copy displays per width. */
+/* gm-cz1.27: ArticlePage's top Start free. On short phones (under 600 wide AND 600 tall or less) it sits under the H1, above the
+   dek (about 20 px above and below), so the open consent banner (147 px at 320) never covers it. Everywhere else, 375x667 and
+   390x844 included, it stays under the dek as before (pm + designer 16:04Z). Exactly one copy displays per screen. */
 .article-cta-top--phone { display: none; }
-@media (max-width: 599px) {
+@media (max-width: 599px) and (max-height: 600px) {
   .article-cta-top--phone { display: block; margin-top: 20px; margin-bottom: 20px; }
   .article-cta-top--wide { display: none; }
 }

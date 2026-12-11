@@ -296,8 +296,9 @@ test.describe('gm-cz1.21/.23/.24: first visit, banner OPEN', () => {
   });
 });
 
-// gm-cz1.27 (designer option 2): on buyer pages the first Start free sits under the H1 on phones, so the open consent banner never
-// covers it (on #416's preview 4 of 8 pages had it partly or wholly under the banner at 320x568, trainer-crm 56 px). 600+ unchanged.
+// gm-cz1.27: on buyer pages the first Start free sits under the H1 on SHORT phones (< 600 wide, <= 600 tall), so the open consent banner
+// never covers it (on #416's preview 4 of 8 pages had it partly or wholly under the banner at 320x568, trainer-crm 56 px).
+// Taller phones (375x667, 390x844) and 600+ keep it under the dek, as live (pm + designer 16:04Z).
 test.describe('gm-cz1.27: buyer pages, banner OPEN', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
   const BUYER = ['pricing', 'session-pack-tracker', 'fee-reminders', 'gym-fees-app', 'attendance-app-for-trainers', 'session-tracker', 'trainer-crm', 'client-management-app-for-trainers'];
@@ -321,12 +322,21 @@ test.describe('gm-cz1.27: buyer pages, banner OPEN', () => {
       expect(misses).toEqual([]);
     });
   }
-  test('at 1440 the first Start free stays under the dek; the hidden copy is not focusable', async ({ page }) => {
+  for (const [width, height] of [[375, 667], [390, 844], [1440, 900]]) {
+    test(`at ${width}x${height} the first Start free stays under the dek, as live, on every buyer page`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      const misses: string[] = [];
+      for (const slug of BUYER) {
+        await page.goto(`/${slug}/`);
+        const r = await read(page);
+        if (r.count !== 1 || !(r.ctaTop > r.dekTop)) misses.push(`${slug}: ${JSON.stringify(r)}`);
+      }
+      expect(misses).toEqual([]);
+    });
+  }
+  test('at 1440 the hidden copy is not focusable', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/trainer-crm/');
-    const r = await read(page);
-    expect(r.count).toBe(1);
-    expect(r.ctaTop).toBeGreaterThan(r.dekTop);
     // Tab from the H1 area: the first article-top link reached must be the visible one.
     const hiddenFocusable = await page.evaluate(() => [...document.querySelectorAll('a[data-cta-position="article-top"]')].some((a) => {
       (a as HTMLElement).focus();
