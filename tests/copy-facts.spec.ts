@@ -79,8 +79,10 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
     expect(softwareApp.offers.price).toBe(String(PRICE_MONTHLY_INR));
   });
 
-  test('SoftwareApplication JSON-LD operatingSystem is Web (gy-1vd9qy.10.4: live on the web, the iPhone app is coming soon)', () => {
-    expect(softwareApp.operatingSystem).toBe('Web');
+  test('SoftwareApplication JSON-LD operatingSystem is Web, iOS with the App Store listing as downloadUrl + sameAs (gm-cz1.20)', () => {
+    expect(softwareApp.operatingSystem).toBe('Web, iOS');
+    expect(softwareApp.downloadUrl).toBe('https://apps.apple.com/in/app/id6760103629');
+    expect(softwareApp.sameAs).toEqual(['https://apps.apple.com/in/app/id6760103629']);
   });
 
   test('meta description states the monthly price and that it is free to start, with no trial claim (canonical v6)', () => {
