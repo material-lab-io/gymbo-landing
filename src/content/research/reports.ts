@@ -34,7 +34,7 @@ const stateOfTrainers2026: Post = {
   metaDescription:
     "An original data report on India's independent, mobile, solo personal trainers, an estimated 28,000 to 44,000 of them: population, income, geography, and the technology gap. Sourced and Verified/Estimate-tagged.",
   faq: [
-    { q: "How many independent personal trainers are there in India?", a: "An estimated 28,000 to 44,000 independent, mobile, solo trainers: those who train clients directly rather than as salaried gym staff. About 16,800 are listed on UrbanPro (3 metros) and Alpha Coach; others operate via WhatsApp and word-of-mouth. (Triangulated estimate; see methodology.)" },
+    { q: "How many independent personal trainers are there in India?", a: "An estimated 28,000 to 44,000 independent, mobile, solo trainers: those who train clients directly rather than as salaried gym staff. Between 10,800 and 16,800 are listed on UrbanPro (3 metros) and Alpha Coach; others operate via WhatsApp and word-of-mouth. (Triangulated estimate; see methodology.)" },
     { q: "How much do personal trainers earn in India?", a: "Freelance trainers in metros report ₹500–2,500 per session and monthly packages of ₹15,000–50,000 (an estimate from trainer reports). By K11's salary guide, trainers with 2–5 years' experience earn ₹20,000–50,000 a month and those with 5+ years ₹1 lakh+." },
     { q: "What tools do independent trainers in India use to run their business?", a: "Most run on WhatsApp, spreadsheets, paper notebooks, and UPI (free but unconnected), which leads to missed renewals, payment delays, and lost records. A single system of record for sessions, payments, and balances is the main gap." },
     { q: "Which Indian cities have the most personal trainers?", a: "Demand concentrates in Delhi NCR, Mumbai, and Bengaluru; India's top 10 cities produce 56% of fitness-market revenue. UrbanPro lists over 2,900 trainers in Mumbai, 3,800 in Delhi and 4,000 in Bengaluru." },
@@ -54,7 +54,7 @@ const stateOfTrainers2026: Post = {
 | Fitness facility members (2024) | **12.3 million** → 23.2M by 2030 | Verified |
 | Membership penetration | **0.8%** (2024), expected to pass 1.7% by 2030 | Verified |
 | Independent mobile trainers in India | **~28,000–44,000** | Estimate |
-| Platform-listed trainers (UrbanPro 3 metros + Alpha Coach) | **~16,800** | Verified+Estimate |
+| Platform-listed trainers (UrbanPro 3 metros + Alpha Coach) | **~10,800–16,800** | Verified+Estimate |
 | Typical metro session rate | **₹500–2,500 / session** | Estimate |
 | Top-10 cities' share of market revenue | **56%** (from just 31% of facilities) | Verified |
 
@@ -74,11 +74,11 @@ const stateOfTrainers2026: Post = {
 
 This is the population almost no industry report counts, because the big reports measure *facilities and chains*. We triangulated it three ways:
 
-- **Platform listings (the floor):** UrbanPro (~10,780 across Mumbai, Delhi and Bengaluru, read 10 Dec 2026) and Alpha Coach (6,000+ verified coaches, the company's own claim from October 2025) add up to **about 16,800 listed trainers.** Method: the two counts added. A trainer listed on both counts twice, which lowers the true figure; UrbanPro counted in 3 cities only, which raises it. [Verified listings + Estimate sum]
+- **Platform listings (the floor):** UrbanPro (~10,780 across Mumbai, Delhi and Bengaluru, read 10 Dec 2026) and Alpha Coach (6,000+ verified coaches, the company's own claim from October 2025) give **10,800 to 16,800 listed trainers.** Method: UrbanPro alone is the low end, since one list cannot count a trainer twice; the two counts added are the high end, reached only if no trainer is on both lists. UrbanPro covers 3 cities only, so listings across India run higher. [Verified listings + Estimate range]
 - **Certification output (supply side):** India's certification bodies (K11 ~42,000 graduates over 22 years; IFSI 10,000+; Acfit/NASM 20,000+ educated) imply a **~80,000–100,000 total certified pool, of which ~30,000–40,000 are actively practising.** [Verified totals + Estimate active-rate]
 - **US density adjusted (benchmark):** the US has ~104,000 independent trainers (370,000 trainers × 28% self-employed); adjusting for India's lower density gives **~28,000–44,000.** [Verified inputs + Estimate adjustment]
 
-**Platform listings give a floor of about 16,800. Certification output gives 30,000 to 40,000 and the US benchmark 28,000 to 44,000, so we estimate 28,000 to 44,000.** Platform listings are the floor: trainers who work only through WhatsApp and word-of-mouth do not appear on them.
+**Platform listings show at least 10,800 trainers and up to about 16,800. Certification output gives 30,000 to 40,000 and the US benchmark 28,000 to 44,000, so we estimate 28,000 to 44,000.** Platform listings are the floor: trainers who work only through WhatsApp and word-of-mouth do not appear on them.
 
 ## 3. Geography: the metros dominate
 
@@ -139,7 +139,7 @@ It was compiled by **Gymbo**, an app built specifically for the independent trai
 
 ## Sources
 - Deloitte–HFA India Fitness Report 2025, market size, members, penetration, city concentration: https://www.deloitte.com/in/en/about/press-room/indias-fitness-market-to-double-by-2030-per-a-deloitte-and-hfa-report.html
-- UrbanPro (city listing counts as of 10 Dec 2026 + rates): https://www.urbanpro.com/mumbai/personal-trainer · https://www.urbanpro.com/delhi/personal-trainer · https://www.urbanpro.com/bangalore/personal-trainer
+- UrbanPro (city listing counts as of 10 Dec 2026 + rates): https://www.urbanpro.com/mumbai/personal-trainer · https://www.urbanpro.com/delhi/personal-trainer · https://www.urbanpro.com/bangalore/personal-trainer · https://www.urbanpro.com/gurgaon/personal-trainer
 - Alpha Coach (company claim of 6,000+ verified coaches, press release October 2025): https://www.pr.com/press-release/949829
 - K11 Fitness Academy (graduates + salary guide): https://www.keleven.com/ · https://www.keleven.com/fitness/how-much-do-certified-personal-trainers-earn-in-india/
 - IFSI Academy: https://ifsinstitute.com/ · Acfit Academy (NASM India): https://acfitacademy.com/
