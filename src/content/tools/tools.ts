@@ -63,7 +63,7 @@ export const TRACKER_TOOL: ToolDef = {
 
 /** The five tabs, as the intro lists them (content owns the words). */
 export const TRACKER_TABS: { name: string; what: string }[] = [
-  { name: "How to use", what: "the four steps below, in short, inside the sheet." },
+  { name: "How to use", what: "four short steps inside the sheet." },
   { name: "Clients", what: "name, phone (optional), sessions in the pack, pack price in rupees and start date." },
   { name: "Sessions", what: "one row for each class, with the date, the client and Punched (Yes or No). Only Yes counts against the pack." },
   { name: "Payments", what: "date paid, client, amount in rupees, mode (UPI or cash) and the next due date." },
@@ -77,8 +77,8 @@ export const TRACKER_STEPS: { lead: string; rest: string }[] = [
   { lead: "Record each payment.", rest: "Add UPI or cash payments on the Payments tab. The Summary tab then shows who has sessions left and who owes you." },
 ];
 
-/** Google Sheets /copy link, set by pm after the Drive import (gm-c9g.1). Empty hides the button. */
-export const TRACKER_SHEET_COPY_URL = "";
+/** Google Sheets /copy link: nyx Drive, anyone-with-link viewer (pm, gm-c9g.1 12:35Z). Empty hides the button. */
+export const TRACKER_SHEET_COPY_URL = "https://docs.google.com/spreadsheets/d/14FuE7EJ2eniNv0KNgvZTZAfxU8Haz6TuVPeEuQNbNc0/copy";
 export const TRACKER_XLSX_URL = "/downloads/gymbo-client-session-tracker.xlsx";
 
 export const TOOLS: ToolDef[] = [INVOICE_TOOL, REMINDER_TOOL, TRACKER_TOOL];
