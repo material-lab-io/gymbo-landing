@@ -110,6 +110,16 @@ test('the workflow can write labels and nothing else, runs self-hosted, never ch
   assert.match(y, /ref: main/);
 });
 
+// gm-lln (ci-diet): one run at a time, newest pending wins; main-push and non-success completions start no job.
+test('autolabel runs one at a time and skips completions that cannot turn a PR green', () => {
+  const y = readFileSync(new URL('../.github/workflows/deploy-authorization-autolabel.yml', import.meta.url), 'utf8').replace(/^\s*#.*$/gm, '');
+  assert.match(y, /^concurrency:\s*\n\s+group: deploy-authorization-autolabel\s*\n\s+cancel-in-progress: false/m);
+  const cond = /^\s+if: \$\{\{ (.*) \}\}$/m.exec(y)?.[1] ?? '';
+  assert.match(cond, /github\.event_name != 'workflow_run' \|\|/, 'schedule and dispatch must still run');
+  assert.match(cond, /github\.event\.workflow_run\.event != 'push'/);
+  assert.match(cond, /github\.event\.workflow_run\.conclusion == 'success'/);
+});
+
 // gy-wjtz4b (ci-diet): the hourly cron was the only path for a draft marked ready. Now that path is an EVENT: gate-selftest.yml runs on
 // ready_for_review and its completion fires this workflow. Each link below is checked by name, so cutting any one goes red.
 test('a draft marked ready is labelled by an event, not by an hourly cron: the wiring holds', () => {
