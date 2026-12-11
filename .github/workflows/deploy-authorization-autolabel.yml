@@ -18,6 +18,13 @@ on:
     - cron: "23 6 * * *"   # daily safety net (gy-wjtz4b)
   workflow_dispatch:
 
+# gm-lln (ci-diet): 14 runs queued on main in 45 min (11 Dec), starving PR CI. The script re-reads every open PR, so the
+# newest run covers all older ones: one run at a time, and GitHub keeps only the newest pending run of the group (older
+# pending runs are cancelled; a running one finishes, cancel-in-progress stays false so no label POST is cut mid-way).
+concurrency:
+  group: deploy-authorization-autolabel
+  cancel-in-progress: false
+
 permissions:
   pull-requests: write
   issues: write
@@ -25,6 +32,9 @@ permissions:
 
 jobs:
   label:
+    # A main-push run cannot change a PR's checks, and a run that did not succeed cannot turn a PR green: the PR's
+    # last required check completes with success, and that completion fires this job. Schedule/dispatch always run.
+    if: ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'push' && github.event.workflow_run.conclusion == 'success') }}
     runs-on: [self-hosted, pool]
     steps:
       # main's copy of the script, never a PR's: workflow_run and schedule both check out the default branch
