@@ -22,6 +22,7 @@ import { ALTERNATIVES } from "./content/alternatives/pages";
 import { REPORTS } from "./content/research/reports";
 import { ALL_GUIDES } from "./content/guide/pillars";
 import { BUYER_PAGES } from "./content/buyer/pages";
+import { TOOLS } from "./content/tools/tools";
 
 const STATIC_ROUTES: RouteDef[] = [
   { key: "main", entry: "index.html", url: "/", priority: "1.0", changefreq: "weekly" },
@@ -81,4 +82,13 @@ const BUYER_ROUTES: RouteDef[] = BUYER_PAGES.map((p) => ({
   changefreq: "monthly",
 }));
 
-export const ROUTES: RouteDef[] = [...STATIC_ROUTES, ...POST_ROUTES, ...ALT_ROUTES, ...GUIDE_ROUTES, ...RESEARCH_ROUTES, ...BUYER_ROUTES];
+// gm-c9g.2: free client-side tools at /tools/<slug>/ (each needs tools/<slug>/index.html with its FAQPage JSON-LD).
+const TOOL_ROUTES: RouteDef[] = TOOLS.map((t) => ({
+  key: `tool-${t.slug}`,
+  entry: `tools/${t.slug}/index.html`,
+  url: `/tools/${t.slug}/`,
+  priority: "0.8",
+  changefreq: "monthly",
+}));
+
+export const ROUTES: RouteDef[] = [...STATIC_ROUTES, ...POST_ROUTES, ...ALT_ROUTES, ...GUIDE_ROUTES, ...RESEARCH_ROUTES, ...BUYER_ROUTES, ...TOOL_ROUTES];
