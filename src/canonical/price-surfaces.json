@@ -751,6 +751,42 @@
         "amount": 300,
         "kind": "editorial",
         "reason": "entry freelance session rate Rs 300-500, K11 Academy salary guide (research page, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 750,
+        "kind": "editorial",
+        "reason": "UrbanPro city pages' average price Rs 750 an hour, read 11 Dec 2026 (research page section 3, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 1.2,
+        "kind": "editorial",
+        "reason": "K11 Academy salary guide: certified trainer yearly pay from Rs 1.2 lakh (research page section 4, gm-c9g.11); the gate reads the 1.2 of '1.2 lakh', not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 14,
+        "kind": "editorial",
+        "reason": "K11 Academy salary guide: certified trainer yearly pay up to Rs 14 lakh (research page section 4, gm-c9g.11); the gate reads the 14 of '14 lakh', not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 750,
+        "kind": "editorial",
+        "reason": "UrbanPro city pages' average price Rs 750 an hour, read 11 Dec 2026 (research page section 3, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 1.2,
+        "kind": "editorial",
+        "reason": "K11 Academy salary guide: certified trainer yearly pay from Rs 1.2 lakh (research page section 4, gm-c9g.11); the gate reads the 1.2 of '1.2 lakh', not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 14,
+        "kind": "editorial",
+        "reason": "K11 Academy salary guide: certified trainer yearly pay up to Rs 14 lakh (research page section 4, gm-c9g.11); the gate reads the 14 of '14 lakh', not a Gymbo price"
       }
     ]
   },
