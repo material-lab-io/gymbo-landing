@@ -24,32 +24,43 @@ const ink = { fill: "var(--c-ink)" } as const;
 const muted = { fill: "var(--c-ink-label)" } as const;
 
 /**
- * One card line that never runs past TEXT_W (qa gm-c9g.10.1, designer gm-c9g.10.2): after each text change a
- * hidden copy of the line measures the text in the real font; if it is too wide, the longest prefix + "…" that
- * fits is shown. Cut only, never squeezed. The result is keyed to its input, so a stale cut never shows for
- * new text; for one frame after a keystroke the raw text shows, then the cut lands (before any export click).
+ * One card line that never runs past TEXT_W (qa gm-c9g.10.1, designer + pm gm-c9g.10.2): after each text change a
+ * hidden copy of the line measures the text in the real font. With minFontSize set (client name only), the font
+ * steps down from fontSize to minFontSize (letters keep their shape); if the text still does not fit at the
+ * floor, the longest prefix + "…" that fits is shown. Never squeezed (no textLength). The result is keyed to
+ * its input, so a stale fit never shows for new text; for one frame after a keystroke the raw text shows at
+ * full size, then the fit lands (before any export click).
  * useEffect (not layout): renderToString prerender warns on useLayoutEffect.
  */
-function FitText({ children, ...rest }: SVGProps<SVGTextElement> & { children: string }) {
+function FitText({ children, minFontSize, ...rest }: SVGProps<SVGTextElement> & { children: string; minFontSize?: number }) {
   const ref = useRef<SVGTextElement>(null);
-  const [fitted, setFitted] = useState<{ src: string; out: string }>({ src: children, out: children });
+  const base = Number(rest.fontSize);
+  const [fitted, setFitted] = useState<{ src: string; out: string; size: number }>({ src: children, out: children, size: base });
   useEffect(() => {
     const el = ref.current;
     if (!el?.parentNode) return;
     const probe = el.cloneNode(false) as SVGTextElement;
     probe.setAttribute("visibility", "hidden");
     el.parentNode.appendChild(probe);
-    const fits = (t: string) => { probe.textContent = t; return probe.getComputedTextLength() <= TEXT_W; };
+    const fits = (t: string, size: number) => {
+      probe.setAttribute("font-size", String(size));
+      probe.textContent = t;
+      return probe.getComputedTextLength() <= TEXT_W;
+    };
+    const floor = Math.min(minFontSize ?? base, base);
+    let size = base;
+    while (size > floor && !fits(children, size)) size = Math.max(floor, size - 1);
     let out = children;
-    if (!fits(children)) {
+    if (!fits(children, size)) {
       let lo = 0, hi = children.length;
-      while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (fits(children.slice(0, mid).trimEnd() + "…")) lo = mid; else hi = mid - 1; }
+      while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (fits(children.slice(0, mid).trimEnd() + "…", size)) lo = mid; else hi = mid - 1; }
       out = children.slice(0, lo).trimEnd() + "…";
     }
     probe.remove();
-    setFitted({ src: children, out });
-  }, [children, rest.fontSize]);
-  return <text ref={ref} data-fit-src={children} {...rest}>{fitted.src === children ? fitted.out : children}</text>;
+    setFitted({ src: children, out, size });
+  }, [children, base, minFontSize]);
+  const ready = fitted.src === children && fitted.size <= base;
+  return <text ref={ref} data-fit-src={children} {...rest} fontSize={ready ? fitted.size : base}>{ready ? fitted.out : children}</text>;
 }
 
 function CardSvg({ trainer, client, size, price, start, expiry }: { trainer: string; client: string; size: number; price: number; start: string; expiry: string }) {
@@ -66,7 +77,7 @@ function CardSvg({ trainer, client, size, price, start, expiry }: { trainer: str
       <rect x="1" y="1" width={W - 2} height={H - 2} rx="28" style={{ fill: "var(--g-color-neutral-light-0)", stroke: "var(--c-line)", strokeWidth: 2 }} />
       <rect x="1" y="1" width={W - 2} height="14" rx="7" style={{ fill: "var(--g-color-brand-marigold-500)" }} />
       <FitText x={PAD} y="82" fontSize="26" fontWeight="700" style={{ ...muted, letterSpacing: "0.12em" }}>{(trainer.trim() || PUNCH_COPY.cardTitle).toUpperCase()}</FitText>
-      <FitText x={PAD} y="150" fontSize="54" fontWeight="900" style={{ ...ink, fontFamily: SERIF }}>{client.trim() || PUNCH_COPY.clientPlaceholder}</FitText>
+      <FitText x={PAD} y="150" fontSize="54" minFontSize={44} fontWeight="900" style={{ ...ink, fontFamily: SERIF }}>{client.trim() || PUNCH_COPY.clientPlaceholder}</FitText>
       <FitText x={PAD} y="210" fontSize="32" style={ink}>{line1}</FitText>
       {line2 && <FitText x={PAD} y="256" fontSize="32" style={ink}>{line2}</FitText>}
       {boxes(size).map((b) => {
