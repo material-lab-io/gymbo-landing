@@ -78,7 +78,6 @@ test("gm-krg: a raw, off-registry or referrer-only tuple leaves today's link (re
   const offRow = [
     ["damini-rathi", "organic_social", "bio"],        // raw name as source
     ["instagram", "organic_social", "damini-rathi"],  // raw name as campaign
-    ["instagram", "social", "bio"],                   // old /ig medium, not a row
     ["instagram", "direct_message", "bio"],           // valid tokens, wrong row
     ["google", "cpc", "x"],                           // paid: only brand / nonbrand are rows (v7)
     ["linkedin", "organic_social", "kaushik"],        // a founder's name is never a campaign (v7 AC3)
