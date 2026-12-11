@@ -85,10 +85,10 @@ export function InvoiceTool() {
         </Card>
 
         <div className="flex flex-col gap-4 lg:sticky lg:top-6">
-          <section id="invoice-sheet" aria-label="Invoice preview" className="p-6 md:p-8 [overflow-wrap:anywhere]" style={{ background: "var(--g-color-neutral-light-0)", borderRadius: RADIUS.lg, border: "1px solid var(--c-line)", ...cell }}>
+          <section id="invoice-sheet" aria-label="Invoice preview" className="p-4 sm:p-6 md:p-8" style={{ background: "var(--g-color-neutral-light-0)", borderRadius: RADIUS.lg, border: "1px solid var(--c-line)", ...cell }}>
             <div className="flex flex-wrap justify-between gap-4">
               <div>
-                <p className="text-[22px] font-black" style={{ fontFamily: SERIF }}>{trainer || "Your name"}</p>
+                <p className="text-[22px] font-black [overflow-wrap:anywhere]" style={{ fontFamily: SERIF }}>{trainer || "Your name"}</p>
                 {phone && <p className="text-[13px] mt-1">{phone}</p>}
                 {gstin && <p className="text-[13px] mt-1">GSTIN {gstin}</p>}
               </div>
@@ -99,31 +99,31 @@ export function InvoiceTool() {
               </div>
             </div>
             <p className="mt-6 text-[13px]" style={{ color: "var(--g-color-grey-icon-muted-light)" }}>Bill to</p>
-            <p className="text-[16px] font-bold">{client || "Client name"}</p>
+            <p className="text-[16px] font-bold [overflow-wrap:anywhere]">{client || "Client name"}</p>
 
-            <table className="mt-6 w-full text-[14px]" style={{ borderCollapse: "collapse" }}>
+            <table className="mt-6 w-full text-[13px] sm:text-[14px]" style={{ borderCollapse: "collapse" }}>
               <thead>
                 <tr style={{ borderBottom: "1px solid var(--c-line)" }}>
                   <th scope="col" className="text-left font-semibold py-2">Item</th>
-                  <th scope="col" className="text-right font-semibold py-2 px-2">Qty</th>
-                  <th scope="col" className="text-right font-semibold py-2 px-2">Rate</th>
-                  <th scope="col" className="text-right font-semibold py-2">Amount</th>
+                  <th scope="col" className="text-right font-semibold py-2 px-2 whitespace-nowrap">Qty</th>
+                  <th scope="col" className="text-right font-semibold py-2 px-2 whitespace-nowrap">Rate</th>
+                  <th scope="col" className="text-right font-semibold py-2 whitespace-nowrap">Amount</th>
                 </tr>
               </thead>
               <tbody>
                 {lines.map((l) => (
                   <tr key={l.id} style={{ borderBottom: "1px solid var(--c-line)" }}>
-                    <td className="py-2 pr-2">{l.label || "Item"}</td>
-                    <td className="py-2 px-2 text-right tabular-nums">{num(l.qty)}</td>
-                    <td className="py-2 px-2 text-right tabular-nums">{inr(num(l.rate))}</td>
-                    <td className="py-2 text-right tabular-nums">{inr(num(l.qty) * num(l.rate))}</td>
+                    <td className="py-2 pr-2 [overflow-wrap:anywhere]">{l.label || "Item"}</td>
+                    <td className="py-2 px-1.5 sm:px-2 text-right tabular-nums whitespace-nowrap">{num(l.qty)}</td>
+                    <td className="py-2 px-1.5 sm:px-2 text-right tabular-nums whitespace-nowrap">{inr(num(l.rate))}</td>
+                    <td className="py-2 text-right tabular-nums whitespace-nowrap">{inr(num(l.qty) * num(l.rate))}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
                 <tr>
                   <th scope="row" colSpan={3} className="text-right pt-4 pr-4 text-[15px]">Total</th>
-                  <td className="text-right pt-4 text-[18px] font-black tabular-nums" data-testid="invoice-total">{inr(total)}</td>
+                  <td className="text-right pt-4 text-[18px] font-black tabular-nums whitespace-nowrap" data-testid="invoice-total">{inr(total)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -131,10 +131,10 @@ export function InvoiceTool() {
             {(due || upi) && (
               <div className="mt-6 text-[14px] flex flex-col gap-1">
                 {due && <p>Please pay by {shortDate(due)}.</p>}
-                {upi && <p>Pay by UPI to <span className="font-bold">{upi}</span></p>}
+                {upi && <p>Pay by UPI to <span className="font-bold [overflow-wrap:anywhere]">{upi}</span></p>}
               </div>
             )}
-            {note && <p className="mt-4 text-[14px]">{note}</p>}
+            {note && <p className="mt-4 text-[14px] [overflow-wrap:anywhere]">{note}</p>}
           </section>
           <div className="flex flex-wrap items-center gap-3">
             <ActionButton onClick={() => window.print()}><Printer size={18} /> Save as PDF</ActionButton>

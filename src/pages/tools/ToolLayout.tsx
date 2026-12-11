@@ -104,10 +104,11 @@ export function parseAmount(s: string): number {
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
-/** ₹ amount in Indian grouping (1,23,456), no paise when whole. */
+/** ₹ amount in Indian grouping (1,23,456); paise as 2 digits (8,000.50), none when whole. */
 export function inr(n: number): string {
   const v = Number.isFinite(n) ? n : 0;
-  return "₹" + v.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  const paise = Math.round(v * 100) % 100 !== 0;
+  return "₹" + v.toLocaleString("en-IN", { minimumFractionDigits: paise ? 2 : 0, maximumFractionDigits: 2 });
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
