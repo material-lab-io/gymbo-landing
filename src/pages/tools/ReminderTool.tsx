@@ -94,7 +94,7 @@ export function ReminderTool() {
 
         <div className="flex flex-col gap-4 lg:sticky lg:top-6">
           <label htmlFor="reminder-text" className="text-[19px] font-black" style={{ fontFamily: SERIF, color: F.ink }}>Your message</label>
-          <textarea id="reminder-text" readOnly value={text} rows={7} className="w-full p-5 text-[15px] resize-none [overflow-wrap:anywhere] gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2" style={{ background: "var(--g-color-neutral-light-0)", border: "1px solid var(--c-line)", borderRadius: RADIUS.lg, color: F.ink, fontFamily: SANS, lineHeight: 1.6 }} />
+          <textarea id="reminder-text" readOnly value={text} rows={9} className="w-full p-5 text-[15px] resize-none [overflow-wrap:anywhere] gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2" style={{ background: "var(--g-color-neutral-light-0)", border: "1px solid var(--c-line)", borderRadius: RADIUS.lg, color: F.ink, fontFamily: SANS, lineHeight: 1.6 }} />
           <div className="flex flex-wrap items-center gap-3">
             <ActionButton onClick={copy} ariaLive>{copied ? <><Check size={18} /> Copied</> : <><Copy size={18} /> Copy message</>}</ActionButton>
             <span className="text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>Paste it in WhatsApp and send it yourself. Nothing is saved or sent.</span>

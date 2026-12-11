@@ -113,7 +113,7 @@ export function InvoiceTool() {
               <tbody>
                 {lines.map((l) => (
                   <tr key={l.id} style={{ borderBottom: "1px solid var(--c-line)" }}>
-                    <td className="py-2 pr-2 [overflow-wrap:anywhere]">{l.label || "Item"}</td>
+                    <td className="py-2 pr-2 break-words">{l.label || "Item"}</td>
                     <td className="py-2 px-1.5 sm:px-2 text-right tabular-nums whitespace-nowrap">{num(l.qty)}</td>
                     <td className="py-2 px-1.5 sm:px-2 text-right tabular-nums whitespace-nowrap">{inr(num(l.rate))}</td>
                     <td className="py-2 text-right tabular-nums whitespace-nowrap">{inr(num(l.qty) * num(l.rate))}</td>
