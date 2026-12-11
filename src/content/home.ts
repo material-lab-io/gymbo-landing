@@ -58,7 +58,7 @@ export const HOME = {
     },
     brand: {
       title: "Build your brand",
-      intro: "Share your profile card, and with Pro put your brand on your statements.",
+      intro: "With Pro, put your brand on your statements.",
       bullets: [
         "With Pro, you can put your logo or brand name on your PDF statements.",
         "You can send a client their statement to ask for payment.",
