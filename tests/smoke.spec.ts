@@ -324,6 +324,13 @@ test('footer present, and no web-app references remain', async ({ page }) => {
   await expect(page.locator('a[href="https://app.getgymbo.com"]')).toHaveCount(0);
 });
 
+// gm-cwq: one App Store badge at the page end. The closing section keeps it; the footer has none.
+test('page end shows one App Store badge: closing section yes, footer no', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#cta [data-cta="app-store"]')).toHaveCount(1);
+  await expect(page.locator('footer [data-cta="app-store"]')).toHaveCount(0);
+});
+
 // gy-sk86p2.3 (Damini round 2): "we use Merryweather only for the numbers". Replaces the older rule that the h1 and headings were serif.
 test('Merriweather is used for the card numerals only; the hero and every heading are sans', async ({ page }) => {
   await page.goto('/');

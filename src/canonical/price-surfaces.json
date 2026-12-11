@@ -717,6 +717,24 @@
         "asOf": "2026-12-10"
       },
       {
+        "file": "tools/invoice-generator/index.html",
+        "amount": 800,
+        "reason": "example value prefilled in a free tool's form field (gm-c9g.2), the trainer overwrites it; not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "tools/invoice-generator/index.html",
+        "amount": 9600,
+        "reason": "example value prefilled in a free tool's form field (gm-c9g.2), the trainer overwrites it; not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "tools/payment-reminder/index.html",
+        "amount": 8000,
+        "reason": "example value prefilled in a free tool's form field (gm-c9g.2), the trainer overwrites it; not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
         "file": "assets/research-state-of-indias-independent-trainers-2026.js",
         "amount": 1,
         "kind": "editorial",
