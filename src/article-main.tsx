@@ -4,6 +4,10 @@ import './index.css'
 import { ArticlePage } from './pages/ArticlePage'
 import { postBySlug } from './content/blog/posts'
 import { pillarLinks, RESEARCH_LINK } from './content/guide/pillars'
+import { captureAttribution } from './lib/attribution'
+
+// gm-cz1.28: classify the arrival on EVERY page entry, as src/main.tsx does for home, before React renders.
+captureAttribution()
 
 // The live cornerstone post links out to the /guide/ pillar cluster plus the research report.
 // Must match entry-server.tsx exactly, or hydration mismatches (React #418/#423).

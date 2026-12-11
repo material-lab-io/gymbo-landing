@@ -530,6 +530,32 @@ test('gm-krg: Start free forwards a complete registry row from the page URL, and
   }
 });
 
+// gm-cz1.28: every page entry classifies the arrival, not only home. Before, an inner-page landing sent a bare
+// /signup?src=landing (no source at all), so ChatGPT and search visits that land on the answering page read as nothing.
+// The chatgpt/google-referrer and no-signal cases fail on a build where only src/main.tsx captures; the cpc row passes
+// either way (it is read from the URL) and is here because the bead asks for it.
+test('gm-cz1.28: an inner-page landing carries its source to sign-up', async ({ browser }) => {
+  const cases: Array<[string, string | undefined, Record<string, string>]> = [
+    ['/trainer-crm/?utm_source=google&utm_medium=cpc&utm_campaign=brand', undefined, { src: 'landing', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'brand' }],
+    ['/tools/session-punch-card/', 'https://chatgpt.com/', { src: 'landing', utm_source: 'chatgpt', utm_medium: 'ai_answer' }],
+    ['/trainer-crm/?utm_source=chatgpt.com', undefined, { src: 'landing', utm_source: 'chatgpt', utm_medium: 'ai_answer' }],
+    ['/pricing/', 'https://www.google.co.in/', { src: 'landing', utm_source: 'google' }],
+    ['/session-pack-tracker/', undefined, { src: 'landing', utm_source: 'unknown' }],
+  ];
+  for (const [path, referer, want] of cases) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(path, referer ? { referer } : undefined);
+    const start = page.locator('a[data-cta="start-free"][data-cta-position="article"]');
+    await expect(start).toHaveCount(1);
+    await expect(start).toHaveAttribute('href', 'https://app.getgymbo.com/signup?src=landing');
+    await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
+    await start.dispatchEvent('click');
+    expect(Object.fromEntries(new URL((await start.getAttribute('href'))!).searchParams), `${path} ref=${referer}`).toEqual(want);
+    await context.close();
+  }
+});
+
 /**
  * gy-e9h9y — THE TWO WHATSAPP CTAs ON THE HOME PAGE MUST SAY THE SAME THING.
  *
