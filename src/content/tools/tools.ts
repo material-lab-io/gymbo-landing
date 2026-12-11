@@ -56,9 +56,9 @@ export const TRACKER_TOOL: ToolDef = {
     { q: "How is this different from the Gymbo app?", a: `The sheet counts what you type into it. Gymbo is an app for independent personal trainers: punch a class in a couple of taps, and balances update themselves. Gymbo is free to start, and Pro is ₹${PRICE_MONTHLY_INR} a month.` },
   ],
   related: [
+    { href: "/tools/session-punch-card/", label: "Free session punch card for personal trainers" },
     { href: "/session-pack-tracker/", label: "Session pack tracker" },
     { href: "/tools/payment-reminder/", label: "Payment reminder message generator" },
-    { href: "/tools/invoice-generator/", label: "Invoice generator for personal trainers" },
   ],
 };
 
@@ -82,4 +82,36 @@ export const TRACKER_STEPS: { lead: string; rest: string }[] = [
 export const TRACKER_SHEET_COPY_URL = "https://docs.google.com/spreadsheets/d/14FuE7EJ2eniNv0KNgvZTZAfxU8Haz6TuVPeEuQNbNc0/copy";
 export const TRACKER_XLSX_URL = "/downloads/gymbo-client-session-tracker.xlsx";
 
-export const TOOLS: ToolDef[] = [INVOICE_TOOL, REMINDER_TOOL, TRACKER_TOOL];
+// gm-c9g.10: session punch card generator. DRAFT COPY: content writes title, dek, FAQ and
+// PUNCH_COPY (brief on gm-c9g.10); keep tools/session-punch-card/index.html JSON-LD in sync.
+export const PUNCH_TOOL: ToolDef = {
+  slug: "session-punch-card",
+  title: "Free session punch card for personal trainers",
+  dek: "Type the client's name, sessions in the pack and the dates. Print the card as a PDF or save it as an image for WhatsApp. Nothing you type leaves this page.",
+  faq: [
+    { q: "Is the punch card free?", a: "Yes. Make as many cards as you need, with no sign-up." },
+    { q: "Why are the last 3 boxes marked?", a: "They show the client the pack is nearly used up, so you can talk about renewing before it ends." },
+    { q: "Is what I type saved anywhere?", a: "No. The card is built in your browser and nothing is stored or sent." },
+  ],
+  related: [
+    { href: "/tools/client-session-tracker/", label: "Free client session tracker sheet" },
+    { href: "/tools/payment-reminder/", label: "Payment reminder message generator" },
+    { href: "/session-pack-tracker/", label: "Session pack tracker" },
+  ],
+};
+
+/** Card and page strings for the punch card tool (content owns the words). */
+export const PUNCH_COPY = {
+  cardTitle: "Session pack",
+  clientPlaceholder: "Client name",
+  renewLine: (k: number) => `Marked boxes: ${k} ${k === 1 ? "session" : "sessions"} left. Time to renew.`,
+  privacyLine: "Nothing is saved or sent.",
+  sharedStatus: "Card shared.",
+  savedStatus: "Card saved as an image.",
+  failedStatus: "Could not make the image. Try Save as PDF.",
+  trackerPointer: "Want every client's sessions and payments in one place?",
+  trackerLinkText: "Get the free client session tracker sheet.",
+  gymboLine: "Gymbo punches each class in a couple of taps and shows every client's sessions left, on your phone.",
+};
+
+export const TOOLS: ToolDef[] = [INVOICE_TOOL, REMINDER_TOOL, TRACKER_TOOL, PUNCH_TOOL];
