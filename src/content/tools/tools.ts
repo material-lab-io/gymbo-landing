@@ -1,3 +1,4 @@
+import { PRICE_MONTHLY_INR } from "../../lib/trialAccess";
 // gm-c9g.2: free client-side tools. Each tool page's FAQ is shown on the page and copied
 // word for word into its <slug>/index.html FAQPage JSON-LD (scripts/check-jsonld-sync.mjs).
 export interface ToolFaq { q: string; a: string }
@@ -43,4 +44,42 @@ export const REMINDER_TOOL: ToolDef = {
   ],
 };
 
-export const TOOLS: ToolDef[] = [INVOICE_TOOL, REMINDER_TOOL];
+// gm-c9g.1: free client session tracker (Google Sheet + xlsx). Copy by content, pm READ OK
+// 11 Dec (growth/pm session-tracker/copy-gm-c9g.1.md); keep tools/client-session-tracker/index.html in sync.
+export const TRACKER_TOOL: ToolDef = {
+  slug: "client-session-tracker",
+  title: "Free client session tracker for personal trainers",
+  dek: "This is a free sheet for personal trainers who track clients by hand. It works like a punch card for every client, with the sums done for you.",
+  faq: [
+    { q: "Is the sheet free?", a: "Yes. Copy it or download it at no cost. Google asks you to sign in to make a copy, and the Excel file needs no account. The copy is yours to edit." },
+    { q: "Does it work on my phone?", a: "Yes. Your copy opens in the Google Sheets app, and the .xlsx file opens in Excel. Adding rows on a small screen takes more taps than on a laptop." },
+    { q: "How is this different from the Gymbo app?", a: `The sheet counts what you type into it. Gymbo is an app for independent personal trainers: punch a class in a couple of taps, and balances update themselves. Gymbo is free to start, and Pro is ₹${PRICE_MONTHLY_INR} a month.` },
+  ],
+  related: [
+    { href: "/session-pack-tracker/", label: "Session pack tracker" },
+    { href: "/tools/payment-reminder/", label: "Payment reminder message generator" },
+    { href: "/tools/invoice-generator/", label: "Invoice generator for personal trainers" },
+  ],
+};
+
+/** The five tabs, as the intro lists them (content owns the words). */
+export const TRACKER_TABS: { name: string; what: string }[] = [
+  { name: "How to use", what: "four short steps inside the sheet." },
+  { name: "Clients", what: "name, phone (optional), sessions in the pack, pack price in rupees and start date." },
+  { name: "Sessions", what: "one row for each class, with the date, the client and Punched (Yes or No). Only Yes counts against the pack." },
+  { name: "Payments", what: "date paid, client, amount in rupees, mode (UPI or cash) and the next due date." },
+  { name: "Summary", what: "sessions in the pack, sessions used, sessions left, amount paid and amount due for each client. You never type here; formulas fill it in." },
+];
+
+/** Steps: bold lead + rest (content owns the words). */
+export const TRACKER_STEPS: { lead: string; rest: string }[] = [
+  { lead: "Add your clients.", rest: "On the Clients tab, enter the sessions in each client's pack and the pack price. When a client renews, add a new row with the same name, the new sessions and the new price." },
+  { lead: "Punch each class.", rest: "After a session, add a row on the Sessions tab with the date and the client, and set Punched to Yes." },
+  { lead: "Record each payment.", rest: "Add UPI or cash payments on the Payments tab. The Summary tab then shows who has sessions left and who owes you." },
+];
+
+/** Google Sheets /copy link: nyx Drive, anyone-with-link viewer (pm, gm-c9g.1 12:35Z). Empty hides the button. */
+export const TRACKER_SHEET_COPY_URL = "https://docs.google.com/spreadsheets/d/14FuE7EJ2eniNv0KNgvZTZAfxU8Haz6TuVPeEuQNbNc0/copy";
+export const TRACKER_XLSX_URL = "/downloads/gymbo-client-session-tracker.xlsx";
+
+export const TOOLS: ToolDef[] = [INVOICE_TOOL, REMINDER_TOOL, TRACKER_TOOL];
