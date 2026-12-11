@@ -26,10 +26,12 @@ export function reminderText(tone: Tone, i: ReminderInput): string {
   const sign = i.trainer.trim() ? `\n${i.trainer.trim()}` : "";
   let body: string;
   if (tone === "before") {
-    const leftLine = Number.isFinite(left) && left >= 0 ? `You have ${left} ${left === 1 ? "class" : "classes"} left in your pack. ` : "";
-    body = `${leftLine}The next pack is ${amt}. Please pay${by} so we keep going without a break.`;
+    const leftLine = !Number.isFinite(left) || left < 0 ? "" : left === 0 ? "Your pack is finished. " : `You have ${left} ${left === 1 ? "class" : "classes"} left in your pack. `;
+    body = i.amount > 0
+      ? `${leftLine}The next pack is ${amt}. Please pay${by} so we keep going without a break.`
+      : `${leftLine}Please pay for the next pack${by} so we keep going without a break.`;
   } else if (tone === "due") {
-    body = `Your fee of ${amt} is due today. Please send it when you can.`;
+    body = `Your fee of ${amt} is due today. Please pay today.`;
   } else {
     body = `Your fee of ${amt}${i.due ? ` was due on ${shortDate(i.due, false)}` : " is overdue"}. Please pay this week, or tell me if you need a few more days.`;
   }
