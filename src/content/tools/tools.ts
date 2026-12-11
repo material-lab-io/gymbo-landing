@@ -43,16 +43,16 @@ export const REMINDER_TOOL: ToolDef = {
   ],
 };
 
-// gm-c9g.1: free client session tracker (Google Sheet + xlsx). DRAFT COPY: content replaces
-// title, dek, steps and FAQ (brief on gm-c9g.1); keep tools/client-session-tracker/index.html in sync.
+// gm-c9g.1: free client session tracker (Google Sheet + xlsx). Copy by content, pm READ OK
+// 11 Dec (growth/pm session-tracker/copy-gm-c9g.1.md); keep tools/client-session-tracker/index.html in sync.
 export const TRACKER_TOOL: ToolDef = {
   slug: "client-session-tracker",
-  title: "Free client session tracker sheet for personal trainers",
-  dek: "A free sheet that tracks your clients, their session packs, the classes they used and the fees they paid, in ₹. Copy it to your Google Drive or download it for Excel.",
+  title: "Free client session tracker for personal trainers",
+  dek: "This is a free sheet for personal trainers who track clients by hand. It works like a punch card for every client, with the sums done for you.",
   faq: [
-    { q: "Is the sheet free?", a: "Yes. Copy it or download it, no sign-up." },
-    { q: "Does it work on my phone?", a: "Yes, in the Google Sheets app. Copy it to your Drive first, then open it on your phone." },
-    { q: "How is it different from the Gymbo app?", a: "In the sheet you type every class and payment yourself. Gymbo counts sessions left and shows who owes you, on your phone." },
+    { q: "Is the sheet free?", a: "Yes. Copy it or download it at no cost, with no sign-up. The copy is yours to edit." },
+    { q: "Does it work on my phone?", a: "Yes. Your copy opens in the Google Sheets app, and the .xlsx file opens in Excel. Adding rows on a small screen takes more taps than on a laptop." },
+    { q: "How is this different from the Gymbo app?", a: "The sheet counts what you type into it. Gymbo is an app for independent personal trainers: punch a class in a couple of taps, and balances update themselves. Gymbo is free to start, and Pro is ₹399 a month." },
   ],
   related: [
     { href: "/session-pack-tracker/", label: "Session pack tracker" },
@@ -61,11 +61,19 @@ export const TRACKER_TOOL: ToolDef = {
   ],
 };
 
-/** Steps shown on the tracker page (content owns the words). */
-export const TRACKER_STEPS: string[] = [
-  "Copy the sheet to your Google Drive, or download the Excel file.",
-  "Add each client with the sessions in their pack and the pack price.",
-  "Log each class and each payment. The Summary tab shows sessions left and amount due.",
+/** The four tabs, as the intro lists them (content owns the words). */
+export const TRACKER_TABS: { name: string; what: string }[] = [
+  { name: "Clients", what: "name, phone (optional), pack, price in rupees and start date." },
+  { name: "Sessions", what: "one row for each class you punch, with the date and the client." },
+  { name: "Payments", what: "date, client, amount in rupees, mode (UPI or cash) and the next due date." },
+  { name: "Summary", what: "sessions used, sessions left and amount due for each client. You never type here; formulas fill it in." },
+];
+
+/** Steps: bold lead + rest (content owns the words). */
+export const TRACKER_STEPS: { lead: string; rest: string }[] = [
+  { lead: "Add your clients.", rest: "On the Clients tab, enter each client's pack and price once." },
+  { lead: "Punch each class.", rest: "After a session, add a row on the Sessions tab with the date and the client." },
+  { lead: "Record each payment.", rest: "Add UPI or cash payments on the Payments tab. The Summary tab then shows who has sessions left and who owes you." },
 ];
 
 /** Google Sheets /copy link, set by pm after the Drive import (gm-c9g.1). Empty hides the button. */
