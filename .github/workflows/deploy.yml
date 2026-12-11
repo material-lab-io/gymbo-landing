@@ -88,26 +88,40 @@ jobs:
     timeout-minutes: 3
     outputs:
       heavy: ${{ steps.p.outputs.heavy }}
+      fast: ${{ steps.p.outputs.fast }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - id: p
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" != "pull_request" ]; then
-            echo "heavy=true" >> "$GITHUB_OUTPUT"
-            echo "non-PR event (${{ github.event_name }}): full gate."
-            exit 0
+          # gm-v0t: a PR or main push whose whole diff is site-verification meta tags (+ their copy-baseline rows)
+          # plans fast=true; scripts/ci-plan.mjs reads the patch and any doubt is fast=false. Dispatch, a new
+          # branch push (no before sha) and anything else run the full gate.
+          if [ "$EVENT" = "pull_request" ]; then
+            node scripts/ci-plan.mjs --base "$PR_BASE" --head "$PR_HEAD" | tee -a "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = "push" ] && [ "$REF" = "refs/heads/main" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            node scripts/ci-plan.mjs --base "$PUSH_BEFORE" --head "$SHA" | tee -a "$GITHUB_OUTPUT"
+          else
+            printf 'heavy=true\nfast=false\n' | tee -a "$GITHUB_OUTPUT"
+            echo "$EVENT: full gate."
           fi
-          git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}" > "$RUNNER_TEMP/changed.txt"
-          node scripts/ci-plan.mjs < "$RUNNER_TEMP/changed.txt" | tee -a "$GITHUB_OUTPUT"
 
   deploy:
     needs: plan
     # `!cancelled()` plus `!= 'false'`: a failed or empty plan runs the full gate. A skip may only ever come from a
     # plan that positively said heavy=false, never from the plan job failing (a skipped dependent would read green).
-    if: ${{ !cancelled() && (github.event_name != 'pull_request' || needs.plan.outputs.heavy != 'false') }}
+    # gm-v0t: a main push that planned fast=true deploys through `fast-deploy` below instead. Only a literal 'true'
+    # skips: a failed or empty plan leaves this full gate running.
+    if: ${{ !cancelled() && needs.plan.outputs.fast != 'true' && (github.event_name != 'pull_request' || needs.plan.outputs.heavy != 'false') }}
     runs-on: [self-hosted, pool]
     steps:
       # fetch-depth: 0 (gy-7anl3) — the screenshot gate needs to know which
@@ -645,72 +659,53 @@ jobs:
       # prove it fails (AC2) — normal push-triggered runs never set it.
       - name: Post-deploy live verification
         if: github.ref == 'refs/heads/main'
-        run: |
-          TARGET="${{ github.event.inputs.verify_url }}"
-          if [ -z "$TARGET" ]; then TARGET="https://getgymbo.com"; fi
-          echo "Verifying live deploy at $TARGET"
+        run: bash scripts/post-deploy-verify.sh
+        env:
+          EXPECT_SHA: ${{ github.sha }}
+          VERIFY_URL: ${{ github.event.inputs.verify_url }}
 
-          # Bounded poll (~90s) for the target to be reachable at all before
-          # running the real checks — do NOT sleep a fixed amount and hope.
-          ready=0
-          for i in $(seq 1 18); do
-            if curl -sf --max-time 5 -o /dev/null "$TARGET"; then ready=1; break; fi
-            sleep 5
-          done
-          if [ "$ready" != "1" ]; then
-            echo "::error::$TARGET never became reachable within 90s"
-            exit 1
-          fi
+  # gm-v0t TAG-ONLY FAST PATH (Kaushik 11 Dec 2026: "for things like a tag... skip all the CI because it's just a tag").
+  # Runs ONLY for a push to main whose whole diff ci-plan.mjs proved to be verification meta tags + their copy-baseline
+  # rows (on the PR the same plan skips the heavy `deploy` gate, which still reports success). Kept: install, build,
+  # the built-copy gates (they read every meta content), the credential scan, deploy, and the live check. Dropped: the
+  # source gates, browser journeys, smoke emulator and visual baselines, none of which a head meta line can reach.
+  fast-deploy:
+    needs: plan
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.plan.outputs.fast == 'true' }}
+    runs-on: [self-hosted, pool]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-          # gy-pvi8y: the CDN propagation guard now runs FIRST and BLOCKS,
-          # not after the content checks as a third thing that could fail.
-          # Mid-propagation the edge can serve a MIX of old HTML and new JS
-          # (or vice versa) — the two disagree and the page throws, which
-          # console-check.mjs correctly reports as a real error even though
-          # it is purely a propagation artifact, not a defect in this build.
-          # Waiting here for build-sha.txt to match THIS run's commit before
-          # asserting anything else removes that race at its source, rather
-          # than retrying past it and reporting whichever of two different
-          # answers happened to land (what produced the original 23/22 and
-          # 6/22 split-brain result on run 32472712245).
-          # Only meaningful against the real domain — a verify_url override
-          # (negative-control testing) won't carry our build-sha.txt.
-          if [ "$TARGET" = "https://getgymbo.com" ]; then
-            synced=0
-            for i in $(seq 1 18); do
-              live_sha=$(curl -sf --max-time 5 "$TARGET/build-sha.txt" || echo "")
-              if [ "$live_sha" = "${{ github.sha }}" ]; then synced=1; break; fi
-              sleep 5
-            done
-            if [ "$synced" != "1" ]; then
-              echo "::error::Live build-sha.txt ('$live_sha') never matched this run's commit (${{ github.sha }}) within 90s — deploy did not reach the CDN as expected."
-              exit 1
-            fi
-            echo "OK   live build-sha.txt matches this deploy (${{ github.sha }})"
-          fi
+      - name: Approved self-hosted runner guard
+        run: node scripts/check-workflow-runners.mjs
 
-          run_check() {
-            bash scripts/getgymbo-smoke.sh "$TARGET" || return 1
-            node scripts/console-check.mjs "$TARGET" || return 1
-            return 0
-          }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-          if run_check; then
-            echo "Post-deploy live verification passed."
-            exit 0
-          fi
+      - run: npm ci
 
-          # Retry once — now a genuine content-check retry, not a second
-          # sample of the propagation race (that race is already resolved
-          # above). A transient network blip must not page anyone.
-          # Kaushik's constraint: this check must be trustworthy or it will
-          # be ignored.
-          echo "::warning::Post-deploy check failed once — retrying after a short backoff."
-          sleep 10
-          if run_check; then
-            echo "Post-deploy live verification passed on retry."
-            exit 0
-          fi
+      - run: npm run build
 
-          echo "::error::Post-deploy live verification FAILED against $TARGET after retry. The deploy already happened — this failure is a visible alert, not a rollback."
-          exit 1
+      - name: "gy-322bc.1: built-copy gates (read every meta content)"
+        run: npm run check:copy-output
+
+      - name: "gy-a2xps.9: no server credential in the built bundle"
+        run: node scripts/check-no-service-key-in-bundle.mjs
+
+      - name: Stamp build SHA
+        run: echo "${{ github.sha }}" > dist/build-sha.txt
+
+      - name: Deploy to Cloudflare Pages
+        run: npx wrangler pages deploy dist --project-name gymbo-landing --branch main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Post-deploy live verification
+        run: bash scripts/post-deploy-verify.sh
+        env:
+          EXPECT_SHA: ${{ github.sha }}
