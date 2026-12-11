@@ -233,6 +233,60 @@ test('round 2: no horizontal scroll, and every control is at least 44 px', async
 });
 
 // R2-E (gy-sk86p2.4): the whole phone, the line and both buttons are on the first screen, under the nav, on iPhone, iPad and laptop.
+test.describe('gm-cz1.21/.23/.24: first visit, banner OPEN', () => {
+  // Every other smoke case starts with a stored choice, so the banner is shut. A first-time visitor sees it open.
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test('every banner control is at least 44 px tall and wide at 320 and 375', async ({ page }) => {
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto('/');
+      const banner = page.getByRole('region', { name: 'Cookie choice' });
+      await expect(banner).toBeVisible();
+      const sizes = await banner.locator('a[href], button').evaluateAll((els) =>
+        els.map((el) => { const r = el.getBoundingClientRect(); return { name: (el.textContent ?? '').trim(), w: Math.round(r.width), h: Math.round(r.height) }; }),
+      );
+      expect(sizes.map((s) => s.name), `banner controls at ${width}`).toEqual(['Read the privacy policy', 'Accept', 'Decline']);
+      expect(sizes.filter((s) => s.w < 44 || s.h < 44).map((s) => `${s.name} ${s.w}x${s.h}`), `banner targets under 44 px at ${width}`).toEqual([]);
+    }
+  });
+
+  // gm-cz1.24: in portrait >= 600 the App Store badge ran under the open banner (live 11 Dec: 600x900 badge 770-814, banner top 792).
+  test('the hero App Store badge ends above the open banner on portrait tablets', async ({ page }) => {
+    for (const [width, height] of [[600, 900], [600, 960], [700, 900], [768, 1024]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      const banner = page.getByRole('region', { name: 'Cookie choice' });
+      await expect(banner).toBeVisible();
+      const r = await page.evaluate(() => {
+        const b = document.querySelector('[data-fixed-chrome="cookie-consent"]') as HTMLElement;
+        const badge = document.querySelector('.gh-plat a') as HTMLElement;
+        return { bannerTop: b.getBoundingClientRect().top, badgeBottom: badge.getBoundingClientRect().bottom };
+      });
+      expect(r.badgeBottom, `${width}x${height}: badge bottom vs banner top ${r.bannerTop}`).toBeLessThanOrEqual(r.bannerTop);
+    }
+  });
+
+  // gm-cz1.23: the keyboard ring wraps the link's words, not its 44 px tap box, so it never crosses the sentence above.
+  test('the privacy link focus ring is on its words, not on the 44 px tap box', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 700 });
+    await page.goto('/');
+    const link = page.getByRole('region', { name: 'Cookie choice' }).getByRole('link', { name: 'Read the privacy policy' });
+    await link.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(link).toBeFocused();
+    const r = await link.evaluate((a) => {
+      const span = a.querySelector('span') as HTMLElement;
+      return { boxOutline: getComputedStyle(a).outlineStyle, wordsOutline: getComputedStyle(span).outlineStyle, wordsH: span.getBoundingClientRect().height, boxH: a.getBoundingClientRect().height };
+    });
+    expect(r.boxOutline, 'no ring on the tap box').toBe('none');
+    expect(r.wordsOutline, 'ring on the words').toBe('solid');
+    expect(r.wordsH, 'words are one line, well under the 44 px box').toBeLessThan(24);
+    expect(r.boxH).toBeGreaterThanOrEqual(44);
+  });
+});
+
 test('round 2: the hero phone is never cut and both buttons are on the first screen', async ({ page }) => {
   for (const [width, height] of [[390, 844], [768, 1024], [820, 1180], [1024, 1366], [1024, 768], [1180, 820], [1366, 1024], [1280, 720], [1440, 900]]) {
     await page.setViewportSize({ width, height });

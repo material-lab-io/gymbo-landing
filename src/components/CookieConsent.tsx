@@ -72,7 +72,12 @@ export function CookieConsent() {
       <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
         <p className="text-[12px] md:text-[13px] m-0" style={{ color: F.bone, fontFamily: SANS, lineHeight: 1.45 }}>
           {TEXT}{" "}
-          <a href="/privacy/#analytics-and-cookies" className="underline underline-offset-4" style={{ color: F.boneMuted }}>Read the privacy policy</a>
+          {/* gm-cz1.21: 44 px tap height without touching the line: 27 px of padding (22 above, 5 below so it stays inside the gap and clear of
+              Accept/Decline) cancelled by equal negative margins. inline-block keeps the link whole, so the sentence never splits around it.
+              gm-cz1.23: the keyboard ring is drawn on the inner span (the words), not on the 44 px box, so it never crosses the sentence above. */}
+          <a href="/privacy/#analytics-and-cookies" className="gy-focus-ring-dark-inner inline-block pt-[22px] pb-[5px] -mt-[22px] -mb-[5px] focus-visible:outline-none" style={{ color: F.boneMuted }}>
+            <span className="underline underline-offset-4 rounded-sm">Read the privacy policy</span>
+          </a>
         </p>
         <div className="grid grid-cols-2 gap-3 md:shrink-0 md:w-[300px]">
           <button type="button" onClick={choose(accept)} className={button.className} style={button.style}>Accept</button>

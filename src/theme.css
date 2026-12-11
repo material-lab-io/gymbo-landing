@@ -99,6 +99,12 @@
   outline: 2px solid var(--g-color-neutral-dark-fg);
   outline-offset: 2px;
 }
+/* gm-cz1.23: same ring for a link whose tap box is taller than its words (consent banner privacy link): drawn
+   on the inner span, so it wraps the words and never crosses the line above. */
+.gy-focus-ring-dark-inner:focus-visible > span {
+  outline: 2px solid var(--g-color-neutral-dark-fg);
+  outline-offset: 2px;
+}
 /* gy-w77x3 B2c -- the focus ring for a CTA on a LIGHT surface.
    Found by capturing, not by the test: after a keyboard dismiss the opener
    matched :focus-visible and NOTHING was drawn. Every amber CTA carried
@@ -171,6 +177,10 @@ html[data-consent-ask] .gh { --u: min(calc(100vw / 1440), calc((100svh - var(--n
 }
 @media (min-width: 600px) and (orientation: portrait) {
   html[data-consent-ask] .gh { --u: min(calc(100vw / 820), calc((100svh - var(--nav) - var(--consent-h)) / 1056)); }
+  /* gm-cz1.24: the column's buttons and App Store badge are fixed px, so pinned at top 808u they ran past the
+     shrunk hero and under the banner (600x900: badge 770-814, banner top 792). Anchored to the hero's bottom
+     instead, that fixed part grows upward over the photo's fade and ends above the banner. */
+  html[data-consent-ask] .gh-col { top: auto; padding-bottom: calc(20 * var(--u)); }
 }
 /* Phones: the first screen is exactly what the banner leaves free. The words and buttons keep their size;
    the picture stage takes the rest and the phone in it scales with the stage height (cqh), so nothing under it
