@@ -66,8 +66,8 @@ export function InvoiceTool() {
             <fieldset className="mt-2 flex flex-col gap-3">
               <legend className="text-[13px] font-semibold mb-2" style={{ color: F.ink, fontFamily: SANS }}>Items</legend>
               {lines.map((l, i) => (
-                <div key={l.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_44px] sm:grid-cols-[minmax(0,1fr)_64px_92px_44px] gap-2 items-end">
-                  <div className="col-span-3 sm:col-span-1"><Field id={`inv-l${l.id}-label`} label={`Item ${i + 1}`}><input id={`inv-l${l.id}-label`} className={fieldClass} style={fieldStyle} value={l.label} onChange={(e) => setLine(l.id, { label: e.target.value })} /></Field></div>
+                <div key={l.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_44px] gap-2 items-end">
+                  <div className="col-span-3"><Field id={`inv-l${l.id}-label`} label={`Item ${i + 1}`}><input id={`inv-l${l.id}-label`} className={fieldClass} style={fieldStyle} value={l.label} onChange={(e) => setLine(l.id, { label: e.target.value })} /></Field></div>
                   <Field id={`inv-l${l.id}-qty`} label="Qty"><input id={`inv-l${l.id}-qty`} inputMode="decimal" className={fieldClass} style={{ ...fieldStyle, paddingInline: 10 }} value={l.qty} onChange={(e) => setLine(l.id, { qty: e.target.value })} /></Field>
                   <Field id={`inv-l${l.id}-rate`} label="Rate ₹"><input id={`inv-l${l.id}-rate`} inputMode="decimal" className={fieldClass} style={{ ...fieldStyle, paddingInline: 10 }} value={l.rate} onChange={(e) => setLine(l.id, { rate: e.target.value })} /></Field>
                   <button type="button" onClick={() => dropLine(l.id)} disabled={lines.length === 1} aria-label={`Remove item ${i + 1}`} className="grid place-items-center h-12 w-11 rounded-xl gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2 disabled:opacity-40" style={{ color: F.inkMuted }}>
