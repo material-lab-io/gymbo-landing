@@ -60,6 +60,9 @@ const ROWS = [
   ["directory", "listing", "capterra"],
   ["directory", "listing", "g2"],
   ["referral", "referral", `ref_${HEX}`],
+  ["linkedin", "organic_social", "founder_post"],  // v7
+  ["google", "cpc", "brand"],                       // v7
+  ["google", "cpc", "nonbrand"],                    // v7
 ];
 const qs = (s, m, c) => "?" + new URLSearchParams(Object.entries({ utm_source: s, utm_medium: m, utm_campaign: c }).filter(([, v]) => v !== null && v !== undefined));
 
@@ -77,7 +80,10 @@ test("gm-krg: a raw, off-registry or referrer-only tuple leaves today's link (re
     ["instagram", "organic_social", "damini-rathi"],  // raw name as campaign
     ["instagram", "social", "bio"],                   // old /ig medium, not a row
     ["instagram", "direct_message", "bio"],           // valid tokens, wrong row
-    ["google", "cpc", "x"],                           // paid: no registry row yet
+    ["google", "cpc", "x"],                           // paid: only brand / nonbrand are rows (v7)
+    ["linkedin", "organic_social", "kaushik"],        // a founder's name is never a campaign (v7 AC3)
+    ["linkedin", "social", "founder_post"],           // the /ig mapping is for instagram/social/bio only
+    ["instagram", "social", "dm"],
     ["google", "organic", "spring"],                  // organic search carries no campaign
     ["google", "organic", null],                      // organic search is a referrer-only row: a URL claim is not it
     ["duckduckgo", "organic", null],
@@ -103,4 +109,40 @@ test("gm-krg: a repeated key, an extra raw ref, or no query is never a row", () 
   const href = signupHref(BASE, "unknown", "?utm_source=directory&utm_medium=listing&utm_campaign=g2&ref=priya-jan&utm_content=x&utm_term=y");
   assert.deepEqual(params(href), { src: "landing", utm_source: "directory", utm_medium: "listing", utm_campaign: "g2" });
   for (const q of ["", null, undefined, "?"]) assert.equal(registryRow(q), null);
+});
+
+test("gm-krg / option B: the /ig target instagram/social/bio crosses as the registry row organic_social", () => {
+  assert.deepEqual(params(signupHref(BASE, "instagram", "?utm_source=instagram&utm_medium=social&utm_campaign=bio")),
+    { src: "landing", utm_source: "instagram", utm_medium: "organic_social", utm_campaign: "bio" });
+});
+
+test("gm-krg / v7: ChatGPT by tag and by referrer resolves to chatgpt and forwards chatgpt + ai_answer", () => {
+  for (const tag of ["chatgpt.com", "ChatGPT.com", " chatgpt.com "]) assert.equal(resolveSource({ utmSource: tag }), "chatgpt", tag);
+  for (const ref of ["https://chatgpt.com/", "https://www.chatgpt.com/c/abc?x=1"]) {
+    assert.equal(resolveSource({ referrer: ref, selfHost: "getgymbo.com" }), "chatgpt", ref);
+  }
+  const want = { src: "landing", utm_source: "chatgpt", utm_medium: "ai_answer" };
+  assert.deepEqual(params(signupHref(BASE, resolveSource({ utmSource: "chatgpt.com" }), "?utm_source=chatgpt.com")), want);
+  assert.deepEqual(params(signupHref(BASE, resolveSource({ referrer: "https://chatgpt.com/", selfHost: "getgymbo.com" }), "")), want);
+  // exact alias only
+  for (const ref of ["https://chatgpt.com.evil.test/", "https://notchatgpt.com/", "https://chat.openai.com/"]) {
+    assert.equal(resolveSource({ referrer: ref, selfHost: "getgymbo.com" }), "unknown", ref);
+  }
+  assert.notEqual(resolveSource({ utmSource: "chatgpt.com.evil" }), "chatgpt");
+});
+
+test("gm-krg / v7: a bare linkedin tag forwards the source, a full founder_post row forwards all three", () => {
+  assert.deepEqual(params(signupHref(BASE, resolveSource({ utmSource: "linkedin" }), "?utm_source=linkedin")), { src: "landing", utm_source: "linkedin" });
+  assert.deepEqual(params(signupHref(BASE, "linkedin", "?utm_source=linkedin&utm_medium=organic_social&utm_campaign=founder_post")),
+    { src: "landing", utm_source: "linkedin", utm_medium: "organic_social", utm_campaign: "founder_post" });
+});
+
+test("gm-krg: the /ig redirect's own target (public/_redirects) forwards all three as the registry row", async () => {
+  const { readFileSync } = await import("node:fs");
+  const line = readFileSync(new URL("../public/_redirects", import.meta.url), "utf8").split("\n").find((l) => /^\/ig\s/.test(l));
+  assert.ok(line, "/ig must exist in public/_redirects");
+  const target = new URL(line.split(/\s+/)[1]);
+  const source = resolveSource({ utmSource: target.searchParams.get("utm_source") });
+  assert.deepEqual(params(signupHref(BASE, source, target.search)),
+    { src: "landing", utm_source: "instagram", utm_medium: "organic_social", utm_campaign: "bio" });
 });

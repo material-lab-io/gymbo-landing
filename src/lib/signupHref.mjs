@@ -24,14 +24,21 @@ export const FORWARDED_SOURCES = new Set([
   "yandex",
   "referral",
   "directory",
+  "linkedin",
+  "chatgpt",
   "unknown",
 ]);
 
 // gm-krg — a COMPLETE registry row on the current page URL is forwarded as is (source + medium + campaign).
-// Gymbo acquisition-source registry v6 (Gymbo-v1 docs/marketing/attribution/acquisition-source-registry.md, 28 Nov):
+// Gymbo acquisition-source registry v7 (Gymbo-v1 docs/marketing/attribution/acquisition-source-registry.md, #3930;
+// v6 28 Nov + v7 rows: linkedin/organic_social/founder_post, google/cpc/brand|nonbrand, chatgpt/ai_answer/NULL):
 // AC2 rows are canonical tuples, not three independent enums; AC3 no raw values; "Channel links (v6)": a link not in
-// that table is not a channel. Only four channels ENTER BY URL TAGS (IG bio, IG DM, directory listing, referral), so
-// only those rows are accepted from the page URL. Organic search and the IG Android app are referrer-only rows: a URL
+// that table is not a channel. Only these channels ENTER BY URL TAGS: IG bio, IG DM, directory listing, referral,
+// and from v7 LinkedIn founder posts and Google paid search, so only those rows are accepted from the page URL.
+// ChatGPT is resolved (tag or referrer, sourceSlug.mjs) and forwarded below as chatgpt + ai_answer.
+// /ig (pm ruling 11 Dec, option B): our own redirect emits instagram/social/bio, pinned by ops/utm-vocabulary.md
+// (gm-7e6, closed medium set). That exact triple is the IG bio channel, so it crosses as the registry row
+// instagram/organic_social/bio; the landing URL and Umami keep "social". Organic search and the IG Android app are referrer-only rows: a URL
 // claiming google/organic or instagram/organic_social/android_referrer is not that channel and keeps today's link.
 // Anything else, including paid tags such as google/cpc/x that have no row yet, falls back to the resolved source
 // below (exact, lowercase, each key once). A raw ?ref= is never forwarded; a referral crosses only as the opaque
@@ -56,9 +63,12 @@ export function registryRow(search) {
   const row = (c) => ({ source, medium, campaign: c });
   if (source === "instagram") {
     if (medium === "organic_social" && campaign === "bio") return row(campaign);
+    if (medium === "social" && campaign === "bio") return { source, medium: "organic_social", campaign }; // the /ig target
     if (medium === "direct_message" && campaign === "founder_outreach") return row(campaign);
     return null;
   }
+  if (source === "linkedin") return medium === "organic_social" && campaign === "founder_post" ? row(campaign) : null;
+  if (source === "google") return medium === "cpc" && (campaign === "brand" || campaign === "nonbrand") ? row(campaign) : null;
   if (source === "directory") return medium === "listing" && DIRECTORY_SLUGS.includes(campaign ?? "") ? row(campaign) : null;
   if (source === "referral") return medium === "referral" && REFERRAL_CAMPAIGN.test(campaign ?? "") ? row(campaign) : null;
   return null;
@@ -83,5 +93,6 @@ export function signupHref(base, source, search) {
   const s = FORWARDED_SOURCES.has(source) ? source : "unknown";
   url.searchParams.set("utm_source", s);
   if (s === "referral") url.searchParams.set("utm_medium", "referral");
+  if (s === "chatgpt") url.searchParams.set("utm_medium", "ai_answer"); // v7 row chatgpt / ai_answer / NULL
   return url.toString();
 }

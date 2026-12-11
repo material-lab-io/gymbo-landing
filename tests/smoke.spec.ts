@@ -500,7 +500,7 @@ test('the hero WhatsApp CTA is a real anchor, and the hero Start free is a real 
 });
 
 // gm-krg: the page's own utm tags cross to sign-up only when source + medium + campaign are one complete row of the Gymbo
-// acquisition-source registry (v5 AC2). Anything else, a raw name or a paid tag the registry has no row for yet, leaves the link as
+// acquisition-source registry (v7 AC2; /ig's instagram/social/bio crosses as organic_social, pm option B). Anything else, a raw name or a paid tag the registry has no row for yet, leaves the link as
 // it was: the resolved source only. Each case is a fresh page in this context's session, so first touch is that visit.
 test('gm-krg: Start free forwards a complete registry row from the page URL, and nothing raw', async ({ browser }) => {
   const cases: Array<[string, Record<string, string>]> = [
@@ -508,6 +508,11 @@ test('gm-krg: Start free forwards a complete registry row from the page URL, and
     ['/?utm_source=instagram&utm_medium=organic_social&utm_campaign=bio', { src: 'landing', utm_source: 'instagram', utm_medium: 'organic_social', utm_campaign: 'bio' }],
     ['/?utm_source=damini-rathi&utm_medium=organic_social&utm_campaign=bio', { src: 'landing', utm_source: 'unknown' }],
     ['/?utm_source=google&utm_medium=cpc&utm_campaign=x', { src: 'landing', utm_source: 'google' }],
+    ['/?utm_source=instagram&utm_medium=social&utm_campaign=bio', { src: 'landing', utm_source: 'instagram', utm_medium: 'organic_social', utm_campaign: 'bio' }],
+    ['/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=founder_post', { src: 'landing', utm_source: 'linkedin', utm_medium: 'organic_social', utm_campaign: 'founder_post' }],
+    ['/?utm_source=google&utm_medium=cpc&utm_campaign=brand', { src: 'landing', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'brand' }],
+    ['/?utm_source=google&utm_medium=cpc&utm_campaign=nonbrand', { src: 'landing', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'nonbrand' }],
+    ['/?utm_source=chatgpt.com', { src: 'landing', utm_source: 'chatgpt', utm_medium: 'ai_answer' }],
     ['/', { src: 'landing', utm_source: 'unknown' }],
   ];
   for (const [path, want] of cases) {
