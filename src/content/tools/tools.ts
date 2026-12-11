@@ -1,3 +1,4 @@
+import { PRICE_MONTHLY_INR } from "../../lib/trialAccess";
 // gm-c9g.2: free client-side tools. Each tool page's FAQ is shown on the page and copied
 // word for word into its <slug>/index.html FAQPage JSON-LD (scripts/check-jsonld-sync.mjs).
 export interface ToolFaq { q: string; a: string }
@@ -52,7 +53,7 @@ export const TRACKER_TOOL: ToolDef = {
   faq: [
     { q: "Is the sheet free?", a: "Yes. Copy it or download it at no cost. Google asks you to sign in to make a copy, and the Excel file needs no account. The copy is yours to edit." },
     { q: "Does it work on my phone?", a: "Yes. Your copy opens in the Google Sheets app, and the .xlsx file opens in Excel. Adding rows on a small screen takes more taps than on a laptop." },
-    { q: "How is this different from the Gymbo app?", a: "The sheet counts what you type into it. Gymbo is an app for independent personal trainers: punch a class in a couple of taps, and balances update themselves. Gymbo is free to start, and Pro is ₹399 a month." },
+    { q: "How is this different from the Gymbo app?", a: `The sheet counts what you type into it. Gymbo is an app for independent personal trainers: punch a class in a couple of taps, and balances update themselves. Gymbo is free to start, and Pro is ₹${PRICE_MONTHLY_INR} a month.` },
   ],
   related: [
     { href: "/session-pack-tracker/", label: "Session pack tracker" },
