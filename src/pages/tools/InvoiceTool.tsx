@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Plus, Trash2, Printer } from "lucide-react";
 import { F, SERIF, SANS, RADIUS } from "../../forge-ui";
 import { INVOICE_TOOL } from "../../content/tools/tools";
-import { ToolLayout, Field, Card, ActionButton, fieldClass, fieldStyle, inr, shortDate, todayIso } from "./ToolLayout";
+import { ToolLayout, Field, Card, ActionButton, fieldClass, fieldStyle, inr, shortDate, todayIso, parseAmount } from "./ToolLayout";
 
 // gm-c9g.2: client-side invoice. No storage, no fetch: state lives in React only and
 // "Save as PDF" is window.print() with the print CSS below (prints #invoice-sheet only).
@@ -18,7 +18,7 @@ const PRINT_CSS = `
   @page { margin: 16mm; }
 }`;
 
-const num = (s: string) => { const n = parseFloat(s); return Number.isFinite(n) && n > 0 ? n : 0; };
+const num = parseAmount;
 
 export function InvoiceTool() {
   const [trainer, setTrainer] = useState("");
@@ -85,7 +85,7 @@ export function InvoiceTool() {
         </Card>
 
         <div className="flex flex-col gap-4 lg:sticky lg:top-6">
-          <section id="invoice-sheet" aria-label="Invoice preview" className="p-6 md:p-8" style={{ background: "var(--g-color-neutral-light-0)", borderRadius: RADIUS.lg, border: "1px solid var(--c-line)", ...cell }}>
+          <section id="invoice-sheet" aria-label="Invoice preview" className="p-6 md:p-8 [overflow-wrap:anywhere]" style={{ background: "var(--g-color-neutral-light-0)", borderRadius: RADIUS.lg, border: "1px solid var(--c-line)", ...cell }}>
             <div className="flex flex-wrap justify-between gap-4">
               <div>
                 <p className="text-[22px] font-black" style={{ fontFamily: SERIF }}>{trainer || "Your name"}</p>

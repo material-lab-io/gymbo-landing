@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 import { F, SERIF, SANS, RADIUS } from "../../forge-ui";
 import { REMINDER_TOOL } from "../../content/tools/tools";
-import { ToolLayout, Field, Card, ActionButton, fieldClass, fieldStyle, inr, shortDate } from "./ToolLayout";
+import { ToolLayout, Field, Card, ActionButton, fieldClass, fieldStyle, inr, shortDate, parseAmount } from "./ToolLayout";
 
 // gm-c9g.2: client-side WhatsApp reminder text. No storage, no fetch, no wa.me link:
 // the trainer copies the text and sends it from their own phone (Gymbo does not message clients).
@@ -48,7 +48,7 @@ export function ReminderTool() {
   const [trainer, setTrainer] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const text = reminderText(tone, { client, amount: parseFloat(amount) || 0, due, left, upi, trainer });
+  const text = reminderText(tone, { client, amount: parseAmount(amount), due, left, upi, trainer });
 
   const copy = async () => {
     try {
@@ -94,7 +94,7 @@ export function ReminderTool() {
 
         <div className="flex flex-col gap-4 lg:sticky lg:top-6">
           <label htmlFor="reminder-text" className="text-[19px] font-black" style={{ fontFamily: SERIF, color: F.ink }}>Your message</label>
-          <textarea id="reminder-text" readOnly value={text} rows={7} className="w-full p-5 text-[15px] resize-none gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2" style={{ background: "var(--g-color-neutral-light-0)", border: "1px solid var(--c-line)", borderRadius: RADIUS.lg, color: F.ink, fontFamily: SANS, lineHeight: 1.6 }} />
+          <textarea id="reminder-text" readOnly value={text} rows={7} className="w-full p-5 text-[15px] resize-none [overflow-wrap:anywhere] gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2" style={{ background: "var(--g-color-neutral-light-0)", border: "1px solid var(--c-line)", borderRadius: RADIUS.lg, color: F.ink, fontFamily: SANS, lineHeight: 1.6 }} />
           <div className="flex flex-wrap items-center gap-3">
             <ActionButton onClick={copy} ariaLive>{copied ? <><Check size={18} /> Copied</> : <><Copy size={18} /> Copy message</>}</ActionButton>
             <span className="text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>Paste it in WhatsApp and send it yourself. Nothing is saved or sent.</span>

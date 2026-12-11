@@ -98,6 +98,12 @@ export function ToolLayout({ tool, children, gymboLine }: { tool: ToolDef; child
   );
 }
 
+/** Parse a typed amount: Indian or Western grouping commas, spaces and a ₹ sign are ignored ("1,50,000" -> 150000, "8000.50" -> 8000.5). Not a number, or below 0 -> 0. */
+export function parseAmount(s: string): number {
+  const n = parseFloat(s.replace(/[\s,₹]/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
 /** ₹ amount in Indian grouping (1,23,456), no paise when whole. */
 export function inr(n: number): string {
   const v = Number.isFinite(n) ? n : 0;
