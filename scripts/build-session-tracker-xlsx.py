@@ -72,20 +72,30 @@ dv2 = DataValidation(type="list", formula1='"UPI,Cash"', allow_blank=True)
 pa.add_data_validation(dv2)
 dv2.add(f"D2:D{ROWS + 1}")
 
-# Summary: formulas only, one row per Clients row.
+# Summary: formulas only. Built by client NAME, not by Clients row (qa gm-c9g.1.1):
+# - every reference is a whole range ($A$2:$A$N) read with INDEX, so deleting example rows
+#   on any tab shrinks the range instead of leaving #REF;
+# - a renewal is a second Clients row with the same name: packs and prices are summed by name,
+#   and only the name's first row is shown here.
+CN = f"Clients!$A$2:$A${CLIENTS + 1}"
+CS = f"Clients!$C$2:$C${CLIENTS + 1}"
+CP = f"Clients!$D$2:$D${CLIENTS + 1}"
+SB, SC = f"Sessions!$B$2:$B${ROWS + 1}", f"Sessions!$C$2:$C${ROWS + 1}"
+PB, PC = f"Payments!$B$2:$B${ROWS + 1}", f"Payments!$C$2:$C${ROWS + 1}"
 su = wb.create_sheet("Summary")
 header(su, [("Client name", 22), ("Sessions in pack", 17), ("Sessions used", 15),
             ("Sessions left", 14), ("Paid (₹)", 13), ("Amount due (₹)", 16)])
 for r in range(2, CLIENTS + 2):
-    name = f"Clients!A{r}"
-    blank = f'IF({name}="",""'
-    su[f"A{r}"] = f'={blank},{name})'
-    su[f"B{r}"] = f'={blank},Clients!C{r})'
-    su[f"C{r}"] = (f'={blank},COUNTIFS(Sessions!$B$2:$B${ROWS + 1},{name},'
-                   f'Sessions!$C$2:$C${ROWS + 1},"Yes"))')
-    su[f"D{r}"] = f'={blank},B{r}-C{r})'
-    su[f"E{r}"] = f'={blank},SUMIFS(Payments!$C$2:$C${ROWS + 1},Payments!$B$2:$B${ROWS + 1},{name}))'
-    su[f"F{r}"] = f'={blank},Clients!D{r}-E{r})'
+    k = r - 1
+    nm = f"INDEX({CN},{k})"
+    # Show a name only on its first Clients row; later rows (renewals) fold into it.
+    su[f"A{r}"] = f'=IF({nm}="","",IF(MATCH({nm},{CN},0)<{k},"",{nm}))'
+    show = f'IF($A{r}=""'
+    su[f"B{r}"] = f'={show},"",SUMIF({CN},$A{r},{CS}))'
+    su[f"C{r}"] = f'={show},"",COUNTIFS({SB},$A{r},{SC},"Yes"))'
+    su[f"D{r}"] = f'={show},"",B{r}-C{r})'
+    su[f"E{r}"] = f'={show},"",SUMIF({PB},$A{r},{PC}))'
+    su[f"F{r}"] = f'={show},"",SUMIF({CN},$A{r},{CP})-E{r})'
     su[f"E{r}"].number_format = INR
     su[f"F{r}"].number_format = INR
 
@@ -96,6 +106,7 @@ for line in [
     "Gymbo client session tracker (free template from getgymbo.com)",
     "",
     "1. Clients: add one row per client with the sessions in their pack and the pack price.",
+    "   When a client renews, add a new row with the same name and the new pack. Summary adds them up.",
     "2. Sessions: add one row per class. Set Punched to Yes when the class counts against the pack.",
     "3. Payments: add one row per payment, with UPI or Cash and the next due date if any.",
     "4. Summary fills in by itself: sessions used, sessions left and amount due per client.",
