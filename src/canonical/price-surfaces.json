@@ -103,6 +103,12 @@
     "client-management-app-for-trainers/index.html": [
       "monthlyINR",
       "annualINR"
+    ],
+    "tools/client-session-tracker/index.html": [
+      "monthlyINR"
+    ],
+    "assets/tools-main.js": [
+      "monthlyINR"
     ]
   },
   "thirdPartyAmounts": {

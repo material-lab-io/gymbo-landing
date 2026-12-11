@@ -42,7 +42,7 @@ export const RULED_FILE = "copy-ruled-strings.json";
 export const HTML = new Set([".html"]);
 export const TEXT = new Set([".txt", ".md", ".json", ".xml", ".svg", ".webmanifest", ".vtt", ".csv", ".map"]);
 export const TEXT_NAMES = new Set(["_headers", "_redirects"]);
-export const BINARY = new Set([".png", ".webp", ".jpg", ".jpeg", ".gif", ".avif", ".ico", ".mp4", ".webm", ".woff", ".woff2", ".ttf", ".otf"]);
+export const BINARY = new Set([".png", ".webp", ".jpg", ".jpeg", ".gif", ".avif", ".ico", ".mp4", ".webm", ".woff", ".woff2", ".ttf", ".otf", ".xlsx"]); // .xlsx: gm-c9g.1 template, text pinned by check_prose on its generator output
 // Bundled code. Runtime-only strings (form errors, modal text) live here and are NOT
 // covered; that is a named gap (gy-uu7mt), not an oversight.
 export const CODE = new Set([".js", ".mjs", ".css"]);
