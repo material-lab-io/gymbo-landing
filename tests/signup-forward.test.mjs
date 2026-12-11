@@ -51,14 +51,12 @@ test("every registry source is forwarded by name, and organic search engines res
   assert.equal(params(signupHref(BASE, ig)).utm_source, "instagram");
 });
 
-// gm-krg: a complete registry v5 AC2 row on the current page URL crosses as is; anything else leaves the resolved-source link.
+// gm-krg: a complete registry v6 AC2 row (entering by URL) on the current page URL crosses as is; anything else leaves the resolved-source link.
 const HEX = "0123456789abcdef0123456789abcdef";
+// v6 "Channel links": the four channels that enter by URL tags.
 const ROWS = [
   ["instagram", "organic_social", "bio"],
-  ["instagram", "organic_social", "android_referrer"],
   ["instagram", "direct_message", "founder_outreach"],
-  ["google", "organic", null],
-  ["duckduckgo", "organic", null],
   ["directory", "listing", "capterra"],
   ["directory", "listing", "g2"],
   ["referral", "referral", `ref_${HEX}`],
@@ -67,13 +65,13 @@ const qs = (s, m, c) => "?" + new URLSearchParams(Object.entries({ utm_source: s
 
 test("gm-krg: every complete registry row forwards source, medium and campaign", () => {
   for (const [s, m, c] of ROWS) {
-    const want = { src: "landing", utm_source: s, utm_medium: m, ...(c ? { utm_campaign: c } : {}) };
+    const want = { src: "landing", utm_source: s, utm_medium: m, utm_campaign: c };
     assert.deepEqual(params(signupHref(BASE, "unknown", qs(s, m, c))), want, `${s}/${m}/${c}`);
     assert.deepEqual(params(signupHref(BASE, null, qs(s, m, c))), want, `${s}/${m}/${c} with no stored source`);
   }
 });
 
-test("gm-krg: a raw or off-registry tuple leaves today's link (resolved source only)", () => {
+test("gm-krg: a raw, off-registry or referrer-only tuple leaves today's link (resolved source only)", () => {
   const offRow = [
     ["damini-rathi", "organic_social", "bio"],        // raw name as source
     ["instagram", "organic_social", "damini-rathi"],  // raw name as campaign
@@ -81,6 +79,9 @@ test("gm-krg: a raw or off-registry tuple leaves today's link (resolved source o
     ["instagram", "direct_message", "bio"],           // valid tokens, wrong row
     ["google", "cpc", "x"],                           // paid: no registry row yet
     ["google", "organic", "spring"],                  // organic search carries no campaign
+    ["google", "organic", null],                      // organic search is a referrer-only row: a URL claim is not it
+    ["duckduckgo", "organic", null],
+    ["instagram", "organic_social", "android_referrer"], // referrer-only row (exact Android package), never a URL claim
     ["unknown", "direct_message", "founder_outreach"],
     ["directory", "listing", "producthunt"],          // not an approved listing
     ["referral", "referral", "priya-jan"],            // raw referral code

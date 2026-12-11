@@ -28,17 +28,18 @@ export const FORWARDED_SOURCES = new Set([
 ]);
 
 // gm-krg — a COMPLETE registry row on the current page URL is forwarded as is (source + medium + campaign).
-// Registry v5 AC2 (rigs/gymbo docs/marketing/attribution/acquisition-source-registry.md): source/medium/campaign are
-// canonical ROWS, not three independent enums, and new writes must satisfy one complete row; AC3: no raw values.
-// So the page's own tags cross the hop only when all three together are exactly one of these rows (exact,
-// lowercase, each key present once). Anything else, including paid tags such as google/cpc/x that have no row
-// yet, falls back to the resolved source below. A raw ?ref= is never forwarded; a referral crosses only as the
-// opaque ref_<32hex> campaign that the /r/:token boundary mints.
-const SEARCH_ENGINES = ["google", "bing", "duckduckgo", "yahoo", "yandex"];
+// Gymbo acquisition-source registry v6 (Gymbo-v1 docs/marketing/attribution/acquisition-source-registry.md, 28 Nov):
+// AC2 rows are canonical tuples, not three independent enums; AC3 no raw values; "Channel links (v6)": a link not in
+// that table is not a channel. Only four channels ENTER BY URL TAGS (IG bio, IG DM, directory listing, referral), so
+// only those rows are accepted from the page URL. Organic search and the IG Android app are referrer-only rows: a URL
+// claiming google/organic or instagram/organic_social/android_referrer is not that channel and keeps today's link.
+// Anything else, including paid tags such as google/cpc/x that have no row yet, falls back to the resolved source
+// below (exact, lowercase, each key once). A raw ?ref= is never forwarded; a referral crosses only as the opaque
+// ref_<32hex> campaign that the /r/:token boundary mints.
 const DIRECTORY_SLUGS = ["softwaresuggest", "capterra", "getapp", "alternativeto", "saashub", "g2"];
 const REFERRAL_CAMPAIGN = /^ref_[0-9a-f]{32}$/;
 
-/** @returns {{ source: string, medium: string, campaign: string | null } | null} */
+/** @returns {{ source: string, medium: string, campaign: string } | null} */
 export function registryRow(search) {
   let q;
   try {
@@ -54,11 +55,10 @@ export function registryRow(search) {
   if (source === undefined || medium === undefined || campaign === undefined || !source || !medium) return null;
   const row = (c) => ({ source, medium, campaign: c });
   if (source === "instagram") {
-    if (medium === "organic_social" && (campaign === "bio" || campaign === "android_referrer")) return row(campaign);
+    if (medium === "organic_social" && campaign === "bio") return row(campaign);
     if (medium === "direct_message" && campaign === "founder_outreach") return row(campaign);
     return null;
   }
-  if (SEARCH_ENGINES.includes(source)) return medium === "organic" && campaign === null ? row(null) : null;
   if (source === "directory") return medium === "listing" && DIRECTORY_SLUGS.includes(campaign ?? "") ? row(campaign) : null;
   if (source === "referral") return medium === "referral" && REFERRAL_CAMPAIGN.test(campaign ?? "") ? row(campaign) : null;
   return null;
@@ -76,7 +76,7 @@ export function signupHref(base, source, search) {
   if (row) {
     url.searchParams.set("utm_source", row.source);
     url.searchParams.set("utm_medium", row.medium);
-    if (row.campaign) url.searchParams.set("utm_campaign", row.campaign);
+    url.searchParams.set("utm_campaign", row.campaign);
     return url.toString();
   }
   if (source === null || source === undefined) return url.toString();
