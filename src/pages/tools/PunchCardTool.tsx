@@ -23,26 +23,33 @@ const W = 1000, PAD = 56, GAP = 14, HEAD = 300, FOOT = 120, TEXT_W = W - 2 * PAD
 const ink = { fill: "var(--c-ink)" } as const;
 const muted = { fill: "var(--c-ink-label)" } as const;
 
-/** Cut to max characters with an ellipsis (designer 14:1xZ: long names must not run off the card). */
-const clip = (t: string, max: number) => (t.length > max ? t.slice(0, max - 1).trimEnd() + "…" : t);
-
-/** SVG text does not wrap: after layout, squeeze a line to TEXT_W if it is still wider. */
-function FitText(props: SVGProps<SVGTextElement> & { children: string }) {
+/**
+ * One card line that never runs past TEXT_W (qa gm-c9g.10.1, designer gm-c9g.10.2): after each text change a
+ * hidden copy of the line measures the text in the real font; if it is too wide, the longest prefix + "…" that
+ * fits is shown. Cut only, never squeezed. The result is keyed to its input, so a stale cut never shows for
+ * new text; for one frame after a keystroke the raw text shows, then the cut lands (before any export click).
+ * useEffect (not layout): renderToString prerender warns on useLayoutEffect.
+ */
+function FitText({ children, ...rest }: SVGProps<SVGTextElement> & { children: string }) {
   const ref = useRef<SVGTextElement>(null);
-  // Set or clear textLength on the element itself after every text change, no React state: a state flag
-  // stayed true across keystrokes, so React never re-wrote the attribute the effect had removed (qa gm-c9g.10.1).
-  // useEffect (not layout): renderToString prerender warns on useLayoutEffect; one frame unfitted is fine.
+  const [fitted, setFitted] = useState<{ src: string; out: string }>({ src: children, out: children });
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    el.removeAttribute("textLength");
-    el.removeAttribute("lengthAdjust");
-    if (el.getComputedTextLength() > TEXT_W) {
-      el.setAttribute("textLength", String(TEXT_W));
-      el.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    if (!el?.parentNode) return;
+    const probe = el.cloneNode(false) as SVGTextElement;
+    probe.setAttribute("visibility", "hidden");
+    el.parentNode.appendChild(probe);
+    const fits = (t: string) => { probe.textContent = t; return probe.getComputedTextLength() <= TEXT_W; };
+    let out = children;
+    if (!fits(children)) {
+      let lo = 0, hi = children.length;
+      while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (fits(children.slice(0, mid).trimEnd() + "…")) lo = mid; else hi = mid - 1; }
+      out = children.slice(0, lo).trimEnd() + "…";
     }
-  }, [props.children, props.fontSize]);
-  return <text ref={ref} {...props} />;
+    probe.remove();
+    setFitted({ src: children, out });
+  }, [children, rest.fontSize]);
+  return <text ref={ref} data-fit-src={children} {...rest}>{fitted.src === children ? fitted.out : children}</text>;
 }
 
 function CardSvg({ trainer, client, size, price, start, expiry }: { trainer: string; client: string; size: number; price: number; start: string; expiry: string }) {
@@ -58,8 +65,8 @@ function CardSvg({ trainer, client, size, price, start, expiry }: { trainer: str
     <svg id="punch-card" role="img" aria-label={`Punch card for ${client || "client"}: ${[line1, line2].filter(Boolean).join(", ")}`} viewBox={`0 0 ${W} ${H}`} width="100%" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", fontFamily: SANS }}>
       <rect x="1" y="1" width={W - 2} height={H - 2} rx="28" style={{ fill: "var(--g-color-neutral-light-0)", stroke: "var(--c-line)", strokeWidth: 2 }} />
       <rect x="1" y="1" width={W - 2} height="14" rx="7" style={{ fill: "var(--g-color-brand-marigold-500)" }} />
-      <FitText x={PAD} y="82" fontSize="26" fontWeight="700" style={{ ...muted, letterSpacing: "0.12em" }}>{clip((trainer.trim() || PUNCH_COPY.cardTitle).toUpperCase(), 44)}</FitText>
-      <FitText x={PAD} y="150" fontSize="54" fontWeight="900" style={{ ...ink, fontFamily: SERIF }}>{clip(client.trim() || PUNCH_COPY.clientPlaceholder, 34)}</FitText>
+      <FitText x={PAD} y="82" fontSize="26" fontWeight="700" style={{ ...muted, letterSpacing: "0.12em" }}>{(trainer.trim() || PUNCH_COPY.cardTitle).toUpperCase()}</FitText>
+      <FitText x={PAD} y="150" fontSize="54" fontWeight="900" style={{ ...ink, fontFamily: SERIF }}>{client.trim() || PUNCH_COPY.clientPlaceholder}</FitText>
       <FitText x={PAD} y="210" fontSize="32" style={ink}>{line1}</FitText>
       {line2 && <FitText x={PAD} y="256" fontSize="32" style={ink}>{line2}</FitText>}
       {boxes(size).map((b) => {
@@ -190,7 +197,7 @@ export function PunchCardTool() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start">
         <Card>
           <form className="flex flex-col gap-4" onSubmit={(e) => e.preventDefault()} autoComplete="off">
-            <Field id="pc-client" label="Client name"><input id="pc-client" className={fieldClass} style={fieldStyle} value={client} onChange={(e) => setClient(e.target.value)} placeholder="Aman Shah" /></Field>
+            <Field id="pc-client" label="Client name"><input id="pc-client" maxLength={80} className={fieldClass} style={fieldStyle} value={client} onChange={(e) => setClient(e.target.value)} placeholder="Aman Shah" /></Field>
             <div className="grid grid-cols-2 gap-4">
               <Field id="pc-size" label="Sessions in pack" hint={n === null ? `Type a whole number from ${PACK_MIN} to ${PACK_MAX}.` : undefined}><input id="pc-size" inputMode="numeric" aria-invalid={n === null} aria-describedby={n === null ? "pc-size-hint" : undefined} className={fieldClass} style={fieldStyle} value={size} onChange={(e) => setSize(e.target.value)} /></Field>
               <Field id="pc-price" label="Pack price ₹ (optional)" hint={amt.valid ? undefined : AMOUNT_HINT}><input id="pc-price" inputMode="decimal" aria-invalid={!amt.valid} aria-describedby={amt.valid ? undefined : "pc-price-hint"} className={fieldClass} style={fieldStyle} value={price} onChange={(e) => setPrice(e.target.value)} /></Field>
@@ -199,7 +206,7 @@ export function PunchCardTool() {
               <Field id="pc-start" label="Start date"><input id="pc-start" type="date" className={fieldClass} style={fieldStyle} value={start} onChange={(e) => setStart(e.target.value)} /></Field>
               <Field id="pc-expiry" label="Valid till (optional)"><input id="pc-expiry" type="date" className={fieldClass} style={fieldStyle} value={expiry} onChange={(e) => setExpiry(e.target.value)} /></Field>
             </div>
-            <Field id="pc-trainer" label="Your name or studio (optional)"><input id="pc-trainer" className={fieldClass} style={fieldStyle} value={trainer} onChange={(e) => setTrainer(e.target.value)} placeholder="Riya Fitness" /></Field>
+            <Field id="pc-trainer" label="Your name or studio (optional)"><input id="pc-trainer" maxLength={80} className={fieldClass} style={fieldStyle} value={trainer} onChange={(e) => setTrainer(e.target.value)} placeholder="Riya Fitness" /></Field>
           </form>
         </Card>
 

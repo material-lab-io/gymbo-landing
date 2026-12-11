@@ -599,7 +599,7 @@ jobs:
           #
           # A spec that runs no tests must not read green: Playwright exits
           # non-zero on "no tests found", and this step's RC catches it.
-          scripts/pw-test.sh tests/smoke.spec.ts tests/overlay-dismiss.spec.ts tests/support-contact.spec.ts tests/cta-hierarchy.spec.ts --project=desktop --project=mobile || RC=1
+          scripts/pw-test.sh tests/smoke.spec.ts tests/overlay-dismiss.spec.ts tests/support-contact.spec.ts tests/cta-hierarchy.spec.ts tests/punch-card.spec.ts --project=desktop --project=mobile || RC=1
 
           # gy-2vvvgl.1: Google Tag Manager stays behind consent. BLOCKS: a build that calls Google before
           # Accept is a privacy breach. The spec carries its own planted control (GTM-BEFORE-CONSENT) and
