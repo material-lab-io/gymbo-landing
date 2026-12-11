@@ -29,15 +29,20 @@ const clip = (t: string, max: number) => (t.length > max ? t.slice(0, max - 1).t
 /** SVG text does not wrap: after layout, squeeze a line to TEXT_W if it is still wider. */
 function FitText(props: SVGProps<SVGTextElement> & { children: string }) {
   const ref = useRef<SVGTextElement>(null);
-  const [fit, setFit] = useState(false);
+  // Set or clear textLength on the element itself after every text change, no React state: a state flag
+  // stayed true across keystrokes, so React never re-wrote the attribute the effect had removed (qa gm-c9g.10.1).
   // useEffect (not layout): renderToString prerender warns on useLayoutEffect; one frame unfitted is fine.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     el.removeAttribute("textLength");
-    setFit(el.getComputedTextLength() > TEXT_W);
+    el.removeAttribute("lengthAdjust");
+    if (el.getComputedTextLength() > TEXT_W) {
+      el.setAttribute("textLength", String(TEXT_W));
+      el.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    }
   }, [props.children, props.fontSize]);
-  return <text ref={ref} {...props} {...(fit ? { textLength: TEXT_W, lengthAdjust: "spacingAndGlyphs" } : {})} />;
+  return <text ref={ref} {...props} />;
 }
 
 function CardSvg({ trainer, client, size, price, start, expiry }: { trainer: string; client: string; size: number; price: number; start: string; expiry: string }) {
@@ -201,8 +206,8 @@ export function PunchCardTool() {
         <div className="flex flex-col gap-4 lg:sticky lg:top-6">
           <div ref={cardRef}><CardSvg trainer={trainer} client={client} size={shown} price={amt.value} start={start} expiry={expiry} /></div>
           <div className="flex flex-wrap items-center gap-3">
-            <ActionButton onClick={() => window.print()}><Printer size={18} aria-hidden /> Save as PDF</ActionButton>
-            <ActionButton onClick={saveImage} ariaLive><ImageDown size={18} aria-hidden /> Save as PNG</ActionButton>
+            <ActionButton onClick={() => window.print()} disabled={n === null}><Printer size={18} aria-hidden /> Save as PDF</ActionButton>
+            <ActionButton onClick={saveImage} ariaLive disabled={n === null}><ImageDown size={18} aria-hidden /> Save as PNG</ActionButton>
           </div>
           <p role="status" className="text-[13px] min-h-[1.2em]" style={{ color: F.inkLabel, fontFamily: SANS }}>{status || PUNCH_COPY.privacyLine}</p>
           <p className="text-[14.5px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.6 }}>

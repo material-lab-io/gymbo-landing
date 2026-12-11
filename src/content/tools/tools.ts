@@ -111,7 +111,7 @@ export const PUNCH_STEPS: { lead: string; rest: string }[] = [
 export const PUNCH_COPY = {
   cardTitle: "Session pack",
   clientPlaceholder: "Client name",
-  renewLine: (k: number) => `Marked boxes: ${k} or fewer ${k === 1 ? "session" : "sessions"} left. Time to renew.`,
+  renewLine: (k: number) => (k === 1 ? "Marked box: the last session. Time to renew." : `Marked boxes: ${k} or fewer sessions left. Time to renew.`),
   privacyLine: "Nothing is saved or sent.",
   sharedStatus: "Card shared.",
   savedStatus: "Card saved as a PNG.",
