@@ -35,7 +35,7 @@ const stateOfTrainers2026: Post = {
     "An original data report on India's independent, mobile, solo personal trainers, an estimated 25,000 to 45,000 of them: population, income, geography, and the technology gap. Sourced and Verified/Estimate-tagged.",
   faq: [
     { q: "How many independent personal trainers are there in India?", a: "An estimated 25,000 to 45,000 independent, mobile, solo trainers: those who train clients directly rather than as salaried gym staff. Roughly 24,800–26,700 are visible on freelance platforms; others operate via WhatsApp and word-of-mouth. (Triangulated estimate; see methodology.)" },
-    { q: "How much do personal trainers earn in India?", a: "Freelance trainers charge ₹500–2,500 per session; monthly packages run ₹15,000–50,000. Mid-career independents earn ₹20,000–50,000/month, and senior trainers ₹50,000–1,00,000+/month." },
+    { q: "How much do personal trainers earn in India?", a: "Freelance trainers in metros report ₹500–2,500 per session and monthly packages of ₹15,000–50,000 (an estimate from trainer reports). By K11's salary guide, trainers with 2–5 years' experience earn ₹20,000–50,000 a month and those with 5+ years ₹1 lakh+." },
     { q: "What tools do independent trainers in India use to run their business?", a: "Most run on WhatsApp, spreadsheets, paper notebooks, and UPI (free but unconnected), which leads to missed renewals, payment delays, and lost records. A single system of record for sessions, payments, and balances is the main gap." },
     { q: "Which Indian cities have the most personal trainers?", a: "Demand concentrates in Delhi NCR, Mumbai, and Bengaluru; India's top 10 cities produce 56% of fitness-market revenue. Average rates run ₹940–1,060/hr in the major metros, higher in Gurugram and for online training." },
   ],
@@ -52,10 +52,10 @@ const stateOfTrainers2026: Post = {
 | India fitness market (2024) | **₹16,200 crore (US$1.9B)** | Verified |
 | Projected market (2030) | **₹37,700 crore (US$4.5B)**, 15% CAGR | Verified |
 | Fitness facility members (2024) | **12.3 million** → 23.2M by 2030 | Verified |
-| Membership penetration | **0.8%**, among the lowest globally | Verified |
+| Membership penetration | **0.8%** (2024), expected to pass 1.7% by 2030 | Verified |
 | Independent mobile trainers in India | **~25,000–45,000** | Estimate |
 | Platform-listed trainers (deduplicated) | **~24,800–26,700** | Verified+Estimate |
-| Typical metro session rate | **₹500–2,500 / session** | Verified |
+| Typical metro session rate | **₹500–2,500 / session** | Estimate |
 | Top-10 cities' share of market revenue | **56%** (from just 31% of facilities) | Verified |
 
 ## 1. The market context: large, fast-growing, barely penetrated
@@ -64,7 +64,7 @@ const stateOfTrainers2026: Post = {
 
 **Fitness-facility membership stood at 12.3 million in 2024 and is projected to reach 23.2 million by 2030.** [Verified: Deloitte–HFA 2025]
 
-**India's gym-membership penetration is just 0.8%, one of the lowest in the world**, against a target demographic (ages 18–62) of 956 million. [Verified: Deloitte–HFA 2025] The low base is the story: the headroom is enormous, and most of it will be served outside large chains.
+**India's fitness-membership penetration is just 0.8%, and Deloitte expects it to pass 1.7% by 2030.** [Verified: Deloitte–HFA 2025] The low base is the story: the headroom is enormous, and most of it will be served outside large chains.
 
 **Boutique fitness is the fastest-growing segment, at 18.8% CAGR through 2030.** [Verified: Deloitte–HFA 2025] Small, independent, owner-operated formats (not chains) are where the growth concentrates.
 
@@ -96,24 +96,24 @@ This is the population almost no industry report counts, because the big reports
 
 ## 4. Income and rates: a real, earnable living
 
-**Freelance trainers in metros charge ₹500–2,500 per session; monthly personal-training packages run ₹15,000–50,000.** [Verified: Quora multi-respondent reports; K11 salary guide; Superprof] (For how to set your own rate, see [how much to charge as a personal trainer in India](/guide/how-much-to-charge-personal-trainer-india/).)
+**Freelance trainers in metros charge ₹500–2,500 per session; monthly personal-training packages run ₹15,000–50,000.** [Estimate: trainer reports on Quora; K11's salary guide lists ₹500–1,000 for private sessions and ₹1,000–2,000 in Delhi NCR] (For how to set your own rate, see [how much to charge as a personal trainer in India](/guide/how-much-to-charge-personal-trainer-india/).)
 
-**Earnings rise sharply with independence and tenure** [Verified: K11 Academy salary guide]:
-- Entry-level (gym-employed): ₹5,000–15,000/mo
-- Mid-career (2–5 yrs): ₹20,000–50,000/mo
-- Senior (5 yrs+): ₹50,000–1,00,000+/mo
+**Earnings rise with tenure** [Verified: K11 Academy salary guide, gym trainer pay]:
+- Entry (certified): ₹5,000–15,000/mo at a gym, or ₹300–500 a session freelance
+- Mid-career (2–5 yrs): ₹20,000–50,000/mo, freelance or full-time
+- Senior (5 yrs+): ₹1 lakh+/mo
 
 An established independent running 15–22 clients at metro rates clears a genuinely middle-class income. The gap between that potential and what most trainers actually capture is set almost entirely by *business management*, not training skill.
 
 ## 5. The core problem: running the business
 
-**The #1 reported challenge is finding and keeping clients, followed by scheduling complexity, income instability, admin/tax overhead, and no-shows.** [Verified: Quora multi-respondent business-challenge threads] (The reliable way to grow through this is covered in [how to get clients as a personal trainer in India](/guide/get-clients-personal-trainer-india/).)
+**In Quora threads, trainers most often name finding and keeping clients as their hardest problem, followed by scheduling, uneven income, admin and tax work, and no-shows.** [Estimate: our reading of Quora threads, not a survey] (The reliable way to grow through this is covered in [how to get clients as a personal trainer in India](/guide/get-clients-personal-trainer-india/).)
 
 > The Quora threads point the same way: India's independent trainers lose income when the business side goes unmanaged: missed renewals, payment delays, forgotten balances, and scheduling chaos.
 
 ## 6. The technology gap: the business runs on WhatsApp, a notebook, and memory
 
-**Indian independent trainers overwhelmingly run their businesses on free, unconnected tools** (WhatsApp messages, spreadsheets, and manual follow-ups), leading to missed renewals, payment delays, and lost revenue. [Verified: WellnessZ; Akton; corroborated across Quora threads]
+**Indian independent trainers mostly run their businesses on free, unconnected tools** (WhatsApp messages, spreadsheets, and manual follow-ups), leading to missed renewals, payment delays, and lost revenue. [Estimate: trainer-software vendor blogs (WellnessZ, Akton) and Quora threads, not a survey]
 
 This is the defining operational fact of the segment:
 - **No structured client ledger**: session counts and balances live in memory or a paper diary, surfacing as month-end disputes.
