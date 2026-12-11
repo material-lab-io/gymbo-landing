@@ -27,13 +27,58 @@ export const FORWARDED_SOURCES = new Set([
   "unknown",
 ]);
 
+// gm-krg — a COMPLETE registry row on the current page URL is forwarded as is (source + medium + campaign).
+// Registry v5 AC2 (rigs/gymbo docs/marketing/attribution/acquisition-source-registry.md): source/medium/campaign are
+// canonical ROWS, not three independent enums, and new writes must satisfy one complete row; AC3: no raw values.
+// So the page's own tags cross the hop only when all three together are exactly one of these rows (exact,
+// lowercase, each key present once). Anything else, including paid tags such as google/cpc/x that have no row
+// yet, falls back to the resolved source below. A raw ?ref= is never forwarded; a referral crosses only as the
+// opaque ref_<32hex> campaign that the /r/:token boundary mints.
+const SEARCH_ENGINES = ["google", "bing", "duckduckgo", "yahoo", "yandex"];
+const DIRECTORY_SLUGS = ["softwaresuggest", "capterra", "getapp", "alternativeto", "saashub", "g2"];
+const REFERRAL_CAMPAIGN = /^ref_[0-9a-f]{32}$/;
+
+/** @returns {{ source: string, medium: string, campaign: string | null } | null} */
+export function registryRow(search) {
+  let q;
+  try {
+    q = new URLSearchParams(search ?? "");
+  } catch {
+    return null;
+  }
+  const one = (k) => {
+    const all = q.getAll(k);
+    return all.length === 1 ? all[0] : all.length === 0 ? null : undefined; // undefined = repeated key: not a row
+  };
+  const source = one("utm_source"), medium = one("utm_medium"), campaign = one("utm_campaign");
+  if (source === undefined || medium === undefined || campaign === undefined || !source || !medium) return null;
+  const row = (c) => ({ source, medium, campaign: c });
+  if (source === "instagram") {
+    if (medium === "organic_social" && (campaign === "bio" || campaign === "android_referrer")) return row(campaign);
+    if (medium === "direct_message" && campaign === "founder_outreach") return row(campaign);
+    return null;
+  }
+  if (SEARCH_ENGINES.includes(source)) return medium === "organic" && campaign === null ? row(null) : null;
+  if (source === "directory") return medium === "listing" && DIRECTORY_SLUGS.includes(campaign ?? "") ? row(campaign) : null;
+  if (source === "referral") return medium === "referral" && REFERRAL_CAMPAIGN.test(campaign ?? "") ? row(campaign) : null;
+  return null;
+}
+
 /**
  * The sign-up URL for this visitor. `base` is the app sign-up URL with src=landing; `source` is the stored
  * resolved source, or null when this visit was never classified (storage blocked, capture not run).
  * Null forwards nothing: an unmeasured visit is not the same answer as unknown.
+ * `search` is the current page's query string: a complete registry row there wins (gm-krg); otherwise as before.
  */
-export function signupHref(base, source) {
+export function signupHref(base, source, search) {
   const url = new URL(base);
+  const row = registryRow(search);
+  if (row) {
+    url.searchParams.set("utm_source", row.source);
+    url.searchParams.set("utm_medium", row.medium);
+    if (row.campaign) url.searchParams.set("utm_campaign", row.campaign);
+    return url.toString();
+  }
   if (source === null || source === undefined) return url.toString();
   const s = FORWARDED_SOURCES.has(source) ? source : "unknown";
   url.searchParams.set("utm_source", s);

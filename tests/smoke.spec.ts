@@ -499,6 +499,32 @@ test('the hero WhatsApp CTA is a real anchor, and the hero Start free is a real 
   expect(box!.height, 'Start free must keep a full-size hit target').toBeGreaterThanOrEqual(44);
 });
 
+// gm-krg: the page's own utm tags cross to sign-up only when source + medium + campaign are one complete row of the Gymbo
+// acquisition-source registry (v5 AC2). Anything else, a raw name or a paid tag the registry has no row for yet, leaves the link as
+// it was: the resolved source only. Each case is a fresh page in this context's session, so first touch is that visit.
+test('gm-krg: Start free forwards a complete registry row from the page URL, and nothing raw', async ({ browser }) => {
+  const cases: Array<[string, Record<string, string>]> = [
+    ['/?utm_source=directory&utm_medium=listing&utm_campaign=capterra', { src: 'landing', utm_source: 'directory', utm_medium: 'listing', utm_campaign: 'capterra' }],
+    ['/?utm_source=instagram&utm_medium=organic_social&utm_campaign=bio', { src: 'landing', utm_source: 'instagram', utm_medium: 'organic_social', utm_campaign: 'bio' }],
+    ['/?utm_source=damini-rathi&utm_medium=organic_social&utm_campaign=bio', { src: 'landing', utm_source: 'unknown' }],
+    ['/?utm_source=google&utm_medium=cpc&utm_campaign=x', { src: 'landing', utm_source: 'google' }],
+    ['/', { src: 'landing', utm_source: 'unknown' }],
+  ];
+  for (const [path, want] of cases) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(path);
+    const start = page.locator('a[data-cta="start-free"][data-cta-position="hero"]');
+    await expect(start).toHaveAttribute('href', 'https://app.getgymbo.com/signup?src=landing');
+    await page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault()));
+    await start.click();
+    const href = (await start.getAttribute('href'))!;
+    expect(Object.fromEntries(new URL(href).searchParams), path).toEqual(want);
+    expect(href, path).not.toContain('damini');
+    await context.close();
+  }
+});
+
 /**
  * gy-e9h9y — THE TWO WHATSAPP CTAs ON THE HOME PAGE MUST SAY THE SAME THING.
  *

@@ -5,7 +5,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FORWARDED_SOURCES, signupHref } from "../src/lib/signupHref.mjs";
+import { FORWARDED_SOURCES, registryRow, signupHref } from "../src/lib/signupHref.mjs";
 import { resolveSource } from "../src/lib/sourceSlug.mjs";
 
 const BASE = "https://app.getgymbo.com/signup?src=landing";
@@ -49,4 +49,57 @@ test("every registry source is forwarded by name, and organic search engines res
   }
   const ig = resolveSource({ referrer: "android-app://com.instagram.android/", selfHost: "getgymbo.com" });
   assert.equal(params(signupHref(BASE, ig)).utm_source, "instagram");
+});
+
+// gm-krg: a complete registry v5 AC2 row on the current page URL crosses as is; anything else leaves the resolved-source link.
+const HEX = "0123456789abcdef0123456789abcdef";
+const ROWS = [
+  ["instagram", "organic_social", "bio"],
+  ["instagram", "organic_social", "android_referrer"],
+  ["instagram", "direct_message", "founder_outreach"],
+  ["google", "organic", null],
+  ["duckduckgo", "organic", null],
+  ["directory", "listing", "capterra"],
+  ["directory", "listing", "g2"],
+  ["referral", "referral", `ref_${HEX}`],
+];
+const qs = (s, m, c) => "?" + new URLSearchParams(Object.entries({ utm_source: s, utm_medium: m, utm_campaign: c }).filter(([, v]) => v !== null && v !== undefined));
+
+test("gm-krg: every complete registry row forwards source, medium and campaign", () => {
+  for (const [s, m, c] of ROWS) {
+    const want = { src: "landing", utm_source: s, utm_medium: m, ...(c ? { utm_campaign: c } : {}) };
+    assert.deepEqual(params(signupHref(BASE, "unknown", qs(s, m, c))), want, `${s}/${m}/${c}`);
+    assert.deepEqual(params(signupHref(BASE, null, qs(s, m, c))), want, `${s}/${m}/${c} with no stored source`);
+  }
+});
+
+test("gm-krg: a raw or off-registry tuple leaves today's link (resolved source only)", () => {
+  const offRow = [
+    ["damini-rathi", "organic_social", "bio"],        // raw name as source
+    ["instagram", "organic_social", "damini-rathi"],  // raw name as campaign
+    ["instagram", "social", "bio"],                   // old /ig medium, not a row
+    ["instagram", "direct_message", "bio"],           // valid tokens, wrong row
+    ["google", "cpc", "x"],                           // paid: no registry row yet
+    ["google", "organic", "spring"],                  // organic search carries no campaign
+    ["unknown", "direct_message", "founder_outreach"],
+    ["directory", "listing", "producthunt"],          // not an approved listing
+    ["referral", "referral", "priya-jan"],            // raw referral code
+    ["referral", "referral", `ref_${HEX.toUpperCase()}`],
+    ["referral", "referral", `ref_${HEX}0`],
+    ["Instagram", "organic_social", "bio"],           // exact match only
+    ["instagram", null, null],
+  ];
+  for (const [s, m, c] of offRow) {
+    assert.equal(registryRow(qs(s, m, c)), null, `${s}/${m}/${c}`);
+    assert.deepEqual(params(signupHref(BASE, "instagram", qs(s, m, c))), { src: "landing", utm_source: "instagram" }, `${s}/${m}/${c}`);
+    assert.equal(signupHref(BASE, null, qs(s, m, c)), BASE, `${s}/${m}/${c} unmeasured`);
+  }
+});
+
+test("gm-krg: a repeated key, an extra raw ref, or no query is never a row", () => {
+  assert.equal(registryRow("?utm_source=directory&utm_source=evil&utm_medium=listing&utm_campaign=g2"), null);
+  assert.equal(registryRow("?utm_source=directory&utm_medium=listing&utm_campaign=g2&utm_campaign=capterra"), null);
+  const href = signupHref(BASE, "unknown", "?utm_source=directory&utm_medium=listing&utm_campaign=g2&ref=priya-jan&utm_content=x&utm_term=y");
+  assert.deepEqual(params(href), { src: "landing", utm_source: "directory", utm_medium: "listing", utm_campaign: "g2" });
+  for (const q of ["", null, undefined, "?"]) assert.equal(registryRow(q), null);
 });
