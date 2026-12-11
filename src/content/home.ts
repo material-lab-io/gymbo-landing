@@ -58,9 +58,9 @@ export const HOME = {
     },
     brand: {
       title: "Build your brand",
-      intro: "Put your brand on your statements and profile card.",
+      intro: "With Pro, put your brand on your statements.",
       bullets: [
-        "You can put your logo or brand name on your PDF statements.",
+        "With Pro, you can put your logo or brand name on your PDF statements.",
         "You can send a client their statement to ask for payment.",
         "You can share a profile card with a QR code that opens your WhatsApp or website.",
         "You can add your bio, specialities, Instagram, YouTube and website to that card.",
@@ -104,7 +104,7 @@ export const HOME = {
     label: "Why we built Gymbo",
     eyebrow: null as string | null,
     heading: "Built in India for Indian trainers",
-    body: "Trainers keep session counts in their head, payments in UPI history and schedules in WhatsApp. Classes go uncounted and payments get missed. Gymbo keeps classes, payments and schedule in one place, and lets you put your brand on your statements. Gymbo does not message your clients.",
+    body: "Trainers keep session counts in their head, payments in UPI history and schedules in WhatsApp. Classes go uncounted and payments get missed. Gymbo keeps classes, payments and schedule in one place. With Pro, you can put your brand on your statements. Gymbo does not message your clients.",
   },
 
   pricing: {

@@ -83,6 +83,32 @@
     "alternatives/fitbudd/index.html": [
       "monthlyINR",
       "annualINR"
+    ],
+    "gym-fees-app/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "attendance-app-for-trainers/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "session-tracker/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "trainer-crm/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "client-management-app-for-trainers/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "tools/client-session-tracker/index.html": [
+      "monthlyINR"
+    ],
+    "tools/session-punch-card/index.html": [
+      "monthlyINR"
     ]
   },
   "thirdPartyAmounts": {
@@ -695,6 +721,102 @@
         "competitor": "My PT Hub",
         "source": "https://www.mypthub.net/pricing",
         "asOf": "2026-12-10"
+      },
+      {
+        "file": "tools/invoice-generator/index.html",
+        "amount": 800,
+        "reason": "example value prefilled in a free tool's form field (gm-c9g.2), the trainer overwrites it; not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "tools/invoice-generator/index.html",
+        "amount": 9600,
+        "reason": "example value prefilled in a free tool's form field (gm-c9g.2), the trainer overwrites it; not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "tools/payment-reminder/index.html",
+        "amount": 8000,
+        "reason": "example value prefilled in a free tool's form field (gm-c9g.2), the trainer overwrites it; not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "tools/session-punch-card/index.html",
+        "amount": 6000,
+        "reason": "example value prefilled in a free tool's form field (gm-c9g.10 punch card), the trainer overwrites it; not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 1,
+        "kind": "editorial",
+        "reason": "senior trainer pay 'Rs 1 lakh+' a month (5+ yrs), K11 Academy salary guide (research page, gm-c9g.11); the gate reads the 1 of '1 lakh', not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 1000,
+        "kind": "editorial",
+        "reason": "K11 salary guide private-session rate Rs 1,000-2,000 in Delhi NCR (research page section 4 tag, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 300,
+        "kind": "editorial",
+        "reason": "entry freelance session rate Rs 300-500, K11 Academy salary guide (research page, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 1,
+        "kind": "editorial",
+        "reason": "senior trainer pay 'Rs 1 lakh+' a month (5+ yrs), K11 Academy salary guide (research page, gm-c9g.11); the gate reads the 1 of '1 lakh', not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 1000,
+        "kind": "editorial",
+        "reason": "K11 salary guide private-session rate Rs 1,000-2,000 in Delhi NCR (research page section 4 tag, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 300,
+        "kind": "editorial",
+        "reason": "entry freelance session rate Rs 300-500, K11 Academy salary guide (research page, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 750,
+        "kind": "editorial",
+        "reason": "UrbanPro city pages' average price Rs 750 an hour, read 11 Dec 2026 (research page section 3, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 1.2,
+        "kind": "editorial",
+        "reason": "K11 Academy salary guide: certified trainer yearly pay from Rs 1.2 lakh (research page section 4, gm-c9g.11); the gate reads the 1.2 of '1.2 lakh', not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 14,
+        "kind": "editorial",
+        "reason": "K11 Academy salary guide: certified trainer yearly pay up to Rs 14 lakh (research page section 4, gm-c9g.11); the gate reads the 14 of '14 lakh', not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 750,
+        "kind": "editorial",
+        "reason": "UrbanPro city pages' average price Rs 750 an hour, read 11 Dec 2026 (research page section 3, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 1.2,
+        "kind": "editorial",
+        "reason": "K11 Academy salary guide: certified trainer yearly pay from Rs 1.2 lakh (research page section 4, gm-c9g.11); the gate reads the 1.2 of '1.2 lakh', not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 14,
+        "kind": "editorial",
+        "reason": "K11 Academy salary guide: certified trainer yearly pay up to Rs 14 lakh (research page section 4, gm-c9g.11); the gate reads the 14 of '14 lakh', not a Gymbo price"
       }
     ]
   },

@@ -488,10 +488,6 @@ export default function App() {
               into the content estate: four labelled groups, no SEO links in the top nav,
               no in-page band. 2 cols below 1024 (2x2 from 640), 4 at >=1024. Research
               links the deep slug on purpose: /research/ has no index and 404s. */}
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <AppStoreBadge location="footer" />
-            <span className="text-[13px]" style={{ color: F.boneMuted, fontFamily: SANS }}>{ANDROID_SOON_LINE}</span>
-          </div>
           <nav aria-label={HOME.footer.nav} className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4">
             {FOOTER_GROUPS.map((g) => (
               <div key={g.label}>
@@ -517,7 +513,7 @@ export default function App() {
               {`${HOME.footer.support} `}<a href="mailto:damini@materiallab.io" className="inline-flex items-center min-h-11 underline" style={{ color: F.boneMuted }}>damini@materiallab.io</a>
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <a href="https://www.linkedin.com/company/material-lab-io" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
+              <a href="https://www.linkedin.com/company/materiallab-io/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
               <a href={WHATSAPP_PLAIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>WhatsApp</a>
               <CookieSettingsButton className="text-[12px]" style={{ color: F.boneLabel }} />
               <span className="text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.footer.copyright}</span>

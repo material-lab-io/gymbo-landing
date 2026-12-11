@@ -104,3 +104,9 @@ test("THE CLI WIRES RULE 2: a build script that mentions build-sha turns a run i
   assert.equal(r.status, 1);
   assert.match(r.stderr, /script-writes-build-sha/);
 });
+
+test("gm-v0t: post-deploy-verify.sh (exempt from the build-sha rule) only READS the live stamp: no file writes", () => {
+  const src = readFileSync(join(ROOT, "scripts/post-deploy-verify.sh"), "utf8").split("\n").filter((l) => !/^\s*#/.test(l)).join("\n");
+  assert.match(src, /curl -sf --max-time 5 "\$TARGET\/build-sha\.txt"/, "positive control: the script reads the live stamp");
+  assert.doesNotMatch(src.replace(/-o \/dev\/null/g, ""), /(^|[^-&2])>\s*[^&\s]|\btee\b|\bcp\b|\bmv\b|\s-o\s/, "the exempt script must not write files");
+});
