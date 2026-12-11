@@ -26,11 +26,11 @@ export function TrackerTool() {
             </a>
           </div>
           <p className="mt-5 text-[15px]" style={body}>
-            To get it, press <strong>Copy to Google Sheets</strong> and Google makes your own copy in your Drive. Or press <strong>Download Excel</strong> for the .xlsx file. The template is empty apart from two example clients, Client A and Client B. Delete them when you add your own.
+            To get it, press <strong>Copy to Google Sheets</strong>, sign in to Google, and Google makes your own copy in your Drive. Or press <strong>Download Excel</strong> for the .xlsx file. The template is empty apart from two example clients, Client A and Client B. Delete them when you add your own.
           </p>
         </Card>
         <Card>
-          <h2 className="text-[19px] font-black" style={{ fontFamily: SERIF, color: F.ink }}>It has four tabs</h2>
+          <h2 className="text-[19px] font-black" style={{ fontFamily: SERIF, color: F.ink }}>It has five tabs</h2>
           <ul className="mt-4 flex flex-col gap-3 text-[15px]" style={body}>
             {TRACKER_TABS.map((t) => (
               <li key={t.name}><strong style={{ color: F.ink }}>{t.name}</strong>: {t.what}</li>

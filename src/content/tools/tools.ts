@@ -50,7 +50,7 @@ export const TRACKER_TOOL: ToolDef = {
   title: "Free client session tracker for personal trainers",
   dek: "This is a free sheet for personal trainers who track clients by hand. It works like a punch card for every client, with the sums done for you.",
   faq: [
-    { q: "Is the sheet free?", a: "Yes. Copy it or download it at no cost, with no sign-up. The copy is yours to edit." },
+    { q: "Is the sheet free?", a: "Yes. Copy it or download it at no cost. Google asks you to sign in to make a copy, and the Excel file needs no account. The copy is yours to edit." },
     { q: "Does it work on my phone?", a: "Yes. Your copy opens in the Google Sheets app, and the .xlsx file opens in Excel. Adding rows on a small screen takes more taps than on a laptop." },
     { q: "How is this different from the Gymbo app?", a: "The sheet counts what you type into it. Gymbo is an app for independent personal trainers: punch a class in a couple of taps, and balances update themselves. Gymbo is free to start, and Pro is ₹399 a month." },
   ],
@@ -61,18 +61,19 @@ export const TRACKER_TOOL: ToolDef = {
   ],
 };
 
-/** The four tabs, as the intro lists them (content owns the words). */
+/** The five tabs, as the intro lists them (content owns the words). */
 export const TRACKER_TABS: { name: string; what: string }[] = [
-  { name: "Clients", what: "name, phone (optional), pack, price in rupees and start date." },
-  { name: "Sessions", what: "one row for each class you punch, with the date and the client." },
-  { name: "Payments", what: "date, client, amount in rupees, mode (UPI or cash) and the next due date." },
-  { name: "Summary", what: "sessions used, sessions left and amount due for each client. You never type here; formulas fill it in." },
+  { name: "How to use", what: "the four steps below, in short, inside the sheet." },
+  { name: "Clients", what: "name, phone (optional), sessions in the pack, pack price in rupees and start date." },
+  { name: "Sessions", what: "one row for each class, with the date, the client and Punched (Yes or No). Only Yes counts against the pack." },
+  { name: "Payments", what: "date paid, client, amount in rupees, mode (UPI or cash) and the next due date." },
+  { name: "Summary", what: "sessions in the pack, sessions used, sessions left, amount paid and amount due for each client. You never type here; formulas fill it in." },
 ];
 
 /** Steps: bold lead + rest (content owns the words). */
 export const TRACKER_STEPS: { lead: string; rest: string }[] = [
-  { lead: "Add your clients.", rest: "On the Clients tab, enter each client's pack and price once." },
-  { lead: "Punch each class.", rest: "After a session, add a row on the Sessions tab with the date and the client." },
+  { lead: "Add your clients.", rest: "On the Clients tab, enter the sessions in each client's pack and the pack price once." },
+  { lead: "Punch each class.", rest: "After a session, add a row on the Sessions tab with the date and the client, and set Punched to Yes." },
   { lead: "Record each payment.", rest: "Add UPI or cash payments on the Payments tab. The Summary tab then shows who has sessions left and who owes you." },
 ];
 
