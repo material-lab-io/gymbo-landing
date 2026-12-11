@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Plus, Trash2, Printer } from "lucide-react";
 import { F, SERIF, SANS, RADIUS } from "../../forge-ui";
 import { INVOICE_TOOL } from "../../content/tools/tools";
-import { ToolLayout, Field, Card, ActionButton, fieldClass, fieldStyle, inr, shortDate, todayIso, parseAmount } from "./ToolLayout";
+import { ToolLayout, Field, Card, ActionButton, fieldClass, fieldStyle, inr, shortDate, todayIso, parseAmount, readAmount } from "./ToolLayout";
+import { AMOUNT_HINT } from "../../lib/tool-money";
 
 // gm-c9g.2: client-side invoice. No storage, no fetch: state lives in React only and
 // "Save as PDF" is window.print() with the print CSS below (prints #invoice-sheet only).
@@ -39,6 +40,7 @@ export function InvoiceTool() {
   const setLine = (id: number, patch: Partial<Line>) => setLines((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch } : l)));
   const addLine = () => { setLines((ls) => [...ls, { id: nextId, label: "", qty: "1", rate: "" }]); setNextId((n) => n + 1); };
   const dropLine = (id: number) => setLines((ls) => (ls.length > 1 ? ls.filter((l) => l.id !== id) : ls));
+  const badAmount = lines.some((l) => !readAmount(l.qty).valid || !readAmount(l.rate).valid);
   const total = lines.reduce((s, l) => s + num(l.qty) * num(l.rate), 0);
 
   const cell = { fontFamily: SANS, color: F.ink } as const;
@@ -75,6 +77,7 @@ export function InvoiceTool() {
                   </button>
                 </div>
               ))}
+              {badAmount && <p id="inv-items-hint" role="status" className="text-[12.5px]" style={{ color: F.inkLabel, fontFamily: SANS }}>{AMOUNT_HINT}</p>}
               <button type="button" onClick={addLine} className="self-start inline-flex items-center gap-1.5 min-h-11 text-[14px] font-semibold gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2 rounded-lg" style={{ color: F.amberText, fontFamily: SANS }}>
                 <Plus size={16} /> Add item
               </button>

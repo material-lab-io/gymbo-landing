@@ -2,41 +2,17 @@ import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 import { F, SERIF, SANS, RADIUS } from "../../forge-ui";
 import { REMINDER_TOOL } from "../../content/tools/tools";
-import { ToolLayout, Field, Card, ActionButton, fieldClass, fieldStyle, inr, shortDate, parseAmount } from "./ToolLayout";
+import { ToolLayout, Field, Card, ActionButton, fieldClass, fieldStyle } from "./ToolLayout";
+import { readAmount, reminderText, AMOUNT_HINT, type Tone } from "../../lib/tool-money";
 
 // gm-c9g.2: client-side WhatsApp reminder text. No storage, no fetch, no wa.me link:
 // the trainer copies the text and sends it from their own phone (Gymbo does not message clients).
 
-type Tone = "before" | "due" | "late";
 const TONES: { id: Tone; label: string }[] = [
   { id: "before", label: "Classes running low" },
   { id: "due", label: "Due today" },
   { id: "late", label: "Overdue" },
 ];
-
-export interface ReminderInput { client: string; amount: number; due: string; left: string; upi: string; trainer: string }
-
-/** The message text. Exported so tests can check it without a browser. */
-export function reminderText(tone: Tone, i: ReminderInput): string {
-  const hi = `Hi ${i.client.trim() || "there"},`;
-  const amt = i.amount > 0 ? inr(i.amount) : "the fee";
-  const by = i.due ? ` by ${shortDate(i.due, false)}` : "";
-  const left = parseInt(i.left, 10);
-  const pay = i.upi.trim() ? `\nUPI: ${i.upi.trim()}` : "";
-  const sign = i.trainer.trim() ? `\n${i.trainer.trim()}` : "";
-  let body: string;
-  if (tone === "before") {
-    const leftLine = !Number.isFinite(left) || left < 0 ? "" : left === 0 ? "Your pack is finished. " : `You have ${left} ${left === 1 ? "class" : "classes"} left in your pack. `;
-    body = i.amount > 0
-      ? `${leftLine}The next pack is ${amt}. Please pay${by} so we keep going without a break.`
-      : `${leftLine}Please pay for the next pack${by} so we keep going without a break.`;
-  } else if (tone === "due") {
-    body = `Your fee of ${amt} is due today. Please pay today.`;
-  } else {
-    body = `Your fee of ${amt}${i.due ? ` was due on ${shortDate(i.due, false)}` : " is overdue"}. Please pay this week, or tell me if you need a few more days.`;
-  }
-  return `${hi}\n${body}${pay}\nThank you!${sign}`;
-}
 
 export function ReminderTool() {
   const [tone, setTone] = useState<Tone>("before");
@@ -48,7 +24,8 @@ export function ReminderTool() {
   const [trainer, setTrainer] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const text = reminderText(tone, { client, amount: parseAmount(amount), due, left, upi, trainer });
+  const amt = readAmount(amount);
+  const text = reminderText(tone, { client, amount: amt.value, due, left, upi, trainer });
 
   const copy = async () => {
     try {
@@ -81,7 +58,7 @@ export function ReminderTool() {
             </fieldset>
             <Field id="rem-client" label="Client name"><input id="rem-client" className={fieldClass} style={fieldStyle} value={client} onChange={(e) => setClient(e.target.value)} placeholder="Aman" /></Field>
             <div className="grid grid-cols-2 gap-4">
-              <Field id="rem-amount" label="Amount ₹"><input id="rem-amount" inputMode="decimal" className={fieldClass} style={fieldStyle} value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
+              <Field id="rem-amount" label="Amount ₹" hint={amt.valid ? undefined : AMOUNT_HINT}><input id="rem-amount" inputMode="decimal" aria-invalid={!amt.valid} aria-describedby={amt.valid ? undefined : "rem-amount-hint"} className={fieldClass} style={fieldStyle} value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
               <Field id="rem-due" label="Due date (optional)"><input id="rem-due" type="date" className={fieldClass} style={fieldStyle} value={due} onChange={(e) => setDue(e.target.value)} /></Field>
             </div>
             {tone === "before" && (

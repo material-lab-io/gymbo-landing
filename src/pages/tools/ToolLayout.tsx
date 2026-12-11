@@ -98,26 +98,7 @@ export function ToolLayout({ tool, children, gymboLine }: { tool: ToolDef; child
   );
 }
 
-/** Parse a typed amount: Indian or Western grouping commas, spaces and a ₹ sign are ignored ("1,50,000" -> 150000, "8000.50" -> 8000.5). Not a number, or below 0 -> 0. */
-export function parseAmount(s: string): number {
-  const n = parseFloat(s.replace(/[\s,₹]/g, ""));
-  return Number.isFinite(n) && n > 0 ? n : 0;
-}
-
-/** ₹ amount in Indian grouping (1,23,456); paise as 2 digits (8,000.50), none when whole. */
-export function inr(n: number): string {
-  const v = Number.isFinite(n) ? n : 0;
-  const paise = Math.round(v * 100) % 100 !== 0;
-  return "₹" + v.toLocaleString("en-IN", { minimumFractionDigits: paise ? 2 : 0, maximumFractionDigits: 2 });
-}
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** yyyy-mm-dd (date input value) -> "15 Dec 2026"; empty stays empty. */
-export function shortDate(iso: string, withYear = true): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) return "";
-  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}${withYear ? " " + m[1] : ""}`;
-}
+export { parseAmount, readAmount, inr, shortDate } from "../../lib/tool-money";
 
 /** Today as yyyy-mm-dd in local time. Call only after mount (prerender has no "today"). */
 export function todayIso(): string {
