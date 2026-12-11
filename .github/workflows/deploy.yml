@@ -705,6 +705,11 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      # gm-v0t: post-deploy-verify.sh runs console-check.mjs (Playwright). Same
+      # cached install as the deploy job; no --with-deps on self-hosted.
+      - name: Install Chromium (post-deploy console check)
+        run: npx playwright install chromium
+
       - name: Post-deploy live verification
         run: bash scripts/post-deploy-verify.sh
         env:
