@@ -488,10 +488,6 @@ export default function App() {
               into the content estate: four labelled groups, no SEO links in the top nav,
               no in-page band. 2 cols below 1024 (2x2 from 640), 4 at >=1024. Research
               links the deep slug on purpose: /research/ has no index and 404s. */}
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <AppStoreBadge location="footer" />
-            <span className="text-[13px]" style={{ color: F.boneMuted, fontFamily: SANS }}>{ANDROID_SOON_LINE}</span>
-          </div>
           <nav aria-label={HOME.footer.nav} className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4">
             {FOOTER_GROUPS.map((g) => (
               <div key={g.label}>

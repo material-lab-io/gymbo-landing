@@ -81,6 +81,7 @@
       ["JSON-LD $.sameAs[]","https://apps.apple.com/in/app/id6760103629","observed"],
       ["JSON-LD $.url","https://getgymbo.com","observed"],
       ["JSON-LD $.worksFor.@id","https://getgymbo.com/#organization","observed"],
+      ["metadata business-profile-verification","8XKISv_nzi8i1-k_fGpXXVsrm6NiwViBemXSKmj9hAQ","observed"],
       ["metadata description","For independent personal trainers: punch a class in a couple of taps, and balances update themselves. Free to start, Pro from ₹399/mo.","ruled:canonical.site.meta.description"],
       ["metadata og:description","Built for independent personal trainers: punch a class in a couple of taps, and balances update themselves.","ruled:canonical.site.meta.og"],
       ["metadata og:image","https://getgymbo.com/og-image-v2.png","observed"],
