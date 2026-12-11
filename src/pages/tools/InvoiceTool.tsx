@@ -12,9 +12,9 @@ interface Line { id: number; label: string; qty: string; rate: string }
 
 const PRINT_CSS = `
 @media print {
-  body * { visibility: hidden !important; }
-  #invoice-sheet, #invoice-sheet * { visibility: visible !important; }
-  #invoice-sheet { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none !important; border: 0 !important; }
+  body *:not(:has(#invoice-sheet)):not(#invoice-sheet):not(#invoice-sheet *) { display: none !important; }
+  *:has(#invoice-sheet) { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; position: static !important; background: none !important; }
+  #invoice-sheet { width: 100%; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
   @page { margin: 16mm; }
 }`;
 
@@ -57,8 +57,8 @@ export function InvoiceTool() {
 
             <h2 className="mt-3 text-[19px] font-black" style={{ fontFamily: SERIF, color: F.ink }}>Invoice</h2>
             <Field id="inv-client" label="Client name"><input id="inv-client" className={fieldClass} style={fieldStyle} value={client} onChange={(e) => setClient(e.target.value)} placeholder="Aman Shah" /></Field>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <Field id="inv-no" label="Invoice number"><input id="inv-no" className={fieldClass} style={fieldStyle} value={invNo} onChange={(e) => setInvNo(e.target.value)} /></Field>
+            <Field id="inv-no" label="Invoice number"><input id="inv-no" className={fieldClass} style={fieldStyle} value={invNo} onChange={(e) => setInvNo(e.target.value)} /></Field>
+            <div className="grid grid-cols-2 gap-4">
               <Field id="inv-date" label="Date"><input id="inv-date" type="date" className={fieldClass} style={fieldStyle} value={date} onChange={(e) => setDate(e.target.value)} /></Field>
               <Field id="inv-due" label="Pay by (optional)"><input id="inv-due" type="date" className={fieldClass} style={fieldStyle} value={due} onChange={(e) => setDue(e.target.value)} /></Field>
             </div>
@@ -66,8 +66,8 @@ export function InvoiceTool() {
             <fieldset className="mt-2 flex flex-col gap-3">
               <legend className="text-[13px] font-semibold mb-2" style={{ color: F.ink, fontFamily: SANS }}>Items</legend>
               {lines.map((l, i) => (
-                <div key={l.id} className="grid grid-cols-[minmax(0,1fr)_64px_92px_44px] gap-2 items-end">
-                  <Field id={`inv-l${l.id}-label`} label={`Item ${i + 1}`}><input id={`inv-l${l.id}-label`} className={fieldClass} style={fieldStyle} value={l.label} onChange={(e) => setLine(l.id, { label: e.target.value })} /></Field>
+                <div key={l.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_44px] sm:grid-cols-[minmax(0,1fr)_64px_92px_44px] gap-2 items-end">
+                  <div className="col-span-3 sm:col-span-1"><Field id={`inv-l${l.id}-label`} label={`Item ${i + 1}`}><input id={`inv-l${l.id}-label`} className={fieldClass} style={fieldStyle} value={l.label} onChange={(e) => setLine(l.id, { label: e.target.value })} /></Field></div>
                   <Field id={`inv-l${l.id}-qty`} label="Qty"><input id={`inv-l${l.id}-qty`} inputMode="decimal" className={fieldClass} style={{ ...fieldStyle, paddingInline: 10 }} value={l.qty} onChange={(e) => setLine(l.id, { qty: e.target.value })} /></Field>
                   <Field id={`inv-l${l.id}-rate`} label="Rate ₹"><input id={`inv-l${l.id}-rate`} inputMode="decimal" className={fieldClass} style={{ ...fieldStyle, paddingInline: 10 }} value={l.rate} onChange={(e) => setLine(l.id, { rate: e.target.value })} /></Field>
                   <button type="button" onClick={() => dropLine(l.id)} disabled={lines.length === 1} aria-label={`Remove item ${i + 1}`} className="grid place-items-center h-12 w-11 rounded-xl gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2 disabled:opacity-40" style={{ color: F.inkMuted }}>
@@ -122,7 +122,7 @@ export function InvoiceTool() {
               </tbody>
               <tfoot>
                 <tr>
-                  <th scope="row" colSpan={3} className="text-right pt-4 text-[15px]">Total</th>
+                  <th scope="row" colSpan={3} className="text-right pt-4 pr-4 text-[15px]">Total</th>
                   <td className="text-right pt-4 text-[18px] font-black tabular-nums" data-testid="invoice-total">{inr(total)}</td>
                 </tr>
               </tfoot>
