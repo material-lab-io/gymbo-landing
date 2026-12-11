@@ -715,6 +715,42 @@
         "competitor": "My PT Hub",
         "source": "https://www.mypthub.net/pricing",
         "asOf": "2026-12-10"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 1,
+        "kind": "editorial",
+        "reason": "senior trainer pay 'Rs 1 lakh+' a month (5+ yrs), K11 Academy salary guide (research page, gm-c9g.11); the gate reads the 1 of '1 lakh', not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 1000,
+        "kind": "editorial",
+        "reason": "K11 salary guide private-session rate Rs 1,000-2,000 in Delhi NCR (research page section 4 tag, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "assets/research-state-of-indias-independent-trainers-2026.js",
+        "amount": 300,
+        "kind": "editorial",
+        "reason": "entry freelance session rate Rs 300-500, K11 Academy salary guide (research page, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 1,
+        "kind": "editorial",
+        "reason": "senior trainer pay 'Rs 1 lakh+' a month (5+ yrs), K11 Academy salary guide (research page, gm-c9g.11); the gate reads the 1 of '1 lakh', not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 1000,
+        "kind": "editorial",
+        "reason": "K11 salary guide private-session rate Rs 1,000-2,000 in Delhi NCR (research page section 4 tag, gm-c9g.11), not a Gymbo price"
+      },
+      {
+        "file": "research/state-of-indias-independent-trainers-2026/index.html",
+        "amount": 300,
+        "kind": "editorial",
+        "reason": "entry freelance session rate Rs 300-500, K11 Academy salary guide (research page, gm-c9g.11), not a Gymbo price"
       }
     ]
   },
