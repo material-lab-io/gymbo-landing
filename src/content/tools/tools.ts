@@ -43,4 +43,33 @@ export const REMINDER_TOOL: ToolDef = {
   ],
 };
 
-export const TOOLS: ToolDef[] = [INVOICE_TOOL, REMINDER_TOOL];
+// gm-c9g.1: free client session tracker (Google Sheet + xlsx). DRAFT COPY: content replaces
+// title, dek, steps and FAQ (brief on gm-c9g.1); keep tools/client-session-tracker/index.html in sync.
+export const TRACKER_TOOL: ToolDef = {
+  slug: "client-session-tracker",
+  title: "Free client session tracker sheet for personal trainers",
+  dek: "A free sheet that tracks your clients, their session packs, the classes they used and the fees they paid, in ₹. Copy it to your Google Drive or download it for Excel.",
+  faq: [
+    { q: "Is the sheet free?", a: "Yes. Copy it or download it, no sign-up." },
+    { q: "Does it work on my phone?", a: "Yes, in the Google Sheets app. Copy it to your Drive first, then open it on your phone." },
+    { q: "How is it different from the Gymbo app?", a: "In the sheet you type every class and payment yourself. Gymbo counts sessions left and shows who owes you, on your phone." },
+  ],
+  related: [
+    { href: "/session-pack-tracker/", label: "Session pack tracker" },
+    { href: "/tools/payment-reminder/", label: "Payment reminder message generator" },
+    { href: "/tools/invoice-generator/", label: "Invoice generator for personal trainers" },
+  ],
+};
+
+/** Steps shown on the tracker page (content owns the words). */
+export const TRACKER_STEPS: string[] = [
+  "Copy the sheet to your Google Drive, or download the Excel file.",
+  "Add each client with the sessions in their pack and the pack price.",
+  "Log each class and each payment. The Summary tab shows sessions left and amount due.",
+];
+
+/** Google Sheets /copy link, set by pm after the Drive import (gm-c9g.1). Empty hides the button. */
+export const TRACKER_SHEET_COPY_URL = "";
+export const TRACKER_XLSX_URL = "/downloads/gymbo-client-session-tracker.xlsx";
+
+export const TOOLS: ToolDef[] = [INVOICE_TOOL, REMINDER_TOOL, TRACKER_TOOL];

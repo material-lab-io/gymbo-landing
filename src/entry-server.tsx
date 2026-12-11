@@ -14,6 +14,7 @@ import { ALL_GUIDES, relatedFor, pillarLinks, RESEARCH_LINK } from "./content/gu
 import { REPORTS, reportRelated } from "./content/research/reports";
 import { InvoiceTool } from "./pages/tools/InvoiceTool";
 import { ReminderTool } from "./pages/tools/ReminderTool";
+import { TrackerTool } from "./pages/tools/TrackerTool";
 import { ROUTES } from "./routes";
 
 // The live cornerstone blog post links out to the /guide/ pillar cluster.
@@ -33,6 +34,7 @@ const ELEMENTS: Record<string, React.ReactElement> = {
   // gm-c9g.2 free tools
   "tool-invoice-generator": <InvoiceTool />,
   "tool-payment-reminder": <ReminderTool />,
+  "tool-client-session-tracker": <TrackerTool />,
 };
 for (const p of POSTS) {
   // gy-zms46 item 41: the cornerstone post cites the income-band figure (₹20,000–50,000/mo)
