@@ -72,7 +72,7 @@ export const TRACKER_TABS: { name: string; what: string }[] = [
 
 /** Steps: bold lead + rest (content owns the words). */
 export const TRACKER_STEPS: { lead: string; rest: string }[] = [
-  { lead: "Add your clients.", rest: "On the Clients tab, enter the sessions in each client's pack and the pack price once." },
+  { lead: "Add your clients.", rest: "On the Clients tab, enter the sessions in each client's pack and the pack price. When a client renews, add a new row with the same name, the new sessions and the new price." },
   { lead: "Punch each class.", rest: "After a session, add a row on the Sessions tab with the date and the client, and set Punched to Yes." },
   { lead: "Record each payment.", rest: "Add UPI or cash payments on the Payments tab. The Summary tab then shows who has sessions left and who owes you." },
 ];

@@ -105,8 +105,7 @@ how.column_dimensions["A"].width = 90
 for line in [
     "Gymbo client session tracker (free template from getgymbo.com)",
     "",
-    "1. Clients: add one row per client with the sessions in their pack and the pack price.",
-    "   When a client renews, add a new row with the same name and the new pack. Summary adds them up.",
+    "1. Clients: add a row for each client with the sessions in their pack and the pack price. When a client renews, add a new row with the same name, the new sessions and the new price.",
     "2. Sessions: add one row per class. Set Punched to Yes when the class counts against the pack.",
     "3. Payments: add one row per payment, with UPI or Cash and the next due date if any.",
     "4. Summary fills in by itself: sessions used, sessions left and amount due per client.",
