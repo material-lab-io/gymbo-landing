@@ -106,6 +106,9 @@
     ],
     "tools/client-session-tracker/index.html": [
       "monthlyINR"
+    ],
+    "tools/session-punch-card/index.html": [
+      "monthlyINR"
     ]
   },
   "thirdPartyAmounts": {
@@ -735,6 +738,12 @@
         "file": "tools/payment-reminder/index.html",
         "amount": 8000,
         "reason": "example value prefilled in a free tool's form field (gm-c9g.2), the trainer overwrites it; not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "tools/session-punch-card/index.html",
+        "amount": 6000,
+        "reason": "example value prefilled in a free tool's form field (gm-c9g.10 punch card), the trainer overwrites it; not a Gymbo price",
         "kind": "editorial"
       },
       {

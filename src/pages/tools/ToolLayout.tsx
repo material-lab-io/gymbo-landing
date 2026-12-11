@@ -29,13 +29,14 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
   return <div className={`p-5 md:p-6 ${className}`} style={{ background: F.beigeCard, borderRadius: RADIUS.xl }}>{children}</div>;
 }
 
-export function ActionButton({ onClick, children, ariaLive }: { onClick: () => void; children: ReactNode; ariaLive?: boolean }) {
+export function ActionButton({ onClick, children, ariaLive, disabled }: { onClick: () => void; children: ReactNode; ariaLive?: boolean; disabled?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
       aria-live={ariaLive ? "polite" : undefined}
-      className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full font-bold text-[15px] transition-transform duration-150 hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 gy-focus-ring-light"
+      className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full font-bold text-[15px] transition-transform duration-150 hover:-translate-y-px active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 gy-focus-ring-light disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
       style={{ background: F.marigold, color: F.onCta, boxShadow: SHADOW.cta, fontFamily: SANS }}
     >
       {children}
