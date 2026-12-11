@@ -106,6 +106,9 @@
     ],
     "tools/client-session-tracker/index.html": [
       "monthlyINR"
+    ],
+    "tools/session-punch-card/index.html": [
+      "monthlyINR"
     ]
   },
   "thirdPartyAmounts": {
