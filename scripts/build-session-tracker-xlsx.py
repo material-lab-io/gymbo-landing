@@ -89,7 +89,8 @@ for r in range(2, CLIENTS + 2):
     k = r - 1
     nm = f"INDEX({CN},{k})"
     # Show a name only on its first Clients row; later rows (renewals) fold into it.
-    su[f"A{r}"] = f'=IF({nm}="","",IF(MATCH({nm},{CN},0)<{k},"",{nm}))'
+    # IFERROR: deleting Clients rows shrinks CN, so the last k fall past its end (qa r2).
+    su[f"A{r}"] = f'=IFERROR(IF({nm}="","",IF(MATCH({nm},{CN},0)<{k},"",{nm})),"")'
     show = f'IF($A{r}=""'
     su[f"B{r}"] = f'={show},"",SUMIF({CN},$A{r},{CS}))'
     su[f"C{r}"] = f'={show},"",COUNTIFS({SB},$A{r},{SC},"Yes"))'
@@ -115,6 +116,9 @@ for line in [
 ]:
     how.append([line])
 how["A1"].font = Font(bold=True, size=14)
+for row in how.iter_rows():
+    for c in row:
+        c.alignment = Alignment(wrap_text=True, vertical="top")
 wb.active = 0
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
