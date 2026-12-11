@@ -268,8 +268,8 @@ test.describe('gm-cz1.21/.23/.24: first visit, banner OPEN', () => {
   });
 
   // gm-cz1.23: the keyboard ring wraps the link's words, not its 44 px tap box, so it never crosses the sentence above.
-  test('the privacy link focus ring is on its words, not on the 44 px tap box', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 700 });
+  for (const width of [375, 1440]) test(`the privacy link focus ring is on its words, clear of the line above, at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     const link = page.getByRole('region', { name: 'Cookie choice' }).getByRole('link', { name: 'Read the privacy policy' });
     await link.focus();
@@ -278,8 +278,17 @@ test.describe('gm-cz1.21/.23/.24: first visit, banner OPEN', () => {
     await expect(link).toBeFocused();
     const r = await link.evaluate((a) => {
       const span = a.querySelector('span') as HTMLElement;
-      return { boxOutline: getComputedStyle(a).outlineStyle, wordsOutline: getComputedStyle(span).outlineStyle, wordsH: span.getBoundingClientRect().height, boxH: a.getBoundingClientRect().height };
+      const cs = getComputedStyle(span);
+      const ringTop = span.getBoundingClientRect().top - (parseFloat(cs.outlineOffset) || 0) - (parseFloat(cs.outlineWidth) || 0);
+      const p = a.closest('p') as HTMLElement;
+      const text = [...p.childNodes].find((n) => n.nodeType === 3 && (n.textContent ?? '').trim().length > 20) as Text;
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const lineAboveBottom = Math.max(...[...range.getClientRects()].map((r) => r.bottom));
+      return { boxOutline: getComputedStyle(a).outlineStyle, wordsOutline: cs.outlineStyle, wordsH: span.getBoundingClientRect().height, boxH: a.getBoundingClientRect().height, ringTop, lineAboveBottom };
     });
+    // The ring's top edge clears the sentence above (live before: 3.6 px inside it).
+    expect(r.ringTop, `ring top ${r.ringTop} vs line above ${r.lineAboveBottom}`).toBeGreaterThanOrEqual(r.lineAboveBottom);
     expect(r.boxOutline, 'no ring on the tap box').toBe('none');
     expect(r.wordsOutline, 'ring on the words').toBe('solid');
     expect(r.wordsH, 'words are one line, well under the 44 px box').toBeLessThan(24);
