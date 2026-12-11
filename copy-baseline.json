@@ -4028,7 +4028,7 @@
       ["metadata viewport","width=device-width, initial-scale=1.0","observed"],
       ["visible block","© 2026 Material Lab.","observed"],
       ["visible block","← gymbo","observed"],
-      ["visible block","Add your clients. On the Clients tab, enter the sessions in each client's pack and the pack price once.","observed"],
+      ["visible block","Add your clients. On the Clients tab, enter the sessions in each client's pack and the pack price. When a client renews, add a new row with the same name, the new sessions and the new price.","observed"],
       ["visible block","Clients: name, phone (optional), sessions in the pack, pack price in rupees and start date.","observed"],
       ["visible block","Contact","observed"],
       ["visible block","Cookie settings","observed"],
