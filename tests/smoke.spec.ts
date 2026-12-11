@@ -296,6 +296,56 @@ test.describe('gm-cz1.21/.23/.24: first visit, banner OPEN', () => {
   });
 });
 
+// gm-cz1.27: on buyer pages the first Start free sits under the H1 on SHORT phones (< 600 wide, <= 600 tall), so the open consent banner
+// never covers it (on #416's preview 4 of 8 pages had it partly or wholly under the banner at 320x568, trainer-crm 56 px).
+// Taller phones (375x667, 390x844) and 600+ keep it under the dek, as live (pm + designer 16:04Z).
+test.describe('gm-cz1.27: buyer pages, banner OPEN', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+  const BUYER = ['pricing', 'session-pack-tracker', 'fee-reminders', 'gym-fees-app', 'attendance-app-for-trainers', 'session-tracker', 'trainer-crm', 'client-management-app-for-trainers'];
+  const read = (page: import('@playwright/test').Page) => page.evaluate(() => {
+    const banner = document.querySelector('[data-fixed-chrome="cookie-consent"]') as HTMLElement;
+    const shown = [...document.querySelectorAll('a[data-cta-position="article-top"]')].filter((a) => (a as HTMLElement).offsetParent !== null) as HTMLElement[];
+    const dek = document.querySelector('article h1 ~ p') as HTMLElement | null;
+    const r = shown[0]?.getBoundingClientRect();
+    return { count: shown.length, bannerTop: banner.getBoundingClientRect().top, ctaTop: r?.top ?? -1, ctaBottom: r?.bottom ?? -1, dekTop: dek ? dek.getBoundingClientRect().top : -1 };
+  });
+  for (const [width, height] of [[320, 568], [375, 553]]) {
+    test(`at ${width}x${height} the first Start free is above the dek and the open banner, on every buyer page`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      const misses: string[] = [];
+      for (const slug of BUYER) {
+        await page.goto(`/${slug}/`);
+        await expect(page.getByRole('region', { name: 'Cookie choice' })).toBeVisible();
+        const r = await read(page);
+        if (r.count !== 1 || r.ctaBottom > r.bannerTop || r.ctaTop > r.dekTop) misses.push(`${slug}: ${JSON.stringify(r)}`);
+      }
+      expect(misses).toEqual([]);
+    });
+  }
+  for (const [width, height] of [[375, 667], [390, 844], [1440, 900]]) {
+    test(`at ${width}x${height} the first Start free stays under the dek, as live, on every buyer page`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      const misses: string[] = [];
+      for (const slug of BUYER) {
+        await page.goto(`/${slug}/`);
+        const r = await read(page);
+        if (r.count !== 1 || !(r.ctaTop > r.dekTop)) misses.push(`${slug}: ${JSON.stringify(r)}`);
+      }
+      expect(misses).toEqual([]);
+    });
+  }
+  test('at 1440 the hidden copy is not focusable', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/trainer-crm/');
+    // Tab from the H1 area: the first article-top link reached must be the visible one.
+    const hiddenFocusable = await page.evaluate(() => [...document.querySelectorAll('a[data-cta-position="article-top"]')].some((a) => {
+      (a as HTMLElement).focus();
+      return document.activeElement === a && (a as HTMLElement).offsetParent === null;
+    }));
+    expect(hiddenFocusable).toBe(false);
+  });
+});
+
 test('round 2: the hero phone is never cut and both buttons are on the first screen', async ({ page }) => {
   for (const [width, height] of [[390, 844], [768, 1024], [820, 1180], [1024, 1366], [1024, 768], [1180, 820], [1366, 1024], [1280, 720], [1440, 900]]) {
     await page.setViewportSize({ width, height });
