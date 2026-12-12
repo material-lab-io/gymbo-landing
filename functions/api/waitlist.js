@@ -121,6 +121,14 @@ export async function onRequestPost(context) {
       p_source: sourceSlug(body.source),
     };
 
+    // gy-12atzr.1 — email capture: the page and the id of the consent line shown under the field. Sent only
+    // when present, so the older form's call is unchanged. join_waitlist() holds the rules (a page needs a
+    // consent version; a consent capture is mailed nothing) and takes the consent time from its own clock.
+    const page = String(body.page || "").trim();
+    const consentVersion = String(body.consent_version || "").trim();
+    if (page) args.p_page = page;
+    if (consentVersion) args.p_consent_version = consentVersion;
+
     const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/join_waitlist`, {
       method: "POST",
       headers: {

@@ -215,7 +215,7 @@ jobs:
       - name: "gy-rh2rj: the waitlist enumeration oracle stays closed (verifier + its forced red)"
         run: |
           node scripts/verify-waitlist-oracle.mjs
-          node --test tests/waitlist-oracle-verifier.test.mjs tests/email-shape.test.mjs tests/waitlist-notify.test.mjs
+          node --test tests/waitlist-oracle-verifier.test.mjs tests/email-shape.test.mjs tests/waitlist-notify.test.mjs tests/waitlist-consent.test.mjs
 
       - name: "gy-0ho2lx: pillar band colour equals the baked corner of every demo poster"
         run: node --test tests/figure-surface.test.mjs
