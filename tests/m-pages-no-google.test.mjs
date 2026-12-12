@@ -11,7 +11,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-const GOOGLE = /googletagmanager|google-analytics|googleadservices|doubleclick|GTM-M9DFKW9H|AW-\d+|gtag\(|dataLayer|CookieConsent|gymbo-cookie-consent/i;
+const GOOGLE = /googletagmanager|google-analytics|googleadservices|doubleclick|GTM-M9DFKW9H|GTM-5FXQ2X5P|AW-\d+|gtag\(|dataLayer|CookieConsent|gymbo-cookie-consent/i;
 const ID = "11111111-2222-3333-4444-555555555555";
 const ENV = { MEDIA_BUCKET: "exercise-media" };
 

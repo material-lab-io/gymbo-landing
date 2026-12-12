@@ -5,7 +5,11 @@
  * The standard <noscript> iframe is left out on purpose: a visitor without JavaScript cannot
  * consent, and the iframe would call Google anyway.
  */
-export const GTM_ID = "GTM-M9DFKW9H";
+/**
+ * gm-cz1.25 (pm ruling): two containers, both behind the same consent. GTM-M9DFKW9H holds the Google Ads tag;
+ * GTM-5FXQ2X5P (Kaushik's account) holds GA4. Consolidate into one later if publish access appears.
+ */
+export const GTM_IDS = ["GTM-M9DFKW9H", "GTM-5FXQ2X5P"] as const;
 export const CONSENT_KEY = "gymbo-cookie-consent";
 /** Bump when the banner sentence changes: an older choice is then asked again. */
 export const CONSENT_COPY_VERSION = "2026-12-12";
@@ -61,11 +65,15 @@ export function loadGtm() {
   // it is not disclosed, so ad_personalization stays denied.
   gtag("consent", "update", { analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted" });
   w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-  const s = document.createElement("script");
-  s.id = SCRIPT_ID;
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-  document.head.appendChild(s);
+  // One gtm.start event: each container reads the same dataLayer. The first script keeps SCRIPT_ID, the
+  // "already loaded" marker that decline() also reads.
+  GTM_IDS.forEach((id, i) => {
+    const s = document.createElement("script");
+    s.id = i === 0 ? SCRIPT_ID : `${SCRIPT_ID}-${i + 1}`;
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
+    document.head.appendChild(s);
+  });
 }
 
 function deleteGoogleCookies() {
