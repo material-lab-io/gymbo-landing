@@ -88,7 +88,7 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
               onChange={(ev) => setEmail(ev.target.value)}
               aria-invalid={status === "bad_email"}
               aria-describedby={`${msgId} ${id}-consent`}
-              className="w-full rounded-xl px-4 h-12 text-[15px] outline-none gy-focus-ring-light focus-visible:ring-2"
+              className="w-full rounded-xl px-4 h-12 text-[15px] outline-none placeholder:text-[var(--g-text-placeholder)] gy-focus-ring-light focus-visible:ring-2"
               style={{ background: "var(--g-color-neutral-light-0)", border: "1px solid var(--g-color-grey-icon-muted-light)", color: F.ink, fontFamily: SANS }}
             />
             <button
