@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { CONSENT_KEY, CONSENT_COPY_VERSION } from './src/lib/consent';
 
 // gy-cjdtw: the preview server port is per-run so concurrent jobs on the shared
 // [self-hosted, gt2] host never race for a FIXED :4173 (the 'localhost:4173
@@ -19,9 +20,11 @@ export default defineConfig({
     trace: 'on-first-retry',
     // gy-2vvvgl.1: every spec starts as a visitor who declined cookies, so the banner does not
     // cover what other specs measure. tests/consent.spec.ts clears this and starts fresh.
+    // gm-cz1.21: key and version come from the site's own constants, so a consent-version bump
+    // cannot leave every other spec staring at a re-opened banner.
     storageState: {
       cookies: [],
-      origins: [{ origin: BASE_URL, localStorage: [{ name: 'gymbo-cookie-consent', value: JSON.stringify({ choice: 'denied', version: '2026-12-10' }) }] }],
+      origins: [{ origin: BASE_URL, localStorage: [{ name: CONSENT_KEY, value: JSON.stringify({ choice: 'denied', version: CONSENT_COPY_VERSION }) }] }],
     },
   },
   projects: [
