@@ -19,8 +19,8 @@ SELECT
   NOW()
 FROM waitlist w
 WHERE w.email IS NOT NULL
-  -- gy-12atzr.3: email-updates subscribers (consent_version set) are never imported by this lead import.
-  AND w.consent_version IS NULL
+  -- gy-12atzr.3: subscriber-only rows (consent, never asked for access) are never imported by this lead import.
+  AND (w.consent_version IS NULL OR w.access_requested_at IS NOT NULL)
 ON CONFLICT (email) DO NOTHING;
 
 -- Subscribe all imported users to the default list (id=1)
