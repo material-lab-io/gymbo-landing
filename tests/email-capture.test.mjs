@@ -20,9 +20,9 @@ test("consent line A is the approved gg-email-v1 text with hello@getgymbo.com", 
   assert.ok(!capture.includes("damini@"));
 });
 
-test("renders nothing without the build flag", () => {
-  assert.match(capture, /VITE_EMAIL_CAPTURE === "1"/);
-  assert.match(capture, /on && CONSENT_LINE !== null/);
+test("on by default, VITE_EMAIL_CAPTURE=0 switches it off, and nothing renders without the consent line", () => {
+  assert.match(capture, /VITE_EMAIL_CAPTURE === "0"/);
+  assert.match(capture, /return !off && CONSENT_LINE !== null/);
   assert.match(comp, /if \(!captureEnabled\(\)\) return null/);
 });
 

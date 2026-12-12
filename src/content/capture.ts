@@ -2,8 +2,9 @@
 //
 // CONSENT_LINE is the gymbo rig's approved text gg-email-v1 (DPDP, gy-12atzr.2, Kaushik OK 12 Dec, contact
 // address hello@getgymbo.com). Landing does not write privacy text: it is copied exactly from the bead.
-// The form still renders nothing until VITE_EMAIL_CAPTURE=1, which stays off until hello@ + grievance@ deliver,
-// privacy addition B is live (compliance's PR #421, on /privacy/) and the real store is wired (gy-12atzr).
+// ON since gm-inh.7.1.1 (12 Dec): the store is live (#420), privacy addition B is live (#421) and the consent
+// line is approved. VITE_EMAIL_CAPTURE=0 at build time is the off switch; unset means on. The form still
+// renders nothing while CONSENT_LINE is null.
 // The line is stored as the text before and after the words "Privacy policy" so the component can render
 // those two words as a link to /privacy/.
 export const CAPTURE_LINE = "Get Gymbo updates and new free tools by email";
@@ -27,9 +28,9 @@ export const CAPTURE_BUYER_SLUGS = [
   "client-management-app-for-trainers",
 ] as const;
 
-// Build-time switch, off by default. Merging this code exposes nothing; the flag is turned on only once the
-// approved consent line and privacy addition B are live.
+// Build-time switch, ON unless VITE_EMAIL_CAPTURE=0 (a committed default: .env.production is gitignored, and
+// this keeps the preview, CI and hand-deploy builds identical to the production build).
 export function captureEnabled(): boolean {
-  const on = (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_EMAIL_CAPTURE === "1";
-  return on && CONSENT_LINE !== null;
+  const off = (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_EMAIL_CAPTURE === "0";
+  return !off && CONSENT_LINE !== null;
 }
