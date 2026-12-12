@@ -3,7 +3,7 @@
 // CONSENT_LINE is the gymbo rig's approved text gg-email-v1 (DPDP, gy-12atzr.2, Kaushik OK 12 Dec, contact
 // address hello@getgymbo.com). Landing does not write privacy text: it is copied exactly from the bead.
 // The form still renders nothing until VITE_EMAIL_CAPTURE=1, which stays off until hello@ + grievance@ deliver,
-// privacy addition B is live (it ships with this PR, on /privacy/) and the real store is wired (gy-12atzr).
+// privacy addition B is live (compliance's PR #421, on /privacy/) and the real store is wired (gy-12atzr).
 // The line is stored as the text before and after the words "Privacy policy" so the component can render
 // those two words as a link to /privacy/.
 export const CAPTURE_LINE = "Get Gymbo updates and new free tools by email";
