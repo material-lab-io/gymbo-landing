@@ -15,7 +15,19 @@ test("buyer slugs: every one is a real buyer page, /pricing/ is not in the list"
   for (const s of slugs) assert.match(buyer, new RegExp(`slug: "${s}"`), s);
 });
 
-test("renders nothing without the approved consent line and the build flag", () => {
+test("consent line A is the approved gg-email-v1 text with hello@getgymbo.com", () => {
+  assert.ok(capture.includes("Press Subscribe to get Gymbo product updates and tips by email. To stop, email hello@getgymbo.com and we delete your address. "));
+  assert.ok(!capture.includes("damini@"));
+});
+
+test("privacy addition B is on /privacy/ with the same address and 180-day retention", () => {
+  const priv = readFileSync(new URL("../src/pages/Privacy.tsx", import.meta.url), "utf8");
+  assert.match(priv, /<strong>Email updates\.<\/strong>/);
+  assert.match(priv, /up to 180 days after you subscribe/);
+  assert.match(priv, /mailto:hello@getgymbo\.com/);
+});
+
+test("renders nothing without the build flag", () => {
   assert.match(capture, /VITE_EMAIL_CAPTURE === "1"/);
   assert.match(capture, /on && CONSENT_LINE !== null/);
   assert.match(comp, /if \(!captureEnabled\(\)\) return null/);
