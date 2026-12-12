@@ -6,12 +6,24 @@
 // static directories out of this function.
 const APEX = "getgymbo.com";
 
+// gm-e0h.1 (compliance gy-2awu9x): /w/ and /m/ carry a link token in the path and /auth/ carries one in the URL. Cloudflare
+// injects its Web Analytics beacon into HTML it is allowed to change, which would send that path to it. `no-transform` is
+// Cloudflare's opt-out. Set here, not in public/_headers: _headers does not apply to Function responses (/w/, /m/).
+const TOKEN_PATH = /^\/(w|m|auth)(\/|$)/;
+export const TOKEN_CACHE_CONTROL = "no-store, no-transform";
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (url.hostname === `www.${APEX}`) {
     const { method } = context.request;
     const to = `https://${APEX}${url.pathname}${url.search}`;
     return new Response(null, { status: method === "GET" || method === "HEAD" ? 301 : 308, headers: { Location: to } });
+  }
+  if (TOKEN_PATH.test(url.pathname)) {
+    const res = await context.next();
+    const headers = new Headers(res.headers);
+    headers.set("Cache-Control", TOKEN_CACHE_CONTROL);
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   }
   if (url.pathname === "/404") {
     const res = await context.next();
