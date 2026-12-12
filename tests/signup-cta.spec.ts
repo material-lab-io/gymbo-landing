@@ -63,7 +63,8 @@ async function hrefAfterClick(page: import('@playwright/test').Page, path: strin
 
 test('gy-ufxgo.11: an Instagram arrival (/ig target) forwards utm_source=instagram to sign-up', async ({ page }) => {
   const url = await hrefAfterClick(page, '/?utm_source=instagram&utm_medium=social&utm_campaign=bio');
-  expect(Object.fromEntries(url.searchParams)).toEqual({ src: 'landing', utm_source: 'instagram' });
+  // gm-krg: /ig's own target is the IG bio channel, so the complete registry row crosses (organic_social, pm option B).
+  expect(Object.fromEntries(url.searchParams)).toEqual({ src: 'landing', utm_source: 'instagram', utm_medium: 'organic_social', utm_campaign: 'bio' });
 });
 
 test('gy-ufxgo.11: a visit with no signal forwards utm_source=unknown to sign-up', async ({ page }) => {
