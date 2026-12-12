@@ -66,13 +66,34 @@ test('Accept loads the container with denied defaults, and the choice holds on t
   const layer = await page.evaluate(() => (window as any).dataLayer.map((e: any) => (e.event ? { event: e.event } : Array.from(e))));
   expect(layer.slice(0, 3)).toEqual([
     ['consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }],
-    ['consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted' }],
+    ['consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted' }],
     { event: 'gtm.js' },
   ]);
   seen.length = 0;
   await page.goto('/privacy/');
   await expect.poll(() => seen).toContain(GTM_JS);
   await expect(banner(page)).toHaveCount(0);
+});
+
+test('tool pages never run Google: Accept on a tool page, a stored Accept, and a link from the home page (gm-cz1.21)', async ({ page }) => {
+  const seen = await watchGoogle(page);
+  // (a) Accept on a tool page: the choice is saved, nothing loads.
+  await page.goto('/tools/invoice-generator/');
+  await banner(page).getByRole('button', { name: 'Accept' }).click();
+  await assertNothingFromGoogle(page, seen, 'Accept on a tool page');
+  // (b) the stored Accept, then a fresh load of a tool page.
+  await page.goto('/tools/payment-reminder/');
+  await assertNothingFromGoogle(page, seen, 'stored Accept on a tool page');
+  expect(await page.evaluate(() => !!document.getElementById('gymbo-gtm'))).toBe(false);
+  // (c) Accept on the home page (Google runs there), then a full load of a tool page: Google must not run.
+  await page.evaluate(() => window.localStorage.clear());
+  await page.goto('/');
+  await banner(page).getByRole('button', { name: 'Accept' }).click();
+  await expect.poll(() => seen).toContain(GTM_JS);
+  seen.length = 0;
+  await page.goto('/tools/invoice-generator/');
+  await assertNothingFromGoogle(page, seen, 'tool page after Accept on the home page');
+  expect(await page.evaluate(() => !!document.getElementById('gymbo-gtm'))).toBe(false);
 });
 
 test('Decline keeps Google out after a reload', async ({ page }) => {
@@ -82,6 +103,18 @@ test('Decline keeps Google out after a reload', async ({ page }) => {
   await page.reload();
   await expect(banner(page)).toHaveCount(0);
   await assertNothingFromGoogle(page, seen, 'reload after Decline');
+});
+
+test('an Accept stored under the old wording ("2026-12-10") is asked again and loads nothing (gm-cz1.21)', async ({ page }) => {
+  // Visitors who accepted on 10 Dec were told no email or phone goes to Google. The new wording says it can,
+  // so their old Accept must not carry over: the banner shows again and Google stays out until they choose.
+  const seen = await watchGoogle(page);
+  await page.addInitScript(() => {
+    window.localStorage.setItem('gymbo-cookie-consent', JSON.stringify({ choice: 'granted', version: '2026-12-10', at: '2026-12-10T08:00:00.000Z' }));
+  });
+  await page.goto('/');
+  await expect(banner(page)).toBeVisible();
+  await assertNothingFromGoogle(page, seen, 'old-version Accept');
 });
 
 test('Cookie settings then Decline withdraws: cookies deleted, nothing loads again', async ({ page }) => {
