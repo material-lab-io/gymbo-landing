@@ -75,6 +75,27 @@ test('Accept loads the container with denied defaults, and the choice holds on t
   await expect(banner(page)).toHaveCount(0);
 });
 
+test('tool pages never run Google: Accept on a tool page, a stored Accept, and a link from the home page (gm-cz1.21)', async ({ page }) => {
+  const seen = await watchGoogle(page);
+  // (a) Accept on a tool page: the choice is saved, nothing loads.
+  await page.goto('/tools/invoice-generator/');
+  await banner(page).getByRole('button', { name: 'Accept' }).click();
+  await assertNothingFromGoogle(page, seen, 'Accept on a tool page');
+  // (b) the stored Accept, then a fresh load of a tool page.
+  await page.goto('/tools/payment-reminder/');
+  await assertNothingFromGoogle(page, seen, 'stored Accept on a tool page');
+  expect(await page.evaluate(() => !!document.getElementById('gymbo-gtm'))).toBe(false);
+  // (c) Accept on the home page (Google runs there), then a full load of a tool page: Google must not run.
+  await page.evaluate(() => window.localStorage.clear());
+  await page.goto('/');
+  await banner(page).getByRole('button', { name: 'Accept' }).click();
+  await expect.poll(() => seen).toContain(GTM_JS);
+  seen.length = 0;
+  await page.goto('/tools/invoice-generator/');
+  await assertNothingFromGoogle(page, seen, 'tool page after Accept on the home page');
+  expect(await page.evaluate(() => !!document.getElementById('gymbo-gtm'))).toBe(false);
+});
+
 test('Decline keeps Google out after a reload', async ({ page }) => {
   const seen = await watchGoogle(page);
   await page.goto('/');

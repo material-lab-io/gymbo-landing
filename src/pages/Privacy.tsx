@@ -7,7 +7,7 @@ export function Privacy() {
     <PageShell>
       <Prose
         title="Privacy policy"
-        updated="Last updated 10 December 2026"
+        updated="Last updated 12 December 2026"
         intro="Gymbo is made by Material Lab for independent personal trainers in India. This policy explains what we collect, why, and the choices you have. Plain language, no surprises."
       >
         <section className="flex flex-col gap-3">
@@ -40,7 +40,8 @@ export function Privacy() {
           <p>Umami runs on our own domain, sets no cookies and builds no visitor profile. It counts page views and events in aggregate.</p>
           <p>Google Tag Manager, Google Analytics and Google Ads run only if you press Accept in the banner. Until then Google's code is not loaded, and Google's consent settings stay at denied. If you press Decline, or ignore the banner, nothing from Google loads.</p>
           <p>If you accept, Google receives: the pages you view, the ad, link or search that brought you here (including Google's ad click ID), your IP address and approximate location, your device, browser and screen size, how long you stay, and actions such as scrolling, link clicks, downloads, video plays and form use.</p>
-          <p>If you accept and type your email address or phone number into a form on getgymbo.com, Google's tag may send it to Google in hashed form. Google can match it to a Google account, so we can measure which of our ads brought you. We do not use it to show you personalised ads. If you press Decline, or ignore the banner, nothing is sent to Google.</p>
+          <p>If you press Accept, Google's tags look on the page you are on, including forms you fill in, for your name, email address, phone number and postal address. They may send what they find to Google. Name, email, phone and street are sent in hashed form. City, state, postal code and country are not hashed. Google can match these details to a Google account, so we can measure visits and which of our ads brought you. We do not use them to show you personalised ads.</p>
+          <p>This covers every form on getgymbo.com, including access requests and email updates sign-up. Google's tags do not run on our free tool pages. If you press Decline, or ignore the banner, nothing is sent to Google.</p>
           <p>Google Analytics and Google Ads set cookies in your browser, such as _ga and _gcl_au. Google may also read cookies it already set on its own sites.</p>
           <p>We use this to learn which pages and buttons work and which of our ads bring visitors. We do not use it to show you ads based on your visit. Our legal basis is your consent.</p>
           <p>Google LLC and its affiliates may process this data in the United States and other countries outside India, and use it under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. The _ga and _gcl cookies on getgymbo.com expire after at most two years.</p>
