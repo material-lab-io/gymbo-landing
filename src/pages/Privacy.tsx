@@ -18,7 +18,7 @@ export function Privacy() {
         <section className="flex flex-col gap-3">
           <h2>What we collect</h2>
           <ul>
-            <li><strong>Your account.</strong> When you sign up as a trainer, the name and the phone number and/or email you use to sign in.</li>
+            <li><strong>Your account.</strong> When you sign up as a trainer, the name and the phone number and/or email you use to sign in. When you sign up, we also email our two founders your name, sign-up time, sign-in method and trial status, so they can help you get started. That email is kept until we delete it.</li>
             <li><strong>How you found us.</strong> When you create your account, we record the short codes in your sign-up link that show how you found us: a campaign or referral code, a mark that you came from getgymbo.com, and the search engine or app that sent you there, or &quot;unknown&quot; if we cannot tell. We use it to count where sign-ups come from and to credit referrals. It holds no free text, no URL and no contact details. We keep it until you delete your account.</li>
             <li><strong>Shared invoice links.</strong> When a trainer sends a client an invoice link, anyone who has the link can open a page with the trainer's name, the client's first name, the invoice number, the dates, the items and amounts, and what is still due. It shows no phone number, email or notes, and needs no sign-in. The link stops working after 30 days, when the trainer sends a new link or cancels it, or when the trainer deletes the client or their own account. Gymbo does not count or track who opens it.</li>
             <li><strong>Messages when you leave Pro.</strong> When you cancel Pro you can send Kaushik, the founder, a short message about what was missing. We keep the message and your account ID for up to 12 months, then delete them, or sooner if you delete your account. We use the message only to improve Gymbo.</li>
@@ -144,7 +144,7 @@ export function Privacy() {
           <h3>The rest of our infrastructure</h3>
           <ul>
             <li><strong>Supabase</strong>: hosts our database, sign-in, and backend services. Your clients, schedule, payments, and attendance records are stored here, on infrastructure located outside India, in Singapore.</li>
-            <li><strong>Resend</strong>: delivers the emails we send you (sign-in codes, PIN-reset codes, reminders and account notices).</li>
+            <li><strong>Resend</strong>: delivers the emails we send you (sign-in codes, PIN-reset codes, reminders, account notices, and welcome and getting-started mail after you sign up). Welcome and getting-started mails carry a link to stop them.</li>
             <li><strong>Google</strong>: Google Sign-In, if you choose it, to authenticate your account; and on getgymbo.com, only if you accept, Google Analytics and Google Ads (see Analytics and cookies).</li>
             <li><strong>Razorpay</strong>: takes the payment when you subscribe to Gymbo Pro on the web. See "Payments for Gymbo Pro" above.</li>
             <li><strong>PostHog</strong>: product analytics. The iOS app sends this to PostHog's European Union region, so that data is processed in the EU. A data-processing agreement with PostHog is in place.</li>
