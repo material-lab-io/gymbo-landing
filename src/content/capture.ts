@@ -5,7 +5,7 @@
 // The form still renders nothing until VITE_EMAIL_CAPTURE=1, which stays off until hello@ + grievance@ deliver,
 // privacy addition B is live (it ships with this PR, on /privacy/) and the real store is wired (gy-12atzr).
 // The line is stored as the text before and after the words "Privacy policy" so the component can render
-// those two words as a link to /privacy.
+// those two words as a link to /privacy/.
 export const CAPTURE_LINE = "Get Gymbo updates and new free tools by email";
 export const CAPTURE_BUTTON = "Subscribe";
 export const CAPTURE_SUCCESS = "Done. We will email you Gymbo updates and tips.";

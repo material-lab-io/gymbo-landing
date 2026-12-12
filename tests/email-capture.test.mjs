@@ -40,11 +40,11 @@ test("approved copy: heading, Subscribe, success, consent version gg-email-v1", 
   assert.match(capture, /CONSENT_VERSION = "gg-email-v1"/);
 });
 
-test("consent: 'Privacy policy' is a link to /privacy, no checkbox, nothing pre-ticked", () => {
-  assert.match(comp, /<a href="\/privacy"[^>]*>Privacy policy<\/a>/);
+test("consent: 'Privacy policy' is a link to /privacy/, no checkbox, nothing pre-ticked", () => {
+  assert.match(comp, /<a href="\/privacy\/"[^>]*>Privacy policy<\/a>/);
   assert.ok(!/type="checkbox"|defaultChecked|checked=/.test(comp));
   // the consent line sits between the field row and the error line, i.e. next to the button
-  assert.ok(comp.indexOf("-consent`}") > comp.indexOf("{CAPTURE_BUTTON}"));
+  assert.ok(comp.indexOf("id={`${id}-consent`}") > comp.indexOf("{CAPTURE_BUTTON}"));
 });
 
 test("posts to /api/waitlist with {email, page, consent_version, source}; the stub endpoint is gone", () => {

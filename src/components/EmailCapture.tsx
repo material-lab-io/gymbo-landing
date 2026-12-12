@@ -8,7 +8,7 @@ import { CAPTURE_BUTTON, CAPTURE_LINE, CAPTURE_SUCCESS, CONSENT_LINE, CONSENT_VE
 //
 // COUNT CONTRACT (growth kpi reads this on all 3 sites): Umami event `subscribe_ok` fires ONLY after the
 // server answers {ok:true}, never on click, with data {site, form}. No email or other personal data in the
-// event. Like waitlist_signup it counts ACCEPTED submits: /api/waitlist keeps the anti-oracle sameness
+// event. Like the waitlist count it counts ACCEPTED submits: /api/waitlist keeps the anti-oracle sameness
 // (a known address looks like a new one), and the store's row count is the weekly cross-check.
 // Posts to POST /api/waitlist with {email, page, consent_version, source} (gymbo coach's contract).
 // No checkbox, nothing pre-ticked: pressing Subscribe is the consent act the approved line describes.
@@ -101,7 +101,7 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
             {CONSENT_LINE && (
               <>
                 {CONSENT_LINE.before}
-                <a href="/privacy" className="underline font-semibold" style={{ color: F.ink }}>Privacy policy</a>
+                <a href="/privacy/" className="underline font-semibold" style={{ color: F.ink }}>Privacy policy</a>
                 {CONSENT_LINE.after}
               </>
             )}
