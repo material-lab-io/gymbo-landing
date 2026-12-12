@@ -4,13 +4,14 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * gy-2vvvgl.1: Google Tag Manager GTM-M9DFKW9H loads only after Accept.
+ * gy-2vvvgl.1 + gm-cz1.25: Google Tag Manager GTM-M9DFKW9H and GTM-5FXQ2X5P load only after Accept.
  * Every Google request is answered here with an empty script: nothing reaches Google.
  */
 test.use({ storageState: { cookies: [], origins: [] } });
 
 const GOOGLE = /^https?:\/\/([^/]+\.)?(googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net)\//;
 const GTM_JS = 'https://www.googletagmanager.com/gtm.js?id=GTM-M9DFKW9H';
+const GTM_JS_2 = 'https://www.googletagmanager.com/gtm.js?id=GTM-5FXQ2X5P';
 const banner = (page: Page) => page.getByRole('region', { name: 'Cookie choice' });
 
 async function watchGoogle(page: Page) {
@@ -62,7 +63,10 @@ test('Accept loads the container with denied defaults, and the choice holds on t
   await page.goto('/');
   await banner(page).getByRole('button', { name: 'Accept' }).click();
   await expect.poll(() => seen).toContain(GTM_JS);
+  await expect.poll(() => seen).toContain(GTM_JS_2);
   await expect(banner(page)).toHaveCount(0);
+  // Order matters only for reading the page: the Ads container goes first.
+  expect(await page.evaluate(() => [...document.querySelectorAll('script[src*="gtm.js"]')].map((s) => (s as HTMLScriptElement).src))).toEqual([GTM_JS, GTM_JS_2]);
   const layer = await page.evaluate(() => (window as any).dataLayer.map((e: any) => (e.event ? { event: e.event } : Array.from(e))));
   expect(layer.slice(0, 3)).toEqual([
     ['consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' }],
@@ -72,6 +76,7 @@ test('Accept loads the container with denied defaults, and the choice holds on t
   seen.length = 0;
   await page.goto('/privacy/');
   await expect.poll(() => seen).toContain(GTM_JS);
+  await expect.poll(() => seen).toContain(GTM_JS_2);
   await expect(banner(page)).toHaveCount(0);
 });
 
@@ -220,6 +225,6 @@ test('GTM stays out of everything that is not a marketing page', () => {
   const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
   const files = [...walk('functions'), ...walk('public')].filter((f) => /\.(html|js|mjs|ts)$/.test(f));
   expect(files).toContain(join('public', 'auth', 'callback', 'index.html'));
-  const hits = files.filter((f) => /googletagmanager|GTM-M9DFKW9H|CookieConsent/.test(readFileSync(f, 'utf8')));
+  const hits = files.filter((f) => /googletagmanager|GTM-M9DFKW9H|GTM-5FXQ2X5P|CookieConsent/.test(readFileSync(f, 'utf8')));
   expect(hits).toEqual([]);
 });
