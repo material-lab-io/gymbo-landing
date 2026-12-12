@@ -76,3 +76,14 @@ for (const width of [375, 390]) {
     await ctx.close();
   });
 }
+
+// gm-xku: the capture pages carry hello@ in the consent line, inside the page-wide email_off region.
+test('a capture page hydrates cleanly inside the email_off region', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('/trainer-crm/');
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('body')).toContainText('email hello@getgymbo.com');
+  expect(errors.filter((e) => /hydrat|did not match|Minified React error/i.test(e))).toEqual([]);
+});
