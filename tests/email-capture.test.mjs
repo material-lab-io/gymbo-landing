@@ -1,14 +1,11 @@
-// gm-inh.7.1: the email-capture contract, checked on source and on the stub endpoint.
+// gm-inh.7.1: the email-capture contract, checked on source (the component is off by flag, so nothing is live).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { onRequestPost, onRequest } from "../functions/api/subscribe.js";
+import { readFileSync, existsSync } from "node:fs";
 
 const capture = readFileSync(new URL("../src/content/capture.ts", import.meta.url), "utf8");
 const comp = readFileSync(new URL("../src/components/EmailCapture.tsx", import.meta.url), "utf8");
 const buyer = readFileSync(new URL("../src/content/buyer/pages.ts", import.meta.url), "utf8");
-
-const post = (body) => onRequestPost({ request: new Request("https://x/api/subscribe", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) }) });
 
 test("buyer slugs: every one is a real buyer page, /pricing/ is not in the list", () => {
   const list = capture.match(/CAPTURE_BUYER_SLUGS = \[([\s\S]*?)\] as const/)[1];
@@ -18,37 +15,42 @@ test("buyer slugs: every one is a real buyer page, /pricing/ is not in the list"
   for (const s of slugs) assert.match(buyer, new RegExp(`slug: "${s}"`), s);
 });
 
-test("renders nothing without an approved consent line and the build flag", () => {
-  assert.match(capture, /CONSENT_LINE: string \| null = (null|")/);
+test("renders nothing without the approved consent line and the build flag", () => {
   assert.match(capture, /VITE_EMAIL_CAPTURE === "1"/);
-  assert.match(capture, /CONSENT_LINE !== null && CONSENT_VERSION !== null/);
+  assert.match(capture, /on && CONSENT_LINE !== null/);
   assert.match(comp, /if \(!captureEnabled\(\)\) return null/);
 });
 
-test("subscribe_ok fires only after a server ok, never on a stub, carries no personal data", () => {
+test("approved copy: heading, Subscribe, success, consent version gg-email-v1", () => {
+  assert.match(capture, /CAPTURE_LINE = "Get Gymbo updates and new free tools by email"/);
+  assert.match(capture, /CAPTURE_BUTTON = "Subscribe"/);
+  assert.match(capture, /CAPTURE_SUCCESS = "Done\. We will email you Gymbo updates and tips\."/);
+  assert.match(capture, /CONSENT_VERSION = "gg-email-v1"/);
+});
+
+test("consent: 'Privacy policy' is a link to /privacy, no checkbox, nothing pre-ticked", () => {
+  assert.match(comp, /<a href="\/privacy"[^>]*>Privacy policy<\/a>/);
+  assert.ok(!/type="checkbox"|defaultChecked|checked=/.test(comp));
+  // the consent line sits between the field row and the error line, i.e. next to the button
+  assert.ok(comp.indexOf("-consent`}") > comp.indexOf("{CAPTURE_BUTTON}"));
+});
+
+test("posts to /api/waitlist with {email, page, consent_version, source}; the stub endpoint is gone", () => {
+  assert.match(comp, /fetch\("\/api\/waitlist"/);
+  for (const k of ["email: clean", "page: location.pathname", "consent_version: CONSENT_VERSION", "source: getAttributionSource()"]) {
+    assert.ok(comp.includes(k), k);
+  }
+  assert.ok(!existsSync(new URL("../functions/api/subscribe.js", import.meta.url)));
+});
+
+test("subscribe_ok fires once, only after a server ok, with {site, form} and no personal data", () => {
   const fires = [...comp.matchAll(/track\("subscribe_ok", (\{[^}]*\})\)/g)];
   assert.equal(fires.length, 1);
   assert.equal(fires[0][1], '{ site: "getgymbo", form }');
   assert.match(comp, /res\.ok && body && body\.ok === true/);
-  assert.match(comp, /if \(body\.stub !== true\) track\("subscribe_ok"/);
   assert.ok(comp.indexOf('track("subscribe_ok"') > comp.indexOf("await fetch"));
 });
 
-test("copy has no em dash and keeps pm's one-line ask", () => {
+test("copy has no em dash", () => {
   assert.ok(!(capture + comp).includes("—"));
-  assert.match(capture, /Get new free trainer tools by email/);
-});
-
-test("stub endpoint: valid address ok+stub, same answer for any valid address, bad input 400, other methods 405", async () => {
-  const a = await post({ email: "a@example.com" });
-  const b = await post({ email: "someone.else@example.co.in" });
-  assert.equal(a.status, 200);
-  assert.deepEqual(await a.json(), { ok: true, stub: true });
-  assert.deepEqual(await b.json(), { ok: true, stub: true });
-  assert.equal((await post({ email: "a@b" })).status, 400);
-  assert.equal((await post({})).status, 400);
-  assert.equal((await post("not json")).status, 400);
-  const m = await onRequest();
-  assert.equal(m.status, 405);
-  assert.equal(m.headers.get("Allow"), "POST");
 });

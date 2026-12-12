@@ -2,15 +2,16 @@ import { useId, useRef, useState } from "react";
 import { F, SANS, SHADOW } from "../forge-ui";
 import { looksLikeEmail, normalizeEmail } from "../lib/emailShape.mjs";
 import { getAttributionSource } from "../lib/attribution";
-import { CAPTURE_BUTTON, CAPTURE_LINE, CONSENT_LINE, CONSENT_VERSION, captureEnabled } from "../content/capture";
+import { CAPTURE_BUTTON, CAPTURE_LINE, CAPTURE_SUCCESS, CONSENT_LINE, CONSENT_VERSION, captureEnabled } from "../content/capture";
 
 // gm-inh.7.1: one email field + one button under the main CTA on tool and buyer pages.
 //
 // COUNT CONTRACT (growth kpi reads this on all 3 sites): Umami event `subscribe_ok` fires ONLY after the
 // server answers {ok:true}, never on click, with data {site, form}. No email or other personal data in the
-// event. Like waitlist_signup it counts ACCEPTED submits: the endpoint keeps the anti-oracle sameness
+// event. Like waitlist_signup it counts ACCEPTED submits: /api/waitlist keeps the anti-oracle sameness
 // (a known address looks like a new one), and the store's row count is the weekly cross-check.
-// A stub answer ({ok:true, stub:true}) shows the success state but never fires the event: nothing was stored.
+// Posts to POST /api/waitlist with {email, page, consent_version, source} (gymbo coach's contract).
+// No checkbox, nothing pre-ticked: pressing Subscribe is the consent act the approved line describes.
 
 type Status = "idle" | "sending" | "ok" | "bad_email" | "failed";
 
@@ -36,7 +37,7 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
     inflight.current = true;
     setStatus("sending");
     try {
-      const res = await fetch("/api/subscribe", {
+      const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -50,7 +51,7 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
       const body = await res.json().catch(() => null);
       if (res.ok && body && body.ok === true) {
         setStatus("ok");
-        if (body.stub !== true) track("subscribe_ok", { site: "getgymbo", form });
+        track("subscribe_ok", { site: "getgymbo", form });
       } else {
         setStatus("failed");
       }
@@ -67,7 +68,7 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
     <section aria-label={CAPTURE_LINE} className="mt-10 max-w-[520px]">
       {status === "ok" ? (
         <p role="status" className="text-[15px] font-semibold" style={{ color: F.ink, fontFamily: SANS }}>
-          Done. We will email you when a new free tool is out.
+          {CAPTURE_SUCCESS}
         </p>
       ) : (
         <form onSubmit={submit} noValidate>
@@ -96,12 +97,18 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
               {CAPTURE_BUTTON}
             </button>
           </div>
+          <p id={`${id}-consent`} className="mt-3 text-[12.5px]" style={{ color: F.inkLabel, fontFamily: SANS, lineHeight: 1.5 }}>
+            {CONSENT_LINE && (
+              <>
+                {CONSENT_LINE.before}
+                <a href="/privacy" className="underline font-semibold" style={{ color: F.ink }}>Privacy policy</a>
+                {CONSENT_LINE.after}
+              </>
+            )}
+          </p>
           <p id={msgId} role="alert" className="mt-2 text-[13px] min-h-[1em]" style={{ color: F.ink, fontFamily: SANS }}>
             {status === "bad_email" && "Check the address. It should look like name@example.com."}
             {status === "failed" && "That did not go through. Try again in a minute."}
-          </p>
-          <p id={`${id}-consent`} className="mt-1 text-[12.5px]" style={{ color: F.inkLabel, fontFamily: SANS, lineHeight: 1.5 }}>
-            {CONSENT_LINE}
           </p>
         </form>
       )}
