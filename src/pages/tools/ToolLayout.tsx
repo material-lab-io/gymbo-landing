@@ -4,6 +4,7 @@ import { PageShell } from "../../components/PageShell";
 import { F, SERIF, SANS, SHADOW, RADIUS, signupCtaProps } from "../../forge-ui";
 import type { ToolDef } from "../../content/tools/tools";
 import { RUNS_IN_BROWSER_LINE } from "../../lib/trialAccess";
+import { EmailCapture } from "../../components/EmailCapture";
 
 // gm-c9g.2: light-surface form field. White fill on the beige card; border is Forge
 // grey-icon-muted-light (#6a6a6a, 5.4:1 on white: clears WCAG 1.4.11 3:1).
@@ -64,6 +65,7 @@ export function ToolLayout({ tool, children, gymboLine }: { tool: ToolDef; child
             </a>
             <span className="text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>Free to start. {RUNS_IN_BROWSER_LINE}</span>
           </div>
+          <EmailCapture form={tool.slug} />
         </section>
 
         <section aria-label="Frequently asked questions" className="mt-14 max-w-[760px]">

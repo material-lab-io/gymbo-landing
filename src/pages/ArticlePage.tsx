@@ -3,6 +3,8 @@ import { Plus } from "lucide-react";
 import { PageShell } from "../components/PageShell";
 import { F, SERIF, SANS, SHADOW, signupCtaProps } from "../forge-ui";
 import type { Post } from "../content/blog/posts";
+import { EmailCapture } from "../components/EmailCapture";
+import { CAPTURE_BUYER_SLUGS } from "../content/capture";
 
 marked.setOptions({ gfm: true });
 
@@ -95,6 +97,7 @@ export function ArticlePage({
           </a>
           <span className="text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>Free to start. Runs in your browser.</span>
         </div>
+        {ctaTop && (CAPTURE_BUYER_SLUGS as readonly string[]).includes(post.slug) && <EmailCapture form={post.slug} />}
 
         {post.faq.length > 0 && (
           <section aria-label="Frequently asked questions" className="mt-14">
