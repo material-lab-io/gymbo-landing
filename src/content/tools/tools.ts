@@ -13,9 +13,9 @@ export interface ToolDef {
 export const INVOICE_TOOL: ToolDef = {
   slug: "invoice-generator",
   title: "Free invoice generator for personal trainers",
-  dek: "Fill in your classes and rate, add your UPI ID, then save the invoice as a PDF. Prices in ₹. Nothing you type leaves this page.",
+  dek: "Fill in your classes and rate, add your UPI ID, then save the invoice as a PDF. Prices in ₹. Nothing you type into the invoice leaves this page.",
   faq: [
-    { q: "Is my data saved or sent anywhere?", a: "No. The invoice is built in your browser. Nothing you type is stored or sent, so close the tab and it is gone." },
+    { q: "Is what I type into the invoice saved or sent anywhere?", a: "No. The invoice is built in your browser. Nothing you type into the invoice is stored or sent, so close the tab and it is gone." },
     { q: "How do I save the invoice as a PDF?", a: "Tap Save as PDF. In the print window, set the printer to Save as PDF. On an iPhone, tap Share in that window, then Save to Files." },
     { q: "Does this tool add GST?", a: "No. It adds no tax and states no tax rate. If you are registered, type your GSTIN and ask your CA which rate applies to you." },
     { q: "What should a trainer invoice show?", a: "Your name, the client's name, an invoice number, the date, the classes with their rate, the total and how to pay." },
@@ -35,7 +35,7 @@ export const REMINDER_TOOL: ToolDef = {
     { q: "Does Gymbo send the message to my client?", a: "No. You copy the message and send it from your own WhatsApp, one to one." },
     { q: "When should I send a fee reminder?", a: "Once when 3 classes or fewer are left, once on the due date, and once a few days after if it is unpaid." },
     { q: "How do I ask a client for payment politely?", a: "Name the amount, the classes it covers and a date. Keep it to two or three lines and leave out apologies." },
-    { q: "Is what I type saved anywhere?", a: "No. The message is built in your browser and nothing is stored or sent." },
+    { q: "Is the message I type saved anywhere?", a: "No. The message is built in your browser and nothing you type into the reminder is stored or sent." },
   ],
   related: [
     { href: "/tools/invoice-generator/", label: "Invoice generator for personal trainers" },
@@ -87,9 +87,9 @@ export const TRACKER_XLSX_URL = "/downloads/gymbo-client-session-tracker.xlsx";
 export const PUNCH_TOOL: ToolDef = {
   slug: "session-punch-card",
   title: "Free session punch card for personal trainers",
-  dek: "Type in your client's pack size, price in rupees and expiry date, then print the card or send it as a picture. One box for each session, with the last 3 marked as a reminder to renew. Nothing you type leaves this page.",
+  dek: "Type in your client's pack size, price in rupees and expiry date, then print the card or send it as a picture. One box for each session, with the last 3 marked as a reminder to renew. Nothing you type into the card leaves this page.",
   faq: [
-    { q: "Is it free?", a: "Yes. No sign-up and no email. The card is made in your browser, and nothing you type is stored or sent." },
+    { q: "Is it free?", a: "Yes. No sign-up needed to use it. The card is made in your browser, and nothing you type into the card is stored or sent." },
     { q: "How do I print it?", a: "Tap Save as PDF and print on A4 paper. To share it on a phone, tap Save as PNG and send the picture." },
     { q: "Can I track all my clients in one place?", a: `Yes. Use the free client session tracker sheet, which counts sessions left and amount due for every client. Or use Gymbo, an app for independent personal trainers: punch a class in a couple of taps, and balances update themselves. Gymbo is free to start, and Pro is ₹${PRICE_MONTHLY_INR} a month.` },
   ],
@@ -112,7 +112,7 @@ export const PUNCH_COPY = {
   cardTitle: "Session pack",
   clientPlaceholder: "Client name",
   renewLine: (k: number) => (k === 1 ? "Marked box: the last session. Time to renew." : `Marked boxes: ${k} or fewer sessions left. Time to renew.`),
-  privacyLine: "Nothing is saved or sent.",
+  privacyLine: "Nothing you type into the card is saved or sent.",
   sharedStatus: "Card shared.",
   savedStatus: "Card saved as a PNG.",
   failedStatus: "Could not make the PNG. Try Save as PDF.",

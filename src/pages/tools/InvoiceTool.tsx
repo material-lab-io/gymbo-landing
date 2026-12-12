@@ -141,7 +141,7 @@ export function InvoiceTool() {
           </section>
           <div className="flex flex-wrap items-center gap-3">
             <ActionButton onClick={() => window.print()}><Printer size={18} /> Save as PDF</ActionButton>
-            <span className="text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>Nothing is saved or sent.</span>
+            <span className="text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>Nothing you type into the invoice is saved or sent.</span>
           </div>
         </div>
       </div>
