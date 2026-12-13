@@ -326,6 +326,15 @@
       },
       {
         "file": "assets/alternatives-main.js",
+        "amount": 0,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "reason": "Trainerize free plan (1 client) in the price-by-client-count table (gm-inh.31.1), not a Gymbo price",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-13"
+      },
+      {
+        "file": "assets/alternatives-main.js",
         "amount": 850,
         "kind": "competitor",
         "competitor": "Trainerize",
