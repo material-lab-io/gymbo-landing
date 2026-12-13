@@ -6,7 +6,7 @@
 // Gymbo framing: "one flat price, no per-client tiers" (never "unlimited clients").
 import type { Post } from "../blog/posts";
 import { GYMBO_FREE_ROW, PRICE_MONTHLY_INR, PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR, PRICE_ANNUAL_INR_DISPLAY } from "../../lib/trialAccess";
-import { inrFromUsd, FX_FOOTNOTE } from "../../lib/fx";
+import { inrFromUsd, FX_FOOTNOTE, USD_INR } from "../../lib/fx";
 
 const truecoach: Post = {
   slug: "truecoach",
@@ -107,19 +107,19 @@ Gymbo is **one flat plan, two ways to pay: ₹${PRICE_MONTHLY_INR}/mo, or ₹${P
 
 const trainerize: Post = {
   slug: "trainerize",
-  title: "trainerize is built for $100 sessions. gymbo is built for india.",
-  dek: "Trainerize is a genuinely strong coaching platform, used by 400,000+ trainers worldwide. But it's priced and shaped for Western coaching businesses. If you're an independent trainer in India charging ₹500–2,500 a session, the dollars, the missing UPI/GST, and no WhatsApp don't fit.",
+  title: "Trainerize alternative for personal trainers in India",
+  dek: "Trainerize is a strong coaching platform, priced in US dollars. If you train clients in India and are paid by UPI or cash, compare the two below before you choose.",
   date: "2026-06-23",
   // metaTitle/metaDescription are unused (no code reads them — see the static
   // build entry instead) but kept in sync so a future edit here isn't a false fix.
   // The served <title>/<meta description> live in alternatives/trainerize/index.html.
   metaTitle: "Trainerize Alternative for Personal Trainers in India | Gymbo",
   metaDescription:
-    `Trainerize is built for $100 sessions. Gymbo is built for how India trains: UPI, GST, WhatsApp, and India pricing from ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo. An honest comparison for independent personal trainers.`,
+    "Trainerize or Gymbo for trainers in India: rupee prices, UPI, session packs and how to move. Trainerize details read in December 2026.",
   faq: [
     {
       q: "Is there a Trainerize alternative for Indian personal trainers?",
-      a: `Yes. Gymbo is built specifically for independent trainers in India (payments in UPI or cash, INR pricing, and reminders you send yourself on WhatsApp), from ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo (₹${PRICE_MONTHLY_INR}/mo billed monthly), one flat plan with no per-client caps. Trainerize is a strong global platform but bills in USD and doesn't support UPI, GST, or WhatsApp.`,
+      a: `Yes. Gymbo is for independent trainers in India: you record UPI or cash payments and send reminders yourself on WhatsApp. Pro is ₹${PRICE_MONTHLY_INR} a month, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month billed yearly.`,
     },
     {
       q: "How much does Trainerize cost in India?",
@@ -127,15 +127,11 @@ const trainerize: Post = {
     },
     {
       q: "Does Trainerize support UPI or GST?",
-      a: "No. Trainerize uses card/Stripe-based billing in USD and is not built for Indian UPI, INR invoicing, or GST compliance. Gymbo records UPI and cash payments in rupees.",
-    },
-    {
-      q: "Can I move my client list from Trainerize to Gymbo?",
-      a: "Gymbo cannot import from another app. Add clients from your phone's contacts, or type them in.",
+      a: "Their pricing page lists US dollar prices plus applicable taxes. It does not list UPI or GST invoices. Gymbo records UPI and cash payments, and the iPhone app makes GST receipts once you add your GSTIN.",
     },
     {
       q: "Is Gymbo cheaper than Trainerize?",
-      a: `For an Indian trainer, substantially. Gymbo is one flat plan from ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo (₹${PRICE_MONTHLY_INR}/mo monthly) regardless of how many clients you have. Trainerize's per-client tiers and add-ons typically put a working trainer at ₹${inrFromUsd(23)}+/mo on annual billing.`,
+      a: "For more than one client, yes, on list price. Gymbo Pro is one price for any number of clients. Trainerize's price rises with clients and add-ons.",
     },
   ],
   bodyMd: `Here's an honest look at both, so you can pick what's actually right for you.
@@ -149,8 +145,9 @@ const trainerize: Post = {
 | Entry price | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo annual) | $9/mo (~₹${inrFromUsd(9)}), caps at **2 clients** |
 | Price for a real 5–20 client roster | **₹${PRICE_MONTHLY_INR}/mo flat, no client caps** | **$23+/mo (~₹${inrFromUsd(23)}+)** on Pro, before add-ons |
 | Pricing model | One flat price: your roster grows, your bill doesn't | Tiered by client count; add-ons stack on top |
-| UPI / INR billing | ✅ Razorpay, priced in ₹ | ❌ USD billing |
-| WhatsApp | ✅ You send reminders yourself | ❌ |
+| UPI / INR billing | ✅ Razorpay, priced in ₹ | Priced in US dollars. UPI not listed on their site |
+| WhatsApp | ✅ You send reminders yourself | Not listed on their site |
+| Session packs | Pack per client; the balance drops when you punch a class | Listed as a feature. The pages we read do not say how sessions left are counted |
 | Sign-in | Phone, Apple, or Google | Email/password |
 | Class punches | A couple of taps, balance updates itself | Programming-led; heavier flow |
 | AI | Ask Gymbo + workout builder | Mature AI Workout Builder |
@@ -159,6 +156,16 @@ const trainerize: Post = {
 | Free trial | ${GYMBO_FREE_ROW} | 30 days, no card |
 
 *Trainerize figures read from trainerize.com/pricing on 28 October 2026 (per-month rates on annual billing; monthly billing is about 10% higher; ${FX_FOOTNOTE}). Re-check trainerize.com/pricing for current numbers.*
+
+## monthly price by number of clients
+
+| Clients | Trainerize | Trainerize in rupees, about | Gymbo Pro |
+|---|---|---|---|
+| 1 | Free | ₹0 | ₹${PRICE_MONTHLY_INR} |
+| 2 | Grow, $9 | ₹${inrFromUsd(9)} | ₹${PRICE_MONTHLY_INR} |
+| 5 | Pro, from $23 | ₹${inrFromUsd(23)} | ₹${PRICE_MONTHLY_INR} |
+
+Trainerize dollar prices read on trainerize.com on 13 December 2026, billed yearly, before taxes and add-ons. Rupees at about ₹${USD_INR} to the dollar (ECB reference rate, 29 October 2026). Gymbo includes GST, and Gymbo Free lets you view and export records but not add clients.
 
 ## where trainerize is genuinely better
 
@@ -189,7 +196,17 @@ Gymbo will not win on feature count, and we're not trying to. We do one thing: m
 
 A real Trainerize seat for a 5–20 client trainer lands around **₹${inrFromUsd(23)}+/mo** on annual billing once you're past the 2-client cheap tier and add payments or nutrition. A real cost against the ₹20,000–50,000/month a mid-career independent trainer typically clears, for software.
 
-Gymbo is **one flat plan, two ways to pay: ₹${PRICE_MONTHLY_INR}/mo, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo on the annual plan (₹${PRICE_ANNUAL_INR_DISPLAY}/yr)**, with no per-client caps. Your roster grows; your bill doesn't.`,
+Gymbo is **one flat plan, two ways to pay: ₹${PRICE_MONTHLY_INR}/mo, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo on the annual plan (₹${PRICE_ANNUAL_INR_DISPLAY}/yr)**, with no per-client caps. Your roster grows; your bill doesn't.
+
+## move from trainerize to gymbo
+
+1. Before you downgrade or cancel, note each client's name, rate and sessions left. Trainerize says clients above the free plan limit are deactivated.
+2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
+3. For a client midway through a pack, record a payment for the sessions they have left.
+4. Add weekly time slots.
+5. Check a few balances against your old records, then cancel.
+
+Adding clients and recording payments are part of Pro. Gymbo cannot import from another app.`,
 };
 
 // Akton (branded "Fitrack") — gym-management software. Differentiate on FIT
@@ -200,77 +217,53 @@ Gymbo is **one flat plan, two ways to pay: ₹${PRICE_MONTHLY_INR}/mo, or ₹${P
 const akton: Post = {
   slug: "akton",
   title: "akton runs gyms. gymbo runs you.",
-  dek: "Akton is good software, for running a gym. QR-code turnstiles, live crowd monitoring, multiple branches, staff payroll, membership lifecycles. If you own a facility, that's a genuinely useful cockpit.",
+  dek: "Akton is gym software: memberships, attendance and QR check-in. Gymbo is for a trainer who works alone, in homes, parks or a society gym.",
   date: "2026-06-24",
   metaTitle: "Akton Alternative for Solo Trainers | Gymbo",
   metaDescription:
-    "Akton runs gyms: QR turnstiles, multi-branch, staff payroll. Gymbo runs you: the solo, mobile trainer with no facility. An honest comparison for independent trainers in India.",
+    "Akton or Gymbo: gym software against an app for one trainer. Who each suits, prices and how to move. Read in December 2026.",
   faq: [
     {
       q: "Is Akton good for independent personal trainers?",
-      a: "Akton is gym-management software, built for gym owners and facility operators, with QR-turnstile attendance, multi-branch management, staff payroll, and membership lifecycles. A solo trainer can install it, but most of it assumes a physical facility you don't have. For an independent, mobile trainer, a solo-first tool like Gymbo is a closer fit.",
+      a: "Its App Store listing names personal trainers, but most of what it lists is for running a gym: memberships, renewals and member check-in.",
     },
     {
       q: "What's the difference between Akton and Gymbo?",
-      a: "Both are India-native (UPI, GST, WhatsApp). The difference is who they're for: Akton runs gyms (members, branches, staff, attendance); Gymbo runs the solo trainer (class punches in a couple of taps, payment tracking, balances) from a phone. Akton is for if you run a gym; Gymbo is for if you are the gym.",
+      a: "Akton runs a gym's members. Gymbo keeps one trainer's classes, payments and balances.",
     },
     {
       q: "Is Gymbo cheaper than Akton?",
-      a: `Akton is priced as a full gym suite with unlimited members; check akton.in for its current price. Gymbo is one flat plan from ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo (₹${PRICE_MONTHLY_INR}/mo monthly) for a focused solo-trainer tool. The right choice is about fit, not the smaller number: a gym suite is wasted on a solo trainer, and a solo tool won't run a facility.`,
+      a: "We cannot say. Akton's listing does not show a price.",
     },
     {
       q: "Does Gymbo have the gym features Akton has?",
-      a: "No, by design. Gymbo has no turnstiles, branches, staff payroll, or crowd monitoring, because an independent trainer doesn't need them. It focuses on the solo trainer's actual job: sessions, payments, balances, and scheduling.",
-    },
-    {
-      q: "Do Akton and Gymbo both work in India with UPI and GST?",
-      a: "Yes. Both record UPI payments and are built for the Indian market. India-native features aren't the deciding factor between them; the deciding factor is whether you run a facility or work solo.",
+      a: "No. Gymbo has no member check-in, staff or branches.",
     },
   ],
-  bodyMd: `But if you're an **independent trainer** (working out of clients' homes, a park, or a society gym, with no turnstile, no front desk, no branches, and no staff), most of that cockpit is dials you'll never touch. Gymbo is built for you: the one-person business, run from your phone.
+  bodyMd: `## the honest comparison
 
-Both are made in India, for India. The real question isn't features or price. It's whether you run a gym, or you *are* the gym.
-
-## the honest comparison
-
-| | **Gymbo** | **Akton** (Fitrack) |
+| | **Gymbo** | **Akton** |
 |---|---|---|
-| Built for | The **solo, mobile** independent trainer | **Gym owners** & facility operators |
-| Where you work | Homes, parks, a society gym, no facility | A physical gym with a door, staff, branches |
-| The main job | Punch a class in a couple of taps; track payments & balances | Run a facility: members, attendance, branches, staff |
-| Anchor features | A couple of taps to punch a class, balances, payment ledger, scheduling | QR-turnstile check-in, crowd monitoring, multi-branch, staff payroll |
-| Client scale | A roster you know by name | Hundreds of gym members |
-| India-native (UPI / GST / WhatsApp) | ✅ | ✅ |
-| Setup | No setup, nothing to configure | Onboard a facility: branches, staff, members |
-| Platform | Web, iPhone (Android app coming soon) | iPhone, Android, web |
-| Price | ₹${PRICE_MONTHLY_INR}/mo (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo annual) | See akton.in (gym suite, unlimited members) |
-| Free trial | ${GYMBO_FREE_ROW} | Not clearly stated |
+| Built for | A trainer working alone | Gym owners and fitness business managers; the listing also names personal trainers |
+| Main job | Punch classes, record payments, see balances | Memberships, attendance, renewals and member engagement |
+| Check-in | You punch the class | QR check-in by members |
+| Session packs | Pack per client; the balance drops when you punch a class | Not listed |
+| Reminders | You send them yourself | Automated reminders listed |
+| Apps | Web and iPhone. Android coming soon | iPhone apps for owner and members |
+| Price in rupees | ₹${PRICE_MONTHLY_INR} a month, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month billed yearly, GST included | Not listed. Free download; one subscription covers both apps |
 
-*Both are India-native: UPI, GST, and WhatsApp aren't the difference here. The difference is who the product is built for.*
+*Akton details are from the Akton and Akton Coach listings on the App Store in India, read 13 December 2026.*
 
 ## where akton is genuinely better
 
 If you run a gym or a studio, Akton is built for exactly that, and it does a lot well:
 
-- **Facility operations.** QR-code attendance, live crowd and occupancy monitoring, membership lifecycles, and automated renewals: a real operations stack for a physical space.
-- **Multi-branch and staff.** Manage members across branches and handle staff attendance and trainer payouts from one place.
-- **Lead management.** A pipeline to convert walk-ins and enquiries into members.
-- **A member-facing app.** Branded app with streaks, leaderboards, and progress, useful for gyms that want community and retention.
-- **A full suite for one price.** Unlimited members under one plan is a strong deal *if you're running a facility*.
+- QR check-in and a live view of how busy the gym is.
+- Membership sign-ups, renewals and expiry tracking.
+- Automated reminders to inactive members.
+- A member app with goals and competitions.
 
 None of this is a knock on Akton. It's a complete tool for a gym owner. It's just built for a different person than you, if you're solo.
-
-## the 80% a solo trainer won't use
-
-A facility cockpit assumes a facility. As an independent trainer, here's what Akton is built around that simply doesn't map to your day:
-
-- **QR-turnstile check-in**: you don't have a turnstile; you have a client in front of you.
-- **Live crowd / occupancy monitoring**: there's no crowd to monitor.
-- **Multi-branch sync**: you don't have branches.
-- **Staff attendance & payroll**: you're a business of one; there's no staff to pay out.
-- **Membership lifecycle for hundreds of members**: you have a roster you know by name, not hundreds of members to manage.
-
-Install a gym-management suite as a solo trainer and you spend your time stepping around the 80% you don't need to reach the 20% that's actually your job: punch the class, record the payment, know the balance.
 
 ## what gymbo does instead
 
@@ -279,16 +272,16 @@ Gymbo strips it down to the one-person business:
 - **Punch a class in a couple of taps**: balances update themselves.
 - **Payment tracking with a running ledger**: see who's paid, who owes, who's running low; send a reminder when you need to.
 - **UPI and cash payments**, recorded in the app.
-- **A real schedule**: day, week, and month views with conflict detection.
+- A schedule with day, week and month views. The iPhone app flags a clash.
 - **A workout builder** with a template library.
-- **No setup.** No branches, staff, or turnstiles to configure.
+- No gym to set up. You add your clients and start.
 
 ## when to choose which
 
 **Choose Akton if:**
-- You own or run a gym, studio, or multi-branch facility.
-- You need member management, attendance, staff/payroll, and lead pipelines.
-- You're managing hundreds of members and a team.
+- You run a gym or studio.
+- Your members check themselves in.
+- You want reminders sent automatically.
 
 **Choose Gymbo if:**
 - You're an independent trainer and the business is *you*.
@@ -297,9 +290,17 @@ Gymbo strips it down to the one-person business:
 
 ## on price, honestly
 
-Akton may well list a lower number. But it's pricing a gym's operating system, with unlimited members, for a facility. You'd be paying for a cockpit and using a corner of it.
+Akton's listing does not show a price, so ask them for one. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month billed yearly.
 
-Gymbo is one flat plan from ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo (₹${PRICE_MONTHLY_INR}/mo billed monthly) for a tool built to do one job (run your one-person training business) well. That's less than the cost of a single recovered no-show. The question isn't which number is smaller; it's which tool fits the business you actually run.`,
+## move from akton to gymbo
+
+1. Before you cancel, note each client's name, rate and sessions left.
+2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
+3. For a client midway through a pack, record a payment for the sessions they have left.
+4. Add weekly time slots.
+5. Check a few balances against your old records, then cancel.
+
+Adding clients and recording payments are part of Pro. Gymbo cannot import from another app.`,
 };
 
 // gm-cz1.13 batch 1: CoachFit comparison. Copy: gymbo_gtm pm growth/pages-batch1/coachfit-alternative.md.
@@ -442,6 +443,7 @@ const ALT_NAMES: Record<string, string> = {
 export const ALT_RELATED: Record<string, { href: string; label: string }[]> = Object.fromEntries(
   ALTERNATIVES.map((p) => [p.slug, [
     { href: "/pricing/", label: "Pricing" },
+    ...(p.slug === "trainerize" || p.slug === "akton" ? [{ href: "/session-pack-tracker/", label: "Session pack tracker" }] : []),
     ...(p.slug === "coachfit" ? [{ href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/", label: "Best apps for independent personal trainers in India" }] : []),
     ...ALTERNATIVES.filter((o) => o.slug !== p.slug).map((o) => ({ href: `/alternatives/${o.slug}/`, label: `${ALT_NAMES[o.slug]} alternative` })),
   ]]),
