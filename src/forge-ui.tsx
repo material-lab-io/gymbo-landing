@@ -270,6 +270,8 @@ const FORGE_CSS = `
            would trade one violation for another. */
         .table-scroll:focus-visible{outline:2px solid var(--c-brand);outline-offset:3px;border-radius:6px}
         .article-prose th,.article-prose td{border:1px solid var(--c-line);padding:10px 12px;text-align:left;vertical-align:top}
+        /* gm-inh.31.1 (designer): tighter cell sides on phones so a four-column price table fits from 360 up. */
+        @media (max-width:480px){.article-prose th,.article-prose td{padding-left:6px;padding-right:6px}}
         .article-prose thead th{background:rgba(245,158,11,0.08);font-family:var(--font-serif);color:var(--c-ink)}
         .article-prose tbody td:first-child{color:var(--c-ink);font-weight:600}
         @keyframes waiting-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(245,158,11,.22)}50%{transform:scale(1.06);box-shadow:0 0 0 9px rgba(245,158,11,0)}}
