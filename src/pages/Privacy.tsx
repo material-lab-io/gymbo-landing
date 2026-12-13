@@ -200,6 +200,7 @@ export function Privacy() {
                 'To raise a privacy question or grievance, contact us at <!--email_off--><a href="mailto:grievance@getgymbo.com">grievance@getgymbo.com</a><!--/email_off-->. We aim to respond within 30 days.',
             }}
           />
+          <p>Grievance Officer: Kaushik Naarayan, <a href="mailto:grievance@getgymbo.com">grievance@getgymbo.com</a>.</p>
           <p>
             If you appear in an exercise video shown in Gymbo, or you hold rights in one, you can ask us to remove it with our{" "}
             <a href="/m/takedown">video removal request form</a>, and we stop serving that video from our servers while we review your request. A takedown stops new delivery from our servers. Copies that were already cached on a CDN or on a device may remain available until their cache lifetime ends, which is up to one year for the exercise images and videos.
