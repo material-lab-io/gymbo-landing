@@ -519,7 +519,7 @@ export default function App() {
             <p id="support" className="text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>
               {`${HOME.footer.support} `}<a href="mailto:hello@getgymbo.com" className="inline-flex items-center min-h-11 underline" style={{ color: F.boneMuted }}>hello@getgymbo.com</a>
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-x-4">
               <a href="https://www.linkedin.com/company/materiallab-io/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
               <a href={WHATSAPP_PLAIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>WhatsApp</a>
               <a data-testid="made-by" href={HOME.footer.madeBy.href} target="_blank" rel="noopener" className="md:order-last inline-flex items-center justify-center min-h-11 text-[12px] underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted, fontFamily: SANS }}>
@@ -535,7 +535,7 @@ export default function App() {
       </footer>
 
       {/* ───────── mobile sticky CTA ───────── */}
-      <BottomNavCards show={showStickyCTA && !barHiddenBySection} />
+      <BottomNavCards show={showStickyCTA} cta={!barHiddenBySection} />
       <CookieConsent />
     </div>
     </WaitlistOverlayProvider>

@@ -11,7 +11,7 @@ const CARDS = [
   { id: "faq", title: HOME.nav.faq, line: HOME.faq.items[0].q },
 ];
 
-export function BottomNavCards({ show }: { show: boolean }) {
+export function BottomNavCards({ show, cta }: { show: boolean; cta: boolean }) {
   const [open, setOpen] = useState(false);
   const v = ctaVisual("secondary", { dark: true });
   useEffect(() => {
@@ -37,10 +37,10 @@ export function BottomNavCards({ show }: { show: boolean }) {
         </div>
       ) : null}
       <div className="flex gap-2">
-        <button type="button" aria-expanded={open} aria-controls="section-cards" onClick={() => setOpen(!open)} className={v.className} style={v.style}>
+        <button type="button" data-testid="sections-toggle" aria-expanded={open} aria-controls="section-cards" onClick={() => setOpen(!open)} className={`${v.className}${cta ? "" : " flex-1"}`} style={v.style}>
           {open ? "Close" : "Sections"}
         </button>
-        <StartFreeCTA dark position="footer-bar" className="flex-1" />
+        {cta ? <StartFreeCTA dark position="footer-bar" className="flex-1" /> : null}
       </div>
     </div>
   );
