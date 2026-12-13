@@ -45,6 +45,7 @@ export const REMINDER_TOOL: ToolDef = {
     { href: "/guide/take-payments-upi-personal-trainer/", label: "Take payments by UPI" },
     { href: "/tools/client-measurement-sheet/", label: "Client measurement and progress sheet" },
     { href: "/tools/session-price-calculator/", label: "Session price calculator" },
+    { href: "/gym-fees-app/", label: "Gym fees app for trainers" },
   ],
 };
 
@@ -105,6 +106,7 @@ export const PUNCH_TOOL: ToolDef = {
     { href: "/tools/invoice-generator/", label: "Invoice generator for personal trainers" },
     { href: "/tools/client-measurement-sheet/", label: "Client measurement and progress sheet" },
     { href: "/tools/session-price-calculator/", label: "Session price calculator" },
+    { href: "/attendance-app-for-trainers/", label: "Attendance app for trainers" },
   ],
 };
 
