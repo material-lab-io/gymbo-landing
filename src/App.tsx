@@ -6,7 +6,7 @@ import { DemoFrame, ScreenshotFrame, type ClipMap } from "./components/PhoneMock
 import { InlineWaitlist } from "./components/InlineWaitlist";
 import { WaitlistOverlayProvider } from "./lib/waitlistOverlay";
 import { useReducedMotion } from "./hooks/useReducedMotion";
-import { F, PAGE_BLACK, SANS, WHATSAPP_PLAIN, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, WaitlistPlainButton, StartFreeCTA, LogInLink } from "./forge-ui";
+import { F, PAGE_BLACK, SANS, WHATSAPP_PLAIN, scrollToId, signupCtaProps, ForgeStyle, Eyebrow, WaitlistPlainButton, StartFreeCTA, LogInLink, WhatsAppTextLink } from "./forge-ui";
 import { FIGURE_SURFACE } from "./figure-surface";
 import { PRICE_MONTHLY_INR, START_FREE_LABEL, ANDROID_SOON_LINE, APP_STORE_URL } from "./lib/trialAccess";
 import { AppStoreBadge } from "./components/AppStoreBadge";
@@ -474,7 +474,7 @@ export default function App() {
               <StartFreeCTA dark size="lg" position="final" className="w-full sm:w-auto" />
             </Reveal>
             <Reveal className="mt-1">
-              <a href={WHATSAPP_PLAIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 text-[14px] underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted, fontFamily: SANS }}>{HOME.closing.talk}</a>
+              <WhatsAppTextLink location="cta-section">{HOME.closing.talk}</WhatsAppTextLink>
             </Reveal>
             {/* gy-pedlp6: the iPhone app is live. Badge as supplied by Apple; the Android line is plain text (nothing to link yet). */}
             <Reveal className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">

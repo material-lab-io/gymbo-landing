@@ -167,6 +167,16 @@ export function WhatsAppButton({ location, children }: { location: CtaLocation; 
   );
 }
 
+/** gm-1jc.3: "Talk to the founder" as a plain text link (Start free is the one filled CTA). Same event and hooks as the buttons. */
+export function WhatsAppTextLink({ location, children }: { location: CtaLocation; children: React.ReactNode }) {
+  return (
+    <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" onClick={() => trackCta("whatsapp_cta_click", location)} data-cta="whatsapp" data-cta-location={location}
+      className="inline-flex items-center min-h-11 text-[14px] underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted, fontFamily: SANS }}>
+      {children}
+    </a>
+  );
+}
+
 /** Smooth-scroll to an in-page anchor by id (used by CTAs + nav). */
 export function scrollToId(id: string) {
   const el = document.getElementById(id);

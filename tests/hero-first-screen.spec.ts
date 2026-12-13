@@ -69,15 +69,16 @@ for (const [w, h] of [[320, 568], [360, 560], [375, 667], [390, 664]] as const) 
       return { stageIsContext, fgMasked, photo: cs('.gh-photo').zIndex, word: cs('.gh-big').zIndex, cutout: cs('.gh-fg').zIndex };
     });
     expect(layers, 'photo < GYMBO < phone cutout').toEqual({ stageIsContext: false, fgMasked: false, photo: 'auto', word: '2', cutout: '3' });
-    // The nav Start free comes back once the hero's has scrolled away.
+    // gm-1jc.3: once the hero's has scrolled away the bottom bar carries Start free; the nav one stays hidden so there is one.
     await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-testid="hero-section"]')!.getBoundingClientRect().bottom + 200));
-    await expect(page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]')).toBeVisible();
+    await expect(page.locator('[data-fixed-chrome="sticky-cta"] a[data-cta="start-free"]')).toBeVisible();
+    await expect(page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]')).toBeHidden();
   });
 }
-test('desktop 1440x900 keeps Talk to the founder and the nav Start free (spec is phones only)', async ({ page }) => {
+test('desktop 1440x900: nav Start free, and no Talk to the founder in the hero (gm-1jc.3)', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await settle(page);
-  await expect(page.locator('[data-testid="hero-section"] [data-cta="whatsapp"]')).toBeVisible();
+  await expect(page.locator('[data-testid="hero-section"] [data-cta="whatsapp"]')).toHaveCount(0);
   await expect(page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]')).toBeVisible();
 });
