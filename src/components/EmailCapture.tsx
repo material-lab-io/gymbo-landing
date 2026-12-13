@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from "react";
-import { F, SANS, SHADOW } from "../forge-ui";
+import { F, SANS, ctaVisual } from "../forge-ui";
 import { looksLikeEmail, normalizeEmail } from "../lib/emailShape.mjs";
 import { getAttributionSource } from "../lib/attribution";
 import { CAPTURE_BUTTON, CAPTURE_LINE, CAPTURE_SUCCESS, CONSENT_LINE, CONSENT_VERSION, captureEnabled } from "../content/capture";
@@ -20,6 +20,8 @@ function track(event: string, data: Record<string, string>) {
 }
 
 export function EmailCapture({ form, dark = false }: { form: string; dark?: boolean }) {
+  // Secondary (outline) button from the vendored Forge tokens, so Start free stays the one filled button (gm-inh.7.1.2).
+  const sub = ctaVisual("secondary", { dark });
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [email, setEmail] = useState("");
@@ -79,20 +81,21 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
             <input
               id={inputId}
               type="email"
+              placeholder="name@example.com"
               inputMode="email"
               autoComplete="email"
               value={email}
               onChange={(ev) => setEmail(ev.target.value)}
               aria-invalid={status === "bad_email"}
               aria-describedby={`${msgId} ${id}-consent`}
-              className="w-full rounded-xl px-4 h-12 text-[15px] outline-none gy-focus-ring-light focus-visible:ring-2"
+              className="w-full rounded-xl px-4 h-12 text-[15px] outline-none placeholder:text-[var(--g-text-placeholder)] gy-focus-ring-light focus-visible:ring-2"
               style={{ background: "var(--g-color-neutral-light-0)", border: "1px solid var(--g-color-grey-icon-muted-light)", color: F.ink, fontFamily: SANS }}
             />
             <button
               type="submit"
               disabled={status === "sending"}
-              className="inline-flex items-center justify-center h-12 px-6 rounded-full font-bold text-[15px] shrink-0 gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: dark ? F.amber : F.marigold, color: F.onCta, boxShadow: SHADOW.cta, fontFamily: SANS }}
+              className={`${sub.className} shrink-0 disabled:opacity-50 disabled:cursor-not-allowed`}
+              style={sub.style}
             >
               {CAPTURE_BUTTON}
             </button>
