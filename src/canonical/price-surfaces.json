@@ -749,6 +749,12 @@
         "kind": "editorial"
       },
       {
+        "file": "assets/tools-main.js",
+        "amount": 10,
+        "reason": "the session price calculator's rounding step in its working line ('rounded up to ₹10', gm-inh.5); not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
         "file": "tools/session-punch-card/index.html",
         "amount": 6000,
         "reason": "example value prefilled in a free tool's form field (gm-c9g.10 punch card), the trainer overwrites it; not a Gymbo price",

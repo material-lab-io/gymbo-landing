@@ -11,7 +11,7 @@ import { priceSessions, type GstMode, type Pack, type PackInput } from "../../li
 // (on screen only); the price card (one SVG, the only thing printed or saved) never shows income, costs or gym share.
 
 const PRINT_CSS = printSvgCss("price-card");
-const W = 1000, PAD = 56, ROW_H = 124;
+const W = 720, PAD = 44, ROW_H = 124;
 const ink = { fill: "var(--c-ink)" } as const;
 
 function CardSvg({ packs, gstLine }: { packs: Pack[]; gstLine: string }) {

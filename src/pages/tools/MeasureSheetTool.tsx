@@ -9,7 +9,9 @@ import { analyse, emptyRow, keepSheet, loadSheet, readFigure, MEASURES, MAX_ROWS
 // gm-inh.5: client measurement + progress sheet. Entries live in React state; they reach localStorage only when
 // the trainer ticks "Save on this phone" (pm ruling 13 Dec), and nothing typed here is ever sent. The sheet is one SVG.
 
-const PRINT_CSS = printSvgCss("measure-sheet");
+// On a phone the preview scrolls sideways at a readable size; print and PNG use the whole sheet.
+const PRINT_CSS = printSvgCss("measure-sheet") + `
+@media print { .ms-scroll { overflow: visible !important; } #measure-sheet { min-width: 0 !important; } }`;
 const W = 1000, PAD = 40, DATE_W = 150, COL_W = (W - 2 * PAD - DATE_W) / MEASURES.length, ROW_H = 46;
 const ink = { fill: "var(--c-ink)" } as const;
 const muted = { fill: "var(--c-ink-label)" } as const;
@@ -57,7 +59,7 @@ function SheetSvg({ a, name, unit, measure }: { a: Analysis; name: string; unit:
   const last = a.rows[a.rows.length - 1];
   const summary = [heading, last && shortDate(last.date)].filter(Boolean).join(", ");
   return (
-    <svg id="measure-sheet" role="img" aria-label={summary} viewBox={`0 0 ${W} ${H}`} width="100%" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", fontFamily: SANS }}>
+    <svg id="measure-sheet" role="img" aria-label={summary} viewBox={`0 0 ${W} ${H}`} width="100%" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", fontFamily: SANS, minWidth: 640 }}>
       <rect x="1" y="1" width={W - 2} height={H - 2} rx="28" style={{ fill: "var(--g-color-neutral-light-0)", stroke: "var(--c-line)", strokeWidth: 2 }} />
       <rect x="1" y="1" width={W - 2} height="14" rx="7" style={{ fill: "var(--g-color-brand-marigold-500)" }} />
       <FitText maxWidth={W - 2 * PAD} x={PAD} y="90" fontSize="44" minFontSize={32} fontWeight="900" style={{ ...ink, fontFamily: SERIF }}>{heading}</FitText>
@@ -214,7 +216,7 @@ export function MeasureSheetTool() {
                 </select>
               </Field>
             )}
-            <div ref={sheetRef}><SheetSvg a={a} name={name} unit={unit} measure={measure} /></div>
+            <div ref={sheetRef} className="ms-scroll overflow-x-auto rounded-2xl gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2" tabIndex={0} role="region" aria-label={C.heading}><SheetSvg a={a} name={name} unit={unit} measure={measure} /></div>
           </>
         )}
         <div className="flex flex-wrap items-center gap-3">
