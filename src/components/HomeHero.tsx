@@ -11,7 +11,7 @@
 // prefers-reduced-motion: no rise, no sweep, no moving word; the screen shows its poster (the loop's first frame).
 // Strings: src/content/home.ts (HOME.hero); the tagline halves are HOME.hero.title.left / .right, set either side of the phone.
 import { useEffect, useRef } from "react";
-import { WhatsAppCTA, StartFreeCTA } from "../forge-ui";
+import { StartFreeCTA } from "../forge-ui";
 import { HOME } from "../content/home";
 import { AppStoreBadge } from "./AppStoreBadge";
 
@@ -177,7 +177,6 @@ export function HomeHero({ prefersReduced }: { prefersReduced: boolean }) {
           <p className="gh-body">{HOME.hero.sub.lead}{HOME.hero.sub.rest}</p>
           <div className="gh-dock">
             <StartFreeCTA size="lg" position="hero" />
-            <WhatsAppCTA dark size="lg" location="hero" variant="secondary" glyph={false} className="gh-ghost">{HOME.hero.talk}</WhatsAppCTA>
             {/* gy-hh1ily (Kaushik 9 Dec): Start free + the App Store badge on the first screen without scrolling. */}
             <div className="gh-plat"><AppStoreBadge location="hero" /></div>
           </div>
