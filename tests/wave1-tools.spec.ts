@@ -84,3 +84,21 @@ test('measurement sheet: change and chart, saving is opt-in, clear removes it', 
   expect(bodies.filter((b) => /Zarqa/i.test(b))).toEqual([]);
   expect(await noOverflow(page)).toBe(true);
 });
+
+// gm-inh.5.5: the two tools shipped with no inbound links (qa). Keep them linked from the older tools and one guide each.
+test.describe('inbound links to the measurement sheet and price calculator', () => {
+  for (const from of ['invoice-generator', 'payment-reminder', 'client-session-tracker', 'session-punch-card']) {
+    test(`/tools/${from}/ Related lists both`, async ({ page }) => {
+      await page.goto(`/tools/${from}/`);
+      const related = page.getByRole('navigation', { name: 'Related' });
+      await expect(related.locator('a[href="/tools/client-measurement-sheet/"]')).toHaveCount(1);
+      await expect(related.locator('a[href="/tools/session-price-calculator/"]')).toHaveCount(1);
+    });
+  }
+  for (const [guide, tool] of [['how-much-to-charge-personal-trainer-india', 'session-price-calculator'], ['train-smarter-fitness-trainer', 'client-measurement-sheet']]) {
+    test(`/guide/${guide}/ links ${tool}`, async ({ page }) => {
+      await page.goto(`/guide/${guide}/`);
+      await expect(page.locator(`a[href="/tools/${tool}/"]`)).toHaveCount(1);
+    });
+  }
+});
