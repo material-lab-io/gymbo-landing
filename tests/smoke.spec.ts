@@ -120,8 +120,9 @@ test('every card has phone-only art: two real clips that play, one cropped demo,
   }
   await expect(page.getByTestId('pillar-demo')).toHaveCount(3);
   for (const [id, clip] of CLIPS) {
-    const video = page.getByTestId(`pillar-clip-${id}`).locator('video');
-    await video.scrollIntoViewIfNeeded();
+    const frame = page.getByTestId(`pillar-clip-${id}`);
+    await frame.scrollIntoViewIfNeeded(); // the <video> mounts once its card is on screen
+    const video = frame.locator('video');
     await expect(video.locator('source')).toHaveAttribute('src', `/clips/${clip}-dark.mp4`);
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10000 }).toBeGreaterThan(0.05);
   }
