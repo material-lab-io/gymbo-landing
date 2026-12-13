@@ -24,6 +24,8 @@ export const INVOICE_TOOL: ToolDef = {
     { href: "/tools/payment-reminder/", label: "Payment reminder message generator" },
     { href: "/fee-reminders/", label: "Fee reminders for personal trainers" },
     { href: "/session-pack-tracker/", label: "Session pack tracker" },
+    { href: "/tools/client-measurement-sheet/", label: "Client measurement and progress sheet" },
+    { href: "/tools/session-price-calculator/", label: "Session price calculator" },
   ],
 };
 
@@ -41,6 +43,9 @@ export const REMINDER_TOOL: ToolDef = {
     { href: "/tools/invoice-generator/", label: "Invoice generator for personal trainers" },
     { href: "/fee-reminders/", label: "Fee reminders for personal trainers" },
     { href: "/guide/take-payments-upi-personal-trainer/", label: "Take payments by UPI" },
+    { href: "/tools/client-measurement-sheet/", label: "Client measurement and progress sheet" },
+    { href: "/tools/session-price-calculator/", label: "Session price calculator" },
+    { href: "/gym-fees-app/", label: "Gym fees app for trainers" },
   ],
 };
 
@@ -59,6 +64,8 @@ export const TRACKER_TOOL: ToolDef = {
     { href: "/tools/session-punch-card/", label: "Free session punch card for personal trainers" },
     { href: "/session-pack-tracker/", label: "Session pack tracker" },
     { href: "/tools/payment-reminder/", label: "Payment reminder message generator" },
+    { href: "/tools/client-measurement-sheet/", label: "Client measurement and progress sheet" },
+    { href: "/tools/session-price-calculator/", label: "Session price calculator" },
   ],
 };
 
@@ -97,6 +104,9 @@ export const PUNCH_TOOL: ToolDef = {
     { href: "/tools/client-session-tracker/", label: "Client session tracker sheet" },
     { href: "/tools/payment-reminder/", label: "Payment reminder message generator" },
     { href: "/tools/invoice-generator/", label: "Invoice generator for personal trainers" },
+    { href: "/tools/client-measurement-sheet/", label: "Client measurement and progress sheet" },
+    { href: "/tools/session-price-calculator/", label: "Session price calculator" },
+    { href: "/attendance-app-for-trainers/", label: "Attendance app for trainers" },
   ],
 };
 

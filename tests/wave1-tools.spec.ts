@@ -84,3 +84,37 @@ test('measurement sheet: change and chart, saving is opt-in, clear removes it', 
   expect(bodies.filter((b) => /Zarqa/i.test(b))).toEqual([]);
   expect(await noOverflow(page)).toBe(true);
 });
+
+// gm-inh.5.5: the two tools shipped with no inbound links (qa). Keep them linked from the older tools and one guide each.
+test.describe('inbound links to the measurement sheet and price calculator', () => {
+  for (const from of ['invoice-generator', 'payment-reminder', 'client-session-tracker', 'session-punch-card']) {
+    test(`/tools/${from}/ Related lists both`, async ({ page }) => {
+      await page.goto(`/tools/${from}/`);
+      const related = page.getByRole('navigation', { name: 'Related' });
+      await expect(related.locator('a[href="/tools/client-measurement-sheet/"]')).toHaveCount(1);
+      await expect(related.locator('a[href="/tools/session-price-calculator/"]')).toHaveCount(1);
+    });
+  }
+  for (const [guide, tool] of [['how-much-to-charge-personal-trainer-india', 'session-price-calculator'], ['train-smarter-fitness-trainer', 'client-measurement-sheet']]) {
+    test(`/guide/${guide}/ links ${tool}`, async ({ page }) => {
+      await page.goto(`/guide/${guide}/`);
+      await expect(page.locator(`a[href="/tools/${tool}/"]`)).toHaveCount(1);
+    });
+  }
+});
+
+// gm-inh.5.5 (Ahrefs, 13 Dec): no sitemap page may be reachable from the sitemap alone. Reads the prerendered HTML of every URL.
+test('no orphan pages: every sitemap URL is linked from at least one other page', async ({ request }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'same HTML on both projects');
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const paths = [...xml.matchAll(/<loc>https:\/\/getgymbo\.com([^<]*)<\/loc>/g)].map((m) => m[1] || '/');
+  expect(paths.length, 'positive control: the sitemap was read').toBeGreaterThan(30);
+  const linked = new Set<string>();
+  for (const from of paths) {
+    const res = await request.get(from);
+    expect(res.status(), from).toBe(200);
+    for (const m of (await res.text()).matchAll(/<a\s[^>]*?href="(?:https:\/\/getgymbo\.com)?(\/[^"#?]*)[^"]*"/g)) if (m[1] !== from) linked.add(m[1]);
+  }
+  // /session-tracker/ becomes a 301 to /session-pack-tracker/ in gm-inh.28.1 (growth pm 13 Dec), so it gets no new link.
+  expect(paths.filter((p) => p !== '/' && p !== '/session-tracker/' && !linked.has(p))).toEqual([]);
+});

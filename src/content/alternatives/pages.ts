@@ -435,28 +435,17 @@ Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and
 export const ALTERNATIVES: Post[] = [truecoach, trainerize, akton, coachfit, everfit, myPtHub, fitbudd];
 
 /** Related links rendered under an alternatives page (only pages live in the same build). */
-export const ALT_RELATED: Record<string, { href: string; label: string }[]> = {
-  "everfit": [
-    { href: "/pricing/", label: "Pricing" },
-    { href: "/alternatives/truecoach/", label: "TrueCoach alternative" },
-    { href: "/alternatives/trainerize/", label: "Trainerize alternative" },
-  ],
-  "my-pt-hub": [
-    { href: "/pricing/", label: "Pricing" },
-    { href: "/alternatives/truecoach/", label: "TrueCoach alternative" },
-    { href: "/alternatives/trainerize/", label: "Trainerize alternative" },
-  ],
-  "fitbudd": [
-    { href: "/pricing/", label: "Pricing" },
-    { href: "/alternatives/truecoach/", label: "TrueCoach alternative" },
-    { href: "/alternatives/trainerize/", label: "Trainerize alternative" },
-  ],
-  coachfit: [
-    { href: "/pricing/", label: "Pricing" },
-    { href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/", label: "Best apps for independent personal trainers in India" },
-    { href: "/alternatives/akton/", label: "Akton alternative" },
-  ],
+// gm-inh.5.5: every alternatives page links all its siblings, so none is reachable from the sitemap alone.
+const ALT_NAMES: Record<string, string> = {
+  truecoach: "TrueCoach", trainerize: "Trainerize", akton: "Akton", coachfit: "CoachFit", everfit: "Everfit", "my-pt-hub": "My PT Hub", fitbudd: "FitBudd",
 };
+export const ALT_RELATED: Record<string, { href: string; label: string }[]> = Object.fromEntries(
+  ALTERNATIVES.map((p) => [p.slug, [
+    { href: "/pricing/", label: "Pricing" },
+    ...(p.slug === "coachfit" ? [{ href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/", label: "Best apps for independent personal trainers in India" }] : []),
+    ...ALTERNATIVES.filter((o) => o.slug !== p.slug).map((o) => ({ href: `/alternatives/${o.slug}/`, label: `${ALT_NAMES[o.slug]} alternative` })),
+  ]]),
+);
 
 export function alternativeBySlug(slug: string): Post | undefined {
   return ALTERNATIVES.find((p) => p.slug === slug);
