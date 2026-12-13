@@ -29,7 +29,7 @@ test('price calculator: rate, pack card, GST, and no income or costs on the card
   await expect(page.getByTestId('price-result')).toContainText('₹730 per session');
   await expect(page.getByTestId('price-result')).toContainText('GST added');
   const card = page.locator('#price-card');
-  await expect(card).toContainText('8 classes, ₹5,840 (₹730 per class)');
+  await expect(card).toContainText('8 sessions, ₹5,840 (₹730 per session)');
   await expect(card).toContainText('Price includes 10% GST');
   await expect(card).not.toContainText('61,237');
   await expect(card).not.toContainText('4,321');
