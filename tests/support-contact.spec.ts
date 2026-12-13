@@ -11,7 +11,7 @@ import { test, expect } from '@playwright/test';
  * wrapper that tells Cloudflare to leave it alone. The live check after deploy
  * is the proof that Cloudflare honours it.
  */
-const ADDRESS = 'damini@materiallab.io';
+const ADDRESS = 'hello@getgymbo.com';
 
 test('served HTML (no JavaScript) shows a labelled support contact inside email_off', async ({ request }) => {
   const html = await (await request.get('/')).text();

@@ -63,7 +63,7 @@ export function FoundingPartnerTerms() {
             <li
               dangerouslySetInnerHTML={{
                 __html:
-                  'Questions: <!--email_off--><a href="mailto:damini@materiallab.io">damini@materiallab.io</a><!--/email_off-->. Privacy concerns: <!--email_off--><a href="mailto:damini@materiallab.io">damini@materiallab.io</a> or <a href="mailto:kaushik@materiallab.io">kaushik@materiallab.io</a><!--/email_off-->.',
+                  'Questions: <!--email_off--><a href="mailto:hello@getgymbo.com">hello@getgymbo.com</a><!--/email_off-->. Privacy concerns: <!--email_off--><a href="mailto:grievance@getgymbo.com">grievance@getgymbo.com</a><!--/email_off-->.',
               }}
             />
           </ul>
