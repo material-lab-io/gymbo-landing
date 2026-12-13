@@ -228,3 +228,32 @@ test('GTM stays out of everything that is not a marketing page', () => {
   const hits = files.filter((f) => /googletagmanager|GTM-M9DFKW9H|GTM-5FXQ2X5P|CookieConsent/.test(readFileSync(f, 'utf8')));
   expect(hits).toEqual([]);
 });
+
+// gm-381: the 44 px box must also TAKE the tap. The sentence above overlaps its top padding, and plain inline
+// text wins over a block, so the box measured 44 px while only about 26 px of it opened the link.
+for (const width of [320, 375, 390, 1440]) {
+  test(`privacy link takes taps over its whole 44 px at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const link = banner(page).getByRole('link', { name: 'Read the privacy policy' });
+    await expect(link).toBeVisible();
+    const result = await link.evaluate((a) => {
+      const r = a.getBoundingClientRect();
+      const words = a.querySelector('span')!.getBoundingClientRect();
+      const x = words.left + words.width / 2;
+      const misses: number[] = [];
+      for (let y = Math.ceil(r.top) + 1; y < r.bottom - 1; y += 2) {
+        const hit = document.elementFromPoint(x, y);
+        if (!hit || !a.contains(hit)) misses.push(Math.round(y - r.top));
+      }
+      const buttons = [...a.closest('section')!.querySelectorAll('button')].map((b) => {
+        const q = b.getBoundingClientRect();
+        return b.contains(document.elementFromPoint(q.left + q.width / 2, q.top + 1));
+      });
+      return { height: r.height, misses, buttons };
+    });
+    expect(result.height).toBeGreaterThanOrEqual(44);
+    expect(result.misses, 'rows of the link box (px from its top) that do not open the link').toEqual([]);
+    expect(result.buttons, 'the link box must not cover Accept or Decline').toEqual([true, true]);
+  });
+}
