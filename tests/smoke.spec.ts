@@ -112,7 +112,7 @@ const CLIPS = [['revenue', 'clip-punch'], ['organized', 'clip-clients']] as cons
 test('every card has phone-only art: two real clips that play, one cropped demo, one framed capture', async ({ page }) => {
   await page.goto('/');
   for (const [id, slug] of [['workouts', 'card-builder']]) {
-    const art = page.getByTestId(`pillar-${id}`).getByTestId('gallery-device-art');
+    const art = page.getByTestId(`pillar-band-${id}`).getByTestId('gallery-device-art');
     await art.scrollIntoViewIfNeeded();
     await expect(art).toHaveCount(1);
     await expect(art.locator('img').first()).toHaveAttribute('src', `/screens/gallery/${slug}.png`);
