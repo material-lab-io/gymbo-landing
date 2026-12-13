@@ -280,10 +280,10 @@ const FORGE_CSS = `
         .gy-art [data-testid^="pillar-art-crop"] :is(video,img){mix-blend-mode:lighten}
         .gy-numeral{flex:none;font-family:var(--font-serif);font-weight:900;font-size:64px;line-height:.9;pointer-events:none;color:var(--g-color-brand-marigold-500);background:radial-gradient(ellipse 90% 120% at 50% 0%,var(--g-color-brand-marigold-text-dark-hc) 0%,var(--g-color-brand-marigold-500) 45%,var(--g-color-brand-amber-text-light) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
         @media (min-width:1024px){
-          .gy-card{grid-template-areas:"head art" "body body";grid-template-columns:minmax(0,1fr) 280px;margin-top:56px}
+          .gy-card{grid-template-areas:"head art" "body body";grid-template-columns:minmax(0,1fr) 230px;margin-top:56px}
           .gy-head{flex-direction:column;align-self:end}
           .gy-numeral{font-size:150px}
-          .gy-art{max-width:280px;justify-self:end}
+          .gy-art{max-width:230px;justify-self:end}
         }
         @media (prefers-reduced-motion:reduce){
           .hero-rise,.hero-fade{opacity:1!important;transform:none!important;animation:none!important}

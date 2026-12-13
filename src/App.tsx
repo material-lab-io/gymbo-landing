@@ -522,11 +522,13 @@ export default function App() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a href="https://www.linkedin.com/company/materiallab-io/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>LinkedIn</a>
               <a href={WHATSAPP_PLAIN} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-11 min-w-11 text-[12px]" style={{ color: F.boneLabel, fontFamily: SANS }}>WhatsApp</a>
-              <CookieSettingsButton className="text-[12px]" style={{ color: F.boneLabel }} />
-              <span className="text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.footer.copyright}</span>
-              <a data-testid="made-by" href={HOME.footer.madeBy.href} target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-11 text-[12px] underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted, fontFamily: SANS }}>
+              <a data-testid="made-by" href={HOME.footer.madeBy.href} target="_blank" rel="noopener" className="md:order-last inline-flex items-center justify-center min-h-11 text-[12px] underline underline-offset-4 rounded-md focus-visible:outline-none gy-focus-ring-dark" style={{ color: F.boneMuted, fontFamily: SANS }}>
                 {HOME.footer.madeBy.label}
               </a>
+              {/* gm-1jc.4 (designer): on phones the three links are line 1; Cookie settings and © sit below. */}
+              <span aria-hidden="true" className="basis-full h-0 md:hidden" />
+              <CookieSettingsButton className="text-[12px]" style={{ color: F.boneLabel }} />
+              <span className="text-[11px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.footer.copyright}</span>
             </div>
           </div>
         </div>
