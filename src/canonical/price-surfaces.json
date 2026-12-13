@@ -109,6 +109,14 @@
     ],
     "tools/session-punch-card/index.html": [
       "monthlyINR"
+    ],
+    "tools/client-measurement-sheet/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "tools/session-price-calculator/index.html": [
+      "monthlyINR",
+      "annualINR"
     ]
   },
   "thirdPartyAmounts": {
