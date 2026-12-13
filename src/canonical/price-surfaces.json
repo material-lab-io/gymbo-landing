@@ -109,6 +109,10 @@
     ],
     "tools/session-punch-card/index.html": [
       "monthlyINR"
+    ],
+    "guide/personal-training-session-expiry/index.html": [
+      "monthlyINR",
+      "annualINR"
     ]
   },
   "thirdPartyAmounts": {

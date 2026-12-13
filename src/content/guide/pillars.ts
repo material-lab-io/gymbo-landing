@@ -17,6 +17,7 @@
 // FAQPage JSON-LD lives verbatim in its guide/<slug>/index.html <head> (HowTo was dropped on content's ruling:
 // its steps were never visible on the page; tests/guide-no-howto.test.mjs keeps it out).
 import type { Post } from "../blog/posts";
+import { PRICE_ANNUAL_INR_DISPLAY, PRICE_MONTHLY_INR } from "../../lib/trialAccess";
 
 // Exemplar house-style byline (the tester-blessed live pillar-1 format), identical on all 4.
 const BYLINE = "*Last updated: 23 November 2026 · By Kaushik Naarayan, founder of Gymbo, building with independent trainers in India*";
@@ -580,10 +581,71 @@ The exact numbers are yours to set: some trainers use 12 hours, some 48, but eve
 The hard part of a no-show policy isn't writing it. It's the small, repeated friction of tracking cancellations and making a missed session count without an argument. That's where a reliable record earns its keep. [Gymbo](/) helps with the mechanics: running in your browser, it keeps each client's session history and balance accurate, so a no-show that counts against the package is visible to both of you rather than a matter of memory. It also has pre-written message templates for low packages, renewals and overdue payments: review the message, then send it in WhatsApp, in your own voice, which keeps the message personal; Gymbo doesn't auto-message clients for you. The policy and the judgment stay yours; the record just makes them easy to hold to.`,
 };
 
+// gm-cz1.30.2: week 1 trainer guide. Copy by content, verbatim (growth/pm guides/week1-session-pack-expiry.md). No
+// byline: content's copy has none, and BYLINE carries the older guides' own edit date.
+const sessionExpiryFaq: Post = {
+  slug: "personal-training-session-expiry",
+  title: "Do personal training sessions expire?",
+  dek: "",
+  quickAnswer:
+    "Sessions expire when your own rule says so, and the client agreed to it before paying. Give each pack a validity period: take the weeks the client needs at their usual pace, then add a buffer. A 12 class pack at 3 classes a week takes 4 weeks, so 6 weeks of validity is a fair rule.",
+  date: "2026-12-17",
+  metaTitle: "Do Personal Training Sessions Expire? Set a Rule | Gymbo",
+  metaDescription:
+    "Set a validity period for each class pack, write it down before the client pays, and decide what pauses it. With a message to copy.",
+  faq: [
+    { q: "Can I refund unused sessions?", a: "Decide your rule and write it before payment. Many disputes start because nothing was written." },
+    { q: "Should I extend an expired pack?", a: "You can, once, for a client who tells you why. Give a new end date in writing." },
+    { q: "Should every pack have the same validity?", a: "No. A bigger pack needs more weeks: use the table above." },
+  ],
+  bodyMd: `## Set the validity period
+
+1. Count the weeks: classes in the pack divided by classes a week.
+2. Add a buffer for illness, travel and festivals. Half as much again is a simple start.
+3. Round up to whole weeks.
+
+| Pack | Classes a week | Weeks needed | Validity with buffer |
+|---|---|---|---|
+| 8 classes | 2 | 4 | 6 weeks |
+| 12 classes | 3 | 4 | 6 weeks |
+| 24 classes | 3 | 8 | 12 weeks |
+
+## Decide what pauses the clock
+
+Choose this before the first client asks.
+
+- Illness or injury: pause from the day the client tells you.
+- Travel: pause only with notice, for example 3 days ahead.
+- Your own leave: always add those days back.
+- A missed class with no notice: that is your cancellation rule, not expiry. See the [no-show policy guide](/guide/client-no-show-policy-personal-trainer/).
+
+## Write it down before payment
+
+Put the rule where the client will see it: the price card, the invoice or the message that asks for payment. A rule first mentioned at expiry leads to a dispute. For what the law allows on refunds, ask a lawyer or a consumer helpline.
+
+**Message to copy**
+
+> "Hi {name}, your {n} class pack starts on {start date} and is valid till {end date}. If you are ill or I am away, I add those days back. Tell me about travel 3 days ahead and I pause it."
+
+## Remind before it runs out
+
+Tell the client when 2 or 3 classes are left, or a week before the end date, whichever comes first. They can use the classes or renew.
+
+**Message to copy**
+
+> "Hi {name}, you have {left} classes left, valid till {end date}. Which days work this week?"
+
+## Keep count
+
+A punch card shows classes used and left: [Free session punch card](/tools/session-punch-card/). Write the end date on it.
+
+Gymbo counts the sessions left for every client. Class packs are part of Pro, ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, including GST.`,
+};
+
 export const PILLARS: Post[] = [runBusiness, getClients, schedule, getOrganized, workSmart, brandBusiness, trainSmarter];
 
-/** The three long-tail FAQ satellites (FAQPage-only JSON-LD; no HowTo). */
-export const FAQS: Post[] = [chargeFaq, upiFaq, noShowFaq];
+/** The long-tail FAQ satellites (FAQPage-only JSON-LD; no HowTo). */
+export const FAQS: Post[] = [chargeFaq, upiFaq, noShowFaq, sessionExpiryFaq];
 
 /** Every /guide/ page, the how-to pillars and the FAQ satellites. */
 export const ALL_GUIDES: Post[] = [...PILLARS, ...FAQS];
@@ -656,6 +718,12 @@ const GUIDE_RELATED: Record<string, string[]> = {
     "work-smart-fitness-trainer-gig",
     "brand-personal-training-business-india",
     "how-much-to-charge-personal-trainer-india",
+  ],
+  "personal-training-session-expiry": [
+    "client-no-show-policy-personal-trainer",
+    "schedule-clients-personal-trainer",
+    "how-much-to-charge-personal-trainer-india",
+    "take-payments-upi-personal-trainer",
   ],
   "client-no-show-policy-personal-trainer": [
     "schedule-clients-personal-trainer",
