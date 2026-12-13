@@ -87,10 +87,13 @@ export function PriceTool() {
             <fieldset className="flex flex-col gap-2">
               <legend className="text-[13px] font-semibold mb-1.5" style={{ color: F.ink, fontFamily: SANS }}>{C.packs.label}</legend>
               <p className="text-[12.5px]" style={small}>{C.packs.help} {C.discount.label}: {C.discount.help}</p>
+              <div aria-hidden className="grid grid-cols-2 gap-3 text-[13px] font-semibold" style={{ color: F.ink, fontFamily: SANS }}>
+                <span>{C.packColumn}</span><span>{C.discountColumn}</span>
+              </div>
               {packs.map((p, i) => (
                 <div key={i} className="grid grid-cols-2 gap-3">
-                  <input aria-label={`${C.packs.label} ${i + 1}`} inputMode="numeric" className={fieldClass} style={fieldStyle} value={p.size} onChange={(e) => setPack(i, { size: e.target.value })} />
-                  <input aria-label={`${C.discount.label} ${i + 1}`} inputMode="decimal" placeholder="Discount %" className={`${fieldClass} placeholder:text-[var(--g-text-placeholder)]`} style={fieldStyle} value={p.discount} onChange={(e) => setPack(i, { discount: e.target.value })} />
+                  <input aria-label={`${C.packColumn}, pack ${i + 1}`} inputMode="numeric" className={fieldClass} style={fieldStyle} value={p.size} onChange={(e) => setPack(i, { size: e.target.value })} />
+                  <input aria-label={`${C.discountColumn}, pack ${i + 1}`} inputMode="decimal" className={fieldClass} style={fieldStyle} value={p.discount} onChange={(e) => setPack(i, { discount: e.target.value })} />
                 </div>
               ))}
             </fieldset>

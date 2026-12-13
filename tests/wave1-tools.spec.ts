@@ -57,6 +57,17 @@ test('measurement sheet: change and chart, saving is opt-in, clear removes it', 
   await expect(page.getByTestId('measure-chart')).toContainText('Waist over time (cm)');
   expect(await stored()).toBeNull();
 
+  // A preview wider than the screen says so; one that fits shows no cue.
+  const region = page.getByRole('region', { name: 'Progress sheet' });
+  const overflows = await region.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+  await expect(page.getByText('Swipe the sheet to see all columns.')).toHaveCount(overflows ? 1 : 0);
+  await expect(page.getByTestId('sheet-cue-right')).toHaveCount(overflows ? 1 : 0);
+  if (overflows) {
+    await region.evaluate((el) => { el.scrollLeft = el.scrollWidth; });
+    await expect(page.getByTestId('sheet-cue-right')).toHaveCount(0);
+    await expect(page.getByTestId('sheet-cue-left')).toHaveCount(1);
+  }
+
   await page.getByRole('button', { name: 'Save as PDF' }).click();
   expect(await events(page)).toContainEqual(['measure_sheet_save', { site: 'getgymbo', tool: 'client-measurement-sheet' }]);
 

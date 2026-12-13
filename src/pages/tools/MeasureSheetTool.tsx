@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Plus, Trash2, Printer, ImageDown } from "lucide-react";
 import { F, SANS, SERIF } from "../../forge-ui";
 import { MEASURE_TOOL, MEASURE_COPY as C, PUNCH_COPY } from "../../content/tools/tools";
@@ -11,7 +11,7 @@ import { analyse, emptyRow, keepSheet, loadSheet, readFigure, MEASURES, MAX_ROWS
 
 // On a phone the preview scrolls sideways at a readable size; print and PNG use the whole sheet.
 const PRINT_CSS = printSvgCss("measure-sheet") + `
-@media print { .ms-scroll { overflow: visible !important; } #measure-sheet { min-width: 0 !important; } }`;
+@media print { .ms-scroll { overflow: visible !important; } .ms-cue { display: none !important; } #measure-sheet { min-width: 0 !important; } }`;
 const W = 1000, PAD = 40, DATE_W = 150, COL_W = (W - 2 * PAD - DATE_W) / MEASURES.length, ROW_H = 46;
 const ink = { fill: "var(--c-ink)" } as const;
 const muted = { fill: "var(--c-ink-label)" } as const;
@@ -86,6 +86,39 @@ function SheetSvg({ a, name, unit, measure }: { a: Analysis; name: string; unit:
       )}
       {measure && <Chart a={a} measure={measure} unit={unit} top={tableEnd + 24} />}
     </svg>
+  );
+}
+
+/**
+ * The sheet preview, at a readable size on a phone, with a cue that it scrolls (designer gy-sxgnau). The guide
+ * tables' background shade cannot be used here: the sheet is opaque and would paint over it, so the shade lies on top.
+ */
+function ScrollCue({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState({ left: false, right: false });
+  const check = () => {
+    const el = ref.current;
+    if (!el) return;
+    const next = { left: el.scrollLeft > 1, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 1 };
+    setMore((m) => (m.left === next.left && m.right === next.right ? m : next));
+  };
+  useEffect(() => {
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+  const shade = (side: "left" | "right") => (
+    <div data-testid={`sheet-cue-${side}`} aria-hidden className="ms-cue pointer-events-none absolute inset-y-0 w-7" style={{ [side]: 0, background: `linear-gradient(to ${side}, transparent, rgba(26,26,26,.2))` }} />
+  );
+  return (
+    <div>
+      <div className="relative">
+        <div ref={ref} onScroll={check} className="ms-scroll overflow-x-auto rounded-2xl gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2" tabIndex={0} role="region" aria-label={C.heading}>{children}</div>
+        {more.left && shade("left")}
+        {more.right && shade("right")}
+      </div>
+      {(more.left || more.right) && <p className="ms-cue mt-2 text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>{C.swipe}</p>}
+    </div>
   );
 }
 
@@ -170,7 +203,7 @@ export function MeasureSheetTool() {
             <fieldset key={r.id} data-testid="measure-row" className="pt-4" style={{ borderTop: "1px solid var(--c-line)" }}>
               <legend className="sr-only">{`${C.date} ${n + 1}`}</legend>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 items-end">
-                <Field id={`ms-${r.id}-date`} label={C.date}><input id={`ms-${r.id}-date`} type="date" className={fieldClass} style={{ ...fieldStyle, paddingInline: 10 }} value={r.date} onChange={(e) => setDate(r.id, e.target.value)} /></Field>
+                <div className="col-span-2 sm:col-span-1"><Field id={`ms-${r.id}-date`} label={C.date}><input id={`ms-${r.id}-date`} type="date" className={fieldClass} style={{ ...fieldStyle, paddingInline: 10 }} value={r.date} onChange={(e) => setDate(r.id, e.target.value)} /></Field></div>
                 {MEASURES.map((m) => {
                   const id = `ms-${r.id}-${m}`, bad = !readFigure(r.values[m]).valid;
                   const label = m === "fat" ? C.fatField : `${C.columns[m]} (${unitOf(m, unit)})`;
@@ -216,7 +249,7 @@ export function MeasureSheetTool() {
                 </select>
               </Field>
             )}
-            <div ref={sheetRef} className="ms-scroll overflow-x-auto rounded-2xl gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2" tabIndex={0} role="region" aria-label={C.heading}><SheetSvg a={a} name={name} unit={unit} measure={measure} /></div>
+            <div ref={sheetRef}><ScrollCue><SheetSvg a={a} name={name} unit={unit} measure={measure} /></ScrollCue></div>
           </>
         )}
         <div className="flex flex-wrap items-center gap-3">

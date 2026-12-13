@@ -159,6 +159,7 @@ export const MEASURE_COPY = {
   chartHeading: (measure: string) => `${measure} over time`,
   empty: "Add a date and one measurement to see the sheet.",
   oneEntry: "Add a second date to see the change and the chart.",
+  swipe: "Swipe the sheet to see all columns.",
   privacyLine: "Nothing you type into the sheet is sent. The email form below is separate and sends none of it.",
   gymboLine: `Gymbo keeps each client's weight, body fat and measurements over time. Tracking clients is part of Pro, ${PRO_PRICES}`,
   // Not in content's file: landing's wording, content to review.
@@ -193,6 +194,8 @@ export const PRICE_COPY = {
   packs: { label: "Pack sizes", help: "Classes in each pack. Starts at 8, 12 and 24." },
   discount: { label: "Discount % (per pack)", help: "Off the single-session rate." },
   gst: { label: "GST % (optional)", help: "Type your rate if you charge GST. Leave blank if you do not." },
+  packColumn: "Classes",
+  discountColumn: "Discount %",
   gstChoice: "GST choice",
   gstIncluded: "Price includes GST",
   gstOnTop: "GST added on top",
