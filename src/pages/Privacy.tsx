@@ -7,7 +7,7 @@ export function Privacy() {
     <PageShell>
       <Prose
         title="Privacy policy"
-        updated="Last updated 12 December 2026"
+        updated="Last updated 13 December 2026"
         intro="Gymbo is made by Material Lab for independent personal trainers in India. This policy explains what we collect, why, and the choices you have. Plain language, no surprises."
       >
         <section className="flex flex-col gap-3">
@@ -35,7 +35,7 @@ export function Privacy() {
                 }}
               />
             </li>
-            <li><strong>Website analytics.</strong> Privacy-friendly, cookieless analytics (Umami) on getgymbo.com: aggregate page views and events, with no personal profiles and no cross-site tracking. If you accept cookies, Google Analytics and Google Ads measurement also run; see <a href="#analytics-and-cookies">Analytics and cookies</a> below.</li>
+            <li><strong>Website analytics.</strong> Privacy-friendly, cookieless analytics (Umami and Cloudflare Web Analytics) on getgymbo.com: aggregate page views and events, with no personal profiles and no cross-site tracking. If you accept cookies, Google Analytics and Google Ads measurement also run; see <a href="#analytics-and-cookies">Analytics and cookies</a> below.</li>
             <li><strong>Product analytics in the app.</strong> We record how the app is used (screens opened, features used, and errors) with PostHog. So we can tell one trainer's sessions apart, this includes a stable user ID for your Gymbo account, plus <strong>your own</strong> name and phone number, and, when an action is about a client, figures such as the payment amount, the number of classes added, or the class balance left, but never anything that identifies that client. Your clients' names, phone numbers, contact details, notes, and internal IDs are never sent. You control this under Settings → Privacy; when it is off, we send no usage events and none of your name, phone number, or activity. The app does still briefly contact PostHog's servers at launch to fetch configuration, which shares your device's IP address but no personal or usage data.</li>
             <li><strong>Technical data.</strong> Standard logs (such as IP address and device or browser type) used to keep the service secure and working.</li>
             {/* DEPENDANT: the takedown form (functions/m/takedown.js, gy-wwr2e.57) points readers HERE for
@@ -47,8 +47,9 @@ export function Privacy() {
         <section id="analytics-and-cookies" className="flex flex-col gap-3" style={{ scrollMarginTop: 88 }}>
           <h2>Analytics and cookies</h2>
           <p>This section covers the public website getgymbo.com only. The Gymbo web app at app.getgymbo.com sends no analytics. The iPhone app's usage analytics are described under "What we collect".</p>
-          <p>Umami and Google's tags measure visits to getgymbo.com.</p>
+          <p>Umami, Cloudflare and Google's tags measure visits to getgymbo.com.</p>
           <p>Umami runs on our own domain, sets no cookies and builds no visitor profile. It counts page views and events in aggregate.</p>
+          <p>Cloudflare hosts getgymbo.com, and Cloudflare Web Analytics counts page views and times how fast pages load. Its script loads when you open a page, before you answer the cookie banner. It records the page address without anything after a question mark, the site that sent you, your browser and device type, and your country. Cloudflare says it uses no cookies for this and does not fingerprint you to show us these figures. As our host it also receives your IP address. Cloudflare may process this data outside India.</p>
           <p>Google Tag Manager, Google Analytics and Google Ads run only if you press Accept in the banner. Until then Google's code is not loaded, and Google's consent settings stay at denied. If you press Decline, or ignore the banner, nothing from Google loads.</p>
           <p>If you accept, Google receives: the pages you view, the ad, link or search that brought you here (including Google's ad click ID), your IP address and approximate location, your device, browser and screen size, how long you stay, and actions such as scrolling, link clicks, downloads, video plays and form use.</p>
           <p>If you press Accept, Google's tags look on the page you are on, including forms you fill in, for your name, email address, phone number and postal address. They may send what they find to Google. Name, email, phone and street are sent in hashed form. City, state, postal code and country are not hashed. Google can match these details to a Google account, so we can measure visits and which of our ads brought you. We do not use them to show you personalised ads.</p>
@@ -82,7 +83,7 @@ export function Privacy() {
 
         <section className="flex flex-col gap-3">
           <h2>How we share it</h2>
-          <p>We do not sell your data. We share it only with service providers who help us run Gymbo: our cloud database and hosting (Supabase), email delivery (Resend), sign-in (Google), login SMS (MSG91), payment collection for Gymbo Pro on the web (Razorpay), analytics (Umami on the website, Google Analytics and Google Ads on the website only after consent, PostHog in the app), and the AI providers described below, under appropriate confidentiality terms, and where required by law. <strong>Gymbo does not send messages to your clients.</strong></p>
+          <p>We do not sell your data. We share it only with service providers who help us run Gymbo: our cloud database and hosting (Supabase), website hosting (Cloudflare), email delivery (Resend), sign-in (Google), login SMS (MSG91), payment collection for Gymbo Pro on the web (Razorpay), analytics (Umami and Cloudflare on the website, Google Analytics and Google Ads on the website only after consent, PostHog in the app), and the AI providers described below, under appropriate confidentiality terms, and where required by law. <strong>Gymbo does not send messages to your clients.</strong></p>
         </section>
 
         <section className="flex flex-col gap-3">
@@ -148,6 +149,7 @@ export function Privacy() {
             <li><strong>Google</strong>: Google Sign-In, if you choose it, to authenticate your account; and on getgymbo.com, only if you accept, Google Analytics and Google Ads (see Analytics and cookies).</li>
             <li><strong>Razorpay</strong>: takes the payment when you subscribe to Gymbo Pro on the web. See "Payments for Gymbo Pro" above.</li>
             <li><strong>PostHog</strong>: product analytics. The iOS app sends this to PostHog's European Union region, so that data is processed in the EU. A data-processing agreement with PostHog is in place.</li>
+            <li><strong>Cloudflare</strong>: hosts getgymbo.com and measures its page loads (see Analytics and cookies).</li>
           </ul>
 
           <p>You can ask us at any time what data we hold and request its deletion (see "Your choices" below).</p>
