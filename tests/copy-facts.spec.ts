@@ -85,11 +85,11 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
     expect(softwareApp.sameAs).toEqual(['https://apps.apple.com/in/app/id6760103629']);
   });
 
-  test('meta description states the monthly price and that it is free to start, with no trial claim (canonical v6)', () => {
+  test('meta description says it is free to start, with no price and no trial claim (canonical v9, gy-smys1d)', () => {
     const match = indexHtml.match(/<meta name="description" content="([^"]*)"\s*\/>/);
     expect(match).toBeTruthy();
     const description = match![1];
-    expect(description).toContain(`₹${PRICE_MONTHLY_INR}/mo`);
+    expect(description).not.toContain('₹');
     expect(description).toContain('Free to start');
     expect(description.toLowerCase()).not.toContain('trial');
   });
