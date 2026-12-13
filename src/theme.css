@@ -171,6 +171,8 @@ html[data-consent-ask] { --consent-h: 75px; }
    covers anyway, leaves the tab order until the visitor chooses. */
 html[data-consent-ask] { scroll-padding-bottom: calc(var(--consent-h) + var(--g-space-3)); }
 html[data-consent-ask] [data-fixed-chrome="sticky-cta"] { visibility: hidden; }
+/* gm-1jc.4.1: the phone top bar's Start free gives way only while the bottom bar is really on screen, so not while the banner hides it. */
+@media (max-width: 767px) { html:not([data-consent-ask]) .gy-bar-has-start { display: none !important; } }
 html[data-consent-ask] .gh { --u: min(calc(100vw / 1440), calc((100svh - var(--nav) - var(--consent-h)) / 828)); }
 @media (max-width: 767px) {
   html[data-consent-ask] { --consent-h: 124px; }

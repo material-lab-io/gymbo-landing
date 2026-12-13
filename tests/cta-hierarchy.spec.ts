@@ -99,6 +99,25 @@ test.describe('phone bottom bar: section cards and Start free (gm-1jc.3)', () =>
     await expect(bar.locator('#section-cards')).toHaveCount(0);
   });
 
+  // gm-1jc.4.1 (qa 13 Dec): an unanswered cookie banner hides the bar, so the top-bar Start free must stay.
+  test.describe('with the cookie banner unanswered', () => {
+    test.use({ storageState: { cookies: [], origins: [] } });
+    test('phones still have one Start free on every feature card, and hand it to the bar after an answer', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('data-consent-ask', '');
+      const nav = page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]');
+      const barStart = page.locator('[data-fixed-chrome="sticky-cta"] a[data-cta="start-free"]');
+      for (const id of ['revenue', 'organized', 'brand', 'workouts']) {
+        await down(page, `[data-testid="pillar-band-${id}"]`);
+        await expect(nav, id).toBeVisible();
+        await expect(barStart, id).toBeHidden();
+      }
+      await page.getByRole('button', { name: /decline/i }).click();
+      await expect(barStart).toBeVisible();
+      await expect(nav).toBeHidden();
+    });
+  });
+
   test('where another Start free is on screen the bar keeps only the section cards', async ({ page }) => {
     await page.goto('/');
     await settle(page);
