@@ -1,0 +1,86 @@
+import { test, expect, type Page } from '@playwright/test';
+
+/**
+ * gm-inh.5 wave 1: the measurement sheet and the session price calculator. What must hold: the maths reaches the
+ * page, the client price card never shows the trainer's income or costs, saving entries is opt-in, the save event
+ * carries {site, tool} only, and nothing typed leaves the page (no request carries it).
+ */
+const stubUmami = (page: Page) =>
+  page.addInitScript(() => {
+    const w = window as any;
+    w.__events = [];
+    w.umami = { track: (e: string, d: unknown) => w.__events.push([e, d]) };
+    window.print = () => {};
+  });
+const events = (page: Page) => page.evaluate(() => (window as any).__events);
+const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+
+test('price calculator: rate, pack card, GST, and no income or costs on the card', async ({ page }) => {
+  await stubUmami(page);
+  const bodies: string[] = [];
+  page.on('request', (r) => bodies.push(`${r.url()} ${r.postData() ?? ''}`));
+  await page.goto('/tools/session-price-calculator/');
+  await expect(page.getByTestId('price-message')).toHaveText('Enter your income and sessions a week to see your rate.');
+  await page.locator('#sp-income').fill('61,237');
+  await page.locator('#sp-sessions').fill('25');
+  await page.locator('#sp-costs').fill('4,321');
+  await expect(page.getByTestId('price-result')).toContainText('₹660 per session');
+  await page.locator('#sp-gst').fill('10');
+  await expect(page.getByTestId('price-result')).toContainText('₹730 per session');
+  await expect(page.getByTestId('price-result')).toContainText('GST added');
+  const card = page.locator('#price-card');
+  await expect(card).toContainText('8 sessions, ₹5,840 (₹730 per session)');
+  await expect(card).toContainText('Price includes 10% GST');
+  await expect(card).not.toContainText('61,237');
+  await expect(card).not.toContainText('4,321');
+  await page.getByRole('button', { name: 'Save as PDF' }).click();
+  expect(await events(page)).toContainEqual(['price_card_save', { site: 'getgymbo', tool: 'session-price-calculator' }]);
+  expect(bodies.filter((b) => /61237|61,237|4321|4,321/.test(b))).toEqual([]);
+  expect(await noOverflow(page)).toBe(true);
+});
+
+test('measurement sheet: change and chart, saving is opt-in, clear removes it', async ({ page }) => {
+  await stubUmami(page);
+  const bodies: string[] = [];
+  page.on('request', (r) => bodies.push(`${r.url()} ${r.postData() ?? ''}`));
+  await page.goto('/tools/client-measurement-sheet/');
+  const stored = () => page.evaluate(() => window.localStorage.getItem('gymbo.measure-sheet.v1'));
+  await page.locator('#ms-name').fill('Zarqa Testname');
+  const rows = page.getByTestId('measure-row');
+  await rows.nth(0).locator('input[type=date]').fill('2026-11-01');
+  await rows.nth(0).getByLabel('Waist (cm)').fill('94,5');
+  await expect(page.locator('#measure-sheet')).toContainText('Progress sheet: Zarqa Testname');
+  await page.getByRole('button', { name: 'Add a date' }).click();
+  await rows.nth(1).locator('input[type=date]').fill('2026-12-01');
+  await rows.nth(1).getByLabel('Waist (cm)').fill('88');
+  await expect(page.getByTestId('measure-change')).toContainText('-6.5');
+  await expect(page.getByTestId('measure-chart')).toContainText('Waist over time (cm)');
+  expect(await stored()).toBeNull();
+
+  // A preview wider than the screen says so; one that fits shows no cue.
+  const region = page.getByRole('region', { name: 'Progress sheet' });
+  const overflows = await region.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
+  await expect(page.getByText('Swipe the sheet to see all columns.')).toHaveCount(overflows ? 1 : 0);
+  await expect(page.getByTestId('sheet-cue-right')).toHaveCount(overflows ? 1 : 0);
+  if (overflows) {
+    await region.evaluate((el) => { el.scrollLeft = el.scrollWidth; });
+    await expect(page.getByTestId('sheet-cue-right')).toHaveCount(0);
+    await expect(page.getByTestId('sheet-cue-left')).toHaveCount(1);
+  }
+
+  await page.getByRole('button', { name: 'Save as PDF' }).click();
+  expect(await events(page)).toContainEqual(['measure_sheet_save', { site: 'getgymbo', tool: 'client-measurement-sheet' }]);
+
+  const box = page.getByRole('checkbox', { name: 'Save on this phone' });
+  await expect(box).not.toBeChecked();
+  await box.check();
+  await expect.poll(stored).toContain('Zarqa Testname');
+  await page.reload();
+  await expect(page.locator('#ms-name')).toHaveValue('Zarqa Testname');
+  await expect(box).toBeChecked();
+  await page.getByRole('button', { name: 'Clear saved entries' }).click();
+  await expect(box).not.toBeChecked();
+  expect(await stored()).toBeNull();
+  expect(bodies.filter((b) => /Zarqa/i.test(b))).toEqual([]);
+  expect(await noOverflow(page)).toBe(true);
+});

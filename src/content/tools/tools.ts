@@ -1,4 +1,4 @@
-import { PRICE_MONTHLY_INR } from "../../lib/trialAccess";
+import { PRICE_ANNUAL_INR_DISPLAY, PRICE_MONTHLY_INR } from "../../lib/trialAccess";
 // gm-c9g.2: free client-side tools. Each tool page's FAQ is shown on the page and copied
 // word for word into its <slug>/index.html FAQPage JSON-LD (scripts/check-jsonld-sync.mjs).
 export interface ToolFaq { q: string; a: string }
@@ -121,4 +121,100 @@ export const PUNCH_COPY = {
   gymboLine: "Gymbo is an app for independent personal trainers: punch a class in a couple of taps, and balances update themselves.",
 };
 
-export const TOOLS: ToolDef[] = [INVOICE_TOOL, REMINDER_TOOL, TRACKER_TOOL, PUNCH_TOOL];
+// gm-inh.5 wave 1. Copy by content, verbatim (growth/pm free-tools/tool-copy-gm-inh.5.2.md, pm rulings 13 Dec);
+// keep each tools/<slug>/index.html meta + FAQPage JSON-LD in sync.
+const PRO_PRICES = `₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, including GST.`;
+
+export const MEASURE_TOOL: ToolDef = {
+  slug: "client-measurement-sheet",
+  title: "Client body measurement and progress sheet",
+  dek: "Type a client's measurements by date. Get the change since the first entry, a chart and a sheet to send them.",
+  faq: [
+    { q: "What should I measure?", a: "Weight, chest, waist, hips, arm and thigh cover most training plans. Fill the ones you track and leave the rest blank." },
+    { q: "How often should I measure a client?", a: "Pick a fixed gap, such as every 4 weeks, and measure at the same time of day with the same tape." },
+    { q: "Can I use inches?", a: "Yes. Choose inch at the top. Weight stays in kg." },
+    { q: "Where do the entries go?", a: "Nothing you type into the sheet is sent. With Save on this phone ticked, entries stay in this browser. Otherwise they are gone when you close the page." },
+  ],
+  related: [
+    { href: "/tools/client-session-tracker/", label: "Free client session tracker" },
+    { href: "/session-pack-tracker/", label: "Session pack tracker" },
+    { href: "/tools/session-punch-card/", label: "Free session punch card" },
+  ],
+};
+
+export const MEASURE_COPY = {
+  name: "Client name (optional)",
+  unit: "Length unit",
+  date: "Date",
+  columns: { weight: "Weight", chest: "Chest", waist: "Waist", hips: "Hips", arm: "Arm", thigh: "Thigh", fat: "Body fat %" },
+  fatField: "Body fat % (optional)",
+  addDate: "Add a date",
+  tableNote: "Up to 8 dates. Leave a box blank if you did not measure it.",
+  keep: "Save on this phone",
+  keepLine: "Saved on this phone only. Nothing is sent. Untick it to remove the saved entries.",
+  clear: "Clear saved entries",
+  heading: "Progress sheet",
+  change: "Change",
+  chartPicker: "Chart shows",
+  chartHeading: (measure: string) => `${measure} over time`,
+  empty: "Add a date and one measurement to see the sheet.",
+  oneEntry: "Add a second date to see the change and the chart.",
+  swipe: "Swipe the sheet to see all columns.",
+  privacyLine: "Nothing you type into the sheet is sent. The email form below is separate and sends none of it.",
+  gymboLine: `Gymbo keeps each client's weight, body fat and measurements over time. Tracking clients is part of Pro, ${PRO_PRICES}`,
+  // Not in content's file: landing's wording, content to review.
+  badFigure: "Type a number, like 72.5.",
+  sharedStatus: "Sheet shared.",
+  savedStatus: "Sheet saved as a PNG.",
+};
+
+export const PRICE_TOOL: ToolDef = {
+  slug: "session-price-calculator",
+  title: "Personal trainer session price calculator",
+  dek: "Enter the income you want and your costs. Get the rate per session, pack prices and a price card for clients.",
+  faq: [
+    { q: "How do I set a per-session rate?", a: "Add the income you want to your monthly costs, divide by the paid sessions you expect, then allow for the gym's share." },
+    { q: "Should a bigger pack be cheaper per session?", a: "Many trainers give a small discount on longer packs. Try a discount and check the per-session price on the card." },
+    { q: "Do I need to add GST?", a: "That depends on your registration. Ask your accountant, then type your rate here or leave it blank." },
+    { q: "Is my income shown to clients?", a: "No. The price card shows only packs, sessions, prices and the GST line you typed." },
+  ],
+  related: [
+    { href: "/session-pack-tracker/", label: "Session pack tracker" },
+    { href: "/tools/invoice-generator/", label: "Free invoice generator" },
+    { href: "/tools/session-punch-card/", label: "Free session punch card" },
+  ],
+};
+
+export const PRICE_COPY = {
+  income: { label: "Monthly income you want (₹)", help: "What you want to keep each month after the costs below." },
+  sessions: { label: "Sessions a week", help: "Sessions you expect to coach in a normal week." },
+  costs: { label: "Monthly costs (₹)", help: "Floor fee, travel, equipment." },
+  share: { label: "Gym's share % (optional)", help: "The part of each session fee the gym keeps." },
+  cancel: { label: "Expected cancellations % (optional)", help: "Sessions that will not happen and will not be paid." },
+  packs: { label: "Pack sizes", help: "Sessions in each pack. Starts at 8, 12 and 24." },
+  discount: { label: "Discount % (per pack)", help: "Off the single-session rate." },
+  gst: { label: "GST % (optional)", help: "Type your rate if you charge GST. Leave blank if you do not." },
+  packColumn: "Sessions",
+  discountColumn: "Discount %",
+  gstChoice: "GST choice",
+  gstIncluded: "Price includes GST",
+  gstOnTop: "GST added on top",
+  resultHeading: "Your rate per session",
+  resultLine: (rate: string) => `${rate} per session`,
+  working: (income: string, costs: string, paid: number, gstIncluded: boolean) =>
+    `(${income} + ${costs}) ÷ ${paid} paid sessions a month, then adjusted for the gym's share, ${gstIncluded ? "GST added, " : ""}rounded up to ₹10.`,
+  weeksNote: "Counted as 4 weeks a month.",
+  cardHeading: "Training packs",
+  packName: (n: number) => `${n}-session pack`,
+  packLine: (n: number, price: string, per: string) => `${n} ${n === 1 ? "session" : "sessions"}, ${price} (${per} per session)`,
+  gstLineIncluded: (rate: number) => `Price includes ${rate}% GST`,
+  gstLineOnTop: (rate: number) => `${rate}% GST extra`,
+  cardNote: "The card does not show your income, costs or the gym's share.",
+  empty: "Enter your income and sessions a week to see your rate.",
+  zeroSessions: "Sessions a week must be above 0.",
+  over100: "Enter a number below 100.",
+  privacyLine: "Nothing you type into the calculator is sent. The email form below is separate and sends none of it.",
+  gymboLine: `Gymbo keeps each client's class packs and counts the classes left. Class packs are part of Pro, ${PRO_PRICES}`,
+};
+
+export const TOOLS: ToolDef[] = [INVOICE_TOOL, REMINDER_TOOL, TRACKER_TOOL, PUNCH_TOOL, MEASURE_TOOL, PRICE_TOOL];

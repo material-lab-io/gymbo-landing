@@ -16,6 +16,8 @@ import { InvoiceTool } from "./pages/tools/InvoiceTool";
 import { ReminderTool } from "./pages/tools/ReminderTool";
 import { TrackerTool } from "./pages/tools/TrackerTool";
 import { PunchCardTool } from "./pages/tools/PunchCardTool";
+import { MeasureSheetTool } from "./pages/tools/MeasureSheetTool";
+import { PriceTool } from "./pages/tools/PriceTool";
 import { ROUTES } from "./routes";
 
 // The live cornerstone blog post links out to the /guide/ pillar cluster.
@@ -37,6 +39,8 @@ const ELEMENTS: Record<string, React.ReactElement> = {
   "tool-payment-reminder": <ReminderTool />,
   "tool-client-session-tracker": <TrackerTool />,
   "tool-session-punch-card": <PunchCardTool />,
+  "tool-client-measurement-sheet": <MeasureSheetTool />,
+  "tool-session-price-calculator": <PriceTool />,
 };
 for (const p of POSTS) {
   // gy-zms46 item 41: the cornerstone post cites the income-band figure (₹20,000–50,000/mo)
