@@ -214,7 +214,7 @@ export default function App() {
             app.getgymbo.com, so there is no reveal panel in the nav any more. */}
         <div className="flex items-center gap-1.5">
           <LogInLink location="nav" dark />
-          <StartFreeCTA position="nav" dark className={showStickyCTA && !barHiddenBySection ? "max-md:!invisible" : ""} />
+          <StartFreeCTA position="nav" dark className={showStickyCTA && !barHiddenBySection ? "max-md:!hidden" : ""} />
         </div>
       </nav>
 
