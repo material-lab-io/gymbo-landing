@@ -160,7 +160,7 @@ export const HOME = {
       ] },
       { label: "Help", links: [
         { label: "Support", href: "#support" },
-        { label: "Contact", href: "mailto:damini@materiallab.io" },
+        { label: "Contact", href: "mailto:hello@getgymbo.com" },
         { label: "Request video removal", href: "/m/takedown" },
       ] },
       { label: "Legal", links: [

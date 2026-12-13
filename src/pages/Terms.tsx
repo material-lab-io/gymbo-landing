@@ -7,7 +7,7 @@ export function Terms() {
     <PageShell>
       <Prose
         title="Terms of service"
-        updated="Last updated 22 November 2026"
+        updated="Last updated 13 December 2026"
         intro="These terms govern your use of Gymbo, made by Material Lab. By using Gymbo, you agree to them."
       >
         <section className="flex flex-col gap-3">
@@ -57,7 +57,7 @@ export function Terms() {
         <section id="research" className="flex flex-col gap-3">
           <h2>Research and published content</h2>
           <p>Reports, articles, and datasets we publish on getgymbo.com are © Material Lab, with all rights reserved. That's different from your client data, which we don't claim any ownership of. See Your data, above.</p>
-          <p>You're welcome to quote briefly, with attribution and a link back to the source page. Please don't republish, redistribute, or build derivative datasets from what we publish without asking us first. Email <a href="mailto:damini@materiallab.io">damini@materiallab.io</a>.</p>
+          <p>You're welcome to quote briefly, with attribution and a link back to the source page. Please don't republish, redistribute, or build derivative datasets from what we publish without asking us first. Email <a href="mailto:hello@getgymbo.com">hello@getgymbo.com</a>.</p>
         </section>
 
         <section className="flex flex-col gap-3">
@@ -87,7 +87,7 @@ export function Terms() {
 
         <section className="flex flex-col gap-3">
           <h2>Contact</h2>
-          <p>Questions about these terms? Email <a href="mailto:damini@materiallab.io">damini@materiallab.io</a>.</p>
+          <p>Questions about these terms? Email <a href="mailto:hello@getgymbo.com">hello@getgymbo.com</a>.</p>
         </section>
       </Prose>
     </PageShell>

@@ -12,7 +12,7 @@ export function Privacy() {
       >
         <section className="flex flex-col gap-3">
           <h2>Who we are</h2>
-          <p>Gymbo is a product of Material Lab. You can reach us about privacy at <a href="mailto:damini@materiallab.io">damini@materiallab.io</a>. This policy covers the Gymbo iOS app, the Gymbo web app (app.getgymbo.com), and the getgymbo.com website.</p>
+          <p>Gymbo is a product of Material Lab. You can reach us about privacy at <a href="mailto:grievance@getgymbo.com">grievance@getgymbo.com</a>. This policy covers the Gymbo iOS app, the Gymbo web app (app.getgymbo.com), and the getgymbo.com website.</p>
         </section>
 
         <section className="flex flex-col gap-3">
@@ -58,7 +58,7 @@ export function Privacy() {
           <p>We use this to learn which pages and buttons work and which of our ads bring visitors. We do not use it to show you ads based on your visit. Our legal basis is your consent.</p>
           <p>Google LLC and its affiliates may process this data in the United States and other countries outside India, and use it under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a>. The _ga and _gcl cookies on getgymbo.com expire after at most two years.</p>
           <p>To withdraw consent, press "Cookie settings" in the footer of any page and choose Decline. We then stop loading Google's code and set Google's consent back to denied. You can also delete the cookies in your browser settings. Withdrawing is as easy as accepting, and it does not affect anything before you withdrew.</p>
-          <p>Questions or complaints about this: <a href="mailto:damini@materiallab.io">damini@materiallab.io</a>.</p>
+          <p>Questions or complaints about this: <a href="mailto:grievance@getgymbo.com">grievance@getgymbo.com</a>.</p>
         </section>
 
         <section className="flex flex-col gap-3">
@@ -137,7 +137,7 @@ export function Privacy() {
           </ul>
 
           <h3>Turning it off and deleting data</h3>
-          <p>Turn AI off in the current version of the iPhone and iPad app under Settings, Privacy. That app then stops sending data to Anthropic and Groq. It does not recall data already sent, and it does not yet stop the web app. To delete your account, use the app. To ask for deletion of specific data, including remembered notes or workout notes, email <a href="mailto:damini@materiallab.io">damini@materiallab.io</a>.</p>
+          <p>Turn AI off in the current version of the iPhone and iPad app under Settings, Privacy. That app then stops sending data to Anthropic and Groq. It does not recall data already sent, and it does not yet stop the web app. To delete your account, use the app. To ask for deletion of specific data, including remembered notes or workout notes, email <a href="mailto:grievance@getgymbo.com">grievance@getgymbo.com</a>.</p>
 
           <h3>Your clients</h3>
           <p>Your clients' details are part of what these features send. Use AI for a client only if you are permitted to share their details with these companies, and switch AI off for a client who objects.</p>
@@ -193,11 +193,11 @@ export function Privacy() {
 
         <section className="flex flex-col gap-3">
           <h2>Contact</h2>
-          <p>Questions about your privacy? Email <a href="mailto:damini@materiallab.io">damini@materiallab.io</a>.</p>
+          <p>Questions about your privacy? Email <a href="mailto:grievance@getgymbo.com">grievance@getgymbo.com</a>.</p>
           <p
             dangerouslySetInnerHTML={{
               __html:
-                'To raise a privacy question or grievance, contact us at <!--email_off--><a href="mailto:damini@materiallab.io">damini@materiallab.io</a> or <a href="mailto:kaushik@materiallab.io">kaushik@materiallab.io</a><!--/email_off-->. We aim to respond within 30 days.',
+                'To raise a privacy question or grievance, contact us at <!--email_off--><a href="mailto:grievance@getgymbo.com">grievance@getgymbo.com</a><!--/email_off-->. We aim to respond within 30 days.',
             }}
           />
           <p>
