@@ -764,12 +764,19 @@ const RESEARCH_LINK_SLUGS = new Set([
   "train-smarter-fitness-trainer",
 ]);
 
+// gm-inh.5.5: each free tool below is linked from the one guide it fits, so it is not reachable from the sitemap alone.
+const GUIDE_TOOLS: Record<string, RelatedLink> = {
+  "how-much-to-charge-personal-trainer-india": { href: "/tools/session-price-calculator/", label: "Free session price calculator" },
+  "train-smarter-fitness-trainer": { href: "/tools/client-measurement-sheet/", label: "Free client measurement and progress sheet" },
+};
+
 export function relatedFor(slug: string): RelatedLink[] {
   const slugs = GUIDE_RELATED[slug] ?? [];
   const links = slugs
     .map((s) => guideBySlug(s))
     .filter((p): p is Post => Boolean(p))
     .map((p) => ({ href: `/guide/${p.slug}/`, label: p.title }));
+  if (GUIDE_TOOLS[slug]) links.push(GUIDE_TOOLS[slug]);
   if (FAQ_AKTON_SLUGS.has(slug)) {
     links.push({ href: "/alternatives/akton/", label: "Akton vs Gymbo, gym software vs a solo-trainer tool" });
   }
