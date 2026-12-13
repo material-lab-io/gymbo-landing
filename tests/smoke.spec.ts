@@ -106,17 +106,26 @@ test('hero and all six gallery screens render approved photoreal device assets',
 // Card art since pm ruling 2 + 13:4xZ on gy-sk86p2.3 (web_designer): the phone only, no headline or caption in the image. Cards 2 and 4
 // are dark iOS captures in the photoreal frame; cards 1 (punch-a-class clip) and 3 (branded statement) are demos cropped to the phone.
 // gy-v9pwo.4: log-payment's demo (retired claim burned in) stays pulled.
-const CROPPED = [['revenue', 'punch-class'], ['brand', 'branded-statement']] as const;
-test('every card has phone-only art: two framed captures, and two demos cropped to their phone that play', async ({ page }) => {
+const CROPPED = [['brand', 'branded-statement']] as const;
+// gm-1jc.4 (Damini 3 Dec): cards 1 and 2 are her own footage.
+const CLIPS = [['revenue', 'clip-punch'], ['organized', 'clip-clients']] as const;
+test('every card has phone-only art: two real clips that play, one cropped demo, one framed capture', async ({ page }) => {
   await page.goto('/');
-  for (const [id, slug] of [['organized', 'card-week'], ['workouts', 'card-builder']]) {
-    const art = page.getByTestId(`pillar-${id}`).getByTestId('gallery-device-art');
+  for (const [id, slug] of [['workouts', 'card-builder']]) {
+    const art = page.getByTestId(`pillar-band-${id}`).getByTestId('gallery-device-art');
     await art.scrollIntoViewIfNeeded();
     await expect(art).toHaveCount(1);
     await expect(art.locator('img').first()).toHaveAttribute('src', `/screens/gallery/${slug}.png`);
     await expect.poll(() => art.locator('img').first().evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
   }
-  await expect(page.getByTestId('pillar-demo')).toHaveCount(2);
+  await expect(page.getByTestId('pillar-demo')).toHaveCount(3);
+  for (const [id, clip] of CLIPS) {
+    const frame = page.getByTestId(`pillar-clip-${id}`);
+    await frame.scrollIntoViewIfNeeded(); // the <video> mounts once its card is on screen
+    const video = frame.locator('video');
+    await expect(video.locator('source')).toHaveAttribute('src', `/clips/${clip}-dark.mp4`);
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10000 }).toBeGreaterThan(0.05);
+  }
   await expect(page.locator('[src*="/demos/log-payment"]')).toHaveCount(0);
   for (const [id, demo] of CROPPED) {
     const crop = page.getByTestId(`pillar-art-crop-${id}`);
@@ -145,9 +154,10 @@ test('reduced motion renders the cropped card demos as posters without autoplay'
   await expect(heroClip).toHaveAttribute('poster', '/hero/screen-poster.jpg');
   await expect.poll(() => heroClip.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   const posters = page.getByTestId('pillar-demo-poster');
-  await expect(posters).toHaveCount(2);
-  for (let i = 0; i < CROPPED.length; i += 1) await expect(posters.nth(i)).toHaveAttribute('src', `/demos/${CROPPED[i][1]}-dark.png`);
-  await expect(page.locator('#why [data-testid="gallery-device-art"]')).toHaveCount(2);
+  await expect(posters).toHaveCount(3);
+  const want = [...CLIPS.map(([, c]) => `/clips/${c}-dark.png`), ...CROPPED.map(([, d]) => `/demos/${d}-dark.png`)];
+  for (let i = 0; i < want.length; i += 1) await expect(posters.nth(i)).toHaveAttribute('src', want[i]);
+  await expect(page.locator('#why [data-testid="gallery-device-art"]')).toHaveCount(1);
 });
 
 test('a pre-seeded theme localStorage value is ignored — there is no theme switch (gy-uesmd)', async ({ page }) => {
@@ -194,7 +204,7 @@ test('round 2: four numbered cards in her order, drawn on the dark art, and no t
   await page.goto('/');
   const why = page.locator('#why');
   await expect(why.getByRole('heading', { level: 2 })).toHaveText([
-    'Track your revenue', 'Your whole roster in one place', 'Build your brand', 'Build and track workouts',
+    'Track your revenue', 'All your clients in one place', 'Your logo and brand', 'Build and track workouts',
   ]);
   await expect(why.locator('[data-testid^="pillar-numeral-"]')).toHaveText(['1', '2', '3', '4']);
   for (const id of ['revenue', 'organized', 'brand', 'workouts']) {
@@ -353,15 +363,14 @@ test('round 2: the hero phone is never cut and both buttons are on the first scr
     const r = await page.evaluate((width) => {
       const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
       const nav = box('nav[aria-label="Main navigation"]'), phone = box('video.gh-scr'), line = box('.gh-body');
-      const buttons = Array.from(document.querySelectorAll('.gh-dock > a'), (a) => a.getBoundingClientRect());
+      const buttons = Array.from(document.querySelectorAll('.gh-dock > a, .gh-plat a'), (a) => a.getBoundingClientRect());
       return {
         phone: phone.height > 100 && phone.top >= nav.bottom - 0.5 && phone.bottom <= innerHeight + 0.5 && phone.left >= -0.5 && phone.right <= innerWidth + 0.5,
         line: line.top >= nav.bottom - 0.5 && line.bottom <= innerHeight + 0.5,
         buttons: buttons.length === 2 && buttons.every((b) => b.bottom <= innerHeight + 0.5 && b.right <= innerWidth + 0.5),
-        oneLine: width < 600 || Math.abs(buttons[0].top - buttons[1].top) < 1,
       };
     }, width);
-    expect(r, `first screen at ${width}x${height}`).toEqual({ phone: true, line: true, buttons: true, oneLine: true });
+    expect(r, `first screen at ${width}x${height}`).toEqual({ phone: true, line: true, buttons: true });
   }
 });
 
@@ -478,16 +487,9 @@ test('Merriweather is used for the card numerals only; the hero and every headin
  * It deliberately does not assert CTA wording: copy PRs #104/#121 are open and
  * this shape composes with whichever lands.
  */
-test('the hero WhatsApp CTA is a real anchor, and the hero Start free is a real anchor with a full hit target (gy-e9h9y, option A)', async ({ page }) => {
+test('the hero Start free is a real anchor with a full hit target, and no WhatsApp sits beside it (gm-1jc.3)', async ({ page }) => {
   await page.goto('/');
-
-  const primary = page.locator('[data-cta="whatsapp"][data-cta-location="hero"]');
-  await expect(primary).toHaveCount(1);
-  // The discriminating assertion: a fake link would be a BUTTON here.
-  expect(await primary.evaluate((el) => el.tagName)).toBe('A');
-  await expect(primary).toHaveAttribute('href', /wa\.me/);
-  await expect(primary).toHaveAttribute('target', '_blank');
-  await expect(primary).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(page.locator('[data-cta="whatsapp"][data-cta-location="hero"]')).toHaveCount(0);
 
   // Start free is the primary: a real link into the app sign-up, never a text link, with a full hit target.
   const start = page.locator('a[data-cta="start-free"][data-cta-position="hero"]');
@@ -556,25 +558,17 @@ test('gm-cz1.28: an inner-page landing carries its source to sign-up', async ({ 
   }
 });
 
-/**
- * gy-e9h9y — THE TWO WHATSAPP CTAs ON THE HOME PAGE MUST SAY THE SAME THING.
- *
- * The hero read "Talk to us" while the footer read "Talk to the founder": one
- * button, two names, and "us" does not say who answers. Content ruled the label
- * (spec on gy-e9h9y, 2026-09-21). This asserts PARITY, not the wording, on
- * purpose: the words are content-owned and will change again, and pinning them
- * here is what turned two smoke assertions red the first time CI ever ran this
- * file (gy-w7x93). What must never happen is the two drifting apart silently.
- */
-test('the hero and footer WhatsApp CTAs carry the same label (gy-e9h9y)', async ({ page }) => {
+// gm-1jc.3: "Talk to the founder" is one plain text link in the closing block, still a tracked wa.me link.
+test('the closing WhatsApp is a tracked text link, not a button', async ({ page, context }) => {
+  await context.route(/wa\.me|whatsapp\.com/i, (r) => r.abort());
+  await page.addInitScript(() => { (window as any).__t = []; (window as any).umami = { track: (n: string, d: unknown) => (window as any).__t.push([n, d]) }; });
   await page.goto('/');
-  const hero = page.locator('[data-cta="whatsapp"][data-cta-location="hero"]');
-  const footer = page.locator('[data-cta="whatsapp"][data-cta-location="cta-section"]');
-  // Both must exist, or "equal" below would be comparing two empty locators.
-  await expect(hero).toHaveCount(1);
-  await expect(footer).toHaveCount(1);
-  const label = async (l: typeof hero) => ((await l.textContent()) ?? '').replace(/\s+/g, ' ').trim();
-  const heroLabel = await label(hero);
-  expect(heroLabel.length, 'the hero WhatsApp CTA must carry a visible label').toBeGreaterThan(0);
-  expect(heroLabel).toBe(await label(footer));
+  const link = page.locator('[data-cta="whatsapp"][data-cta-location="cta-section"]');
+  await expect(link).toHaveCount(1);
+  await expect(link).toHaveText('Talk to the founder');
+  await expect(link).toHaveAttribute('href', /wa\.me/);
+  await expect(link).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await link.scrollIntoViewIfNeeded();
+  await link.click();
+  expect(await page.evaluate(() => (window as any).__t)).toContainEqual(['whatsapp_cta_click', { location: 'cta-section' }]);
 });

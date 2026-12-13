@@ -64,9 +64,10 @@ test('nav: Log in is a plain text link (no fill, no border) and Start free is th
   const start = nav.locator('a[data-cta="start-free"]');
   await expect(login).toHaveCount(1);
   await expect(start).toHaveCount(1);
-  // gm-cz1.22 (gymbo designer gy-d0yoac): on phones the nav pill waits until the hero Start free has scrolled away, so measure it there.
-  if ((page.viewportSize()?.width ?? 1440) < 600) {
-    await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-testid="hero-section"]')!.getBoundingClientRect().bottom + 200));
+  // gm-cz1.22 + gm-1jc.3: on phones the nav pill waits while the hero or the bottom bar carries Start free. It shows where the
+  // bar drops its own (pricing), so measure it there.
+  if ((page.viewportSize()?.width ?? 1440) < 768) {
+    await page.evaluate(() => document.getElementById('pricing')!.scrollIntoView({ block: 'start', behavior: 'instant' }));
     await expect(start).toBeVisible();
   }
   const l = await login.evaluate((el) => { const cs = getComputedStyle(el); return { bg: cs.backgroundColor, border: cs.borderTopWidth, h: el.getBoundingClientRect().height }; });
@@ -78,62 +79,63 @@ test('nav: Log in is a plain text link (no fill, no border) and Start free is th
   expect(st.h).toBeGreaterThanOrEqual(43.5);
 });
 
-test.describe('phone sticky bar is the WhatsApp primary (N2)', () => {
-  test.skip(({ viewport }) => (viewport?.width ?? 0) >= 768, 'the sticky bar is md:hidden');
+// gm-1jc.3 (growth pm 13 Dec): the phone bar is the section cards plus the one Start free. This replaces the WhatsApp bar (gy-e9h9y N2).
+test.describe('phone bottom bar: section cards and Start free (gm-1jc.3)', () => {
+  test.skip(({ viewport }) => (viewport?.width ?? 0) >= 768, 'the bar is md:hidden');
+  const down = async (page: Page, sel: string) => { await page.evaluate((s) => document.querySelector(s)!.scrollIntoView({ block: 'start', behavior: 'instant' }), sel); await settle(page); };
 
-  test('past the hero the bar is a real wa.me link in a new tab, with no waitlist control inside', async ({ page }) => {
+  test('past the hero the bar has Start free, four section cards, and no WhatsApp or waitlist', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => window.scrollTo(0, 1600));
     await settle(page);
     const bar = page.locator('[data-fixed-chrome="sticky-cta"]');
-    const link = bar.locator('a[data-cta="whatsapp"][data-cta-location="footer"]');
-    await expect(link, 'positive control: the bar carries the WhatsApp link').toHaveCount(1);
-    await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute('href', WA_HREF);
-    await expect(link).toHaveAttribute('target', '_blank');
-    await expect(link).toHaveAttribute('rel', /noopener/);
-    await expect(bar.locator('[data-cta="waitlist"]'), 'the bar no longer hosts the waitlist').toHaveCount(0);
-    await expect(bar.locator('form')).toHaveCount(0);
+    await expect(bar, 'no bar while the hero pair is in view').toHaveCount(0);
+    await down(page, '[data-testid="pillar-band-organized"]');
+    await expect(bar.locator('a[data-cta="start-free"][data-cta-position="footer-bar"]')).toBeVisible();
+    await expect(page.locator('nav a[data-cta="start-free"]'), 'one filled Start free: the nav one waits').toBeHidden();
+    await bar.getByTestId('sections-toggle').click();
+    await expect(bar.locator('#section-cards button')).toHaveCount(4);
+    await expect(bar.locator('[data-cta="whatsapp"], [data-cta="waitlist"], form')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(bar.locator('#section-cards')).toHaveCount(0);
   });
 
-  test('tapping the bar opens WhatsApp in a new tab and fires whatsapp_cta_click{footer} before navigating', async ({ page, context }) => {
-    await context.route(/wa\.me|whatsapp\.com/i, (r) => r.abort());
-    await page.addInitScript(() => {
-      (window as any).__tracked = [];
-      (window as any).umami = { track: (name: string, data: unknown) => (window as any).__tracked.push({ name, data }) };
+  // gm-1jc.4.1 (qa 13 Dec): an unanswered cookie banner hides the bar, so the top-bar Start free must stay.
+  test.describe('with the cookie banner unanswered', () => {
+    test.use({ storageState: { cookies: [], origins: [] } });
+    test('phones still have one Start free on every feature card, and hand it to the bar after an answer', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('data-consent-ask', '');
+      const nav = page.locator('nav a[data-cta="start-free"][data-cta-position="nav"]');
+      const barStart = page.locator('[data-fixed-chrome="sticky-cta"] a[data-cta="start-free"]');
+      for (const id of ['revenue', 'organized', 'brand', 'workouts']) {
+        await down(page, `[data-testid="pillar-band-${id}"]`);
+        await expect(nav, id).toBeVisible();
+        await expect(barStart, id).toBeHidden();
+      }
+      await page.getByRole('button', { name: /decline/i }).click();
+      await expect(barStart).toBeVisible();
+      await expect(nav).toBeHidden();
     });
-    await page.goto('/');
-    await page.evaluate(() => window.scrollTo(0, 1600));
-    await settle(page);
-    const popup = context.waitForEvent('page');
-    await page.locator('[data-fixed-chrome="sticky-cta"] a[data-cta="whatsapp"]').click();
-    await popup; // a NEW tab, not a same-tab navigation away
-    const tracked = (await page.evaluate(() => (window as any).__tracked)).filter((e: { name: string }) => e.name === 'whatsapp_cta_click');
-    expect(tracked).toContainEqual({ name: 'whatsapp_cta_click', data: { location: 'footer' } });
   });
 
-  test('the bar is off-screen at the top of the page and again while the cta-section is in view', async ({ page }) => {
+  test('where another Start free is on screen the bar keeps only the section cards', async ({ page }) => {
     await page.goto('/');
     await settle(page);
     const bar = page.locator('[data-fixed-chrome="sticky-cta"]');
-    const vh = page.viewportSize()!.height;
-    const offscreen = async () => (await bar.boundingBox())!.y >= vh - 1;
-    expect(await offscreen(), 'hidden while the hero pair is in view').toBe(true);
+    for (const sel of ['#pricing', '#cta']) {
+      await down(page, sel);
+      await expect(bar.getByTestId('sections-toggle'), sel).toBeVisible();
+      await expect(bar.locator('[data-cta="start-free"]'), sel).toHaveCount(0);
+    }
+  });
 
-    await page.evaluate(() => window.scrollTo(0, 1600));
+  test('a section card takes you to its section', async ({ page }) => {
+    await page.goto('/');
     await settle(page);
-    expect(await offscreen(), 'positive control: the bar IS shown mid-page').toBe(false);
-
-    // gy-e9h9y designer P1 on #316: a plan choice is not the moment to push a different conversion, and
-    // the amber bar over the full-amber Annual card loses its edge. Hidden while pricing is in view too.
-    await page.evaluate(() => document.getElementById('pricing')!.scrollIntoView({ block: 'start' }));
-    await settle(page);
-    expect(await offscreen(), 'hidden while the pricing section is in view').toBe(true);
-
-    await page.locator('#cta').scrollIntoViewIfNeeded();
-    await page.evaluate(() => document.getElementById('cta')!.scrollIntoView({ block: 'start' }));
-    await settle(page);
-    expect(await offscreen(), 'hidden while the cta-section (its own WhatsApp link + the form) is in view').toBe(true);
+    await down(page, '[data-testid="pillar-band-organized"]');
+    await page.getByTestId('sections-toggle').click();
+    await page.locator('#section-cards button', { hasText: 'Pricing' }).click();
+    await expect.poll(() => page.evaluate(() => Math.abs(document.getElementById('pricing')!.getBoundingClientRect().top))).toBeLessThan(120);
   });
 });
 
@@ -158,16 +160,16 @@ for (const where of ['top', 'middle', 'pricing', 'closing section'] as const) {
   });
 }
 
-test('planted control: a second filled CTA on the first screen (the hero outline WhatsApp filled amber) would be caught by the same probe', async ({ page }) => {
+test('planted control: a second filled CTA on the first screen (the hero App Store badge filled amber) would be caught by the same probe', async ({ page }) => {
   // gm-cz1.22: phones no longer show the hero WhatsApp (Kaushik 10 Dec), so the plant runs where it is drawn. The probe is the same at every width.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await settle(page);
   await page.evaluate(() => {
-    const wa = document.querySelector('[data-cta="whatsapp"][data-cta-location="hero"]') as HTMLElement;
+    const wa = document.querySelector('[data-testid="hero-section"] [data-cta="app-store"]') as HTMLElement;
     wa.style.background = '#f59e0b';
   });
   const filled = await filledAmberInViewport(page);
-  expect(filled, 'a filled WhatsApp next to the hero Start free must read as TWO').toEqual(expect.arrayContaining(['start-free:hero', 'whatsapp:hero']));
+  expect(filled, 'a second filled control next to the hero Start free must read as TWO').toEqual(expect.arrayContaining(['start-free:hero', 'app-store:hero']));
   expect(filled.length).toBeGreaterThan(1);
 });
