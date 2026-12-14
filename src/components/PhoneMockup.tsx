@@ -152,8 +152,9 @@ export function DemoFrame({
 
   useEffect(() => {
     const video = videoRef.current;
+    // No video.load() here (gm-cz1.12): the element starts fetching its <source> as it mounts, so load()
+    // aborted that request and asked again (net::ERR_ABORTED in CI). A new src remounts the video by key.
     if (video && inView && !reduced) {
-      video.load();
       video.play().catch(() => {});
     }
   }, [src, inView, reduced]);
@@ -171,6 +172,7 @@ export function DemoFrame({
       <div style={{ position: "relative", maxWidth, margin: "0 auto" }}>
         {showVideo ? (
           <video
+            key={src}
             ref={videoRef}
             muted
             loop
