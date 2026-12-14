@@ -197,8 +197,8 @@ The honest truth is that these tools are built for **different people**. The rig
 | **Gymbo** | The independent trainer in India | ✅ Yes, it's the whole point | ✅ Yes | Web, iPhone (Android app coming soon) | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo on annual) | ${GYMBO_FREE_ROW} |
 | **Akton** | Gyms & multi-branch studios | ➖ It's gym-management software | ✅ Yes | iPhone, Android, web | See akton.in | Not stated |
 | **WellnessZ** | Dietitians & nutrition-led coaches | ➖ Nutrition-first, not session-first | ✅ Yes | iPhone, Android, web | **₹499/mo** (40 clients) | 14 days |
-| **Trainerize** | Global online coaching at scale | ✅ but Western-priced | ❌ No | iPhone, Android, web | $9/mo on annual billing (~₹${inrFromUsd(9)}), 2 clients | 30 days |
-| **TrueCoach** | Remote 1:1 programming | ✅ but Western-priced | ❌ No | iPhone, Android, web | ~$26/mo (~₹${inrFromUsd(26.34)}), 5 clients | 14 days |
+| **Trainerize** | Global online coaching at scale | ✅ but Western-priced | ❌ No | iPhone, Android, web | $9/mo on annual billing (about ₹${inrFromUsd(9)}), 2 clients | 30 days |
+| **TrueCoach** | Remote 1:1 programming | ✅ but Western-priced | ❌ No | iPhone, Android, web | about $26/mo (about ₹${inrFromUsd(26.34)}), 5 clients | 14 days |
 
 ## the apps, one by one
 
@@ -250,7 +250,7 @@ The honest truth is that these tools are built for **different people**. The rig
 
 **Where it's strong:** Remote 1:1 programming and client billing. Coaches consistently rate it highly for exactly that.
 
-**Be aware:** It's **USD-priced and capped by client count**: Starter ~$26/mo (5 clients), Standard ~$58/mo (20 clients), Pro ~$137/mo (50 clients). There's **no UPI, INR, GST, or WhatsApp**, and on the pages we read, **no session booking**. (See our full [TrueCoach alternative for India](/alternatives/truecoach/).)
+**Be aware:** It's **USD-priced and capped by client count**: Starter about $26/mo (5 clients), Standard about $58/mo (20 clients), Pro about $137/mo (50 clients). There's **no UPI, INR, GST, or WhatsApp**, and on the pages we read, **no session booking**. (See our full [TrueCoach alternative for India](/alternatives/truecoach/).)
 
 ## how to choose
 
