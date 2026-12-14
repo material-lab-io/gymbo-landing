@@ -1,8 +1,8 @@
 {
   "_comment": "Machine-readable ruled strings. SOURCE OF TRUTH for the positive-pin wording gate (gy-uu7mt). Owner: content. Byte-exact: consumers must compare with ==, never retype. Entries with verbatimIn also appear verbatim in that doc. Template entries contain {placeholders}. Any change here is a content ruling and bumps `version`.",
-  "version": 8,
+  "version": 9,
   "guideVersion": "v15",
-  "updated": "2026-11-27",
+  "updated": "2026-12-13",
   "terms": {
     "brandVerb": "punch",
     "aiFeature": "Ask Gymbo",
@@ -88,21 +88,21 @@
     },
     {
       "id": "site.meta.description",
-      "surface": "getgymbo.com home meta description (134 chars)",
-      "text": "For independent personal trainers: punch a class in a couple of taps, and balances update themselves. Free to start, Pro from ₹399/mo.",
-      "source": "v6 2026-11-22 Kaushik ruling: Free plan, pay to unlock (gy-1vd9qy.10.6); was gy-pbnxi 2026-10-25"
+      "surface": "getgymbo.com home meta description (118 chars)",
+      "text": "For personal trainers in India: track session packs, record UPI and cash fees, send WhatsApp reminders. Free to start.",
+      "source": "v9 2026-12-13 gy-smys1d pm ruling, gm-inh.54 search CTR"
     },
     {
       "id": "site.meta.og",
       "surface": "home og:description and JSON-LD description",
-      "text": "Built for independent personal trainers: punch a class in a couple of taps, and balances update themselves.",
-      "source": "same ruling"
+      "text": "For personal trainers in India: track session packs, record UPI and cash fees, send WhatsApp reminders. Free to start.",
+      "source": "v9 2026-12-13 gy-smys1d pm ruling, gm-inh.54 search CTR"
     },
     {
       "id": "site.meta.twitter",
       "surface": "home twitter:description",
-      "text": "Built for independent personal trainers.",
-      "source": "same ruling"
+      "text": "For personal trainers in India: session packs, fees and WhatsApp reminders.",
+      "source": "v9 2026-12-13 gy-smys1d pm ruling, gm-inh.54 search CTR"
     },
     {
       "id": "site.gallery.schedule.caption",
@@ -166,6 +166,7 @@
     "annualSavingsPercent": 37
   },
   "changelog": {
+    "v9": "2026-12-13: site.meta.description, .og and .twitter rewritten so the search snippet says what Gymbo is; price dropped (gy-smys1d pm ruling, gm-inh.54). Other strings and facts unchanged from v8.",
     "v8": "2026-11-27: site.home.revenue.bullet3 shortened for Damini's landing round 3 (gy-sk86p2.5); id kept. Other strings and facts unchanged from v7.",
     "v7": "2026-11-26: site.home.revenue.intro, revenue.bullet3 and faq.clientsDownload.answer reworded for the Damini 26 Nov landing revision (gy-sk86p2); ids kept. Other strings and facts unchanged from v6.",
     "v3": "2026-09-24: added facts block (price pin for gy-uu7mt). Strings unchanged from v2.",
