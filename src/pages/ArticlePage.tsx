@@ -92,7 +92,7 @@ export function ArticlePage({
         <div className="article-prose mt-8" style={{ color: F.inkMuted, fontFamily: SANS, fontSize: "15.5px", lineHeight: 1.75 }} dangerouslySetInnerHTML={{ __html: html }} />
 
         {/* gy-1vd9qy.10.4: the article CTA goes straight to the app sign-up (was the request-access waitlist). */}
-        <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-3.5">
+        <div className={`mt-10 flex flex-col gap-3.5 ${post.ctaLine ? "sm:items-start" : "sm:flex-row sm:items-center"}`}>
           <a {...signupCtaProps("article")} className="inline-flex items-center justify-center gap-2 h-14 px-7 rounded-full font-bold text-[15px] transition-transform duration-150 hover:-translate-y-px active:scale-[0.97]" style={{ background: F.amber, color: F.onCta, boxShadow: SHADOW.cta, fontFamily: SANS }}>
             Start free →
           </a>
