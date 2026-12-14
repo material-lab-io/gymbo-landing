@@ -150,6 +150,7 @@ export const HOME = {
         { label: "Guides", href: "/guide/" },
         { label: "Research", href: "/research/state-of-indias-independent-trainers-2026/" },
         { label: "Blog", href: "/blog/" },
+        { label: "Best trainer apps", href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/" },
         { label: "Attendance app", href: "/attendance-app-for-trainers/" },
         { label: "Gym fees app", href: "/gym-fees-app/" },
         { label: "Session pack tracker", href: "/session-pack-tracker/" },

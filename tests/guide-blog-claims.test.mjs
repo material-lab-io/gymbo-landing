@@ -202,12 +202,16 @@ const shells = () => {
 };
 const GREPS = ["running on iPhone", "Profile > Business", "GSTIN", "GST-ready", "always right", "best marketing", "Clients refer trainers", "most personal trainers", "multiple hours a week", "a session's coming", "fits well (UPI, GST, WhatsApp", "colour-coded"];  // the last one is row 19 in its source form (the price is a template there, so the literal-price row only reaches the shell)
 
+// gm-inh.30.1: the best-apps post was rewritten from content's approved copy (14 Dec), so the replacement sentences of rows 17-22 (all from that post)
+// are no longer required. Their OLD strings stay banned.
+const RETIRED_NEW = new Set([17, 18, 19, 20, 21, 22]);
+
 // files: path -> text. Returns the problems; empty = clean.
 export function check(files) {
   const bad = [];
   for (const [n, oldS, newS] of ROWS) {
     const all = Object.values(files);
-    if (!all.some((t) => t.includes(newS))) bad.push(`NEW missing (row ${n}): ${newS}`);
+    if (!RETIRED_NEW.has(n) && !all.some((t) => t.includes(newS))) bad.push(`NEW missing (row ${n}): ${newS}`);
     for (const [f, t] of Object.entries(files)) if (t.includes(oldS)) bad.push(`OLD still present (row ${n}) in ${f}: ${oldS}`);
   }
   for (const [f, t] of Object.entries(files)) for (const g of GREPS) if (t.includes(g)) bad.push(`banned claim '${g}' in ${f}`);
@@ -235,7 +239,7 @@ test("PLANTED CONTROL: each old string put back goes red by its own row", () => 
 });
 
 test("PLANTED CONTROL: a dropped new string goes red", () => {
-  for (const [n, , newS] of ROWS) {
+  for (const [n, , newS] of ROWS.filter(([n]) => !RETIRED_NEW.has(n))) {
     const f = Object.fromEntries(Object.entries(load()).map(([k, t]) => [k, t.split(newS).join("x")]));
     assert.ok(check(f).some((b) => b.startsWith(`NEW missing (row ${n})`)), `row ${n} did not go red`);
   }
