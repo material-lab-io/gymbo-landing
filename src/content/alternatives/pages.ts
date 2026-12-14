@@ -200,7 +200,7 @@ Gymbo is **one flat plan, two ways to pay: ₹${PRICE_MONTHLY_INR}/mo, or ₹${P
 
 1. Before you downgrade or cancel, note each client's name, rate and sessions left. Trainerize says that if you cancel, clients above the free plan limit are deactivated.
 2. Sign up for Gymbo. On iPhone, add your clients from your phone's contacts. On the web, type them in. Set each one's pack and rate.
-3. For a client midway through a pack, record a payment for the sessions they have left.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
 4. Add weekly time slots.
 5. Check a few balances against your old records, then cancel.
 
@@ -294,7 +294,7 @@ On 14 December 2026 Akton Coach's App Store listing showed a limited offer of �
 
 1. Before you cancel, note each client's name, rate and sessions left.
 2. Sign up for Gymbo. On iPhone, add your clients from your phone's contacts. On the web, type them in. Set each one's pack and rate.
-3. For a client midway through a pack, record a payment for the sessions they have left.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
 4. Add weekly time slots.
 5. Check a few balances against your old records, then cancel.
 
