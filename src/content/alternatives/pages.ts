@@ -34,7 +34,7 @@ const truecoach: Post = {
     },
     {
       q: "Does TrueCoach have scheduling?",
-      a: "No. TrueCoach assigns workouts but has no session-booking or calendar system. Gymbo includes a week-view schedule with class punches in a couple of taps.",
+      a: "It schedules workouts for clients. On the pages we read, it has no session booking. Gymbo includes a week-view schedule with class punches in a couple of taps.",
     },
     {
       q: "Is Gymbo cheaper than TrueCoach?",
@@ -55,7 +55,7 @@ const truecoach: Post = {
 | Payment fees | UPI via Razorpay (standard rates) | Stripe-based |
 | UPI / INR billing | ✅ Razorpay, priced in ₹ | ❌ USD billing, no UPI |
 | WhatsApp | ✅ You send reminders yourself | ❌ Uses its own in-app chat |
-| Scheduling / session booking | ✅ Week view, day carousel | ❌ No scheduling system |
+| Scheduling / session booking | ✅ Week view, day carousel | Schedules workouts; no session booking on the pages we read |
 | Sign-in | Phone, Apple, or Google | Email/password |
 | Class punches | A couple of taps, balance updates itself | Programming-led; logs workouts, not payments |
 | Progress tracking | Vitals + photos (shipping this quarter) | ✅ Strong: metrics, photos, compliance |
@@ -83,7 +83,7 @@ Gymbo isn't trying to out-feature TrueCoach on remote programming. We're built f
 - **Client caps.** Plans are capped at 5, 20, and 50 active clients. Grow past a tier and your price jumps.
 - **No UPI, no INR, no GST.** Billing is USD and Stripe-based; there's no UPI option and nothing built for Indian GST invoicing.
 - **No WhatsApp.** It replaces WhatsApp with its own chat, but your clients are already on WhatsApp.
-- **No scheduling.** TrueCoach assigns workouts, not time slots; there's no session-booking or calendar system, which matters for in-person training.
+- **No session booking.** TrueCoach schedules workouts for clients. On the pages we read, it has no session booking, which matters for in-person training.
 
 ## when to choose which
 

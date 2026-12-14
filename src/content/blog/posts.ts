@@ -250,7 +250,7 @@ The honest truth is that these tools are built for **different people**. The rig
 
 **Where it's strong:** Remote 1:1 programming and client billing. Coaches consistently rate it highly for exactly that.
 
-**Be aware:** It's **USD-priced and capped by client count**: Starter ~$26/mo (5 clients), Standard ~$58/mo (20 clients), Pro ~$137/mo (50 clients). There's **no UPI, INR, GST, or WhatsApp**, and **no scheduling system** at all. (See our full [TrueCoach alternative for India](/alternatives/truecoach/).)
+**Be aware:** It's **USD-priced and capped by client count**: Starter ~$26/mo (5 clients), Standard ~$58/mo (20 clients), Pro ~$137/mo (50 clients). There's **no UPI, INR, GST, or WhatsApp**, and on the pages we read, **no session booking**. (See our full [TrueCoach alternative for India](/alternatives/truecoach/).)
 
 ## how to choose
 
