@@ -160,13 +160,13 @@ const roundupBestApps: Post = {
     rows: [
       ["Gymbo", "A trainer working alone in India", `₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year`, "Pack per client; drops when you punch a class", "Free plan: view and export records"],
       ["Akton", "Gym and fitness business owners; its listing also names personal trainers", "Limited offer of ₹199 a month on its App Store listing", "Not listed", "Not listed"],
-      ["CoachFit", "A trainer or gym that wants reminders sent", "₹299 a month or ₹2,999 a year, listed for one gym", "Session packages, counted down", "5 days"],
+      ["CoachFit", "A trainer or gym that wants reminders sent", "₹299 a month or ₹2,999 a year, listed for one gym; reminders cost extra per message", "Session packages, counted down", "5 days"],
       ["WellnessZ", "Dietitians and nutrition coaches", "₹499 a month up to 40 clients, ₹999 up to 120", "Not listed on the pricing page", "14 days"],
       ["Trainerize", "Online coaching", "Free for 1 client; $9 a month for 2; Pro from $23 for 5, billed yearly", "Session packs listed; counting not described", "Free for 1 client"],
       ["TrueCoach", "Remote one-to-one programs", "$26.34 a month for 5 clients, $57.99 for 20, billed yearly", "Not listed on the pages we read", "14 days"],
       ["Everfit", "Online coaching", "Pro from $19 a month for 5 clients, $49 for 20", "Session credits (payments add-on)", "Up to 5 clients"],
       ["My PT Hub", "Coaches who bill by card", "$25 a month for 3 clients (Starter)", "Not listed on the pages we read", "1 client"],
-      ["FitBudd", "Coaches who want their own branded app", "$15 a month for 2 clients; $79 a month for 20", "Session packs listed (Elite features)", "30-day trial"],
+      ["FitBudd", "Coaches who want a client app", "$15 a month for 2 clients; $79 for 20; own branded app $149 a month for 20 plus $75 setup", "Not listed on the pages we read", "30-day trial"],
     ],
     source: "Each company's own site or app store listing, read 14 December 2026. My PT Hub price as shown to visitors in India, read 10 December 2026. Prices change, so check before you pay. Trainerize, TrueCoach, Everfit, My PT Hub and FitBudd list in US dollars.",
   },
@@ -181,7 +181,7 @@ const roundupBestApps: Post = {
     },
     {
       q: "Which app tracks how many classes a client has left?",
-      a: "Gymbo and CoachFit count them down. Everfit, Trainerize and FitBudd list session credits or packs.",
+      a: "Gymbo and CoachFit count them down. Everfit and Trainerize list session credits or packs.",
     },
     {
       q: "Is there a free app for personal trainers?",
