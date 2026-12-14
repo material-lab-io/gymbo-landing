@@ -10,7 +10,7 @@ const buyer = readFileSync(new URL("../src/content/buyer/pages.ts", import.meta.
 test("buyer slugs: every one is a real buyer page, /pricing/ is not in the list", () => {
   const list = capture.match(/CAPTURE_BUYER_SLUGS = \[([\s\S]*?)\] as const/)[1];
   const slugs = [...list.matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]);
-  assert.equal(slugs.length, 7);
+  assert.equal(slugs.length, 5);
   assert.ok(!slugs.includes("pricing"));
   for (const s of slugs) assert.match(buyer, new RegExp(`slug: "${s}"`), s);
 });

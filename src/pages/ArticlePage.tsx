@@ -42,12 +42,13 @@ function formatDate(iso: string) {
 /* Renders one content post: single H1 (post.title), dek, markdown body, a CTA,
    and a FAQ built from post.faq (same source as the FAQPage JSON-LD in <head>).
    Used for the cornerstone guide and the /alternatives comparison pages. */
-function TopCta({ placement }: { placement: "phone" | "wide" }) {
+function TopCta({ placement, line }: { placement: "phone" | "wide"; line?: string }) {
   return (
     <div className={`article-cta-top article-cta-top--${placement}${placement === "wide" ? " mt-7" : ""}`}>
       <a {...signupCtaProps("article-top")} className="inline-flex items-center justify-center gap-2 h-14 px-7 rounded-full font-bold text-[15px] transition-transform duration-150 hover:-translate-y-px active:scale-[0.97]" style={{ background: F.amber, color: F.onCta, boxShadow: SHADOW.cta, fontFamily: SANS }}>
         Start free →
       </a>
+      {line && <p className="mt-3 text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS, lineHeight: 1.5 }}>{line}</p>}
     </div>
   );
 }
@@ -79,7 +80,7 @@ export function ArticlePage({
         {/* gm-cz1.27: on short phones (< 600 wide and <= 600 tall) the top Start free sits straight under the H1, above the dek, so the open
             consent banner never covers it (320x568: up to 56 px hidden before). One copy shows per screen (theme.css .article-cta-top--*); the other is
             display:none, so it is neither read out nor focusable, and the DOM order always matches what is on screen. */}
-        {ctaTop && <TopCta placement="phone" />}
+        {ctaTop && <TopCta placement="phone" line={post.ctaLine} />}
         {showDate && <p className="mt-3 text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>{formatDate(post.date)}</p>}
         {post.quickAnswer && (
           <div className="mt-6 rounded-2xl p-5 md:p-6" style={{ background: F.beigeCard, fontFamily: SANS }}>
@@ -88,7 +89,7 @@ export function ArticlePage({
           </div>
         )}
         {post.dek && <p className="mt-5 text-[17px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.6 }}>{post.dek}</p>}
-        {ctaTop && <TopCta placement="wide" />}
+        {ctaTop && <TopCta placement="wide" line={post.ctaLine} />}
 
         <div className="article-prose mt-8" style={prose} dangerouslySetInnerHTML={{ __html: parts[0] }} />
         {parts.length > 1 && (
@@ -99,11 +100,11 @@ export function ArticlePage({
         )}
 
         {/* gy-1vd9qy.10.4: the article CTA goes straight to the app sign-up (was the request-access waitlist). */}
-        <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-3.5">
+        <div className={`mt-10 flex flex-col gap-3.5 ${post.ctaLine ? "sm:items-start" : "sm:flex-row sm:items-center"}`}>
           <a {...signupCtaProps("article")} className="inline-flex items-center justify-center gap-2 h-14 px-7 rounded-full font-bold text-[15px] transition-transform duration-150 hover:-translate-y-px active:scale-[0.97]" style={{ background: F.amber, color: F.onCta, boxShadow: SHADOW.cta, fontFamily: SANS }}>
             Start free →
           </a>
-          <span className="text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>Free to start. Runs in your browser.</span>
+          <span className="text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>{post.ctaLine ?? "Free to start. Runs in your browser."}</span>
         </div>
         {ctaTop && (CAPTURE_BUYER_SLUGS as readonly string[]).includes(post.slug) && <EmailCapture form={post.slug} />}
 

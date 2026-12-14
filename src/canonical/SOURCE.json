@@ -3,20 +3,20 @@
   "repo": "material-lab-io/Gymbo-v1",
   "path": "docs/GYMBO-CANONICAL-STRINGS.json",
   "branch": "main",
-  "commit": "52b4b6428cc8067ab155d1597eaade8be86b04e3",
-  "sha256": "3a21d3648e38e667cc7d071e3a674c5e482f746bda99c6c6a8433cf14b5a5642",
+  "commit": "d7ecf87dec977a03e30eb5b8e0260708eba0f65b",
+  "sha256": "cf22cb2ee1d481a268c650c863a75890cf8261dd7a4ba86bf5131351581344fb",
   "guideVersion": "v15",
-  "vendoredAt": "2026-12-03 (v8, bytes identical to the file at this commit)",
-  "vendoredBy": "gymbo_gtm-crew.landing (gm-1jc.4), ruling gymbo pm 2 Dec on gm-1jc.1",
+  "vendoredAt": "2026-12-13 (v9, bytes identical to the file at this commit)",
+  "vendoredBy": "growth-crew.landing (gm-inh.54), ruling gymbo pm 13 Dec on gy-smys1d",
   "webSurfaceIdPrefixes": [
     "site.",
     "trial."
   ],
-  "version": 8,
+  "version": 9,
   "supersedes": {
-    "commit": "91d7474ef19f9971f5eda76fe2b15c0b0fd5b6db",
-    "sha256": "0f8cac3baff4c50b55a3c1470218a140423bef6d15b889ec1d613e5064ab2a94",
-    "change": "v8 (Gymbo-v1 PR 3835) rewords site.home.revenue.bullet3; ids and facts unchanged"
+    "commit": "52b4b6428cc8067ab155d1597eaade8be86b04e3",
+    "sha256": "3a21d3648e38e667cc7d071e3a674c5e482f746bda99c6c6a8433cf14b5a5642",
+    "change": "v9 (Gymbo-v1 PR 3956) rewrites site.meta.description, .og and .twitter and drops the price from them (gy-smys1d)"
   },
   "mergedToMain": true
 }

@@ -82,7 +82,7 @@ test('a capture page hydrates cleanly inside the email_off region', async ({ pag
   const errors: string[] = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto('/trainer-crm/');
+  await page.goto('/client-management-app-for-trainers/');
   await page.waitForLoadState('networkidle');
   await expect(page.locator('body')).toContainText('email hello@getgymbo.com');
   expect(errors.filter((e) => /hydrat|did not match|Minified React error/i.test(e))).toEqual([]);
