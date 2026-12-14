@@ -103,7 +103,7 @@ test("canonicalRuled derives ruled entries from content's file and never from a 
 test("REAL FILES: the vendored file's sha256 equals SOURCE.json, and content's stated hash", () => {
   const c = loadCanonical(REAL);
   assert.equal(c.sha, c.source.sha256);
-  assert.equal(c.sha, "cf22cb2ee1d481a268c650c863a75890cf8261dd7a4ba86bf5131351581344fb");
+  assert.equal(c.sha, "ed2ab37fca6d2cd01023da78b8012b0167d30e3908ea9615d0a63ee81c35b4c3");
   assert.equal(c.doc.strings.filter((s) => c.source.webSurfaceIdPrefixes.some((p) => s.id.startsWith(p))).length, 7);
   for (const id of c.doc.strings.map((s) => s.id).filter((i) => /^(site|trial)\./.test(i))) assert.ok(c.map[id], `${id} unmapped`);
 });

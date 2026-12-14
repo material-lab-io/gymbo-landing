@@ -3,20 +3,20 @@
   "repo": "material-lab-io/Gymbo-v1",
   "path": "docs/GYMBO-CANONICAL-STRINGS.json",
   "branch": "main",
-  "commit": "d7ecf87dec977a03e30eb5b8e0260708eba0f65b",
-  "sha256": "cf22cb2ee1d481a268c650c863a75890cf8261dd7a4ba86bf5131351581344fb",
-  "guideVersion": "v15",
-  "vendoredAt": "2026-12-13 (v9, bytes identical to the file at this commit)",
-  "vendoredBy": "growth-crew.landing (gm-inh.54), ruling gymbo pm 13 Dec on gy-smys1d",
+  "commit": "97e7299c7266bad4fa02155481fe893335e9c365",
+  "sha256": "ed2ab37fca6d2cd01023da78b8012b0167d30e3908ea9615d0a63ee81c35b4c3",
+  "guideVersion": "v19",
+  "vendoredAt": "2026-12-14 (v10, bytes identical to the file at this commit)",
+  "vendoredBy": "growth-crew.landing (gm-equ.2.1), Gymbo-v1 PR 3972 (gy-abc3df)",
   "webSurfaceIdPrefixes": [
     "site.",
     "trial."
   ],
-  "version": 9,
+  "version": 10,
   "supersedes": {
-    "commit": "52b4b6428cc8067ab155d1597eaade8be86b04e3",
-    "sha256": "3a21d3648e38e667cc7d071e3a674c5e482f746bda99c6c6a8433cf14b5a5642",
-    "change": "v9 (Gymbo-v1 PR 3956) rewrites site.meta.description, .og and .twitter and drops the price from them (gy-smys1d)"
+    "commit": "d7ecf87dec977a03e30eb5b8e0260708eba0f65b",
+    "sha256": "cf22cb2ee1d481a268c650c863a75890cf8261dd7a4ba86bf5131351581344fb",
+    "change": "v10 (Gymbo-v1 PR 3972) changes app paywall strings only: cta.eligible, cta.gate.eligible, disclosure.eligible and disclosure.ineligible; no site. or trial. string and no fact changed"
   },
   "mergedToMain": true
 }

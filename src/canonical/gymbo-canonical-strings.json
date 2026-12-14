@@ -1,8 +1,8 @@
 {
   "_comment": "Machine-readable ruled strings. SOURCE OF TRUTH for the positive-pin wording gate (gy-uu7mt). Owner: content. Byte-exact: consumers must compare with ==, never retype. Entries with verbatimIn also appear verbatim in that doc. Template entries contain {placeholders}. Any change here is a content ruling and bumps `version`.",
-  "version": 9,
-  "guideVersion": "v15",
-  "updated": "2026-12-13",
+  "version": 10,
+  "guideVersion": "v19",
+  "updated": "2026-12-14",
   "terms": {
     "brandVerb": "punch",
     "aiFeature": "Ask Gymbo",
@@ -29,8 +29,8 @@
     {
       "id": "cta.eligible",
       "surface": "paywall primary CTA (eligible only)",
-      "text": "Start your 7-day free trial",
-      "source": "spec 1d",
+      "text": "Start 1-month free trial",
+      "source": "spec 1d; app derives it from the StoreKit offer period (gy-abc3df)",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
     },
     {
@@ -43,8 +43,8 @@
     {
       "id": "cta.gate.eligible",
       "surface": "PaywallGateView CTA (eligible only)",
-      "text": "Start 7-day free trial",
-      "source": "spec 1d",
+      "text": "Start 1-month free trial",
+      "source": "spec 1d; app derives it from the StoreKit offer period (gy-abc3df)",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
     },
     {
@@ -64,16 +64,16 @@
     {
       "id": "disclosure.eligible",
       "surface": "SubscriptionDisclosure (eligible)",
-      "text": "Eligible subscribers can try Gymbo free for {days} days. After the trial, {billedPrice} is billed to your Apple ID {cadence} until you cancel. Manage or cancel anytime in Settings. By continuing you agree to Gymbo's Terms and Privacy Policy, including the auto-renewal policy.",
+      "text": "{period} free trial, then {billedPrice} is billed to your Apple ID {cadence} until you cancel. Cancel anytime in your Apple account settings (Settings > Apple ID > Subscriptions). By continuing you agree to Gymbo's Terms and Privacy Policy, including the auto-renewal policy.",
       "source": "spec 1g",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md",
       "template": true,
-      "notes": "{days} derives from the StoreKit intro-offer period; {billedPrice}, {cadence} supplied by the caller."
+      "notes": "{period} is the StoreKit intro-offer label (1-month today); {billedPrice}, {cadence} supplied by the caller. Matches SubscriptionDisclosure.swift."
     },
     {
       "id": "disclosure.ineligible",
       "surface": "SubscriptionDisclosure (ineligible or unknown)",
-      "text": "{billedPrice} is billed to your Apple ID {cadence} until you cancel. Manage or cancel anytime in Settings. By continuing you agree to Gymbo's Terms and Privacy Policy, including the auto-renewal policy.",
+      "text": "{billedPrice} is billed to your Apple ID {cadence} until you cancel. Cancel anytime in your Apple account settings (Settings > Apple ID > Subscriptions). By continuing you agree to Gymbo's Terms and Privacy Policy, including the auto-renewal policy.",
       "source": "spec 1g",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md",
       "template": true,
@@ -166,6 +166,7 @@
     "annualSavingsPercent": 37
   },
   "changelog": {
+    "v10": "2026-12-14: cta.eligible, cta.gate.eligible and both disclosure strings follow the shipped app and Apple's 1-month offer (gy-abc3df). Other strings and facts unchanged from v9.",
     "v9": "2026-12-13: site.meta.description, .og and .twitter rewritten so the search snippet says what Gymbo is; price dropped (gy-smys1d pm ruling, gm-inh.54). Other strings and facts unchanged from v8.",
     "v8": "2026-11-27: site.home.revenue.bullet3 shortened for Damini's landing round 3 (gy-sk86p2.5); id kept. Other strings and facts unchanged from v7.",
     "v7": "2026-11-26: site.home.revenue.intro, revenue.bullet3 and faq.clientsDownload.answer reworded for the Damini 26 Nov landing revision (gy-sk86p2); ids kept. Other strings and facts unchanged from v6.",
