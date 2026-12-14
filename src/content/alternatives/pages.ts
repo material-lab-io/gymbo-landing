@@ -173,7 +173,7 @@ We're not going to pretend otherwise: Trainerize wins on several things, and if 
 
 - **Feature depth.** Nutrition coaching, habit coaching, in-app community, video coaching, and a large exercise library. Trainerize does a lot, and does it well.
 - **A mature ecosystem.** Custom-branded client apps, deep wearable/device integrations, and an established marketplace.
-- **Brand and scale.** 400,000+ trainers and marquee gym customers. That maturity is real.
+- **Brand and scale.** Trainerize says over 400,000 trainers and coaches use it ([trainerize.com/about](https://www.trainerize.com/about/), read 14 December 2026). That maturity is real.
 - **Built for online coaching at scale.** If your model is remote programming for clients paying in dollars, Trainerize is built for exactly that.
 
 Gymbo will not win on feature count, and we're not trying to. We do one thing: make running an independent training business in India fast, cheap, and structured.
@@ -194,7 +194,7 @@ Gymbo will not win on feature count, and we're not trying to. We do one thing: m
 
 ## the price story, plainly
 
-A real Trainerize seat for a 5–20 client trainer lands around **₹${inrFromUsd(23)}+/mo** on annual billing once you're past the 2-client cheap tier and add payments or nutrition. A real cost against the ₹20,000–50,000/month a mid-career independent trainer typically clears, for software.
+On list price, Trainerize Pro starts at $23 a month (about ₹${inrFromUsd(23)}) for 5 clients, billed yearly, before add-ons such as payments or nutrition.
 
 Gymbo is **one flat plan, two ways to pay: ₹${PRICE_MONTHLY_INR}/mo, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo on the annual plan (₹${PRICE_ANNUAL_INR_DISPLAY}/yr)**, with no per-client caps. Your roster grows; your bill doesn't.
 
