@@ -9,6 +9,25 @@ export interface FAQ {
   q: string;
   a: string;
 }
+// gm-3qg.4.1: page template blocks for comparison and buyer pages. All optional: a page that sets none
+// renders as before. Copy rules: gymbo_gtm pm growth/templates/page-template-gm-3qg.4.md.
+export interface ComparisonTable {
+  caption: string;
+  head: string[]; // column headings, the first one over the row labels
+  rows: string[][]; // one fact per cell; an empty cell reads "Not listed on the pages we read"
+  source?: string; // whose site, date read, currency or billing basis
+}
+
+/** Ships only with Kaushik's OK (gm-3qg.6): no page may set it until then. */
+export interface Author {
+  name: string;
+  role: string;
+  credential: string;
+  photo: string;
+  linkedin: string;
+  updated: string; // ISO yyyy-mm-dd, the date the page's facts were last read
+}
+
 export interface Post {
   slug: string; // path segment under /blog/
   title: string; // the ONE on-page H1
@@ -20,6 +39,9 @@ export interface Post {
   bodyMd: string; // markdown body (no H1, no FAQ — those are rendered separately)
   ctaLine?: string; // gm-inh.28.1: the line under the Start free button (buyer pages)
   faq: FAQ[];
+  takeaways?: [string, string, string, string, string]; // gm-3qg.4.1: "Key takeaways", above the table
+  table?: ComparisonTable; // gm-3qg.4.1: between the takeaways and bodyMd
+  author?: Author; // gm-3qg.4.1: above the FAQ's related links; off until gm-3qg.6
   captureBefore?: string; // gm-inh.26.1: heading in bodyMd that the email form sits above
 }
 

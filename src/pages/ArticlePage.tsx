@@ -5,6 +5,7 @@ import { F, SERIF, SANS, SHADOW, signupCtaProps } from "../forge-ui";
 import type { Post } from "../content/blog/posts";
 import { EmailCapture } from "../components/EmailCapture";
 import { CAPTURE_BUYER_SLUGS } from "../content/capture";
+import { AuthorBox, CompareTable, KeyTakeaways } from "../components/PageBlocks";
 
 marked.setOptions({ gfm: true });
 
@@ -90,6 +91,8 @@ export function ArticlePage({
         )}
         {post.dek && <p className="mt-5 text-[17px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.6 }}>{post.dek}</p>}
         {ctaTop && <TopCta placement="wide" line={post.ctaLine} />}
+        {post.takeaways && <KeyTakeaways items={post.takeaways} />}
+        {post.table && <CompareTable table={post.table} />}
 
         <div className="article-prose mt-8" style={prose} dangerouslySetInnerHTML={{ __html: parts[0] }} />
         {parts.length > 1 && (
@@ -126,6 +129,8 @@ export function ArticlePage({
             </div>
           </section>
         )}
+
+        {post.author && <AuthorBox author={post.author} updated={formatDate(post.author.updated)} />}
 
         {related && related.length > 0 && (
           <nav aria-label="Related guides" className="mt-14 pt-8" style={{ borderTop: "1px solid var(--c-line)" }}>
