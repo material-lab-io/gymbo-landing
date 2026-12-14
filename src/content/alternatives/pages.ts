@@ -311,11 +311,11 @@ const coachfit: Post = {
   dek: "Gymbo is for independent trainers who want to punch classes, record payments and send statements themselves.",
   date: "2026-12-10",
   metaTitle: "CoachFit alternative for personal trainers | Gymbo",
-  metaDescription: "Comparing CoachFit and Gymbo: price, trial and fee reminders. CoachFit details read on their site on 10 December 2026.",
+  metaDescription: "CoachFit or Gymbo: price, session packs, fee reminders and how to move. CoachFit details read on their site in December 2026.",
   faq: [
     { q: "Is Gymbo cheaper than CoachFit?", a: `Not by the month: CoachFit lists ₹299 and Gymbo Pro is ₹${PRICE_MONTHLY_INR}. Both list ₹${PRICE_ANNUAL_INR_DISPLAY} a year.` },
     { q: "Does Gymbo message my clients?", a: "No. You send statements yourself." },
-    { q: "Can I move my clients to Gymbo?", a: "Yes. Add them from your phone's contacts, or type them in." },
+    { q: "Does Gymbo track session packs?", a: `Yes. Set a pack for each client. The balance updates when you punch a class, and clients with 3 or fewer classes left are due to renew.` },
   ],
   bodyMd: `| | Gymbo | CoachFit |
 |---|---|---|
@@ -324,14 +324,26 @@ const coachfit: Post = {
 | What the price covers | Per trainer account | For one gym, as listed |
 | To try it | Free plan: view and export records | 5 days free, no card to start |
 | Fee reminders | You send statements yourself | Sent on WhatsApp automatically, ₹0.28 a message |
+| Session packs | Pack per client; the balance drops when you punch a class | Session packages, counted down as delivered |
+| If you cancel | Records export as PDF or CSV | Their site says data is kept 90 days after the account closes |
 
-CoachFit details are from coachfit.in, read on 10 December 2026. Check their site for current terms.
+CoachFit details are from coachfit.in. Read 10, 13 and 14 December 2026. Check their site for current terms.
 
 ## Which to pick
 
 Pick CoachFit if you want reminders sent for you, or a lower monthly price.
 
-Pick Gymbo if you want to decide what your clients receive, and, with Pro, your logo or brand name on each PDF statement.`,
+Pick Gymbo if you want to decide what your clients receive, and, with Pro, your logo or brand name on each PDF statement.
+
+## Move from CoachFit to Gymbo
+
+1. Before you cancel, note each client's name, rate and sessions left.
+2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
+4. Add weekly time slots.
+5. Check a few balances against your old records, then cancel.
+
+Adding clients and recording payments are part of Pro.`,
 };
 
 // gm-c9g.3: Everfit, My PT Hub, FitBudd comparisons. Copy: landing draft approved by pm 10 Dec 05:1xZ
@@ -344,11 +356,12 @@ const everfit: Post = {
   dek: "Everfit is built for online coaching, priced in dollars by client count. Gymbo is for independent trainers in India who punch classes, record UPI and cash payments and send statements themselves.",
   date: "2026-12-10",
   metaTitle: "Everfit alternative for personal trainers in India | Gymbo",
-  metaDescription: "Comparing Everfit and Gymbo: price, client limits, payments and reminders. Everfit details read on their site on 10 December 2026.",
+  metaDescription: "Everfit or Gymbo for trainers in India: price, session packs, UPI and how to move. Everfit details read on their site in December 2026.",
   faq: [
     { q: "Is Gymbo cheaper than Everfit?", a: `For a trainer with more than 5 clients, Everfit's Pro price rises with each client tier. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year for any number of clients.` },
     { q: "Does Everfit take UPI?", a: `Their site does not list UPI. Gymbo records UPI and cash payments you receive.` },
     { q: "Can I use Gymbo on my phone?", a: `Yes. Gymbo for iPhone is on the App Store. Android app coming soon: until then Gymbo runs in your Android browser.` },
+    { q: "Does Gymbo track session packs?", a: `Yes. Set a pack for each client. The balance updates when you punch a class, and clients with 3 or fewer classes left are due to renew.` },
   ],
   bodyMd: `| | Gymbo | Everfit |
 |---|---|---|
@@ -359,14 +372,26 @@ const everfit: Post = {
 | UPI or cash payments | Record them against each client's balance | Online payments add-on from $9 a month. UPI not listed on their site |
 | WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
 | Apps | Web, iPhone app on the App Store, Android app coming soon | iOS and Android apps |
+| Session packs | Pack per client; the balance drops when you punch a class | Session credits issued with coaching packages (payments add-on) |
+| Client data export | PDF or CSV | Not listed on the pages we read |
 
-Everfit details are from everfit.io, read on 10 December 2026. Prices shown in dollars. Check their site for current terms.
+Everfit details are from everfit.io and help.everfit.io. Read 10, 13 and 14 December 2026. Prices shown in dollars. Check their site for current terms.
 
 ## Which to pick
 
 Pick Everfit if you coach clients online, build programs and meal plans for them, and bill in dollars.
 
-Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.`,
+Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.
+
+## Move from Everfit to Gymbo
+
+1. Before you cancel, note each client's name, rate and sessions left.
+2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
+4. Add weekly time slots.
+5. Check a few balances against your old records, then cancel.
+
+Adding clients and recording payments are part of Pro.`,
 };
 
 const myPtHub: Post = {
@@ -375,11 +400,12 @@ const myPtHub: Post = {
   dek: "My PT Hub is priced in US dollars and takes payments through Stripe. Gymbo is for independent trainers in India who punch classes, record UPI and cash payments and send statements themselves.",
   date: "2026-12-10",
   metaTitle: "My PT Hub alternative for personal trainers in India | Gymbo",
-  metaDescription: "Comparing My PT Hub and Gymbo: price, client limits, payments and reminders. My PT Hub details read on their site on 10 December 2026.",
+  metaDescription: "My PT Hub or Gymbo for trainers in India: price, session packs, UPI and how to move. Their details read on their site in December 2026.",
   faq: [
     { q: "Is Gymbo cheaper than My PT Hub?", a: `Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included, for any number of clients. My PT Hub prices in US dollars; its Starter plan covers 3 clients.` },
     { q: "Does My PT Hub take UPI?", a: `Their site lists card payments through Stripe and does not list UPI. Gymbo records UPI and cash payments you receive.` },
     { q: "Can I use Gymbo on my phone?", a: `Yes. Gymbo for iPhone is on the App Store. Android app coming soon: until then Gymbo runs in your Android browser.` },
+    { q: "Does Gymbo track session packs?", a: `Yes. Set a pack for each client. The balance updates when you punch a class, and clients with 3 or fewer classes left are due to renew.` },
   ],
   bodyMd: `| | Gymbo | My PT Hub |
 |---|---|---|
@@ -390,14 +416,26 @@ const myPtHub: Post = {
 | UPI or cash payments | Record them against each client's balance | Card payments through Stripe. UPI not listed on their site |
 | WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
 | Apps | Web, iPhone app on the App Store, Android app coming soon | Client app on iOS and Android |
+| Session packs | Pack per client; the balance drops when you punch a class | Not listed on the pages we read |
+| Client data export | PDF or CSV | Not listed on the pages we read |
 
-My PT Hub details are from mypthub.net. Prices as shown to visitors in India, read 10 December 2026. Check their site for current terms.
+My PT Hub details are from mypthub.net. Prices as shown to visitors in India, read 10 December 2026; other rows read 13 December 2026. Check their site for current terms.
 
 ## Which to pick
 
 Pick My PT Hub if you bill clients by card and want a branded client app.
 
-Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.`,
+Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.
+
+## Move from My PT Hub to Gymbo
+
+1. Before you cancel, note each client's name, rate and sessions left.
+2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
+4. Add weekly time slots.
+5. Check a few balances against your old records, then cancel.
+
+Adding clients and recording payments are part of Pro.`,
 };
 
 const fitbudd: Post = {
@@ -406,11 +444,12 @@ const fitbudd: Post = {
   dek: "FitBudd prices in dollars by client count and sells a white-label app on its higher plans. Gymbo is for independent trainers in India who punch classes, record UPI and cash payments and send statements themselves.",
   date: "2026-12-10",
   metaTitle: "FitBudd alternative for personal trainers in India | Gymbo",
-  metaDescription: "Comparing FitBudd and Gymbo: price, client limits, payments and reminders. FitBudd details read on their site on 10 December 2026.",
+  metaDescription: "FitBudd or Gymbo for trainers in India: price, session packs, UPI and how to move. FitBudd details read on their site in December 2026.",
   faq: [
     { q: "Is Gymbo cheaper than FitBudd?", a: `FitBudd Starter is $15 a month for 2 clients, plus $4 a month for each extra client. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year for any number of clients.` },
     { q: "Does FitBudd have a free plan?", a: `No free plan is listed. FitBudd offers a 30-day trial with no card. Gymbo has a Free plan where you view and export your records.` },
     { q: "Can I use Gymbo on my phone?", a: `Yes. Gymbo for iPhone is on the App Store. Android app coming soon: until then Gymbo runs in your Android browser.` },
+    { q: "Does Gymbo track session packs?", a: `Yes. Set a pack for each client. The balance updates when you punch a class, and clients with 3 or fewer classes left are due to renew.` },
   ],
   bodyMd: `| | Gymbo | FitBudd |
 |---|---|---|
@@ -421,14 +460,26 @@ const fitbudd: Post = {
 | UPI or cash payments | Record them against each client's balance | Stripe, Razorpay, PayPal and Apple Pay shown on their site. |
 | WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
 | Apps | Web, iPhone app on the App Store, Android app coming soon | Client app on iOS and Android |
+| Session packs | Pack per client; the balance drops when you punch a class | Session packs listed for classes (Elite features) |
+| Client data export | PDF or CSV | Not listed on the pages we read |
 
-FitBudd details are from fitbudd.com, read on 10 December 2026. Prices shown in dollars. Check their site for current terms.
+FitBudd details are from fitbudd.com and help.fitbudd.com. Read 10, 13 and 14 December 2026. Prices shown in dollars. Check their site for current terms.
 
 ## Which to pick
 
 Pick FitBudd if you want a white-label app under your own brand and bill clients online.
 
-Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.`,
+Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.
+
+## Move from FitBudd to Gymbo
+
+1. Before you cancel, note each client's name, rate and sessions left.
+2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
+4. Add weekly time slots.
+5. Check a few balances against your old records, then cancel.
+
+Adding clients and recording payments are part of Pro.`,
 };
 
 export const ALTERNATIVES: Post[] = [truecoach, trainerize, akton, coachfit, everfit, myPtHub, fitbudd];
@@ -441,7 +492,7 @@ const ALT_NAMES: Record<string, string> = {
 export const ALT_RELATED: Record<string, { href: string; label: string }[]> = Object.fromEntries(
   ALTERNATIVES.map((p) => [p.slug, [
     { href: "/pricing/", label: "Pricing" },
-    ...(p.slug === "trainerize" || p.slug === "akton" ? [{ href: "/session-pack-tracker/", label: "Session pack tracker" }] : []),
+    ...(["trainerize", "akton", "coachfit", "everfit", "my-pt-hub", "fitbudd"].includes(p.slug) ? [{ href: "/session-pack-tracker/", label: "Session pack tracker" }] : []),
     ...(p.slug === "coachfit" ? [{ href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/", label: "Best apps for independent personal trainers in India" }] : []),
     ...ALTERNATIVES.filter((o) => o.slug !== p.slug).map((o) => ({ href: `/alternatives/${o.slug}/`, label: `${ALT_NAMES[o.slug]} alternative` })),
   ]]),
