@@ -145,6 +145,27 @@ test('every card has phone-only art: two real clips that play, one cropped demo,
   }
 });
 
+// gm-cz1.12: load() on a mounting autoplay video aborts its own clip request, which console-check fails on.
+test('card demos start once: no video.load() restarts their download', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { demoLoads: string[] };
+    w.demoLoads = [];
+    const load = HTMLMediaElement.prototype.load;
+    HTMLMediaElement.prototype.load = function () {
+      if (this.closest('[data-testid="pillar-demo"]')) w.demoLoads.push(this.querySelector('source')?.getAttribute('src') ?? '');
+      return load.call(this);
+    };
+  });
+  await page.goto('/');
+  const demos = page.getByTestId('pillar-demo');
+  await expect(demos).toHaveCount(3);
+  for (let i = 0; i < 3; i += 1) {
+    await demos.nth(i).scrollIntoViewIfNeeded();
+    await expect.poll(() => demos.nth(i).locator('video').evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10000 }).toBeGreaterThan(0.05);
+  }
+  expect(await page.evaluate(() => (window as unknown as { demoLoads: string[] }).demoLoads)).toEqual([]);
+});
+
 test('reduced motion renders the cropped card demos as posters without autoplay', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
