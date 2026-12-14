@@ -149,6 +149,7 @@ export const MEASURE_TOOL: ToolDef = {
     { href: "/tools/client-session-tracker/", label: "Free client session tracker" },
     { href: "/session-pack-tracker/", label: "Session pack tracker" },
     { href: "/tools/session-punch-card/", label: "Free session punch card" },
+    { href: "/guide/client-body-measurements/", label: "How to take a personal training client's body measurements" },
   ],
 };
 
