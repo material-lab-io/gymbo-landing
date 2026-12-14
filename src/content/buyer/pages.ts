@@ -68,17 +68,17 @@ const sessionPackTracker: Post = {
   metaDescription: "Punch each session, see classes left in every pack and check each client's class history with payments. Start free in your browser.",
   faq: [
     { q: "Is a session the same as a class in Gymbo?", a: "Yes. Gymbo calls each one a class." },
-    { q: "Can I settle a dispute about how many sessions are left?", a: "Open the activity log. It lists the date of each class, the classes bought and the total paid." },
+    { q: "Can I settle a dispute about how many sessions are left?", a: "Open the client's history. It lists the date of each class, the classes bought and the total paid." },
     { q: "Do my clients need an app?", a: "No. You punch the class and your clients just train." },
   ],
   bodyMd: `## How it works
 
 1. Add a client and the class pack they bought.
 2. Punch each class after you coach it.
-3. Open the activity log to see every class by date, and every payment.
+3. Open the client's history to see every class by date, and every payment.
 4. Watch for clients with 3 or fewer classes left: they are due to renew.
 
-<div class="app-screens">${screen("dashboard", "Gymbo client card showing 3 of 10 classes used", "The punch card: 3 of 10 classes used.")}${screen("payments", "Gymbo activity log listing class dates and payments for one client", "The activity log. Filter it to classes or payments.")}</div>`,
+<div class="app-screens">${screen("dashboard", "Gymbo client card showing 3 of 10 classes used", "The punch card: 3 of 10 classes used.")}${screen("payments", "Gymbo client history listing class dates and payments for one client", "The client's history. Filter it to classes or payments.")}</div>`,
 };
 
 const feeReminders: Post = {
@@ -128,7 +128,7 @@ const gymFeesApp: Post = {
 1. Open the client. You see classes left and cost per class.
 2. Pick one of your packs, or type the amount.
 3. Set the rate per class and switch on a discount if you gave one.
-4. Tap Record. It joins the client's activity log.
+4. Tap Record. It joins the client's history.
 
 ${screen("log-payment", "Gymbo Record Payment screen with amount, class packs and discount", "Recording a payment: classes left, amount, pack and discount.")}
 
