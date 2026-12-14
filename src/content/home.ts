@@ -153,6 +153,7 @@ export const HOME = {
         { label: "Attendance app", href: "/attendance-app-for-trainers/" },
         { label: "Gym fees app", href: "/gym-fees-app/" },
         { label: "Session pack tracker", href: "/session-pack-tracker/" },
+        { label: "Client management", href: "/client-management-app-for-trainers/" },
       ] },
       { label: "Compare", links: [
         { label: "Gymbo vs WellnessZ", href: "/compare/gymbo-vs-wellnessz/" },

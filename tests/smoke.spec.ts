@@ -332,7 +332,7 @@ test.describe('gm-cz1.21/.23/.24: first visit, banner OPEN', () => {
 // Taller phones (375x667, 390x844) and 600+ keep it under the dek, as live (pm + designer 16:04Z).
 test.describe('gm-cz1.27: buyer pages, banner OPEN', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
-  const BUYER = ['pricing', 'session-pack-tracker', 'fee-reminders', 'gym-fees-app', 'attendance-app-for-trainers', 'session-tracker', 'trainer-crm', 'client-management-app-for-trainers'];
+  const BUYER = ['pricing', 'session-pack-tracker', 'fee-reminders', 'gym-fees-app', 'attendance-app-for-trainers', 'client-management-app-for-trainers'];
   const read = (page: import('@playwright/test').Page) => page.evaluate(() => {
     const banner = document.querySelector('[data-fixed-chrome="cookie-consent"]') as HTMLElement;
     const shown = [...document.querySelectorAll('a[data-cta-position="article-top"]')].filter((a) => (a as HTMLElement).offsetParent !== null) as HTMLElement[];
@@ -367,7 +367,7 @@ test.describe('gm-cz1.27: buyer pages, banner OPEN', () => {
   }
   test('at 1440 the hidden copy is not focusable', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/trainer-crm/');
+    await page.goto('/client-management-app-for-trainers/');
     // Tab from the H1 area: the first article-top link reached must be the visible one.
     const hiddenFocusable = await page.evaluate(() => [...document.querySelectorAll('a[data-cta-position="article-top"]')].some((a) => {
       (a as HTMLElement).focus();
@@ -559,9 +559,9 @@ test('gm-krg: Start free forwards a complete registry row from the page URL, and
 // either way (it is read from the URL) and is here because the bead asks for it.
 test('gm-cz1.28: an inner-page landing carries its source to sign-up', async ({ browser }) => {
   const cases: Array<[string, string | undefined, Record<string, string>]> = [
-    ['/trainer-crm/?utm_source=google&utm_medium=cpc&utm_campaign=brand', undefined, { src: 'landing', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'brand' }],
+    ['/client-management-app-for-trainers/?utm_source=google&utm_medium=cpc&utm_campaign=brand', undefined, { src: 'landing', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'brand' }],
     ['/tools/session-punch-card/', 'https://chatgpt.com/', { src: 'landing', utm_source: 'chatgpt', utm_medium: 'ai_answer' }],
-    ['/trainer-crm/?utm_source=chatgpt.com', undefined, { src: 'landing', utm_source: 'chatgpt', utm_medium: 'ai_answer' }],
+    ['/client-management-app-for-trainers/?utm_source=chatgpt.com', undefined, { src: 'landing', utm_source: 'chatgpt', utm_medium: 'ai_answer' }],
     ['/pricing/', 'https://www.google.co.in/', { src: 'landing', utm_source: 'google' }],
     ['/session-pack-tracker/', undefined, { src: 'landing', utm_source: 'unknown' }],
   ];

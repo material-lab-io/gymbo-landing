@@ -241,6 +241,12 @@ const FORGE_CSS = `
         .article-prose ol{list-style:decimal;padding-left:22px;display:flex;flex-direction:column;gap:8px}
         .article-prose blockquote{border-left:3px solid var(--c-brand);padding-left:16px;color:var(--c-ink-muted);font-style:italic}
         .article-prose hr{border:0;border-top:1px solid var(--c-line);margin:28px 0}
+        /* gm-inh.28.1: app screens in buyer-page bodies; two sit side by side from 360 up. */
+        .article-prose .app-screens{display:flex;gap:16px;justify-content:center;align-items:flex-start}
+        .article-prose .app-screen{margin-inline:auto;max-width:260px;min-width:0}
+        .article-prose .app-screens .app-screen{margin:0;flex:1}
+        .article-prose .app-screen img{display:block;width:100%;height:auto;border-radius:var(--g-radius-lg);border:1px solid var(--c-line)}
+        .article-prose .app-screen figcaption{margin-top:8px;font-size:13px;line-height:1.5;text-align:center;color:var(--c-ink-muted)}
         /* gy-ma11q: the scroll container is the WRAPPER, not the table. 'display:block;
            overflow-x:auto' on the <table> itself made the table a scrollable region with no
            focusable descendant, so a keyboard or switch user could not scroll it at all and
