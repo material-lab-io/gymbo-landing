@@ -23,7 +23,7 @@ const ROWS: { label: string; gymbo: string; wellnessz: string; win: "g" | "w" | 
   { label: "Free trial", gymbo: GYMBO_FREE_ROW, wellnessz: "14 days", win: null },
   { label: "Class punches", gymbo: "a couple of taps to punch, automatic balance math", wellnessz: "session scheduling (nutrition-centric)", win: "g" },
   { label: "Payments", gymbo: "UPI and cash, reminders you send yourself", wellnessz: "UPI, GST invoices, reminders", win: null },
-  { label: "Nutrition / meal plans", gymbo: "Workout builder + Ask Gymbo (training-first)", wellnessz: "deep: 20k+ ICMR-verified meals, nutrition AI", win: "w" },
+  { label: "Nutrition / meal plans", gymbo: "Workout builder + Ask Gymbo (training-first)", wellnessz: "deep: 28,000+ ICMR-verified meals on their Pro plan, nutrition AI", win: "w" },
   { label: "Sign-in", gymbo: "phone, Apple, or Google", wellnessz: "account-based", win: null },
   { label: "White-label app", gymbo: "not yet", wellnessz: "custom pricing (white-label)", win: "w" },
   { label: "Platform", gymbo: "iOS-native", wellnessz: "app + web", win: "w" },
@@ -200,7 +200,7 @@ export function CompareWellnessZ() {
               </table>
               </div>
             </Reveal>
-            <Reveal><p className="mt-4 text-[12px]" style={{ color: F.inkLabel, fontFamily: SANS }}>Pricing verified 22 June 2026.</p></Reveal>
+            <Reveal><p className="mt-4 text-[12px]" style={{ color: F.inkLabel, fontFamily: SANS }}>WellnessZ prices read 14 December 2026 on wellnessz.in/pricing.</p></Reveal>
           </div>
         </section>
 
@@ -213,7 +213,7 @@ export function CompareWellnessZ() {
             </Reveal>
             <Reveal className="mt-6 flex flex-col gap-5" >
               <p className="text-[15px] md:text-[16px]" style={{ color: F.boneMuted, fontFamily: SANS, fontWeight: 400, lineHeight: 1.7 }}>
-                WellnessZ leads with nutrition. Its homepage calls it "all-in-one software for dietitians, nutritionists & coaches," and its standout features are a 20,000+ ICMR-NIN verified meal database and nutrition AI. If your business is built on diet plans, that depth is genuinely valuable.
+                WellnessZ leads with nutrition. Its homepage calls it "all-in-one software for dietitians, nutritionists & coaches," and its standout features are a 28,000+ ICMR-NIN verified meal database, on their Pro plan, and nutrition AI. If your business is built on diet plans, that depth is genuinely valuable.
               </p>
               <p className="text-[15px] md:text-[16px]" style={{ color: F.bone, fontFamily: SANS, fontWeight: 400, lineHeight: 1.7 }}>
                 Gymbo leads with the <b style={{ fontWeight: 600 }}>session</b>. A personal trainer's day isn't meal planning: it's "did Ravi show up, did he pay, how many classes are left." Gymbo is built around that: a class punch in a couple of taps, a structured client card that does the balance math for you, and pre-written WhatsApp reminders ready to send. A workout builder and Ask Gymbo are built in, but the hero is running your training business, not planning nutrition.
@@ -237,22 +237,22 @@ export function CompareWellnessZ() {
                 WellnessZ prices by how many clients you have: ₹499/month gets you up to 40 active clients, and you move to ₹999/month (up to 120) as you grow. That's fair, but it means your cost climbs as your business does, and there's an upgrade waiting at every milestone.
               </p>
               <p className="text-[15px] md:text-[16px]" style={{ color: F.ink, fontFamily: SANS, fontWeight: 400, lineHeight: 1.7 }}>
-                Gymbo is one flat price: <b style={{ fontWeight: 600 }}>₹{PRICE_MONTHLY_INR}/month, or ₹{PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/month effective on the annual plan</b>, with no limit on clients, so it doesn't change as you grow. For a trainer at 15–25 clients, Gymbo is both cheaper at the entry point and predictable as you scale.
+                Gymbo is one flat price: <b style={{ fontWeight: 600 }}>₹{PRICE_MONTHLY_INR}/month, or ₹{PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/month effective on the annual plan</b>, with no limit on clients, so it doesn't change as you grow. At 20 clients, Gymbo Pro is ₹{PRICE_MONTHLY_INR} a month and WellnessZ Basic is ₹499.
               </p>
             </Reveal>
             <Reveal className="mt-8">
               <div className="rounded-[var(--g-radius-xl)] overflow-hidden" style={{ border: "1px solid var(--c-line)" }}>
                 <div className="flex items-center justify-between px-5 py-4" style={{ background: F.beigeCard2 }}>
-                  <span className="text-[13px] font-bold" style={{ color: F.inkLabel, fontFamily: SANS }}>Real trainer, ~20 clients</span>
+                  <span className="text-[13px] font-bold" style={{ color: F.inkLabel, fontFamily: SANS }}>Example: 20 clients</span>
                   <span className="text-[13px] font-bold" style={{ color: F.inkLabel, fontFamily: SANS }}>Monthly cost</span>
                 </div>
-                <div className="flex items-center justify-between px-5 py-4" style={{ background: "rgba(245,158,11,0.07)", borderTop: "1px solid var(--c-line)" }}>
+                <div className="flex items-center justify-between gap-4 px-5 py-4" style={{ background: "rgba(245,158,11,0.07)", borderTop: "1px solid var(--c-line)" }}>
                   <span className="text-[15px] font-black" style={{ fontFamily: SERIF, color: F.ink }}>Gymbo</span>
-                  <span className="text-[15px] font-bold" style={{ color: F.amberText, fontFamily: SANS }}>₹{PRICE_MONTHLY_INR} <span style={{ color: F.inkMuted, fontWeight: 400 }}>(₹{PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} effective annual)</span></span>
+                  <span className="text-[15px] font-bold text-right" style={{ color: F.amberText, fontFamily: SANS }}>₹{PRICE_MONTHLY_INR} <span style={{ color: F.inkMuted, fontWeight: 400 }}>(₹{PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} effective annual)</span></span>
                 </div>
-                <div className="flex items-center justify-between px-5 py-4" style={{ borderTop: "1px solid var(--c-line)" }}>
+                <div className="flex items-center justify-between gap-4 px-5 py-4" style={{ borderTop: "1px solid var(--c-line)" }}>
                   <span className="text-[15px] font-black" style={{ fontFamily: SERIF, color: F.inkMuted }}>WellnessZ</span>
-                  <span className="text-[15px] font-bold" style={{ color: F.inkMuted, fontFamily: SANS }}>₹999 <span style={{ fontWeight: 400 }}>(Pro: 40+ clients)</span></span>
+                  <span className="text-[15px] font-bold text-right" style={{ color: F.inkMuted, fontFamily: SANS }}>₹499 <span style={{ fontWeight: 400 }}>(Basic: up to 40 clients)</span></span>
                 </div>
               </div>
             </Reveal>
