@@ -34,6 +34,7 @@ export interface Post {
   dek: string; // standfirst under the H1 (blog/alternatives). Guides leave this ""
   quickAnswer?: string; // /guide/ pillars: the 40-60w AEO answer, rendered as a callout under the H1
   date: string; // ISO yyyy-mm-dd
+  updated?: string; // ISO yyyy-mm-dd of a rewrite: shown under the H1 as "Updated <date>" instead of the publish date
   metaTitle: string;
   metaDescription: string;
   bodyMd: string; // markdown body (no H1, no FAQ — those are rendered separately)
@@ -143,6 +144,7 @@ const roundupBestApps: Post = {
   title: "Best apps for independent personal trainers in India (2026)",
   dek: "If you train clients in person and get paid by UPI or cash, pick an app by how it counts classes, records money and what it costs in rupees. Online coaches who sell programs need a different kind of app, and gyms need gym software. Last checked: 14 December 2026. We make Gymbo, so read our line with that in mind.",
   date: "2026-06-24",
+  updated: "2026-12-14",
   metaTitle: "Best Apps for Personal Trainers in India (2026)",
   metaDescription: "9 apps for personal trainers compared: price, session packs and free option. Gymbo makes this list and says so. Last checked 14 December 2026.",
   takeaways: [
