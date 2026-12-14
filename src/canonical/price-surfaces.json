@@ -84,19 +84,15 @@
       "monthlyINR",
       "annualINR"
     ],
+    "fee-reminders/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
     "gym-fees-app/index.html": [
       "monthlyINR",
       "annualINR"
     ],
     "attendance-app-for-trainers/index.html": [
-      "monthlyINR",
-      "annualINR"
-    ],
-    "session-tracker/index.html": [
-      "monthlyINR",
-      "annualINR"
-    ],
-    "trainer-crm/index.html": [
       "monthlyINR",
       "annualINR"
     ],
