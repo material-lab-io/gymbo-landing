@@ -200,3 +200,13 @@ test("an exact-phrase hit is reported once, not again by the family that also ma
   const findings = scanText("One-tap session logging for trainers.", "/", "visible text");
   assert.deepEqual(findings.map((f) => f.term), ["session logging"]);
 });
+
+test('gm-inh.28.1: the "Activity Log" screen name is a noun; the retired verb still fails', () => {
+  const hits = (t) => scanText(t, "/session-pack-tracker/", "visible text").length;
+  assert.equal(hits("Open the Gymbo activity log to see every class by date."), 0);
+  assert.equal(hits("Gymbo activity log listing class dates and payments"), 0);
+  assert.equal(hits("Every class is in the Gymbo activity log."), 0);
+  assert.ok(hits("In Gymbo you log every class.") > 0);
+  assert.ok(hits("Gymbo activity logging for each class") > 0);
+  assert.ok(hits("Open the Gymbo class log.") > 0);
+});

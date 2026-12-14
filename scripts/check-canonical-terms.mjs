@@ -61,6 +61,9 @@ const TEXT_ENDPOINTS = ["llms.txt", "pricing.md"];
 // processor heading on /privacy/.
 const VERB = "(?:log|logs|logged|logging)";
 const NOUN = "(?:class|classes|session|sessions)";
+// gm-inh.28.1: "Activity Log" is the app's own screen title (a noun), so that exact "log" is not the verb.
+// "logs", "logged", "logging" and any other "log" still match.
+const NOT_SCREEN_NAME = "(?!(?<=\\bactivity )log\\b)";
 export const FAMILIES = [
   {
     name: "attendance-logging",
@@ -68,8 +71,8 @@ export const FAMILIES = [
     // advice to any trainer, so only text that also names Gymbo NEARBY counts there.
     gymboSentenceOnlyOnEditorialRoutes: true,
     patterns: [
-      new RegExp(`\\b${VERB}\\b,?(?:\\s+[\\w'’-]+,?){0,3}?\\s+${NOUN}\\b`, "gi"),
-      new RegExp(`\\b${NOUN}\\b,?(?:\\s+[\\w'’-]+,?){0,2}?\\s+${VERB}\\b`, "gi"),
+      new RegExp(`\\b${NOT_SCREEN_NAME}${VERB}\\b,?(?:\\s+[\\w'’-]+,?){0,3}?\\s+${NOUN}\\b`, "gi"),
+      new RegExp(`\\b${NOUN}\\b,?(?:\\s+[\\w'’-]+,?){0,2}?\\s+${NOT_SCREEN_NAME}${VERB}\\b`, "gi"),
       /\b(?:class|classes|session|sessions)[- ]log(?:s|ging)?\b/gi,
     ],
   },
