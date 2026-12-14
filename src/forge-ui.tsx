@@ -255,6 +255,9 @@ const FORGE_CSS = `
            drops the table's semantics in some AT. The wrapper carries the overflow AND
            tabindex=0, which is what makes it keyboard-scrollable. */
         .article-prose table{width:100%;border-collapse:collapse;font-size:14px}
+        /* gm-3qg.4.1: template comparison table (caption + row header cells). */
+        .article-prose caption{caption-side:top;text-align:left;font-weight:700;color:var(--c-ink);padding-bottom:10px}
+        .article-prose tbody th{color:var(--c-ink);font-weight:600}
         .article-prose .table-scroll{overflow-x:auto}
         /* gy-gf6j6 AC1: scroll cue. Edge shadows that show only on a side that still has
            content to scroll to (background-attachment:local covers them at the ends), so the
