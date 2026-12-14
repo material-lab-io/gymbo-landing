@@ -66,7 +66,9 @@ export function ArticlePage({
   /** gm-cz1.13 buyer pages: repeat the same sign-up CTA under the dek, above the body. */
   ctaTop?: boolean;
 }) {
-  const html = marked.parse(post.bodyMd) as string;
+  const cut = post.captureBefore ? post.bodyMd.indexOf(post.captureBefore) : -1;
+  const parts = (cut > 0 ? [post.bodyMd.slice(0, cut), post.bodyMd.slice(cut)] : [post.bodyMd]).map((md) => marked.parse(md) as string);
+  const prose = { color: F.inkMuted, fontFamily: SANS, fontSize: "15.5px", lineHeight: 1.75 };
   return (
     <PageShell>
       <article className="max-w-[760px] mx-auto px-5 md:px-12 pt-12 md:pt-16 pb-20">
@@ -88,7 +90,13 @@ export function ArticlePage({
         {post.dek && <p className="mt-5 text-[17px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.6 }}>{post.dek}</p>}
         {ctaTop && <TopCta placement="wide" />}
 
-        <div className="article-prose mt-8" style={{ color: F.inkMuted, fontFamily: SANS, fontSize: "15.5px", lineHeight: 1.75 }} dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="article-prose mt-8" style={prose} dangerouslySetInnerHTML={{ __html: parts[0] }} />
+        {parts.length > 1 && (
+          <>
+            <EmailCapture form={post.slug} />
+            <div className="article-prose mt-10" style={prose} dangerouslySetInnerHTML={{ __html: parts[1] }} />
+          </>
+        )}
 
         {/* gy-1vd9qy.10.4: the article CTA goes straight to the app sign-up (was the request-access waitlist). */}
         <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-3.5">

@@ -19,6 +19,7 @@ export interface Post {
   metaDescription: string;
   bodyMd: string; // markdown body (no H1, no FAQ — those are rendered separately)
   faq: FAQ[];
+  captureBefore?: string; // gm-inh.26.1: heading in bodyMd that the email form sits above
 }
 
 const guideIndiaTrainers: Post = {
