@@ -1,8 +1,8 @@
 {
   "_comment": "Machine-readable ruled strings. SOURCE OF TRUTH for the positive-pin wording gate (gy-uu7mt). Owner: content. Byte-exact: consumers must compare with ==, never retype. Entries with verbatimIn also appear verbatim in that doc. Template entries contain {placeholders}. Any change here is a content ruling and bumps `version`.",
-  "version": 9,
-  "guideVersion": "v15",
-  "updated": "2026-12-13",
+  "version": 11,
+  "guideVersion": "v19",
+  "updated": "2026-12-14",
   "terms": {
     "brandVerb": "punch",
     "aiFeature": "Ask Gymbo",
@@ -29,8 +29,8 @@
     {
       "id": "cta.eligible",
       "surface": "paywall primary CTA (eligible only)",
-      "text": "Start your 7-day free trial",
-      "source": "spec 1d",
+      "text": "Start 1-month free trial",
+      "source": "spec 1d; app derives it from the StoreKit offer period (gy-abc3df)",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
     },
     {
@@ -43,37 +43,39 @@
     {
       "id": "cta.gate.eligible",
       "surface": "PaywallGateView CTA (eligible only)",
-      "text": "Start 7-day free trial",
-      "source": "spec 1d",
+      "text": "Start 1-month free trial",
+      "source": "spec 1d; app derives it from the StoreKit offer period (gy-abc3df)",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
     },
     {
       "id": "finePrint.eligible",
-      "surface": "paywall fine print (eligible)",
-      "text": "After your free trial, ₹399/month or ₹2,999/year. Cancel anytime in Settings.",
-      "source": "spec 1d",
-      "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
+      "surface": "SubscriptionView header line (eligible)",
+      "text": "{period} free · billed via the App Store · cancel anytime in your Apple account settings",
+      "source": "spec 1d; SubscriptionView.swift:50 (gy-2h79x5)",
+      "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md",
+      "template": true,
+      "notes": "{period} is the StoreKit intro-offer label (1-month today)."
     },
     {
       "id": "finePrint.ineligible",
-      "surface": "paywall fine print (ineligible or unknown)",
-      "text": "₹399/month or ₹2,999/year. Cancel anytime in Settings.",
-      "source": "spec 1d",
+      "surface": "SubscriptionView header line (ineligible or unknown)",
+      "text": "billed via the App Store · cancel anytime in your Apple account settings",
+      "source": "spec 1d; SubscriptionView.swift:50 (gy-2h79x5)",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
     },
     {
       "id": "disclosure.eligible",
       "surface": "SubscriptionDisclosure (eligible)",
-      "text": "Eligible subscribers can try Gymbo free for {days} days. After the trial, {billedPrice} is billed to your Apple ID {cadence} until you cancel. Manage or cancel anytime in Settings. By continuing you agree to Gymbo's Terms and Privacy Policy, including the auto-renewal policy.",
+      "text": "{period} free trial, then {billedPrice} is billed to your Apple ID {cadence} until you cancel. Cancel anytime in your Apple account settings (Settings > Apple ID > Subscriptions). By continuing you agree to Gymbo's Terms and Privacy Policy, including the auto-renewal policy.",
       "source": "spec 1g",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md",
       "template": true,
-      "notes": "{days} derives from the StoreKit intro-offer period; {billedPrice}, {cadence} supplied by the caller."
+      "notes": "{period} is the StoreKit intro-offer label (1-month today); {billedPrice}, {cadence} supplied by the caller. Matches SubscriptionDisclosure.swift."
     },
     {
       "id": "disclosure.ineligible",
       "surface": "SubscriptionDisclosure (ineligible or unknown)",
-      "text": "{billedPrice} is billed to your Apple ID {cadence} until you cancel. Manage or cancel anytime in Settings. By continuing you agree to Gymbo's Terms and Privacy Policy, including the auto-renewal policy.",
+      "text": "{billedPrice} is billed to your Apple ID {cadence} until you cancel. Cancel anytime in your Apple account settings (Settings > Apple ID > Subscriptions). By continuing you agree to Gymbo's Terms and Privacy Policy, including the auto-renewal policy.",
       "source": "spec 1g",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md",
       "template": true,
@@ -81,9 +83,23 @@
     },
     {
       "id": "success.overlay",
-      "surface": "SuccessOverlayView",
-      "text": "You're on Gymbo Pro. Unlimited clients, the full toolkit. Go run your business.",
-      "source": "spec 1f",
+      "surface": "ProUnlockView headline",
+      "text": "You're Pro",
+      "source": "spec 1f; SuccessOverlayView.swift:207 (gy-2h79x5)",
+      "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
+    },
+    {
+      "id": "success.subtitle",
+      "surface": "ProUnlockView subtitle",
+      "text": "Everything's unlocked. Let's get to work.",
+      "source": "spec 1f; SuccessOverlayView.swift:135",
+      "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
+    },
+    {
+      "id": "success.cta",
+      "surface": "ProUnlockView primary button",
+      "text": "Start using Gymbo Pro",
+      "source": "spec 1f; SuccessOverlayView.swift:253",
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
     },
     {
@@ -166,6 +182,8 @@
     "annualSavingsPercent": 37
   },
   "changelog": {
+    "v11": "2026-12-14 (gy-2h79x5): finePrint.* and success.overlay now quote the shipped iOS strings; success.subtitle and success.cta added. The old strings never shipped.",
+    "v10": "2026-12-14: cta.eligible, cta.gate.eligible and both disclosure strings follow the shipped app and Apple's 1-month offer (gy-abc3df). Other strings and facts unchanged from v9.",
     "v9": "2026-12-13: site.meta.description, .og and .twitter rewritten so the search snippet says what Gymbo is; price dropped (gy-smys1d pm ruling, gm-inh.54). Other strings and facts unchanged from v8.",
     "v8": "2026-11-27: site.home.revenue.bullet3 shortened for Damini's landing round 3 (gy-sk86p2.5); id kept. Other strings and facts unchanged from v7.",
     "v7": "2026-11-26: site.home.revenue.intro, revenue.bullet3 and faq.clientsDownload.answer reworded for the Damini 26 Nov landing revision (gy-sk86p2); ids kept. Other strings and facts unchanged from v6.",
