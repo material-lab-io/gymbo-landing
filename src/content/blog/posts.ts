@@ -18,6 +18,7 @@ export interface Post {
   metaTitle: string;
   metaDescription: string;
   bodyMd: string; // markdown body (no H1, no FAQ — those are rendered separately)
+  ctaLine?: string; // gm-inh.28.1: the line under the Start free button (buyer pages)
   faq: FAQ[];
 }
 

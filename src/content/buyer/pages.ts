@@ -47,91 +47,90 @@ ${NO_PAYMENT_LINE} ${PRICING_PAYMENT_LINE}
 ${RUNS_IN_BROWSER_LINE} ${IPHONE_LIVE_LINE} ${ANDROID_SOON_LINE}`,
 };
 
+// gm-inh.28.1: copy gymbo_gtm content, pm-approved 13 Dec (gm-inh.28). Seven buyer pages became five:
+// /session-tracker/ and /trainer-crm/ 301 to their siblings (public/_redirects).
+const PAGE_END_LINE = HERO_SMALL_PRINT;
+const CTA_LINE = `Free to sign up, view and export records. ${PRO_PRICE_SENTENCE} including GST, and adds clients, classes and payments.`;
+
+/** A real app screen inside the article body: the freshness-gated gallery derivatives of one master. */
+function screen(slug: string, alt: string, caption: string): string {
+  const base = `/screens/gallery/${slug}`;
+  return `<figure class="app-screen"><img src="${base}.png" srcset="${base}-360.webp 360w, ${base}-540.webp 540w, ${base}-720.webp 720w" sizes="260px" width="540" height="1174" loading="lazy" decoding="async" alt="${alt}"><figcaption>${caption}</figcaption></figure>`;
+}
+
 const sessionPackTracker: Post = {
   slug: "session-pack-tracker",
   title: "Session pack tracker for personal trainers",
-  dek: "Gymbo shows how many classes each client has left: punch a class and the balance updates.",
-  date: "2026-12-10",
-  metaTitle: "Session pack tracker for personal trainers | Gymbo",
-  metaDescription: "Punch each class and see how many each client has left. Runs in your browser. Start free, no payment needed.",
+  dek: "Gymbo keeps each client's session count. You punch a class after you coach it, and the pack balance updates.",
+  date: "2026-12-14",
+  ctaLine: CTA_LINE,
+  metaTitle: "Session and class pack tracker for personal trainers | Gymbo",
+  metaDescription: "Punch each session, see classes left in every pack and check each client's class history with payments. Start free in your browser.",
   faq: [
-    { q: "Do my clients need an app?", a: "No: you punch the class and your clients just train." },
-    { q: "Can I show a client their record?", a: "Yes. Export it as a PDF or CSV file and send it to them." },
-    { q: "Can I add my existing clients?", a: "Yes. Add them from your phone's contacts, or type them in." },
-    { q: "What does it cost?", a: `Free to start. ${PRO_PRICE_SENTENCE}.` },
+    { q: "Is a session the same as a class in Gymbo?", a: "Yes. Gymbo calls each one a class." },
+    { q: "Can I settle a dispute about how many sessions are left?", a: "Open the activity log. It lists the date of each class, the classes bought and the total paid." },
+    { q: "Do my clients need an app?", a: "No. You punch the class and your clients just train." },
   ],
   bodyMd: `## How it works
 
-1. Add your clients, set what each pays, then your class packs and hours.
+1. Add a client and the class pack they bought.
 2. Punch each class after you coach it.
-3. See what each client has left and who owes you. Clients with 3 or fewer classes left are due to renew.
+3. Open the activity log to see every class by date, and every payment.
+4. Watch for clients with 3 or fewer classes left: they are due to renew.
 
-Punching classes is part of Pro.
-
-Record cash and UPI payments in one place. Export a client's attendance and payment records as a PDF or CSV file.`,
+<div class="app-screens">${screen("dashboard", "Gymbo client card showing 3 of 10 classes used", "The punch card: 3 of 10 classes used.")}${screen("payments", "Gymbo activity log listing class dates and payments for one client", "The activity log. Filter it to classes or payments.")}</div>`,
 };
 
 const feeReminders: Post = {
   slug: "fee-reminders",
   title: "Fee reminders for personal trainers",
-  dek: "Gymbo shows who owes you. You send the client their statement yourself: Gymbo does not message your clients.",
-  date: "2026-12-10",
-  metaTitle: "Fee reminders for personal trainers: see who owes you | Gymbo",
-  metaDescription: "Gymbo shows who owes you and gives you a PDF statement to send. You send it yourself. Gymbo does not message your clients.",
+  dek: "Ask for a fee with the record in your hand. Gymbo shows who owes you, and you send the statement and the message yourself.",
+  date: "2026-12-14",
+  ctaLine: CTA_LINE,
+  metaTitle: "Fee reminders for personal trainers, with statements | Gymbo",
+  metaDescription: "See who owes you, export a PDF or CSV statement and send it yourself on WhatsApp. Gymbo does not message your clients.",
   faq: [
     { q: "Does Gymbo send reminders automatically?", a: "No. You decide when to ask and you send the message." },
-    { q: "Does Gymbo collect the money?", a: "No. You record cash and UPI payments. Gymbo never touches your money." },
     { q: "Can the statement carry my brand?", a: "Yes. With Pro, put your logo or brand name on your PDF statements." },
+    { q: "Can I export on the free plan?", a: "Yes. Free lets you view and export your records." },
   ],
   bodyMd: `## How to ask for a payment
 
-1. Check what each client owes.
-2. Export the client's statement as a PDF. With Pro, it carries your logo or brand name.
-3. Send it to them the way you usually talk, such as WhatsApp.
-4. When they pay by cash or UPI, record it. Gymbo keeps the running balance. Recording payments is part of Pro.
+1. Check what the client owes.
+2. Open Export and choose this month, 3 months, 6 months or all time.
+3. Pick PDF to send, or CSV for your own sheet, and tap Generate.
+4. Send it on WhatsApp with a short message. Gymbo has ready reminder templates.
 
-Gymbo also gives you pre-written WhatsApp reminder templates: tap one to send it from your own WhatsApp.
+${screen("export", "Gymbo export screen with date range and PDF or CSV format", "A statement for one client, as PDF or CSV.")}
 
 ## A message you can copy
 
-"Hi [name], here is my statement of your classes and payments. The amount due is ₹[amount]. Please pay by [date]. Thank you."`,
-};
+"Hi [name], here is my statement of your classes and payments. The amount due is ₹[amount]. Please pay by [date]. Thank you."
 
-// gm-cz1.13 batch 3: copy gymbo_gtm pm growth/pages-batch3 (gm-cz1.13.2, pm ACCEPTED 10 Dec 23:4xZ).
-// /attendance-app-for-trainers/ replaces batch 2's unbuilt client-attendance-tracker (pm ruling).
-// Prices, the Free line and the app lines come from trialAccess.ts, not the typed copy.
-// /session-tracker/ leans on a per-client class history screen in 4 places (metaTitle, metaDescription,
-// dek, step 3): qa checks it in the app; pm-note.md holds the one-commit fallback set.
-const PRICE_FAQ_A = `Free to start. ${PRO_PRICE_SENTENCE}.`;
-const PAGE_END_LINE = HERO_SMALL_PRINT;
-const RENEW_LINE = "Clients with 3 or fewer classes left are due to renew.";
-const NO_CLIENT_APP_A = "No: you punch the class and your clients just train.";
+[Write one for classes running low, due today or overdue](/tools/payment-reminder/)`,
+};
 
 const gymFeesApp: Post = {
   slug: "gym-fees-app",
   title: "Gym fees app for personal trainers",
-  dek: "Gymbo keeps each client's fees and classes in one record, so you see who has paid and who owes you.",
-  date: "2026-12-11",
-  metaTitle: "Gym fees app for personal trainers: see who owes you | Gymbo",
-  metaDescription: "Record cash and UPI fees, see what each client owes and send a PDF statement. For independent trainers. Start free, no payment needed.",
+  dek: "Gymbo is a fees register for a trainer's own clients. Each payment is tied to classes, so money and sessions stay in one record.",
+  date: "2026-12-14",
+  ctaLine: CTA_LINE,
+  metaTitle: "Gym fees app for trainers: record cash and UPI | Gymbo",
+  metaDescription: "Record each client's cash and UPI fees against their class pack, with the rate per class and any discount. For independent trainers.",
   faq: [
     { q: "Is this for gym owners?", a: "No. Gymbo is for independent trainers who coach their own clients." },
-    { q: "Does Gymbo collect the fees?", a: "No. You record cash and UPI payments. Gymbo never touches your money." },
-    { q: "Does Gymbo send fee reminders for me?", a: "No. You decide when to ask and you send the message." },
+    { q: "Does Gymbo collect the fees?", a: "No. Clients pay you by cash or UPI and you record it. Gymbo never touches your money." },
     { q: "Can I see what came in this month?", a: "Yes. Gymbo shows this month's total and what each client owes or has left." },
-    { q: "What does it cost?", a: PRICE_FAQ_A },
   ],
-  bodyMd: `## How it works
+  bodyMd: `## How to record a fee
 
-1. Add your clients and set what each pays.
-2. When a client pays by cash or UPI, record it.
-3. Punch each class. Gymbo keeps the running balance and shows who owes you.
+1. Open the client. You see classes left and cost per class.
+2. Pick one of your packs, or type the amount.
+3. Set the rate per class and switch on a discount if you gave one.
+4. Tap Record. It joins the client's activity log.
 
-${RENEW_LINE} Recording payments is part of Pro.
-
-## Ask for a fee without the awkward chat
-
-Export a client's statement as a PDF and send it on WhatsApp. With Pro, it carries your logo or brand name. Gymbo also gives you pre-written WhatsApp reminder templates: tap one to send it from your own WhatsApp.
+${screen("log-payment", "Gymbo Record Payment screen with amount, class packs and discount", "Recording a payment: classes left, amount, pack and discount.")}
 
 ${PAGE_END_LINE}`,
 };
@@ -139,87 +138,24 @@ ${PAGE_END_LINE}`,
 const attendanceApp: Post = {
   slug: "attendance-app-for-trainers",
   title: "Attendance app for personal trainers",
-  dek: "Punch each class after you coach it. Gymbo records it against the client and updates how many classes they have left.",
-  date: "2026-12-11",
+  dek: "Your day's classes sit on one screen. Punch each one when it ends, and it shows as done.",
+  date: "2026-12-14",
+  ctaLine: CTA_LINE,
   metaTitle: "Attendance app for personal trainers | Gymbo",
-  metaDescription: "Punch each class after you coach it and see how many classes each client has left. Your clients install nothing. Start free.",
+  metaDescription: "Set weekly slots, mark each class done and see attendance and no-shows for every client. Your clients install nothing. Start free.",
   faq: [
-    { q: "Do my clients need to download anything?", a: NO_CLIENT_APP_A },
     { q: "Is this a gym attendance system?", a: "No. It is for independent trainers who mark their own clients' classes." },
+    { q: "What about no-shows?", a: "Each client's record counts them. What you charge for one is your rule." },
     { q: "Can I show a client their attendance?", a: "Yes. Export it as a PDF or CSV file and send it to them." },
-    { q: "Can I add my existing clients?", a: "Yes. Add them from your phone's contacts, or type them in." },
-    { q: "What does it cost?", a: PRICE_FAQ_A },
   ],
   bodyMd: `## How it works
 
-1. Add your clients and set their class packs.
-2. Set recurring time slots for each day of the week.
-3. Punch the class when it ends. The client's balance updates at once.
+1. Set each client's weekly time slots.
+2. Open Schedule and pick Day, 3-day, Week or Month.
+3. Punch the class when it ends. It is marked Done and the balance drops by one.
+4. Add a one-off class with Schedule class.
 
-${RENEW_LINE} Punching classes is part of Pro.
-
-## Attendance and fees in one record
-
-A register tells you who came. Gymbo also shows who has paid for those classes: record cash and UPI payments, and the balance covers both.
-
-Export a client's attendance and payment records as a PDF or CSV file when they ask.
-
-${PAGE_END_LINE}`,
-};
-
-const sessionTracker: Post = {
-  slug: "session-tracker",
-  title: "Session tracker for personal trainers",
-  dek: "Every session you punch goes into that client's class history, next to the payments they made.",
-  date: "2026-12-11",
-  metaTitle: "Session tracker for personal trainers: every client's class history | Gymbo",
-  metaDescription: "Punch each session and keep a class history for every client, with payments beside it. Export it as PDF or CSV. Start free.",
-  faq: [
-    { q: "Is a session the same as a class in Gymbo?", a: "Yes. Gymbo calls each one a class. You punch it when it ends." },
-    { q: "Can a client see their sessions?", a: "Export their record as a PDF or CSV file and send it. You can also share a workout as a link they open without signing in." },
-    { q: "Do my clients need an app?", a: NO_CLIENT_APP_A },
-    { q: "What does it cost?", a: PRICE_FAQ_A },
-  ],
-  bodyMd: `## How it works
-
-1. Add a client and the class pack they bought.
-2. Punch each session after you coach it.
-3. Open the client to see their class history, classes left and payments.
-
-${RENEW_LINE} Punching classes is part of Pro.
-
-## Training, not just counts
-
-Build workouts from a template library and assign them to clients. Track each client's adherence to their plan, and compare before and after photos side by side.
-
-${PAGE_END_LINE}`,
-};
-
-const trainerCrm: Post = {
-  slug: "trainer-crm",
-  title: "Trainer CRM for independent personal trainers",
-  dek: "A sales CRM tracks leads. A trainer needs something else: who trains when, how many classes each client has left and who owes you. Gymbo keeps those in one place.",
-  date: "2026-12-11",
-  metaTitle: "Trainer CRM for independent personal trainers in India | Gymbo",
-  metaDescription: "Clients, classes, payments and schedule in one place, built for independent trainers in India. Start free, no payment needed.",
-  faq: [
-    { q: "Is Gymbo a CRM?", a: "It does the client side of one for a trainer: client records, schedule, classes and payments. It does not run sales pipelines." },
-    { q: "Is it built for India?", a: "Yes. Built in India for Indian trainers: cash and UPI payments, prices in rupees including GST." },
-    { q: "Does Gymbo message my clients?", a: "No. You send statements and reminders yourself, from your own WhatsApp." },
-    { q: "Can I export my data?", a: "Yes: attendance and payment records, as a PDF or CSV file, any time." },
-    { q: "What does it cost?", a: PRICE_FAQ_A },
-  ],
-  bodyMd: `## How it works
-
-1. Add your clients from your phone's contacts, or type them in.
-2. Set their class packs, fees and weekly time slots.
-3. Punch each class and record each payment. Gymbo shows who owes you and who is due to renew.
-
-${RENEW_LINE} Adding clients, punching classes and recording payments are part of Pro.
-
-## Your brand, on what clients see
-
-With Pro, put your logo or brand name on your PDF statements. Share a profile card with a QR code that opens your WhatsApp or website, with your bio, specialities and links.
+${screen("schedule", "Gymbo day schedule with classes marked Done", "One day's classes, with the finished ones marked Done.")}
 
 ${PAGE_END_LINE}`,
 };
@@ -227,33 +163,37 @@ ${PAGE_END_LINE}`,
 const clientManagementApp: Post = {
   slug: "client-management-app-for-trainers",
   title: "Client management app for personal trainers",
-  dek: "Your whole roster in one place: classes, payments and schedule together, not spread across WhatsApp chats and a diary.",
-  date: "2026-12-11",
+  dek: "One record per client, so nothing about them lives only in a WhatsApp chat or a diary.",
+  date: "2026-12-14",
+  ctaLine: CTA_LINE,
   metaTitle: "Client management app for personal trainers | Gymbo",
-  metaDescription: "Your whole roster in one place: classes left, payments, schedule and workouts for each client. Start free in your browser.",
+  metaDescription: "A trainer CRM for one-person businesses: each client's classes, payments, schedule, progress and notes on one record. Start free.",
   faq: [
-    { q: "Who is Gymbo for?", a: "Independent personal trainers who coach their own clients." },
-    { q: "Do my clients need to download anything?", a: NO_CLIENT_APP_A },
+    { q: "Is Gymbo a CRM?", a: "It does the client side of one: records, schedule, classes and payments. It does not run sales pipelines." },
     { q: "Can I save where a class happens?", a: "Yes. Save a class location and open directions from it." },
-    { q: "Can I export a client's records?", a: "Yes. Export attendance and payment records as a PDF or CSV file." },
-    { q: "Is there a free plan?", a: `Yes. On Free you ${PRICING_FREE_LINE.charAt(0).toLowerCase()}${PRICING_FREE_LINE.slice(1)} ${PRO_PRICE_SENTENCE}.` },
+    { q: "Do my clients need to download anything?", a: "No. You punch the class and your clients just train." },
   ],
   bodyMd: `## How it works
 
-1. Add your clients from your phone's contacts, or type them in.
-2. Set what each pays, their class pack and their weekly time slots.
-3. Punch classes and record payments. Each client's record shows classes left and what they owe.
+1. Add clients from your phone's contacts, or type them in.
+2. Set each client's pack, fee and weekly time slots.
+3. Open a client to see classes left, attendance, no-shows, last class and pack size.
+4. Use the Schedule, Progress and Notes tabs for the rest.
 
-${RENEW_LINE} Adding clients, punching classes and recording payments are part of Pro.
+${screen("balances", "Gymbo client record with class balance, attendance and calendar", "One client's record.")}
+
+## A CRM built for trainers
+
+A sales CRM tracks leads. A trainer needs to know who trains when, what each client has left and who owes money. With Pro you can also share a profile card with a QR code that opens your WhatsApp or website.
 
 ## Plan their training too
 
-Build workouts from a template library and assign them. Share a workout as a link the client opens without signing in, and track each client's adherence to their plan.
+Build workouts from a template library and assign them. Share a workout as a link the client opens without signing in, and track how closely each client follows the plan.
 
 ${PAGE_END_LINE}`,
 };
 
-export const BUYER_PAGES: Post[] = [pricing, sessionPackTracker, feeReminders, gymFeesApp, attendanceApp, sessionTracker, trainerCrm, clientManagementApp];
+export const BUYER_PAGES: Post[] = [pricing, sessionPackTracker, feeReminders, gymFeesApp, attendanceApp, clientManagementApp];
 
 export function buyerPageBySlug(slug: string): Post | undefined {
   return BUYER_PAGES.find((p) => p.slug === slug);
@@ -267,38 +207,24 @@ export const BUYER_RELATED: Record<string, { href: string; label: string }[]> = 
     { href: "/guide/take-payments-upi-personal-trainer/", label: "Take payments by UPI" },
   ],
   "session-pack-tracker": [
-    { href: "/guide/get-organized-personal-trainer/", label: "Get organised as a personal trainer" },
-    { href: "/guide/client-no-show-policy-personal-trainer/", label: "Client no-show policy" },
-    { href: "/pricing/", label: "Pricing" },
+    { href: "/tools/session-punch-card/", label: "Session punch card" },
+    { href: "/guide/personal-training-session-expiry/", label: "Do personal training sessions expire?" },
   ],
   "fee-reminders": [
-    { href: "/guide/take-payments-upi-personal-trainer/", label: "Take payments by UPI" },
+    { href: "/gym-fees-app/", label: "Gym fees app for personal trainers" },
     { href: "/guide/brand-personal-training-business-india/", label: "Brand your training business" },
-    { href: "/session-pack-tracker/", label: "Session pack tracker" },
   ],
   "gym-fees-app": [
     { href: "/fee-reminders/", label: "Fee reminders for personal trainers" },
     { href: "/guide/take-payments-upi-personal-trainer/", label: "Take payments by UPI" },
-    { href: "/pricing/", label: "Pricing" },
+    { href: "/tools/invoice-generator/", label: "Invoice generator" },
   ],
   "attendance-app-for-trainers": [
-    { href: "/session-pack-tracker/", label: "Session pack tracker" },
     { href: "/guide/schedule-clients-personal-trainer/", label: "Schedule your clients" },
     { href: "/guide/client-no-show-policy-personal-trainer/", label: "Client no-show policy" },
-  ],
-  "session-tracker": [
-    { href: "/session-pack-tracker/", label: "Session pack tracker" },
-    { href: "/guide/get-organized-personal-trainer/", label: "Get organised as a personal trainer" },
-    { href: "/pricing/", label: "Pricing" },
-  ],
-  "trainer-crm": [
-    { href: "/client-management-app-for-trainers/", label: "Client management app for trainers" },
-    { href: "/guide/brand-personal-training-business-india/", label: "Brand your training business" },
-    { href: "/pricing/", label: "Pricing" },
   ],
   "client-management-app-for-trainers": [
     { href: "/guide/get-organized-personal-trainer/", label: "Get organised as a personal trainer" },
     { href: "/guide/run-personal-training-business-india/", label: "Run a personal training business in India" },
-    { href: "/trainer-crm/", label: "Trainer CRM" },
   ],
 };

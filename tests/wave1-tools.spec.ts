@@ -115,6 +115,5 @@ test('no orphan pages: every sitemap URL is linked from at least one other page'
     expect(res.status(), from).toBe(200);
     for (const m of (await res.text()).matchAll(/<a\s[^>]*?href="(?:https:\/\/getgymbo\.com)?(\/[^"#?]*)[^"]*"/g)) if (m[1] !== from) linked.add(m[1]);
   }
-  // /session-tracker/ becomes a 301 to /session-pack-tracker/ in gm-inh.28.1 (growth pm 13 Dec), so it gets no new link.
-  expect(paths.filter((p) => p !== '/' && p !== '/session-tracker/' && !linked.has(p))).toEqual([]);
+  expect(paths.filter((p) => p !== '/' && !linked.has(p))).toEqual([]);
 });
