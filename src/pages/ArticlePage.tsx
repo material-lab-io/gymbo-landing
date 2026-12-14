@@ -5,7 +5,7 @@ import { F, SERIF, SANS, SHADOW, signupCtaProps } from "../forge-ui";
 import type { Post } from "../content/blog/posts";
 import { EmailCapture } from "../components/EmailCapture";
 import { CAPTURE_BUYER_SLUGS } from "../content/capture";
-import { AuthorBox, CompareTable, FaqAnswer, KeyTakeaways } from "../components/PageBlocks";
+import { AuthorBox, CompareTable, KeyTakeaways } from "../components/PageBlocks";
 
 marked.setOptions({ gfm: true });
 
@@ -123,7 +123,7 @@ export function ArticlePage({
                       <Plus size={15} strokeWidth={2.4} />
                     </span>
                   </summary>
-                  <p className="pb-5 pr-10 text-[14px] md:text-[15px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.6 }}><FaqAnswer text={item.a} /></p>
+                  <p className="pb-5 pr-10 text-[14px] md:text-[15px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.6 }}>{item.a}</p>
                 </details>
               ))}
             </div>

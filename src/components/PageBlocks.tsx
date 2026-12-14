@@ -6,7 +6,6 @@ import { F, SERIF, SANS } from "../forge-ui";
    scripts/check-page-template.mjs holds every page that uses them to the template's counts. */
 
 const BLANK_CELL = "Not listed on the pages we read";
-const WAITLIST_PHRASE = "join the waitlist";
 
 export function KeyTakeaways({ items }: { items: string[] }) {
   return (
@@ -40,20 +39,6 @@ export function CompareTable({ table }: { table: ComparisonTable }) {
       </div>
       {table.source && <p className="text-[13px]" style={{ color: F.inkLabel }}>{table.source}</p>}
     </div>
-  );
-}
-
-/** An answer's text stays word for word as the JSON-LD has it; only the waitlist phrase becomes a link. */
-export function FaqAnswer({ text }: { text: string }) {
-  const at = text.indexOf(WAITLIST_PHRASE);
-  if (at < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, at)}
-      {/* The home page has no waitlist address of its own; its FAQ section holds the Android email list. */}
-      <a href="/#faq" className="underline underline-offset-2" style={{ color: F.amberText }}>{WAITLIST_PHRASE}</a>
-      {text.slice(at + WAITLIST_PHRASE.length)}
-    </>
   );
 }
 
