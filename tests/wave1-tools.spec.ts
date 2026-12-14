@@ -115,6 +115,15 @@ test('no orphan pages: every sitemap URL is linked from at least one other page'
     expect(res.status(), from).toBe(200);
     for (const m of (await res.text()).matchAll(/<a\s[^>]*?href="(?:https:\/\/getgymbo\.com)?(\/[^"#?]*)[^"]*"/g)) if (m[1] !== from) linked.add(m[1]);
   }
-  // /session-tracker/ becomes a 301 to /session-pack-tracker/ in gm-inh.28.1 (growth pm 13 Dec), so it gets no new link.
-  expect(paths.filter((p) => p !== '/' && p !== '/session-tracker/' && !linked.has(p))).toEqual([]);
+  expect(paths.filter((p) => p !== '/' && !linked.has(p))).toEqual([]);
+});
+
+test('gm-inh.26.1: the trainer report links 7 product pages and holds the email form between sections 4 and 5', async ({ page }) => {
+  await page.goto('/research/state-of-indias-independent-trainers-2026/');
+  for (const href of ['/tools/session-price-calculator/', '/guide/client-no-show-policy-personal-trainer/', '/guide/personal-training-session-expiry/',
+    '/tools/session-punch-card/', '/session-pack-tracker/', '/tools/invoice-generator/', '/pricing/'])
+    await expect(page.locator(`.article-prose a[href="${href}"]`)).toHaveCount(1);
+  const order = await page.locator('article').evaluate((a) =>
+    [...a.querySelectorAll('h2, input[type="email"]')].map((e) => (e.tagName === 'INPUT' ? 'form' : e.textContent!.slice(0, 2))));
+  expect(order.slice(order.indexOf('4.'), order.indexOf('4.') + 3)).toEqual(['4.', 'form', '5.']);
 });

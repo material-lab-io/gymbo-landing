@@ -241,6 +241,12 @@ const FORGE_CSS = `
         .article-prose ol{list-style:decimal;padding-left:22px;display:flex;flex-direction:column;gap:8px}
         .article-prose blockquote{border-left:3px solid var(--c-brand);padding-left:16px;color:var(--c-ink-muted);font-style:italic}
         .article-prose hr{border:0;border-top:1px solid var(--c-line);margin:28px 0}
+        /* gm-inh.28.1: app screens in buyer-page bodies; two sit side by side from 360 up. */
+        .article-prose .app-screens{display:flex;gap:16px;justify-content:center;align-items:flex-start}
+        .article-prose .app-screen{margin-inline:auto;max-width:260px;min-width:0}
+        .article-prose .app-screens .app-screen{margin:0;flex:1}
+        .article-prose .app-screen img{display:block;width:100%;height:auto;border-radius:var(--g-radius-lg);border:1px solid var(--c-line)}
+        .article-prose .app-screen figcaption{margin-top:8px;font-size:13px;line-height:1.5;text-align:center;color:var(--c-ink-muted)}
         /* gy-ma11q: the scroll container is the WRAPPER, not the table. 'display:block;
            overflow-x:auto' on the <table> itself made the table a scrollable region with no
            focusable descendant, so a keyboard or switch user could not scroll it at all and
@@ -270,6 +276,8 @@ const FORGE_CSS = `
            would trade one violation for another. */
         .table-scroll:focus-visible{outline:2px solid var(--c-brand);outline-offset:3px;border-radius:6px}
         .article-prose th,.article-prose td{border:1px solid var(--c-line);padding:10px 12px;text-align:left;vertical-align:top}
+        /* gm-inh.31.1 (designer): tighter cell sides on phones so a four-column price table fits from 360 up. */
+        @media (max-width:480px){.article-prose th,.article-prose td{padding-left:6px;padding-right:6px}}
         .article-prose thead th{background:rgba(245,158,11,0.08);font-family:var(--font-serif);color:var(--c-ink)}
         .article-prose tbody td:first-child{color:var(--c-ink);font-weight:600}
         @keyframes waiting-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(245,158,11,.22)}50%{transform:scale(1.06);box-shadow:0 0 0 9px rgba(245,158,11,0)}}

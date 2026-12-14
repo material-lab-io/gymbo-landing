@@ -23,8 +23,6 @@ export const CAPTURE_BUYER_SLUGS = [
   "fee-reminders",
   "gym-fees-app",
   "attendance-app-for-trainers",
-  "session-tracker",
-  "trainer-crm",
   "client-management-app-for-trainers",
 ] as const;
 
