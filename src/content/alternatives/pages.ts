@@ -339,7 +339,7 @@ Pick Gymbo if you want to decide what your clients receive, and, with Pro, your 
 
 1. Before you cancel, note each client's name, rate and sessions left.
 2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
-3. For a client midway through a pack, record a payment for the sessions they have left.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
 4. Add weekly time slots.
 5. Check a few balances against your old records, then cancel.
 
@@ -387,7 +387,7 @@ Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and
 
 1. Before you cancel, note each client's name, rate and sessions left.
 2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
-3. For a client midway through a pack, record a payment for the sessions they have left.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
 4. Add weekly time slots.
 5. Check a few balances against your old records, then cancel.
 
@@ -431,7 +431,7 @@ Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and
 
 1. Before you cancel, note each client's name, rate and sessions left.
 2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
-3. For a client midway through a pack, record a payment for the sessions they have left.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
 4. Add weekly time slots.
 5. Check a few balances against your old records, then cancel.
 
@@ -475,7 +475,7 @@ Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and
 
 1. Before you cancel, note each client's name, rate and sessions left.
 2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
-3. For a client midway through a pack, record a payment for the sessions they have left.
+3. For a client midway through a pack, enter the classes they have left and what those classes cost, and turn Mark as paid off. No new payment is recorded.
 4. Add weekly time slots.
 5. Check a few balances against your old records, then cancel.
 
