@@ -142,20 +142,18 @@ const trainerize: Post = {
 |---|---|---|
 | Built for | Independent mobile trainers in India | Coaches → studios → gyms → enterprise (global) |
 | The main job | Punch a class in a couple of taps; track payments & balances | Online coaching, programming & client engagement |
-| Entry price | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo annual) | $9/mo (~₹${inrFromUsd(9)}), caps at **2 clients** |
+| Entry price | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo annual) | Free for 1 client. Paid plans from $9/mo (~₹${inrFromUsd(9)}), which covers 2 clients |
 | Price for a real 5–20 client roster | **₹${PRICE_MONTHLY_INR}/mo flat, no client caps** | **$23+/mo (~₹${inrFromUsd(23)}+)** on Pro, before add-ons |
 | Pricing model | One flat price: your roster grows, your bill doesn't | Tiered by client count; add-ons stack on top |
-| UPI / INR billing | ✅ Razorpay, priced in ₹ | Priced in US dollars. UPI not listed on their site |
-| WhatsApp | ✅ You send reminders yourself | Not listed on their site |
+| UPI / INR billing | ✅ Razorpay, priced in ₹ | Priced in US dollars. UPI not listed on their pricing or features pages |
+| WhatsApp | ✅ You send reminders yourself | Not listed on their pricing or features pages |
 | Session packs | Pack per client; the balance drops when you punch a class | Listed as a feature. The pages we read do not say how sessions left are counted |
-| Sign-in | Phone, Apple, or Google | Email/password |
-| Class punches | A couple of taps, balance updates itself | Programming-led; heavier flow |
-| AI | Ask Gymbo + workout builder | Mature AI Workout Builder |
-| Exercise/content library | Growing | Large, established |
+| AI | Ask Gymbo + workout builder | AI Workout Builder listed |
+| Exercise/content library | Growing | Exercises, workouts and programs listed |
 | Branded client app | Not yet | ✅ (paid add-on) |
 | Free trial | ${GYMBO_FREE_ROW} | 30 days, no card |
 
-*Trainerize figures read from trainerize.com/pricing on 28 October 2026 (per-month rates on annual billing; monthly billing is about 10% higher; ${FX_FOOTNOTE}). Re-check trainerize.com/pricing for current numbers.*
+*Trainerize details read from trainerize.com/pricing and trainerize.com/features on 14 December 2026. Prices are per month, billed yearly; monthly billing is about 10% higher. Rupees at about ₹${USD_INR} to the US dollar (ECB reference rate, 29 October 2026). Check their pages for current details.*
 
 ## monthly price by number of clients
 
@@ -200,8 +198,8 @@ Gymbo is **one flat plan, two ways to pay: ₹${PRICE_MONTHLY_INR}/mo, or ₹${P
 
 ## move from trainerize to gymbo
 
-1. Before you downgrade or cancel, note each client's name, rate and sessions left. Trainerize says clients above the free plan limit are deactivated.
-2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
+1. Before you downgrade or cancel, note each client's name, rate and sessions left. Trainerize says that if you cancel, clients above the free plan limit are deactivated.
+2. Sign up for Gymbo. On iPhone, add your clients from your phone's contacts. On the web, type them in. Set each one's pack and rate.
 3. For a client midway through a pack, record a payment for the sessions they have left.
 4. Add weekly time slots.
 5. Check a few balances against your old records, then cancel.
@@ -233,7 +231,7 @@ const akton: Post = {
     },
     {
       q: "Is Gymbo cheaper than Akton?",
-      a: "We cannot say. Akton's listing does not show a price.",
+      a: `Not at the offer we saw. On 14 December 2026 Akton Coach's App Store listing showed a limited offer of ₹199 a month. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month billed yearly.`,
     },
     {
       q: "Does Gymbo have the gym features Akton has?",
@@ -249,10 +247,10 @@ const akton: Post = {
 | Check-in | You punch the class | QR check-in by members |
 | Session packs | Pack per client; the balance drops when you punch a class | Not listed |
 | Reminders | You send them yourself | Automated reminders listed |
-| Apps | Web and iPhone. Android coming soon | iPhone apps for owner and members |
-| Price in rupees | ₹${PRICE_MONTHLY_INR} a month, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month billed yearly, GST included | Not listed. Free download; one subscription covers both apps |
+| Apps | Web and iPhone. Android coming soon | iPhone and Android apps for owner and members |
+| Price in rupees | ₹${PRICE_MONTHLY_INR} a month, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month billed yearly, GST included | Listing shows a limited offer of ₹199 a month (14 December 2026). One subscription covers both apps |
 
-*Akton details are from the Akton and Akton Coach listings on the App Store in India, read 13 December 2026.*
+*Akton details are from the Akton and Akton Coach listings on the App Store in India and on Google Play, read 14 December 2026.*
 
 ## where akton is genuinely better
 
@@ -290,12 +288,12 @@ Gymbo strips it down to the one-person business:
 
 ## on price, honestly
 
-Akton's listing does not show a price, so ask them for one. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month billed yearly.
+On 14 December 2026 Akton Coach's App Store listing showed a limited offer of ₹199 a month, so check the current price with them. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month, or ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month billed yearly.
 
 ## move from akton to gymbo
 
 1. Before you cancel, note each client's name, rate and sessions left.
-2. Sign up for Gymbo and add your clients from your phone's contacts, or type them in. Set each one's pack and rate.
+2. Sign up for Gymbo. On iPhone, add your clients from your phone's contacts. On the web, type them in. Set each one's pack and rate.
 3. For a client midway through a pack, record a payment for the sessions they have left.
 4. Add weekly time slots.
 5. Check a few balances against your old records, then cancel.

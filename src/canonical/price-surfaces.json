@@ -151,6 +151,24 @@
         "kind": "editorial"
       },
       {
+        "file": "alternatives/akton/index.html",
+        "amount": 199,
+        "reason": "Akton Coach App Store limited offer, Rs 199 a month (competitor)",
+        "kind": "competitor",
+        "competitor": "Akton",
+        "source": "https://apps.apple.com/in/app/akton-coach/id6760965386",
+        "asOf": "2026-12-14"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 199,
+        "reason": "Akton Coach App Store limited offer, Rs 199 a month (competitor)",
+        "kind": "competitor",
+        "competitor": "Akton",
+        "source": "https://apps.apple.com/in/app/akton-coach/id6760965386",
+        "asOf": "2026-12-14"
+      },
+      {
         "file": "alternatives/trainerize/index.html",
         "amount": 850,
         "reason": "Trainerize's $9/mo tier converted to rupees (competitor)",
