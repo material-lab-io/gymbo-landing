@@ -324,10 +324,10 @@ const coachfit: Post = {
 | What the price covers | Per trainer account | For one gym, as listed |
 | To try it | Free plan: view and export records | 5 days free, no card to start |
 | Fee reminders | You send statements yourself | Sent on WhatsApp automatically, ₹0.28 a message |
-| Session packs | Pack per client; the balance drops when you punch a class | Session packages listed. A sessions-left count is not listed |
-| If you cancel | Records export as PDF or CSV | Their site says your data stays for 90 days |
+| Session packs | Pack per client; the balance drops when you punch a class | Session packages, counted down as delivered |
+| If you cancel | Records export as PDF or CSV | Their site says data is kept 90 days after the account closes |
 
-CoachFit details are from coachfit.in. Read 10 and 13 December 2026. Check their site for current terms.
+CoachFit details are from coachfit.in. Read 10, 13 and 14 December 2026. Check their site for current terms.
 
 ## Which to pick
 
@@ -372,10 +372,10 @@ const everfit: Post = {
 | UPI or cash payments | Record them against each client's balance | Online payments add-on from $9 a month. UPI not listed on their site |
 | WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
 | Apps | Web, iPhone app on the App Store, Android app coming soon | iOS and Android apps |
-| Session packs | Pack per client; the balance drops when you punch a class | Coaching packages sold through a payments add-on. A sessions-left count is not listed |
+| Session packs | Pack per client; the balance drops when you punch a class | Session credits issued with coaching packages (payments add-on) |
 | Client data export | PDF or CSV | Not listed on the pages we read |
 
-Everfit details are from everfit.io. Read 10 and 13 December 2026. Prices shown in dollars. Check their site for current terms.
+Everfit details are from everfit.io and help.everfit.io. Read 10, 13 and 14 December 2026. Prices shown in dollars. Check their site for current terms.
 
 ## Which to pick
 
@@ -416,7 +416,7 @@ const myPtHub: Post = {
 | UPI or cash payments | Record them against each client's balance | Card payments through Stripe. UPI not listed on their site |
 | WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
 | Apps | Web, iPhone app on the App Store, Android app coming soon | Client app on iOS and Android |
-| Session packs | Pack per client; the balance drops when you punch a class | Packages listed. A sessions-left count is not listed |
+| Session packs | Pack per client; the balance drops when you punch a class | Not listed on the pages we read |
 | Client data export | PDF or CSV | Not listed on the pages we read |
 
 My PT Hub details are from mypthub.net. Prices as shown to visitors in India, read 10 December 2026; other rows read 13 December 2026. Check their site for current terms.
@@ -460,10 +460,10 @@ const fitbudd: Post = {
 | UPI or cash payments | Record them against each client's balance | Stripe, Razorpay, PayPal and Apple Pay shown on their site. |
 | WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
 | Apps | Web, iPhone app on the App Store, Android app coming soon | Client app on iOS and Android |
-| Session packs | Pack per client; the balance drops when you punch a class | Not listed on their site |
+| Session packs | Pack per client; the balance drops when you punch a class | Session packs listed for classes (Elite features) |
 | Client data export | PDF or CSV | Not listed on the pages we read |
 
-FitBudd details are from fitbudd.com. Read 10 and 13 December 2026. Prices shown in dollars. Check their site for current terms.
+FitBudd details are from fitbudd.com and help.fitbudd.com. Read 10, 13 and 14 December 2026. Prices shown in dollars. Check their site for current terms.
 
 ## Which to pick
 
