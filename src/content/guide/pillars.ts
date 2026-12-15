@@ -716,7 +716,7 @@ Gymbo does not message your clients and does not send reminders by itself. You c
 
 ## What it costs
 
-Gymbo is free to start. On Free you sign up, view and export your clients' records. Recording payments and punching classes needs Pro: ₹\${PRICE_MONTHLY_INR} a month or ₹\${PRICE_ANNUAL_INR_DISPLAY} a year. It runs on the web and on iPhone, and your clients download nothing.
+Gymbo is free to start. On Free you sign up, view and export your clients' records. Recording payments and punching classes needs Pro: ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year. It runs on the web and on iPhone, and your clients download nothing.
 
 Start free at getgymbo.com and see who owes you today.`,
 };
@@ -834,7 +834,7 @@ Gymbo does not message your clients. Your clients download nothing.
 
 ## What it costs
 
-Gymbo is free to start. On Free you can sign up, see your clients' records and export them. Pro is ₹\${PRICE_MONTHLY_INR} a month or ₹\${PRICE_ANNUAL_INR_DISPLAY} a year. It runs on the web and on iPhone.
+Gymbo is free to start. On Free you can sign up, see your clients' records and export them. Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year. It runs on the web and on iPhone.
 
 Start free at getgymbo.com, and add your first client with the five fields above.`,
 };

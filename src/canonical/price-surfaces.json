@@ -145,6 +145,26 @@
       "monthlyINR",
       "annualINR",
       "annualMonthlyEquivalentINR"
+    ],
+    "compare/trainerize-vs-everfit/index.html": [
+      "monthlyINR",
+      "annualINR",
+      "annualMonthlyEquivalentINR"
+    ],
+    "assets/compare-trainerize-vs-everfit.js": [
+      "annualMonthlyEquivalentINR"
+    ],
+    "guide/personal-trainer-spreadsheet-vs-app/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "online-personal-training-software/index.html": [
+      "monthlyINR",
+      "annualINR",
+      "annualMonthlyEquivalentINR"
+    ],
+    "assets/buyer-main.js": [
+      "freeINR"
     ]
   },
   "thirdPartyAmounts": {
@@ -853,12 +873,6 @@
       },
       {
         "file": "trainerize-pricing-india/index.html",
-        "amount": 0,
-        "reason": "Trainerize's free plan price (competitor)",
-        "kind": "editorial"
-      },
-      {
-        "file": "trainerize-pricing-india/index.html",
         "amount": 920,
         "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
         "kind": "competitor",
@@ -1204,6 +1218,843 @@
         "reason": "CoachFit yearly price (competitor), same number as Gymbo's annual price",
         "asOf": "2026-12-14",
         "source": "https://www.coachfit.in/pricing"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 2300,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 2310,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 920,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 830,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 2120,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 12460,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 25370,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 22880,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 25400,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 1850,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 4150,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 15590,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 5540,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 2766,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 6457,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 5351,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 2430,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 33196,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 29166,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 77487,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 64211,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 2489,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 4333,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 8021,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 7283,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 1383,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 369,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 14659,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 73663,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 13737,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 138198,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 7290,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 4520,
+        "kind": "competitor",
+        "competitor": "Everfit",
+        "source": "https://everfit.io/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Everfit list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 2310,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 2120,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 4610,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 4150,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 2680,
+        "kind": "competitor",
+        "competitor": "Everfit",
+        "source": "https://everfit.io/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Everfit list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 2210,
+        "kind": "competitor",
+        "competitor": "Everfit",
+        "source": "https://everfit.io/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Everfit list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 6550,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 3780,
+        "kind": "competitor",
+        "competitor": "Everfit",
+        "source": "https://everfit.io/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Everfit list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 92.27,
+        "kind": "editorial",
+        "reason": "USD to INR rate used for the conversions (open.er-api.com, 15 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 10,
+        "kind": "editorial",
+        "reason": "about 10 one-hour sessions: the plan price divided by the UrbanPro hourly average, arithmetic not a price"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 750,
+        "kind": "editorial",
+        "reason": "UrbanPro city-page average hourly price for an Indian personal trainer (11 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 1000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 750,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 150,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 4000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 9000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 6000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 12000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 1500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 6500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 600,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 1150,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 200,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 510,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 800,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 650,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 9600,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 7200,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 18000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 2500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 30000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 3000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 3500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "assets/pillars.js",
+        "amount": 10000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 7290,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 4520,
+        "kind": "competitor",
+        "competitor": "Everfit",
+        "source": "https://everfit.io/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Everfit list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 2310,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 2120,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 4610,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 4150,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 2680,
+        "kind": "competitor",
+        "competitor": "Everfit",
+        "source": "https://everfit.io/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Everfit list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 2210,
+        "kind": "competitor",
+        "competitor": "Everfit",
+        "source": "https://everfit.io/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Everfit list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 6550,
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Trainerize list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 3780,
+        "kind": "competitor",
+        "competitor": "Everfit",
+        "source": "https://everfit.io/pricing/",
+        "asOf": "2026-12-15",
+        "reason": "Everfit list price in dollars converted to rupees at 92.27 (gm-705.23), competitor"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 92.27,
+        "kind": "editorial",
+        "reason": "USD to INR rate used for the conversions (open.er-api.com, 15 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 10,
+        "kind": "editorial",
+        "reason": "about 10 one-hour sessions: the plan price divided by the UrbanPro hourly average, arithmetic not a price"
+      },
+      {
+        "file": "compare/trainerize-vs-everfit/index.html",
+        "amount": 750,
+        "kind": "editorial",
+        "reason": "UrbanPro city-page average hourly price for an Indian personal trainer (11 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 1000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 750,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 150,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 4000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 9000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 6000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 12000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 1500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 6500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 52,
+        "kind": "editorial",
+        "reason": "a listing count in the price table (the number sits next to the Rs column), not a price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 20,
+        "kind": "editorial",
+        "reason": "a listing count in the price table (the number sits next to the Rs column), not a price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 1150,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 200,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 48,
+        "kind": "editorial",
+        "reason": "a listing count in the price table (the number sits next to the Rs column), not a price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 3,
+        "kind": "editorial",
+        "reason": "a listing count in the price table (the number sits next to the Rs column), not a price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 800,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 650,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 9600,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 7200,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 18000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 2500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 30000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 3000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 3500,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "guide/trainer-prices-bangalore/index.html",
+        "amount": 10000,
+        "kind": "editorial",
+        "reason": "Bangalore trainer asking price or market figure from public UrbanPro, magicpin and LBB pages read 15 Dec 2026 (gm-705.18), not a Gymbo price"
+      },
+      {
+        "file": "online-personal-training-software/index.html",
+        "amount": 2000,
+        "kind": "editorial",
+        "reason": "example payment amount in the product walk-through (Record a Rs 2,000 UPI payment), not a Gymbo price"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 92.27,
+        "reason": "USD->INR rate stated in the competitor-price note (open.er-api.com 15 Dec 2026, or ECB 14 Dec 2026), not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 99.145,
+        "reason": "USD->INR rate stated in the competitor-price note (open.er-api.com 15 Dec 2026, or ECB 14 Dec 2026), not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 92.19,
+        "reason": "USD->INR rate stated in the competitor-price note (open.er-api.com 15 Dec 2026, or ECB 14 Dec 2026), not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 2000,
+        "kind": "editorial",
+        "reason": "example payment amount in the product walk-through (Record a Rs 2,000 UPI payment), not a Gymbo price"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 10,
+        "unit": "percent",
+        "reason": "Trainerize's own advertised yearly saving (competitor)"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 16,
+        "unit": "percent",
+        "reason": "Everfit's own advertised yearly saving (competitor)"
       }
     ]
   },

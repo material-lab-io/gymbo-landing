@@ -57,7 +57,7 @@ const trainerizePricing: Post = {
 
 | Plan | Clients | Monthly price (USD) | Approx. INR | Billed yearly, per month (USD) |
 |---|---|---|---|---|
-| Basic | 1 | Free | ₹0 | Free |
+| Basic | 1 | Free | Free | Free |
 | Grow | 2 | $10 | ₹920 | $9 (₹830) |
 | Pro 5 | 5 | $25 | ₹2,310 | $23 (₹2,120) |
 | Pro 50 | 50 | $135 | ₹12,460 | Not shown |
