@@ -196,7 +196,90 @@ Build workouts from a template library and assign them. Share a workout as a lin
 ${PAGE_END_LINE}`,
 };
 
-export const BUYER_PAGES: Post[] = [pricing, sessionPackTracker, feeReminders, gymFeesApp, attendanceApp, clientManagementApp];
+// gm-705.23: copy = growth pm draft online-personal-training-software-india (checked, 15 Dec 2026). Fixes against the live Free plan:
+// Free is "view and export records" (adding clients needs Pro), and 'GST included' is left off until compliance rules.
+const onlinePersonalTrainingSoftware: Post = {
+  slug: "online-personal-training-software",
+  title: "Online personal training software in India: what to look for, and where Gymbo fits",
+  dek: "An independent trainer in India often coaches in person and online in the same week. Monday is a client's flat, Wednesday is a park, Friday is a video check-in and a workout sent over WhatsApp. Software for that mix has to do two jobs: deliver training, and keep the books on classes and payments. Most tools do the first well. Few do the second the way Indian trainers need it.",
+  date: "2026-12-15",
+  ctaLine: `Free to sign up, view and export records. ${PRO_PRICE_SENTENCE}, and adds clients, classes and payments.`,
+  metaTitle: "Online personal training software in India | Gymbo",
+  metaDescription: "What online personal training software in India must do, how Gymbo, Trainerize, TrueCoach and Everfit compare on price and fit, and when Gymbo is not the right pick.",
+  faq: [
+    { q: "Who is this page for?", a: "Independent personal trainers in India who work alone, coach some clients in person and some online, and run the business from a phone. If you manage a gym with a front desk, this page is not for you." },
+    { q: "Does Gymbo send reminders to my clients?", a: "No. Your clients download nothing, and you send reminders yourself on WhatsApp: Gymbo does not message your clients." },
+    { q: "Is there a Gymbo app for Android?", a: "Android app coming soon: until then Gymbo runs in your Android browser." },
+  ],
+  bodyMd: `## Who this page is for
+
+Independent personal trainers in India who work alone, coach some clients in person and some online, and run the business from a phone. If you manage a gym with a front desk, this page is not for you.
+
+## What the software must do
+
+- **Track classes per client.** Each client has a count of classes bought and classes taken. Online or in person, the number left must be visible.
+- **Show who owes you.** Payments come in by UPI and cash, often late. You need a balance per client, not a search through chat history.
+- **Deliver workouts.** Build a plan, assign it, see whether the client followed it.
+- **Show progress.** Before and after photos, plus how closely a client follows the plan.
+- **Look like your business.** A statement with your name on it when you ask for payment.
+- **Price in rupees.** A tool priced per client in dollars adds currency conversion to every month's bill.
+
+## What Gymbo does
+
+Gymbo is an app for one trainer's books and training plans. It runs in a browser and on iPhone. Android is coming soon; until then it runs in your Android browser.
+
+- Punch a class and the client's balance drops. See classes left, client by client.
+- Record cash and UPI payments. Gymbo keeps the running balance and never touches your money.
+- See what came in this month and what each client owes.
+- Build workouts from templates, assign them, and share a workout as a link your client opens without signing in.
+- Compare a client's before and after photos side by side.
+- Send a client their statement to ask for payment. With Pro, your logo or brand name goes on it.
+- Export attendance and payment records as PDF or CSV.
+
+Your clients download nothing. You send reminders yourself on WhatsApp: Gymbo does not message your clients.
+
+**Price.** Free is free to start: you sign up, view your records and export them. Punching classes and recording payments need Pro, which is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month). Pro is paid on the web with Razorpay. Source: [Gymbo pricing](/pricing/), read 15 December 2026.
+
+## Gymbo next to three tools trainers name
+
+All three competitors are built around coaching delivery for clients you may never meet. Facts below come from each company's own public pricing page, read 15 December 2026. We did not test these products.
+
+| | Gymbo | Trainerize | TrueCoach | Everfit |
+|---|---|---|---|---|
+| Built around | One trainer's classes, payments and workouts | Coaching clients, plus gyms at higher tiers | Programming and tracking for coaches | Online training and programming |
+| Prices shown in | Rupees | US dollars | US dollars | US dollars |
+| Lowest paid price on the page | ₹${PRICE_MONTHLY_INR} a month, or ₹${PRICE_ANNUAL_INR_DISPLAY} a year | $10 a month (Grow, up to 2 clients) | $26.34 a month (Starter, 5 active clients) | $19 a month (Pro, 5 clients) |
+| How price grows | Flat for Pro | By client count: Pro from $25 a month for 5 clients | By client count: Standard $57.99 for 20, Pro $136.99 for 50 | By client count: $29 for 10, $49 for 20 |
+| Free option | Free: records and export, no punching or payments | Free plan: 1 coaching client | Not free. 14-day trial, no credit card | Starter: free for up to 5 clients |
+| Apps | Web and iPhone. Android coming soon | iOS and Android | iOS, Android and web | Coach and client apps on iOS and Android |
+| Client app for your clients | No. Clients get a workout link | Yes | Yes | Yes |
+| Per-client class count and UPI/cash balance | Yes | Not on the pricing page | Not on the pricing page | Not on the pricing page |
+
+Notes on the table. Trainerize source: trainerize.com/pricing. TrueCoach source: truecoach.co/pricing, where the billing basis behind the monthly figures is not labelled in the text we read. Everfit source: everfit.io/pricing, which shows a lower annual figure ($16) beside the $19 monthly one. We found no rupee pricing or UPI on any of the three pages. "Not on the pricing page" means we did not find it there, not that the product lacks it. Check each vendor before you decide.
+
+## A walkthrough you can check
+
+Add a client with a pack of 10 classes. Punch a class on Monday and the count reads 9 left. Record a ₹2,000 UPI payment and the balance updates. The home screen then shows what came in this month and who owes you. The [Gymbo home page](/) shows these screens.
+
+${screen("balances", "Gymbo client record with class balance, attendance and calendar", "One client's record.")}
+
+For the wider picture on trainers in India, our research report estimates 28,000 to 44,000 independent trainers and labels each figure as verified or estimated: [The State of India's Independent Personal Trainers, 2026](/research/state-of-indias-independent-trainers-2026/).
+
+## Where Gymbo is not the right pick
+
+- **You want a client app with your branding.** Gymbo gives clients a workout link, not an app.
+- **You coach fully online and sell programs at scale.** Video libraries, habit tracking, meal plans and in-app messaging are what Trainerize, TrueCoach and Everfit are built for.
+- **You want automatic reminders.** Gymbo does not send them.
+- **You run a gym, a studio or a team.** Gymbo is for one trainer.
+- **Your clients are mostly outside India and pay by card.** Gymbo records cash and UPI.
+- **You need an Android app today.** It is coming soon. The browser version works on Android now.
+
+## Start free
+
+Create an account at getgymbo.com and look at your records. When you are ready to punch classes and record payments, Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year.`,
+};
+
+export const BUYER_PAGES: Post[] = [pricing, sessionPackTracker, feeReminders, gymFeesApp, attendanceApp, clientManagementApp, onlinePersonalTrainingSoftware];
 
 export function buyerPageBySlug(slug: string): Post | undefined {
   return BUYER_PAGES.find((p) => p.slug === slug);
@@ -212,6 +295,7 @@ export const BUYER_RELATED: Record<string, { href: string; label: string }[]> = 
   "session-pack-tracker": [
     { href: "/tools/session-punch-card/", label: "Session punch card" },
     { href: "/guide/personal-training-session-expiry/", label: "Do personal training sessions expire?" },
+    { href: "/guide/personal-trainer-spreadsheet-vs-app/", label: "Personal trainer spreadsheet vs an app" },
   ],
   "fee-reminders": [
     { href: "/gym-fees-app/", label: "Gym fees app for personal trainers" },
@@ -225,6 +309,12 @@ export const BUYER_RELATED: Record<string, { href: string; label: string }[]> = 
   "attendance-app-for-trainers": [
     { href: "/guide/schedule-clients-personal-trainer/", label: "Schedule your clients" },
     { href: "/guide/client-no-show-policy-personal-trainer/", label: "Client no-show policy" },
+  ],
+  "online-personal-training-software": [
+    { href: "/compare/trainerize-vs-everfit/", label: "Trainerize vs Everfit for trainers in India" },
+    { href: "/alternatives/trainerize/", label: "Trainerize alternative for personal trainers in India" },
+    { href: "/pricing/", label: "Gymbo pricing" },
+    { href: "/session-pack-tracker/", label: "Session pack tracker" },
   ],
   "client-management-app-for-trainers": [
     { href: "/guide/get-organized-personal-trainer/", label: "Get organised as a personal trainer" },

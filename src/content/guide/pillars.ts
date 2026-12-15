@@ -925,10 +925,106 @@ All fetched 15 December 2026.
 Sources 1 to 6 each contain several individual trainer listings (52 in total). They are marketplace listings, not trainers' own websites.`,
 };
 
+// gm-705.23: copy = growth pm draft gm-705.17 (checked, 15 Dec 2026). The template is public/downloads/gymbo-trainer-spreadsheet-template.xlsx
+// (scripts/build-spreadsheet-template-xlsx.py). No GST wording and no trial line (pm rulings); Free = view and export records.
+const spreadsheetVsApp: Post = {
+  slug: "personal-trainer-spreadsheet-vs-app",
+  title: "personal trainer spreadsheet vs an app (free Excel template inside)",
+  dek: "Plenty of personal trainers run their whole business from a spreadsheet. It is free, you already know how to use it, and it is yours. For a handful of clients it is a fine choice. This guide covers where a sheet holds up, where it starts to cost you time, and a simple set of columns you can download today.",
+  date: "2026-12-15",
+  metaTitle: "Personal trainer spreadsheet vs an app: when a sheet is enough",
+  metaDescription: "A sheet works for a few clients. Here is where it starts to break (pack counts, who paid, renewals), a free column layout to copy, and when an app is simpler.",
+  faq: [
+    { q: "When is a spreadsheet enough for a personal trainer?", a: "Stay on a sheet if you have a small number of clients, roughly fewer than 15, most clients pay one monthly amount, you update it the same day and you do not need to show clients their own records." },
+    { q: "Where does a spreadsheet start to break?", a: "Pack counts drift when one update is missed, who paid becomes a guess across UPI, cash and bank transfer, renewals arrive unannounced, the sheet is awkward on a phone, and clients cannot see their own record." },
+    { q: "Is Gymbo free?", a: `Gymbo is free to start. On Free you can sign up, see your clients' records, and export them. Recording payments and punching classes is part of Pro: ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year.` },
+  ],
+  bodyMd: `## Why trainers use a sheet
+
+You open Excel or Google Sheets, make a row per client, and start. There is nothing to learn and nothing to pay for. You can shape it to your own way of working: monthly clients, session packs, group batches, or a mix.
+
+That is a real advantage, and it is why many trainers stay on a sheet for years.
+
+## Where a sheet starts to break
+
+The trouble is rarely the first month. It shows up once you have a few dozen clients and a few months of history.
+
+**Pack counts drift.** A client buys 12 sessions. After each session you edit a number, tick a box, or add a line. Miss one update and the count is wrong. Then a client says "I think I have two left" and you cannot prove otherwise.
+
+**Who paid is a guess.** Payments arrive by UPI, cash, or bank transfer. You note them in one column and the client's name in another, and a month later you are scrolling through both to work out who owes what.
+
+**Renewals sneak up.** A sheet does not tell you a pack is about to end. You find out when the client asks, or when you notice you have taught three free sessions.
+
+**The sheet is awkward on a phone.** You are at the gym, the sheet is a pain to edit on a small screen, and the update waits until you are home. That is when mistakes happen.
+
+**Clients cannot see their own record.** A client asks what they have paid so far. You build the answer by hand.
+
+None of these is a disaster alone. Together they eat time you would rather spend training.
+
+## A free simple template (columns only)
+
+If you are staying on a sheet, set it up so the sheet does the arithmetic. Make two tabs. [Download the template](/downloads/gymbo-trainer-spreadsheet-template.xlsx) (Excel file, opens in Google Sheets too) with both tabs, the formulas and the colour rule already in place.
+
+**Tab 1: Clients**
+
+| Column | What goes in it |
+|---|---|
+| Client name | First and last name |
+| Phone | For WhatsApp |
+| Plan type | Monthly, pack of 10, pack of 20, drop-in |
+| Pack start date | When the current pack began |
+| Sessions bought | Number in the current pack |
+| Sessions taken | Count of rows for this client on tab 2 |
+| Sessions left | Sessions bought minus sessions taken |
+| Amount due | Price of the current pack |
+| Amount paid | Total received for the current pack |
+| Balance | Amount due minus amount paid |
+| Renewal date | Date the pack ends or the next month starts |
+| Notes | Injuries, goals, schedule |
+
+**Tab 2: Sessions**
+
+| Column | What goes in it |
+|---|---|
+| Date | Date of the session |
+| Client name | Pick from tab 1 |
+| Session type | Training, assessment, missed |
+| Notes | Anything worth remembering |
+
+Two small rules make this work. Fill "Sessions taken" with a count formula over tab 2 so you never type it by hand. Fill "Sessions left" and "Balance" with formulas, and add a colour rule that turns a row red when sessions left is 2 or fewer, or the balance is above zero.
+
+## When a sheet is enough
+
+Stay on a sheet if:
+
+- You have a small number of clients, roughly fewer than 15.
+- Most clients pay one monthly amount, so there are no pack counts to track.
+- You enjoy keeping it and update it the same day.
+- You do not need to show clients their own records.
+
+If that is you, use the template above and keep going. An app will not make you a better trainer.
+
+## When an app is simpler
+
+The sheet costs more than it saves when you track packs, take payments in more than one way, or have enough clients that a missed update is likely.
+
+Gymbo is built for that case. You add clients, punch a class when you train someone, and add each payment (cash or UPI). The pack count and balance update from those two actions, so you do no arithmetic. You see who owes you and how many classes each client has left. It runs on the web and on iPhone, so you can update from the gym floor. Your clients download nothing.
+
+## What it costs
+
+Gymbo is free to start. On Free you can sign up, see your clients' records, and export them. Recording payments and punching classes is part of Pro: ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year.
+
+Not sure yet? Download the template, run it for a month, and note which parts annoy you. Those are the parts to hand to an app.
+
+## Moving from a sheet to Gymbo
+
+Your sheet is not wasted. Its columns match what Gymbo asks for: client name, phone, pack size, sessions left, and what has been paid. Open the sheet next to Gymbo on the web, add your clients, and enter sessions left and amount paid as they stand today. Adding clients is part of Pro. From then on, punch classes and add payments in Gymbo.`,
+};
+
 export const PILLARS: Post[] = [runBusiness, getClients, schedule, getOrganized, workSmart, brandBusiness, trainSmarter];
 
 /** The long-tail FAQ satellites (FAQPage-only JSON-LD; no HowTo). */
-export const FAQS: Post[] = [chargeFaq, upiFaq, noShowFaq, sessionExpiryFaq, feeReminderFaq, intakeFormFaq, bangaloreFeesFaq];
+export const FAQS: Post[] = [chargeFaq, upiFaq, noShowFaq, sessionExpiryFaq, feeReminderFaq, intakeFormFaq, bangaloreFeesFaq, spreadsheetVsApp];
 
 /** Every /guide/ page, the how-to pillars and the FAQ satellites. */
 export const ALL_GUIDES: Post[] = [...PILLARS, ...FAQS];
@@ -972,6 +1068,13 @@ const GUIDE_RELATED: Record<string, string[]> = {
     "work-smart-fitness-trainer-gig",
     "get-clients-personal-trainer-india",
     "client-intake-form-personal-trainers",
+    "personal-trainer-spreadsheet-vs-app",
+  ],
+  "personal-trainer-spreadsheet-vs-app": [
+    "get-organized-personal-trainer",
+    "personal-training-session-expiry",
+    "take-payments-upi-personal-trainer",
+    "run-personal-training-business-india",
   ],
   "work-smart-fitness-trainer-gig": [
     "run-personal-training-business-india",
