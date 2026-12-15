@@ -24,6 +24,7 @@ function FooterNav() {
             <a href={`${HOME}#pricing`} className="inline-flex items-center min-h-11 text-[13px]" style={link}>Pricing</a>
             <a href="/privacy/" className="inline-flex items-center min-h-11 text-[13px]" style={link}>Privacy</a>
             <a href="/terms/" className="inline-flex items-center min-h-11 text-[13px]" style={link}>Terms</a>
+            <a href="/delete-account/" className="inline-flex items-center min-h-11 text-[13px]" style={link}>Delete account</a>
             <a href="/m/takedown" className="inline-flex items-center min-h-11 text-[13px]" style={link}>Request video removal</a>
             <a href="mailto:hello@getgymbo.com" className="inline-flex items-center min-h-11 text-[13px]" style={link}>Contact</a>
             <CookieSettingsButton className="text-[13px]" style={link} />
