@@ -54,8 +54,21 @@ export function isToolPath(pathname: string): boolean {
   return pathname === "/tools" || pathname.startsWith("/tools/");
 }
 
+/**
+ * gm-s3c.14.3.9.1 (Kaushik 15 Dec: test traffic out of every number): an automated browser (navigator.webdriver),
+ * a browser with localStorage "umami.disabled", or a link with ?ml_test=1 loads no Google tag, the same check the
+ * Umami before-send hook runs (ops/test-traffic-guard.js, inlined in every page head). If the inline guard is
+ * missing the fallback still stops automation.
+ */
+export function isTestTraffic(): boolean {
+  const w = window as any;
+  if (typeof w.gymboIsTest === "function") return !!w.gymboIsTest();
+  return navigator.webdriver === true;
+}
+
 export function loadGtm() {
   if (isToolPath(window.location.pathname)) return;
+  if (isTestTraffic()) return;
   if (document.getElementById(SCRIPT_ID)) return;
   const w = window as any;
   w.dataLayer = w.dataLayer || [];
