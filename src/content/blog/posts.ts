@@ -2,7 +2,7 @@
 // by src/routes.ts (→ rollup inputs + sitemap), and by vite.config (→ RSS).
 // Each post's body is markdown (rendered with `marked`); the FAQ drives BOTH the
 // visible FAQ and the FAQPage JSON-LD, so they can't drift. Single H1 = `title`.
-import { GYMBO_FREE_ROW, PRICE_MONTHLY_INR, PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR } from "../../lib/trialAccess";
+import { PRICE_MONTHLY_INR, PRICE_ANNUAL_INR_DISPLAY } from "../../lib/trialAccess";
 import { inrFromUsd } from "../../lib/fx";
 
 export interface FAQ {
@@ -34,6 +34,7 @@ export interface Post {
   dek: string; // standfirst under the H1 (blog/alternatives). Guides leave this ""
   quickAnswer?: string; // /guide/ pillars: the 40-60w AEO answer, rendered as a callout under the H1
   date: string; // ISO yyyy-mm-dd
+  updated?: string; // ISO yyyy-mm-dd of a rewrite: shown under the H1 as "Updated <date>" instead of the publish date
   metaTitle: string;
   metaDescription: string;
   bodyMd: string; // markdown body (no H1, no FAQ — those are rendered separately)
@@ -136,131 +137,87 @@ We built **Gymbo** for the trainer who's hit this exact wall: class punches in a
 We're not the right tool for a gym chain or a remote coach billing in dollars. We're the right tool for the one-person training business that's outgrown the notebook.`,
 };
 
-// We-authored roundup (gy-k2543.4). The honesty/disclosure framing is
-// intentional + load-bearing for trust + AI-citability — do not strip it.
-// Competitor pricing matches the live re-verify (2026-06-23) + Akton researcher
-// profile (2026-06-24). Ask Gymbo capability claims are held until gy-fa0na resolves.
+// gm-inh.30.1: the nine-app comparison. Copy: content's approved file (gm-inh.30, pm 14 Dec); competitor facts
+// were read from each company's own site or app store listing on 14 December 2026. Gymbo makes this list and says so.
 const roundupBestApps: Post = {
   slug: "best-apps-for-independent-personal-trainers-in-india-2026",
-  title: "best apps for independent personal trainers in india (2026)",
-  dek: "An honest, India-specific comparison of the tools independent trainers actually use: Gymbo, Akton, WellnessZ, Trainerize, and TrueCoach. Features, price, and who each one is really for.",
+  title: "Best apps for independent personal trainers in India (2026)",
+  dek: "If you train clients in person and get paid by UPI or cash, pick an app by how it counts classes, records money and what it costs in rupees. Online coaches who sell programs need a different kind of app, and gyms need gym software. Last checked: 14 December 2026. We make Gymbo, so read our line with that in mind.",
   date: "2026-06-24",
-  metaTitle: "Best Apps for Independent Personal Trainers in India (2026) | Honest Comparison",
-  metaDescription:
-    "An honest, India-specific comparison of the tools independent trainers actually use: Gymbo, Akton, WellnessZ, Trainerize, and TrueCoach. Features, price, and who each one is really for.",
+  updated: "2026-12-14",
+  metaTitle: "Best Apps for Personal Trainers in India (2026)",
+  metaDescription: "9 apps for personal trainers compared: price, session packs and free option. Gymbo makes this list and says so. Last checked 14 December 2026.",
+  takeaways: [
+    "Gymbo is for a trainer working alone who tracks classes, payments and balances.",
+    "Akton and CoachFit are worth a look if you want reminders sent for you.",
+    "WellnessZ suits coaches whose main work is diet plans.",
+    "Trainerize, TrueCoach, Everfit, My PT Hub and FitBudd are built around programs, and most price by client count in dollars.",
+    "With 20 clients, check the price for 20, since entry prices often cover far fewer.",
+  ],
+  table: {
+    caption: "The 9 apps compared",
+    head: ["App", "Suits", "Price", "Classes left", "Free option"],
+    rows: [
+      ["Gymbo", "A trainer working alone in India", `₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year`, "Pack per client; drops when you punch a class", "Free plan: view and export records"],
+      ["Akton", "Gym and fitness business owners; its listing also names personal trainers", "Limited offer of ₹199 a month on its App Store listing", "Not listed", "Not listed"],
+      ["CoachFit", "A trainer or gym that wants reminders sent", "₹299 a month or ₹2,999 a year, listed for one gym; reminders cost extra per message", "Session packages, counted down", "5 days"],
+      ["WellnessZ", "Dietitians and nutrition coaches", "₹499 a month up to 40 clients, ₹999 up to 120", "Not listed on the pricing page", "14 days"],
+      ["Trainerize", "Online coaching", "Free for 1 client; $9 a month for 2; Pro from $23 for 5, billed yearly", "Session packs listed; counting not described", "Free for 1 client"],
+      ["TrueCoach", "Remote one-to-one programs", "$26.34 a month for 5 clients, $57.99 for 20, billed yearly", "Not listed on the pages we read", "14 days"],
+      ["Everfit", "Online coaching", "Pro from $19 a month for 5 clients, $49 for 20", "Session credits (payments add-on)", "Up to 5 clients"],
+      ["My PT Hub", "Coaches who bill by card", "$25 a month for 3 clients (Starter)", "Not listed on the pages we read", "1 client"],
+      ["FitBudd", "Coaches who want a client app", "$15 a month for 2 clients; $79 for 20; own branded app $149 a month for 20 plus $75 setup", "Not listed on the pages we read", "30-day trial"],
+    ],
+    source: "Each company's own site or app store listing, read 14 December 2026. My PT Hub price as shown to visitors in India, read 10 December 2026. Prices change, so check before you pay. Trainerize, TrueCoach, Everfit, My PT Hub and FitBudd list in US dollars.",
+  },
   faq: [
     {
       q: "What is the best app for an independent personal trainer in India?",
-      a: `It depends on your business. For a solo trainer in India tracking their own clients, sessions, and payments from a phone or laptop, an India-native, session-first tool like Gymbo fits well (UPI payment records, reminders you send yourself, ₹${PRICE_MONTHLY_INR}/mo). If you run a gym, Akton is built for facility management. If nutrition is your core offer, WellnessZ is nutrition-first. Global platforms like Trainerize and TrueCoach are strong but priced in dollars with no UPI, GST, or WhatsApp.`,
-    },
-    {
-      q: "Is Akton good for solo personal trainers?",
-      a: "Akton is gym-management software: built around members, leads, staff payroll, multi-branch operations, and QR attendance. A solo trainer can use its Trainer app, but it's designed for gyms and studios, not for an independent trainer running their own business. For a solo trainer it's generally over-built.",
-    },
-    {
-      q: "Which trainer apps support UPI and GST in India?",
-      a: "India-native tools are built for this. Gymbo records UPI payments. Akton and WellnessZ support UPI billing and GST invoices. The global platforms (Trainerize and TrueCoach) bill in USD and don't support UPI or GST.",
+      a: "It depends on what you sell. For classes in person paid by UPI or cash, Gymbo is built for that job. For diet plans, look at WellnessZ, and for online programs, Trainerize, TrueCoach or Everfit.",
     },
     {
       q: "How much do personal trainer apps cost in India?",
-      a: `They range widely. Akton is gym-management software, so check akton.in for its price. Gymbo is ₹${PRICE_MONTHLY_INR}/mo (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo effective on annual). WellnessZ starts at ₹499/mo. The global tools are pricier for a real roster: Trainerize lands around ₹${inrFromUsd(23)}+/mo on annual billing and TrueCoach around ₹${inrFromUsd(57.99)}/mo for a 5–20 client trainer, both in USD.`,
+      a: "On 14 December 2026, rupee prices we saw ran from ₹199 a month (an Akton limited offer) to ₹999 a month (WellnessZ for up to 120 clients). Most dollar apps charge more as you add clients.",
+    },
+    {
+      q: "Which app tracks how many classes a client has left?",
+      a: "Gymbo and CoachFit count them down. Everfit and Trainerize list session credits or packs.",
+    },
+    {
+      q: "Is there a free app for personal trainers?",
+      a: "Gymbo has a Free plan where you view and export records. Trainerize is free for 1 client, My PT Hub for 1 client and Everfit for up to 5.",
+    },
+    {
+      q: "Which of these take UPI?",
+      a: "Gymbo records UPI payments you receive. The Trainerize, Everfit and My PT Hub pages we read do not list UPI.",
     },
     {
       q: "Do these apps work on Android?",
-      a: "Most do: Akton, WellnessZ, Trainerize, and TrueCoach all offer Android and iOS apps. Gymbo runs in your browser and has an iPhone app on the App Store. An Android app is coming soon.",
+      a: "Gymbo runs in your Android browser, and its Android app is coming soon. Akton has an Android app, and others list Android apps for coaches or clients.",
     },
   ],
-  bodyMd: `## a note on honesty (read this first)
+  bodyMd: `## Gymbo, step by step
 
-We make **Gymbo**, one of the apps on this list. So we'll be straight with you: this isn't a ranking designed to crown ourselves #1. It's an honest attempt to help an independent trainer in India pick the right tool, including being clear about where Gymbo *isn't* the answer.
+<figure class="app-screen"><img src="/demos/punch-class-light-phone.webp" width="540" height="1130" loading="lazy" decoding="async" alt='Gymbo on iPhone after a class punch: a "Class punched" notice with Undo, and Meera Bhat's card at 5 / 10 classes.'></figure>
 
-If you run a gym or a multi-trainer studio, Gymbo is the wrong tool and we'll point you to a better one below. If you coach clients remotely in dollars, same. Gymbo is built for one specific person: the independent trainer in India running their own clients from their phone. Here's the whole field, fairly.
+1. Add a client and set their pack and rate.
+2. Punch a class after the session, and the balance drops.
+3. Record the UPI or cash payment against the client.
+4. Send the reminder or statement yourself on WhatsApp.
 
-*Prices and features verified June 2026. Apps change; check each app's site for current details.*
+Adding clients and recording payments are part of Pro. Android app coming soon; Gymbo runs in your Android browser and on iPhone.
 
-## the honest landscape
+## Which to pick
 
-Plenty of independent trainers in India don't use any of these apps yet. They run on **WhatsApp + a paper diary + UPI**: free, universal, and good enough until the admin starts eating real hours. (We wrote a full guide on [how India's independent trainers run their business](/blog/how-india-independent-trainers-run-their-business/).)
+Pick Gymbo if you train in homes, parks or a shared gym and your question is who owes you and who has classes left.
 
-When trainers do look for software, the field splits into three groups:
+Pick Akton if you run a gym with members who check in. Pick CoachFit if reminders must go out without you.
 
-1. **India-native tools** built for the local market (UPI, INR, WhatsApp): **Gymbo**, **Akton**, **WellnessZ**.
-2. **Global coaching platforms** built for Western economics (USD, no UPI/GST): **Trainerize**, **TrueCoach**.
-3. **Gym-management suites** built for facilities, not solo trainers (Mindbody, Glofox, and in India, Akton leans this way).
+Pick WellnessZ if meal plans are what clients pay for.
 
-The honest truth is that these tools are built for **different people**. The right pick depends entirely on what kind of business you run.
+Pick Trainerize, TrueCoach or Everfit if you coach online and write programs. Pick My PT Hub or FitBudd if a client app and card billing matter most.
 
-## the comparison at a glance
-
-| App | Best for | Built for the solo trainer? | India-native (UPI/WhatsApp) | Platform | Entry price | Free trial |
-|---|---|---|---|---|---|---|
-| **Gymbo** | The independent trainer in India | ✅ Yes, it's the whole point | ✅ Yes | Web, iPhone (Android app coming soon) | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo on annual) | ${GYMBO_FREE_ROW} |
-| **Akton** | Gyms & multi-branch studios | ➖ It's gym-management software | ✅ Yes | iPhone, Android, web | See akton.in | Not stated |
-| **WellnessZ** | Dietitians & nutrition-led coaches | ➖ Nutrition-first, not session-first | ✅ Yes | iPhone, Android, web | **₹499/mo** (40 clients) | 14 days |
-| **Trainerize** | Global online coaching at scale | ✅ but Western-priced | ❌ No | iPhone, Android, web | $9/mo on annual billing (about ₹${inrFromUsd(9)}), 2 clients | 30 days |
-| **TrueCoach** | Remote 1:1 programming | ✅ but Western-priced | ❌ No | iPhone, Android, web | about $26/mo (about ₹${inrFromUsd(26.34)}), 5 clients | 14 days |
-
-## the apps, one by one
-
-### Gymbo: for the independent trainer in India
-
-**Who it's for:** A solo personal trainer in India tracking their own clients, sessions, payments, and balances from a phone or laptop.
-
-**What it does (honestly):** Punch a class in a couple of taps and balances update themselves; a structured client CRM; payment tracking with a running ledger; see who owes and send a reminder; day/week/month scheduling with conflict detection; a workout builder plus a template library; client vitals, photos and notes; a QR profile card; and CSV/PDF export. ₹${PRICE_MONTHLY_INR}/mo (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo effective on the annual plan), one flat price.
-
-**Where it's strong:** Speed and focus. It does one job, running a one-person training business in India, and does it without the weight of a gym suite or a Western coaching platform. UPI payment records and an Indian price are built in, not bolted on.
-
-**Be aware:** It runs in your browser and on iPhone (an Android app is coming soon). It doesn't generate workouts with AI; it gives you a builder. And it's genuinely not for gyms: no multi-branch, staff payroll, or member-facing app.
-
-### Akton: for gyms and multi-branch studios
-
-**Who it's for:** Small-to-mid Indian **gyms and studios** that need to manage members, leads, staff, and multiple branches on a tight budget.
-
-**What it does:** QR-code attendance, member management, automated subscription billing and renewals, a lead pipeline, staff attendance and payroll ("PT split payout"), multi-branch views, retention and live-occupancy analytics, and a branded member app with streaks and leaderboards. It's a genuinely complete **gym-operations** stack at an aggressive price.
-
-**Where it's strong:** Price and operational depth for facilities. Unlimited members under one plan is a real draw versus Mindbody or Glofox, and the member-engagement layer is useful for gyms that want retention and community.
-
-**Be aware:** Despite some blog copy that mentions "solo trainers," Akton is built around **gym operations**: members, leads, staff, branches, biometric attendance. The trainer is modeled as *staff inside a gym*, not as the business owner. If you're a solo trainer, it's over-built for you. We haven't verified its current price, so check akton.in. (See our full [Akton alternative for solo trainers](/alternatives/akton/).)
-
-### WellnessZ: for dietitians and nutrition-led coaches
-
-**Who it's for:** Dietitians, nutritionists, and coaches whose core offer is **diet and meal planning**.
-
-**What it does:** Nutrition-first client management with a large Indian meal database, meal/diet planning with nutrition AI, two-way WhatsApp, and INR billing. Plans start at ₹499/mo (up to 40 clients) and ₹999/mo (up to 120), with a white-label option on custom pricing.
-
-**Where it's strong:** Nutrition. If meal planning is the heart of your service, WellnessZ is built for exactly that, and it's India-native.
-
-**Be aware:** It's **nutrition-first, not session-first**: built more for the health coach who plans meals than the personal trainer who runs sessions. It also caps clients by tier (40, then 120), where a session-focused trainer may prefer a flat price. (See our full [WellnessZ alternative](/compare/gymbo-vs-wellnessz/).)
-
-### Trainerize: for global online coaching at scale
-
-**Who it's for:** Coaches running online programs for clients who pay in dollars, who want a large content library and a branded client app.
-
-**What it does:** Deep programming, an AI Workout Builder, nutrition and habit coaching, in-app community and messaging, custom-branded apps, and broad wearable integrations. Used by 400,000+ trainers worldwide.
-
-**Where it's strong:** Feature depth, ecosystem, and brand. For remote coaching at scale, it's a category leader.
-
-**Be aware:** It's built for **Western economics**. The free tier covers 1 client, Grow is $9/mo on annual billing ($10 monthly) for 2, and a realistic 5–20 client seat lands at the Pro tier from around $23/mo on annual billing ($25 monthly), roughly ₹${inrFromUsd(23)}+, before add-ons. There's **no UPI, no INR billing, no GST, and no WhatsApp**. (See our full [Trainerize alternative for India](/alternatives/trainerize/).)
-
-### TrueCoach: for remote 1:1 programming
-
-**Who it's for:** Established remote coaches who program closely for individual clients and bill them by card.
-
-**What it does:** One of the cleanest remote-programming tools available: a strong workout builder, 3,000+ exercise videos, solid progress tracking (metrics, photos, compliance), strong in-app messaging, and easy Stripe-based client billing.
-
-**Where it's strong:** Remote 1:1 programming and client billing. Coaches consistently rate it highly for exactly that.
-
-**Be aware:** It's **USD-priced and capped by client count**: Starter about $26/mo (5 clients), Standard about $58/mo (20 clients), Pro about $137/mo (50 clients). There's **no UPI, INR, GST, or WhatsApp**, and on the pages we read, **no session booking**. (See our full [TrueCoach alternative for India](/alternatives/truecoach/).)
-
-## how to choose
-
-- **You're a solo trainer in India, paid in rupees, tracking your own clients** → an India-native, session-first tool like **Gymbo** fits best (it runs in your browser on your phone or laptop).
-- **You run a gym or multi-branch studio** with members, staff, and leads → **Akton** is built for that; Gymbo isn't.
-- **Your core offer is diet and nutrition planning** → **WellnessZ** is built nutrition-first.
-- **You coach online at scale and charge in dollars** → **Trainerize**.
-- **You do detailed remote 1:1 programming and bill by card** → **TrueCoach**.
-
-There's no single "best app." There's the best app for the business you actually run.`,
+Compare one by one: [Akton](/alternatives/akton/), [CoachFit](/alternatives/coachfit/), [WellnessZ](/compare/gymbo-vs-wellnessz/), [Trainerize](/alternatives/trainerize/), [TrueCoach](/alternatives/truecoach/), [Everfit](/alternatives/everfit/), [My PT Hub](/alternatives/my-pt-hub/), [FitBudd](/alternatives/fitbudd/).`,
 };
 
 export const POSTS: Post[] = [guideIndiaTrainers, roundupBestApps];

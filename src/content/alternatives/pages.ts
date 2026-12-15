@@ -489,10 +489,20 @@ export const ALTERNATIVES: Post[] = [truecoach, trainerize, akton, coachfit, eve
 const ALT_NAMES: Record<string, string> = {
   truecoach: "TrueCoach", trainerize: "Trainerize", akton: "Akton", coachfit: "CoachFit", everfit: "Everfit", "my-pt-hub": "My PT Hub", fitbudd: "FitBudd",
 };
+// gm-705.22: each competitor's alternative page links to its India pricing page.
+const PRICING_PAGE_FOR: Record<string, { href: string; label: string }> = {
+  trainerize: { href: "/trainerize-pricing-india/", label: "Trainerize pricing in India" },
+  everfit: { href: "/everfit-pricing-india/", label: "Everfit pricing in India" },
+  truecoach: { href: "/truecoach-pricing-india/", label: "TrueCoach pricing in India" },
+  fitbudd: { href: "/fitbudd-pricing-india/", label: "FitBudd pricing in India" },
+};
+
 export const ALT_RELATED: Record<string, { href: string; label: string }[]> = Object.fromEntries(
   ALTERNATIVES.map((p) => [p.slug, [
     { href: "/pricing/", label: "Pricing" },
     ...(["trainerize", "akton", "coachfit", "everfit", "my-pt-hub", "fitbudd"].includes(p.slug) ? [{ href: "/session-pack-tracker/", label: "Session pack tracker" }] : []),
+    ...(["trainerize", "everfit"].includes(p.slug) ? [{ href: "/compare/trainerize-vs-everfit/", label: "Trainerize vs Everfit for trainers in India" }] : []),
+    ...(PRICING_PAGE_FOR[p.slug] ? [PRICING_PAGE_FOR[p.slug]] : []),
     ...(p.slug === "coachfit" ? [{ href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/", label: "Best apps for independent personal trainers in India" }] : []),
     ...ALTERNATIVES.filter((o) => o.slug !== p.slug).map((o) => ({ href: `/alternatives/${o.slug}/`, label: `${ALT_NAMES[o.slug]} alternative` })),
   ]]),
