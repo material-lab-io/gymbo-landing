@@ -117,7 +117,7 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
   });
 
 
-  test('the 30-day web trial line is one constant, shown once on / and twice on /pricing/: the opening line and the 'Is Gymbo free?' answer (Kaushik yes 15 Dec, gy-8qj1c8.8)', () => {
+  test('the 30-day web trial line is one constant, shown once on / and twice on /pricing/: the opening line and the Is-Gymbo-free answer (Kaushik yes 15 Dec, gy-8qj1c8.8)', () => {
     expect(TRIAL_LINE).toBe('Sign up on the web and get 30 days of Pro free. No card needed.');
     expect(GYMBO_FREE_ROW).toBe('30 days of Pro free on web sign-up, no card');
     expect(PRICING_PAYMENT_LINE).toContain('App Store');
