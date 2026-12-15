@@ -1,4 +1,4 @@
-// gy-76z5i / gy-1vd9qy.10.4: the retired-claim gate (no trial, no App Store billing) must go RED on every planted old claim, on every surface
+// gy-76z5i / gy-1vd9qy.10.4: the retired-claim gate (old trial claims, no App Store billing; since 15 Dec the 30-day web trial is the one fact) must go RED on every planted old claim, on every surface
 // it reads, and stay green on the new copy. These are the planted-old-price controls the ruling asked for.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -62,7 +62,33 @@ test("a dash variant or an upper-case spelling of the 7-day trial is still caugh
 });
 
 test("a competitor's own free trial is not Gymbo's claim: '14 days, no card' passes", () => {
-  assert.deepEqual(scanText("| Free trial | Free plan, no trial needed | 14 days, no card |", "/", "x"), []);
+  assert.deepEqual(scanText("| Free trial | 30 days of Pro free, no card | 14 days, no card |", "/", "x"), []);
+});
+
+// 15 Dec 2026 (Kaushik yes on Terms version B, gy-8qj1c8.8): the 30-day web trial is a fact. These pin what the gate now ALLOWS and what it still refuses.
+const TRIAL_LINE = "Sign up on the web and get 30 days of Pro free. No card needed.";
+const TERMS_B = "If you are new to Gymbo and sign up on the web, you get Gymbo Pro free for 30 days, once per account. We ask for no payment details to start this trial. When it ends, your account moves to the Free plan unless you have subscribed to Pro. If you subscribe on the web during the trial, your first Pro payment is on the day the trial ends. Razorpay takes Rs 5 from your card or UPI to set this up, and refunds it.";
+test("15 Dec: the 30-day trial line on the home page and Terms version B pass", () => {
+  assert.deepEqual(scanText(TRIAL_LINE, "/", "x"), []);
+  assert.deepEqual(scanText(TRIAL_LINE, "/pricing/", "x"), []);
+  assert.deepEqual(scanText(TERMS_B, "/terms/", "x"), []);
+  const r = run(fixture(page(`<p>${CLEAN} ${TRIAL_LINE}</p>`)));
+  assert.equal(r.status, 0, r.stderr || r.stdout);
+});
+test("15 Dec: 'No card needed' stays red anywhere except right after '30 days of Pro free.'", () => {
+  for (const v of ["Start free in your browser. No card needed.", "Try the 30 day trial. No card needed.", "No card needed. Sign up on the web and get 30 days of Pro free."]) {
+    assert.ok(scanText(v, "/", "x").some((f) => f.id === "no-card-needed"), v);
+  }
+});
+test("15 Dec: a page that denies the trial is red, the old 22 Nov sentence included", () => {
+  for (const v of ["There is no free trial on the web: you choose Pro when you want it, and you pay then.", "Free plan, no trial needed", "Gymbo has no free trial."]) {
+    assert.ok(scanText(v, "/terms/", "x").some((f) => f.id === "trial-denied"), v);
+  }
+});
+test("15 Dec: the 7-day trial and trial-end wording stay retired even next to the new line", () => {
+  for (const v of [`${TRIAL_LINE} Or try 7 days free trial.`, `${TRIAL_LINE} What happens when my trial ends?`]) {
+    assert.ok(scanText(v, "/", "x").length > 0, v);
+  }
 });
 
 test("the legal pages may describe iPhone App Store billing and an introductory offer, but never the web trial, trial-end wording, iPhone-only or private alpha", () => {

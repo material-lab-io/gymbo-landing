@@ -1,6 +1,9 @@
 // gy-76z5i / gy-1vd9qy.10.4 (Kaushik ruling 22 Nov, option A): Gymbo on the web has a Free plan and a Pro plan paid on the web with Razorpay.
-// There is NO trial and NO App Store billing. This gate fails the build when the BUILT public site (every sitemap page, plus llms.txt and
-// pricing.md) says either again. It is the planted-old-claim control for the price gate: tests/retired-billing-claims.test.mjs plants each
+// 15 Dec 2026 (Kaushik yes on Terms version B, gy-8qj1c8.8): a NEW web sign-up now gets 30 days of Pro free, once per account, no payment
+// details to start. That is the ONE trial fact; the 7-day trial, trial-end wording and App Store billing stay retired. So this gate no longer
+// bans the trial as such: it bans the OLD claims, bans a page that DENIES the new trial ("no free trial on the web", "no trial needed"), and
+// lets "No card needed" stand only straight after the sentence "30 days of Pro free." This gate fails the build when the BUILT public site
+// (every sitemap page, plus llms.txt and pricing.md) says any of that again. It is the planted-old-claim control for the price gate: tests/retired-billing-claims.test.mjs plants each
 // retired phrase and requires red, and `--self-test` does the same on every run of check:copy-output so a gate that stopped seeing fails loud.
 //
 // WHY A BAN LIST AND NOT A PIN: scripts/check-trial-eligibility.mjs only fails an UNQUALIFIED 7-day promise, so "Eligible subscribers can try
@@ -27,7 +30,10 @@ export const RETIRED = [
   // marketer claim-truth verdicts on gy-1vd9qy.10.2 (22 Nov): the web app does not load offline (only a two-write outbox), the contact picker is Android Chrome
   // only, "any" browser is untested, and the free plan needs no payment rather than "no card".
   ["works-offline", /\bworks? offline\b|\bwork offline\b/iu],
-  ["no-card-needed", /\bno card needed\b/iu],
+  // 15 Dec: "No card needed" is true ONLY for the web trial, so it may follow the exact sentence "30 days of Pro free." and nowhere else.
+  ["no-card-needed", /(?<!\b30 days of pro free\.\s*)\bno card needed\b/iu],
+  // 15 Dec: pages must not deny the trial that Terms version B now grants (pm gm-705.8: "must not deny the trial").
+  ["trial-denied", /\bno (?:free )?trial on the web\b|\bthere is no (?:free )?trial\b|\bno trial needed\b|\bgymbo (?:has|offers|gives) no (?:free )?trial\b/iu],
   ["any-phone-or-laptop", /\bany phone or laptop\b/iu],
   ["import-from-phone-contacts", /\bsaved in your phone'?s contacts\b/iu],
 ];
@@ -66,6 +72,7 @@ export const PLANTED = {
   "private-alpha": "Gymbo is in private alpha.",
   "works-offline": "Does it work offline? Yes.",
   "no-card-needed": "Start free in your browser. No card needed.",
+  "trial-denied": "There is no free trial on the web.",
   "any-phone-or-laptop": "Runs in your browser on any phone or laptop.",
   "import-from-phone-contacts": "If your clients are saved in your phone's contacts, yes.",
 };
@@ -88,7 +95,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (root === null) throw new Error("usage: node scripts/check-retired-billing-claims.mjs [--self-test | --root <built-site-dir>]");
     const { findings, pages } = scanBuilt(root);
     if (findings.length) {
-      console.error(`FAIL: ${findings.length} retired trial / App Store billing claim(s) in built output (Kaushik 22 Nov: no trial, Pro is paid on the web):`);
+      console.error(`FAIL: ${findings.length} retired trial / App Store billing claim(s) in built output (Kaushik 22 Nov: Pro is paid on the web; 15 Dec: only the 30-day web trial exists):`);
       for (const f of findings) console.error(`  [${f.id}] ${f.route} [${f.surface}]: ${f.snippet}`);
       process.exitCode = 1;
     } else console.log(`OK: no retired trial or App Store billing claim across ${pages.length} built page(s) plus ${TEXT_ENDPOINTS.join(" and ")}; the gate's own control saw all ${RETIRED.length} planted claims.`);
