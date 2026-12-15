@@ -21,6 +21,7 @@ import {
   HERO_SMALL_PRINT,
 } from "../../lib/trialAccess";
 import { PRICING_INDIA_PAGES, PRICING_INDIA_RELATED } from "./pricing-india";
+import { inrFromUsd, USD_INR, FX_ASOF_DISPLAY } from "../../lib/fx";
 
 const PRO_PRICE_SENTENCE = `Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year`;
 
@@ -284,7 +285,131 @@ For the wider picture on trainers in India, our research report estimates 28,000
 Create an account at getgymbo.com and look at your records. When you are ready to punch classes and record payments, Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year.`,
 };
 
-export const BUYER_PAGES: Post[] = [pricing, sessionPackTracker, feeReminders, gymFeesApp, attendanceApp, clientManagementApp, onlinePersonalTrainingSoftware, ...PRICING_INDIA_PAGES];
+
+// gm-705.42 batch 3, SHIP 1: copy = growth pm pool-15dec/gm-705.37/01-free-personal-trainer-software.md (editor-checked, 15 Dec 2026).
+// Rupees at the nearest 50 (src/lib/fx.ts). Compliance reads the trial and Free wording.
+const freePersonalTrainerSoftware: Post = {
+  slug: "free-personal-trainer-software",
+  title: "Free personal trainer software: what you get, and what stops",
+  dek: `Gymbo's Free plan lets you sign up, view your records and export them. Adding clients, punching classes and recording payments need Pro, at ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year. New web sign-ups get 30 days of Pro free with no card.`,
+  date: "2026-12-15",
+  ctaLine: CTA_LINE,
+  metaTitle: "Free personal trainer software: what stays free | Gymbo",
+  metaDescription: "What stays free in Gymbo, what needs Pro, and how four other trainer apps compare on free plans and trials. Read 15 December 2026.",
+  faq: [
+    { q: "Is there free personal trainer software for India?", a: "Yes. Gymbo is free to sign up, view and export. Everfit Starter is free for up to 5 clients and Trainerize Free for 1, and both price their paid plans in US dollars." },
+    { q: "What is free in Gymbo?", a: `Signing up, viewing your records and exporting them. Adding clients, punching classes and recording payments need Pro: ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year.` },
+    { q: "What happens when the 30 days end?", a: "You can still see and export your records. Adding clients, punching classes and recording payments need Pro." },
+    { q: "Do I need a card for the Gymbo trial?", a: "No. New web sign-ups get 30 days of Pro free with no card." },
+    { q: "Is a spreadsheet enough?", a: "For a few clients, often yes. Our free session tracker does the sums. With many packs and payments, adding it up by hand takes longer than a tool would." },
+  ],
+  bodyMd: `## What is free in Gymbo
+
+| | Free | Pro (30 days free for new web sign-ups, no card) |
+|---|---|---|
+| Sign up | Yes | Yes |
+| View your records | Yes | Yes |
+| Export your records as PDF or CSV | Yes | Yes |
+| Add clients | No | Yes |
+| Punch classes | No | Yes |
+| Record payments | No | Yes |
+| Price after the trial | Free | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included |
+
+After 30 days, adding clients, punching classes and recording payments stop until you choose Pro. Your records stay visible and exportable. Gymbo has no client app and does not message your clients, so you send each reminder yourself.
+
+## How five free plans compare
+
+Read from each vendor's own pricing page on 15 December 2026.
+
+| | Free plan | Free trial | Read at |
+|---|---|---|---|
+| Gymbo | View and export only | 30 days of Pro, no card | getgymbo.com/pricing |
+| Trainerize | 1 client, mobile app, workout programs, basic meal tracking and messaging | 30 days, no card | trainerize.com/pricing |
+| Everfit | Starter, up to 5 clients | Free trial on paid plans, no card | everfit.io/pricing |
+| TrueCoach | None listed | 14 days, no card | truecoach.co/pricing |
+| My PT Hub | Lite, 1 client with a client app | 30 days, no card | mypthub.net/pricing |
+
+Trainerize and Everfit price their paid plans in US dollars. At about ₹${USD_INR} to the dollar (open.er-api.com, ${FX_ASOF_DISPLAY}), Trainerize's cheapest paid plan, Grow at $9 a month billed yearly, is about ₹${inrFromUsd(9)}. If your clients will use an app, pick one of the rivals, because Gymbo has none.
+
+## A free route with no software
+
+These cost nothing and run in your browser. The tracker is a Google Sheet or an Excel file. Google asks you to sign in to make your own copy, and the Excel file needs no account.
+
+- [Client session tracker](/tools/client-session-tracker/): a sheet that works like a punch card for each client.
+- [Session punch card](/tools/session-punch-card/): set a pack size, price and expiry, then print the card or send it as a picture.
+- [Invoice generator](/tools/invoice-generator/): add your UPI ID and save the invoice as a PDF.
+- [Payment reminder message](/tools/payment-reminder/): fill in the amount and date, then copy the text for WhatsApp.
+- [Session price calculator](/tools/session-price-calculator/) and [client measurement sheet](/tools/client-measurement-sheet/).
+
+You add up balances yourself and keep one sheet per client. Gymbo does that once you are on Pro.
+
+## Which free option to pick
+
+- One client, coached by app: Trainerize Free or My PT Hub Lite.
+- Up to 5 clients, coached online: Everfit Starter.
+- In-person clients paid by UPI or cash, with packs and payments in one place: use Gymbo's 30 days, then choose Pro or stay on Free to view and export.
+- A handful of clients and nothing to sign up for: the free tools above.
+
+${PAGE_END_LINE}`,
+};
+
+// gm-705.42 batch 3, SHIP 3: copy = growth pm pool-15dec/gm-705.37/03-personal-trainer-booking-app.md (editor-checked, 15 Dec 2026).
+// Competitor prices: Setmore, Calendly and Cal.com pricing pages read 15 Dec 2026, nearest 50 at the rate in src/lib/fx.ts.
+const personalTrainerBookingApp: Post = {
+  slug: "personal-trainer-booking-app",
+  title: "A booking and scheduling app for personal trainers",
+  dek: "Gymbo is the trainer's side of scheduling: your week, your repeating time slots and each client's class balance in one app. Clients cannot book themselves, so you still fix sessions with them by chat.",
+  date: "2026-12-15",
+  ctaLine: CTA_LINE,
+  metaTitle: "Booking app for personal trainers: what Gymbo does",
+  metaDescription: "Gymbo keeps your week, classes and balances in one place. Clients cannot book themselves. Here is how it compares with three booking tools.",
+  faq: [
+    { q: "Can my clients book sessions in Gymbo?", a: "No. You fix the session with them, then punch the class in Gymbo." },
+    { q: "Can I set a repeating weekly slot?", a: "Yes. Slots repeat and show sorted by day." },
+    { q: "Do I need a booking tool as well?", a: "Only if you want clients to choose slots online. Gymbo keeps the records either way, so you can use both." },
+    { q: "Is it free?", a: `You can sign up, view and export for free. Pro costs ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, and new web sign-ups get 30 days of Pro free.` },
+    { q: "Does it work on Android?", a: "There is no Android app yet. Gymbo runs in your Android browser." },
+  ],
+  bodyMd: `## Who this is for
+
+You fix sessions on WhatsApp, then try to remember who is coming when. You want the week in one place and the class count right. You do not need clients to pick their own slots.
+
+## What Gymbo's schedule does
+
+- You set time slots that repeat, sorted by day.
+- Your week shows on one screen, and you tap to punch a class when it happens.
+- You can save a class location and open directions from it.
+- Each punch updates that client's balance, so you see who has classes left and who owes you.
+
+## What it does not do
+
+- Clients cannot book or pick a slot. There is no booking page and no client app.
+- Gymbo does not message your clients. You send reminders yourself.
+
+If clients must book online, use one of the tools below. If you fix sessions by chat and want the records straight, Gymbo fits.
+
+## How Gymbo compares with three booking tools
+
+Prices from each vendor's own pricing page, read 15 December 2026. Rupees at about ₹${USD_INR} to the dollar, rounded to the nearest ₹50.
+
+| | Gymbo | Setmore | Calendly | Cal.com |
+|---|---|---|---|---|
+| Clients book themselves | No | Yes, from a booking page | Yes, from a booking page | Yes, from booking links |
+| Tracks each client's class balance | Yes | Not listed on its pricing page | Not listed on its pricing page | Not listed on its pricing page |
+| Free plan | Sign up, view and export | $0, up to 4 users | $0, one event type | $0, one user |
+| Paid plan | Pro ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year | Pro $5 per user a month billed yearly (about ₹${inrFromUsd(5)}), $12 monthly (about ₹${inrFromUsd(12)}) | Standard $10 per seat a month billed yearly (about ₹${inrFromUsd(10)}) | Teams $12 per user a month billed yearly (about ₹${inrFromUsd(12)}) |
+| Reminders | You send them | Email on Free and Pro, SMS on Pro | Automations and reminders on Standard | Email and SMS notifications on Free |
+
+Sources: [Setmore pricing](https://www.setmore.com/pricing), [Calendly pricing](https://calendly.com/pricing), [Cal.com pricing](https://cal.com/pricing), [Gymbo pricing](https://getgymbo.com/pricing/).
+
+## What Gymbo costs
+
+Free lets you sign up, view and export your clients' records. Adding clients, punching classes and recording payments need Pro: ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year. New web sign-ups get 30 days of Pro free with no card. Gymbo runs as an iPhone app and on the web, and works in an Android browser.
+
+See also: [how to schedule clients as a personal trainer](/guide/schedule-clients-personal-trainer/), which covers slots, cancellation rules and no-shows. This page covers what the app does.`,
+};
+
+export const BUYER_PAGES: Post[] = [pricing, sessionPackTracker, feeReminders, gymFeesApp, attendanceApp, clientManagementApp, onlinePersonalTrainingSoftware, freePersonalTrainerSoftware, personalTrainerBookingApp, ...PRICING_INDIA_PAGES];
 
 export function buyerPageBySlug(slug: string): Post | undefined {
   return BUYER_PAGES.find((p) => p.slug === slug);
@@ -293,8 +418,26 @@ export function buyerPageBySlug(slug: string): Post | undefined {
 /** Related links per buyer page (only pages that are live in the same build). */
 export const BUYER_RELATED: Record<string, { href: string; label: string }[]> = {
   ...PRICING_INDIA_RELATED,
+  "free-personal-trainer-software": [
+    { href: "/pricing/", label: "Gymbo pricing" },
+    { href: "/session-pack-tracker/", label: "Session pack tracker" },
+    { href: "/fee-reminders/", label: "Fee reminders for personal trainers" },
+    { href: "/client-management-app-for-trainers/", label: "Client management app for trainers" },
+    { href: "/tools/client-session-tracker/", label: "Client session tracker" },
+    { href: "/alternatives/trainerize/", label: "Trainerize alternative" },
+    { href: "/alternatives/everfit/", label: "Everfit alternative" },
+    { href: "/alternatives/truecoach/", label: "TrueCoach alternative" },
+    { href: "/alternatives/my-pt-hub/", label: "My PT Hub alternative" },
+  ],
+  "personal-trainer-booking-app": [
+    { href: "/guide/schedule-clients-personal-trainer/", label: "How to schedule clients as a personal trainer" },
+    { href: "/pricing/", label: "Gymbo pricing" },
+    { href: "/client-management-app-for-trainers/", label: "Client management app for trainers" },
+    { href: "/attendance-app-for-trainers/", label: "Attendance app for trainers" },
+  ],
   pricing: [
     { href: "/", label: "Gymbo home" },
+    { href: "/free-personal-trainer-software/", label: "Free personal trainer software: what stops" },
     { href: "/trainerize-pricing-india/", label: "Trainerize pricing in India" },
     { href: "/everfit-pricing-india/", label: "Everfit pricing in India" },
     { href: "/truecoach-pricing-india/", label: "TrueCoach pricing in India" },

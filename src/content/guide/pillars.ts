@@ -75,7 +75,7 @@ The free stack (WhatsApp, a paper diary, and UPI) runs all five informally, and 
 
 You can run all six steps on WhatsApp, a diary, and UPI, and for your first several clients, you should. It's free and you already know it.
 
-Once you can no longer answer, without checking, who trained, who paid and who owes, the manual version starts costing you time and the occasional missed payment. At that point a single app that keeps the client list, schedule, session counts, and payment balances in one place, and reconciles them for you, earns its keep. [Gymbo](/) is one such app, built specifically for the independent trainer in India: you punch a class in a couple of taps, balances update themselves, and payments and statements live alongside each client. It's the admin/tracking/payment layer, so your time goes to training, not bookkeeping.
+Once you can no longer answer, without checking, who trained, who paid and who owes, the manual version starts costing you time and the occasional missed payment. At that point a single app that keeps the client list, schedule, session counts, and payment balances in one place, and reconciles them for you, earns its keep. [Gymbo](/) is one such app, built specifically for the independent trainer in India: you punch a class in a couple of taps, balances update themselves, and [payments and statements live alongside each client](/tools/invoice-generator/). It's the admin/tracking/payment layer, so your time goes to training, not bookkeeping.
 
 If you run a *gym* rather than train clients yourself, you need facility software instead (members, staff, branches), which is a different tool. (We compare that case honestly in [Akton vs Gymbo](/alternatives/akton/).)`,
 };
@@ -131,7 +131,7 @@ When someone in your city decides to get a trainer, they search: Instagram, Goog
 
 ## where Gymbo fits
 
-Getting clients starts with keeping the ones you have visibly happy, and that's as much an admin problem as a coaching one. [Gymbo](/) keeps every client's sessions and balance straight (punch a class in a couple of taps, and balances update themselves), records UPI payments, and produces clean statements, so the experience feels professional and clients have more reason to recommend you. It also gives you pre-written WhatsApp messages for low packages, renewals and overdue payments, so clients don't quietly drift away. It doesn't run your ads; it makes the clients you already have worth referring.`,
+Getting clients starts with keeping the ones you have visibly happy, and that's as much an admin problem as a coaching one. [Gymbo](/) keeps every client's sessions and balance straight (punch a class in a couple of taps, and balances update themselves), records UPI payments, and [produces clean statements](/tools/invoice-generator/), so the experience feels professional and clients have more reason to recommend you. It also gives you pre-written WhatsApp messages for low packages, renewals and overdue payments, so clients don't quietly drift away. It doesn't run your ads; it makes the clients you already have worth referring.`,
 };
 
 const schedule: Post = {
@@ -184,7 +184,9 @@ A reminder the evening before a session is a low-effort way to head off forgotte
 
 ## where Gymbo fits
 
-[Gymbo](/) keeps your schedule tied to reality. Punch each class against the client's package balance in a couple of taps, so you can see who's due and who's running low, and the app flags overlapping bookings before you confirm one. When a package is nearly used up or a renewal is due, Gymbo has pre-written message templates: review the message, then send it in WhatsApp, in your own voice. It turns managing a diary into managing a business.`,
+[Gymbo](/) keeps your schedule tied to reality. Punch each class against the client's package balance in a couple of taps, so you can see who's due and who's running low, and the app flags overlapping bookings before you confirm one. When a package is nearly used up or a renewal is due, Gymbo has pre-written message templates: review the message, then send it in WhatsApp, in your own voice. It turns managing a diary into managing a business.
+
+Want to see what the app does with your week? See the [booking and scheduling app for personal trainers](/personal-trainer-booking-app/).`,
 };
 
 const getOrganized: Post = {
@@ -305,7 +307,7 @@ None of these is training. All of them are the tax on being a one-person busines
 
 **5. Make renewals a signal, not a surprise.** When you can see who's down to their last session or two, you renew before the gap, instead of losing a client to a lapsed package you didn't notice.
 
-**6. Look like a business in two taps.** A professional statement or receipt on request costs you seconds and buys you trust. (More on that in [how to brand your training business](/guide/brand-personal-training-business-india/).)
+**6. Look like a business in two taps.** A professional [statement or receipt](/tools/invoice-generator/) on request costs you seconds and buys you trust. (More on that in [how to brand your training business](/guide/brand-personal-training-business-india/).)
 
 ## doing this without a second full-time job
 
@@ -371,7 +373,7 @@ Notice what's *not* on this list: fonts, colours, a fancy Instagram grid. Those 
 
 You don't need a designer or an agency to build this brand; you need to nail the operational details, every week, without fail. The hard part isn't taste; it's consistency at scale, when you have a full roster and a full day of sessions.
 
-That consistency is easier when your admin isn't fighting you. As the roster grows, keeping every balance accurate and every receipt clean by hand gets genuinely difficult, and a slipped number or a scrappy receipt is a brand dent you don't see coming. [Gymbo](/) is one app that helps here: built for the independent trainer in India and running in your browser, it keeps every client's balance accurate automatically and turns a payment into a clean statement or receipt, so the professional version is also the easy version. Your reminders stay yours to send; Gymbo has pre-written reminder templates you review and send in WhatsApp, but the message goes out in your voice, not an automated one. It's the professionalism-and-trust layer under your brand, not the brand itself.
+That consistency is easier when your admin isn't fighting you. As the roster grows, keeping every balance accurate and every receipt clean by hand gets genuinely difficult, and a slipped number or a scrappy receipt is a brand dent you don't see coming. [Gymbo](/) is one app that helps here: built for the independent trainer in India and running in your browser, it keeps every client's balance accurate automatically and turns a payment into [a clean statement or receipt](/tools/invoice-generator/), so the professional version is also the easy version. Your reminders stay yours to send; Gymbo has pre-written reminder templates you review and send in WhatsApp, but the message goes out in your voice, not an automated one. It's the professionalism-and-trust layer under your brand, not the brand itself.
 
 If you run a *gym* rather than train clients yourself, branding a facility (members, staff, branches) is a different job with different tools. (We compare that case honestly in [Akton vs Gymbo](/alternatives/akton/).)`,
 };
@@ -481,7 +483,7 @@ Work through all four before you name a price. A rate set from only one, usually
 
 ## keeping your pricing straight once clients are in
 
-Deciding the rate is half the job; the other half is holding it, tracking who's on which package, what they've used, and what they owe, without it slipping. Past a handful of clients that's where pricing discipline quietly breaks down. [Gymbo](/) helps with that part: built for the independent trainer in India and running in your browser, it lets you set each client's package and rate once, then keeps the balance (paid minus used) accurate automatically and turns it into a clean statement. It doesn't set your price; that's your call, but it makes sure the price you set is the price you actually collect.`,
+Deciding the rate is half the job; the other half is holding it, tracking who's on which package, what they've used, and what they owe, without it slipping. Past a handful of clients that's where pricing discipline quietly breaks down. [Gymbo](/) helps with that part: built for the independent trainer in India and running in your browser, it lets you set each client's package and rate once, then keeps the balance (paid minus used) accurate automatically and [turns it into a clean statement](/tools/invoice-generator/). It doesn't set your price; that's your call, but it makes sure the price you set is the price you actually collect.`,
 };
 
 const upiFaq: Post = {
@@ -514,7 +516,7 @@ For an independent trainer in India, UPI is the obvious way to get paid; it now 
 
 **4. Record every payment against the client and package, immediately.** This is the step that matters. A payment logged only in your UPI app is money you'll have to reconstruct later. Tie it to the client and their package so the balance is always current.
 
-**5. Send a receipt or statement.** A clean statement closes the loop and looks professional, far better than "got it, thanks" in a chat. (See [how to brand your training business](/guide/brand-personal-training-business-india/).)
+**5. Send a [receipt or statement](/tools/invoice-generator/).** A clean statement closes the loop and looks professional, far better than "got it, thanks" in a chat. (See [how to brand your training business](/guide/brand-personal-training-business-india/).)
 
 ## the difference between collecting and tracking
 

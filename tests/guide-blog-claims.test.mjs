@@ -217,7 +217,9 @@ export function check(files) {
   for (const [f, t] of Object.entries(files)) for (const g of GREPS) if (t.includes(g)) bad.push(`banned claim '${g}' in ${f}`);
   return bad;
 }
-const load = () => Object.fromEntries([...SOURCES, ...shells()].map((f) => [f, read(f)]));
+// gm-705.42: internal links wrap anchor text in markdown ([text](/path/)). The claim is the words, so compare with link markup removed from the source files.
+const unlink = (t) => t.replace(/\[([^\]\n]+)\]\([^)\s]+\)/g, "$1");
+const load = () => Object.fromEntries([...SOURCES, ...shells()].map((f) => [f, SOURCES.includes(f) ? unlink(read(f)) : read(f)]));
 
 test("the corpus is non-empty: both sources and at least the shells that carry rows were read", () => {
   const f = load();
