@@ -150,7 +150,7 @@ export function Privacy() {
             <li><strong>Razorpay</strong>: takes the payment when you subscribe to Gymbo Pro on the web. See "Payments for Gymbo Pro" above.</li>
             <li><strong>PostHog</strong>: product analytics. The iOS app sends this to PostHog's European Union region, so that data is processed in the EU. A data-processing agreement with PostHog is in place.</li>
             <li><strong>Cloudflare</strong>: hosts getgymbo.com and measures its page loads (see Analytics and cookies). What you type into a form on getgymbo.com, and what you see or enter on a shared invoice, workout or media page, passes through Cloudflare with your IP address. Mail you send to hello@getgymbo.com or grievance@getgymbo.com is received by Cloudflare and forwarded to our inbox. Cloudflare is a US company and may process this data outside India.</li>
-            <li><strong>GitHub</strong>: hosts the web app's pages at app.getgymbo.com and records your IP address for security. It may process this in the United States and other countries.</li>
+            <li><strong>GitHub</strong>: hosts the web app's pages at app.getgymbo.com and logs your IP address for security. It may process this in the United States and other countries.</li>
           </ul>
 
           <p>You can ask us at any time what data we hold and request its deletion (see "Your choices" below).</p>
