@@ -858,6 +858,18 @@
         "amount": 14,
         "kind": "editorial",
         "reason": "K11 Academy salary guide: certified trainer yearly pay up to Rs 14 lakh (research page section 4, gm-c9g.11); the gate reads the 14 of '14 lakh', not a Gymbo price"
+      },
+      {
+        "file": "terms/index.html",
+        "amount": 5,
+        "kind": "editorial",
+        "reason": "Razorpay card or UPI set-up charge of Rs 5 for the 30-day web trial, refunded (Terms version B, gy-8qj1c8.8, Kaushik yes 15 Dec); a refunded verification charge, not a Gymbo price"
+      },
+      {
+        "file": "assets/terms.js",
+        "amount": 5,
+        "kind": "editorial",
+        "reason": "Razorpay card or UPI set-up charge of Rs 5 for the 30-day web trial, refunded (Terms version B, gy-8qj1c8.8, Kaushik yes 15 Dec); a refunded verification charge, not a Gymbo price"
       }
     ]
   },
