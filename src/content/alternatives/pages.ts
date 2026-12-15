@@ -26,7 +26,7 @@ const truecoach: Post = {
     },
     {
       q: "How much does TrueCoach cost in India?",
-      a: `TrueCoach bills in US dollars across three client-capped tiers: Starter (~$26/mo, up to 5 clients), Standard (~$58/mo, up to 20 clients), and Pro (~$137/mo, up to 50 clients) on annual billing. For a 5–20 client trainer that's roughly ₹${inrFromUsd(57.99)}/mo. (Check truecoach.co/pricing for current rates.)`,
+      a: `TrueCoach bills in US dollars across three client-capped tiers: Starter (about $26/mo, up to 5 clients), Standard (about $58/mo, up to 20 clients), and Pro (about $137/mo, up to 50 clients) on annual billing. For a 5–20 client trainer that's roughly ₹${inrFromUsd(57.99)}/mo. (Check truecoach.co/pricing for current rates.)`,
     },
     {
       q: "Does TrueCoach support UPI or GST?",
@@ -34,7 +34,7 @@ const truecoach: Post = {
     },
     {
       q: "Does TrueCoach have scheduling?",
-      a: "No. TrueCoach assigns workouts but has no session-booking or calendar system. Gymbo includes a week-view schedule with class punches in a couple of taps.",
+      a: "It schedules workouts for clients. On the pages we read, it has no session booking. Gymbo includes a week-view schedule with class punches in a couple of taps.",
     },
     {
       q: "Is Gymbo cheaper than TrueCoach?",
@@ -49,13 +49,13 @@ const truecoach: Post = {
 |---|---|---|
 | Built for | Independent mobile trainers in India | Remote 1:1 coaches (mainly US/Western) |
 | The main job | Punch a class in a couple of taps; track payments & balances | Remote programming & client engagement |
-| Entry price | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo annual) | Starter ~$26/mo (~₹${inrFromUsd(26.34)}), caps at **5 clients** |
-| Price for a real 5–20 client roster | **₹${PRICE_MONTHLY_INR}/mo flat, no client caps** | Standard ~$58/mo (**~₹${inrFromUsd(57.99)}**), caps at **20 clients** |
+| Entry price | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo annual) | Starter about $26/mo (about ₹${inrFromUsd(26.34)}), caps at **5 clients** |
+| Price for a real 5–20 client roster | **₹${PRICE_MONTHLY_INR}/mo flat, no client caps** | Standard about $58/mo (**about ₹${inrFromUsd(57.99)}**), caps at **20 clients** |
 | Pricing model | One flat price, no per-client tiers | Tiered by active client count (5 / 20 / 50) |
 | Payment fees | UPI via Razorpay (standard rates) | Stripe-based |
 | UPI / INR billing | ✅ Razorpay, priced in ₹ | ❌ USD billing, no UPI |
 | WhatsApp | ✅ You send reminders yourself | ❌ Uses its own in-app chat |
-| Scheduling / session booking | ✅ Week view, day carousel | ❌ No scheduling system |
+| Scheduling / session booking | ✅ Week view, day carousel | Schedules workouts; no session booking on the pages we read |
 | Sign-in | Phone, Apple, or Google | Email/password |
 | Class punches | A couple of taps, balance updates itself | Programming-led; logs workouts, not payments |
 | Progress tracking | Vitals + photos (shipping this quarter) | ✅ Strong: metrics, photos, compliance |
@@ -83,14 +83,14 @@ Gymbo isn't trying to out-feature TrueCoach on remote programming. We're built f
 - **Client caps.** Plans are capped at 5, 20, and 50 active clients. Grow past a tier and your price jumps.
 - **No UPI, no INR, no GST.** Billing is USD and Stripe-based; there's no UPI option and nothing built for Indian GST invoicing.
 - **No WhatsApp.** It replaces WhatsApp with its own chat, but your clients are already on WhatsApp.
-- **No scheduling.** TrueCoach assigns workouts, not time slots; there's no session-booking or calendar system, which matters for in-person training.
+- **No session booking.** TrueCoach schedules workouts for clients. On the pages we read, it has no session booking, which matters for in-person training.
 
 ## when to choose which
 
 **Choose TrueCoach if:**
 - You coach clients remotely and charge in USD/EUR/GBP.
 - Detailed remote programming and a large exercise library are central to your work.
-- You bill clients by card and don't need UPI, GST, or scheduling.
+- You bill clients by card and don't need UPI, GST, or session booking.
 
 **Choose Gymbo if:**
 - You train clients in India and get paid in rupees (UPI).
@@ -142,8 +142,8 @@ const trainerize: Post = {
 |---|---|---|
 | Built for | Independent mobile trainers in India | Coaches → studios → gyms → enterprise (global) |
 | The main job | Punch a class in a couple of taps; track payments & balances | Online coaching, programming & client engagement |
-| Entry price | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo annual) | Free for 1 client. Paid plans from $9/mo (~₹${inrFromUsd(9)}), which covers 2 clients |
-| Price for a real 5–20 client roster | **₹${PRICE_MONTHLY_INR}/mo flat, no client caps** | **$23+/mo (~₹${inrFromUsd(23)}+)** on Pro, before add-ons |
+| Entry price | **₹${PRICE_MONTHLY_INR}/mo** (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR}/mo annual) | Free for 1 client. Paid plans from $9/mo (about ₹${inrFromUsd(9)}), which covers 2 clients |
+| Price for a real 5–20 client roster | **₹${PRICE_MONTHLY_INR}/mo flat, no client caps** | **$23+/mo (about ₹${inrFromUsd(23)}+)** on Pro, before add-ons |
 | Pricing model | One flat price: your roster grows, your bill doesn't | Tiered by client count; add-ons stack on top |
 | UPI / INR billing | ✅ Razorpay, priced in ₹ | Priced in US dollars. UPI not listed on their pricing or features pages |
 | WhatsApp | ✅ You send reminders yourself | Not listed on their pricing or features pages |
