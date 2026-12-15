@@ -460,14 +460,14 @@ const fitbudd: Post = {
 | UPI or cash payments | Record them against each client's balance | Stripe, Razorpay, PayPal and Apple Pay shown on their site. |
 | WhatsApp reminders | Pre-written templates you send yourself | Not listed on their site |
 | Apps | Web, iPhone app on the App Store, Android app coming soon | Client app on iOS and Android |
-| Session packs | Pack per client; the balance drops when you punch a class | Session packs listed for classes (Elite features) |
+| Session packs | Pack per client; the balance drops when you punch a class | Not listed on the pages we read |
 | Client data export | PDF or CSV | Not listed on the pages we read |
 
 FitBudd details are from fitbudd.com and help.fitbudd.com. Read 10, 13 and 14 December 2026. Prices shown in dollars. Check their site for current terms.
 
 ## Which to pick
 
-Pick FitBudd if you want a white-label app under your own brand and bill clients online.
+Pick FitBudd if you want to bill clients online and have an app under your own brand, which its Super Pro plan lists at $149 a month for 20 clients plus a $75 setup fee.
 
 Pick Gymbo if you train clients in person in India, get paid by UPI or cash, and want one rupee price however many clients you have.
 
