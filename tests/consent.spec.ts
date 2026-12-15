@@ -14,6 +14,13 @@ const GTM_JS = 'https://www.googletagmanager.com/gtm.js?id=GTM-M9DFKW9H';
 const GTM_JS_2 = 'https://www.googletagmanager.com/gtm.js?id=GTM-5FXQ2X5P';
 const banner = (page: Page) => page.getByRole('region', { name: 'Cookie choice' });
 
+// gm-s3c.14.3.9.1: an automated browser (navigator.webdriver) loads no Google tag. Playwright is one, so every test
+// here that is about a real visitor runs with webdriver false; the AUTOMATED tests below keep the default.
+test.beforeEach(async ({ page }, info) => {
+  if (info.title.startsWith('AUTOMATED')) return;
+  await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false, configurable: true }));
+});
+
 async function watchGoogle(page: Page) {
   const seen: string[] = [];
   await page.route(GOOGLE, (route) => route.fulfill({ contentType: 'application/javascript', body: '' }));
@@ -255,5 +262,25 @@ for (const width of [320, 375, 390, 1440]) {
     expect(result.height).toBeGreaterThanOrEqual(44);
     expect(result.misses, 'rows of the link box (px from its top) that do not open the link').toEqual([]);
     expect(result.buttons, 'the link box must not cover Accept or Decline').toEqual([true, true]);
+  });
+}
+
+// gm-s3c.14.3.9.1 (Kaushik 15 Dec: test traffic out of every number). Positive control: the same Accept click
+// loads both containers for a real visitor (the tests above); here three kinds of test visit press Accept and
+// Google is still never called.
+for (const [name, url, init] of [
+  ['an automated browser (navigator.webdriver)', '/', () => {}],
+  ['a ?ml_test=1 link', '/?ml_test=1', () => Object.defineProperty(navigator, 'webdriver', { get: () => false, configurable: true })],
+  ['a browser with umami.disabled set', '/', () => {
+    Object.defineProperty(navigator, 'webdriver', { get: () => false, configurable: true });
+    window.localStorage.setItem('umami.disabled', '1');
+  }],
+] as const) {
+  test(`AUTOMATED: ${name} presses Accept and loads nothing from Google`, async ({ page }) => {
+    const seen = await watchGoogle(page);
+    await page.addInitScript(init);
+    await page.goto(url);
+    await banner(page).getByRole('button', { name: 'Accept' }).click();
+    await assertNothingFromGoogle(page, seen, `Accept from ${name}`);
   });
 }
