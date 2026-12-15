@@ -1,0 +1,1 @@
+(function(){function t(){var w=navigator.webdriver===true,q=/[?&]ml_test=1(&|$)/.test(location.search),d=!1;try{q&&localStorage.setItem("umami.disabled","1");d=!!localStorage.getItem("umami.disabled")}catch(e){}return w||q||d}window.gymboIsTest=t;t();window.gymboBeforeSend=function(y,p){return t()?!1:p}})();

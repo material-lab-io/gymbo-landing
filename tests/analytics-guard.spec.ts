@@ -71,6 +71,9 @@ test('the tracker stays silent on localhost, and would not have without the guar
   // observes that the tracker TRIED to send — while nothing leaves the box.
   // Registered first and matched last-registered-first by Playwright, the
   // document rewrite below still wins for documents.
+  // gm-s3c.14.3.9.1: Playwright reports navigator.webdriver, which the page's own before-send hook now drops.
+  // This test is about the hostname guard, so it runs as a normal browser; the hook has its own test below.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false, configurable: true }));
   let abortedSends = 0;
   await page.route(SEND_URL, async (route) => {
     abortedSends++;
@@ -122,4 +125,36 @@ test('the tracker stays silent on localhost, and would not have without the guar
     abortedSends,
     'the provoked pageview escaped to production analytics — this test must never contribute an event',
   ).toBe(sentUnguarded.length);
+});
+
+test('the before-send hook drops automated, ml_test and umami.disabled hits, and keeps a normal visit (gm-s3c.14.3.9.1)', async ({ page }) => {
+  // Same containment as above: every send is aborted, so nothing reaches production analytics. The hostname
+  // guard is stripped so the tracker WOULD fire from localhost; only the before-send hook can stop it.
+  const sends: string[] = [];
+  const all: string[] = [];
+  const context = page.context();
+  await context.route(SEND_URL, (route) => route.abort());
+  await context.route('**/*', async (route) => {
+    if (route.request().resourceType() !== 'document') return route.fallback();
+    const res = await route.fetch();
+    return route.fulfill({ response: res, body: (await res.text()).replace(/\sdata-domains="[^"]*"/g, '') });
+  });
+  const visit = async (url: string, init?: () => void) => {
+    sends.length = 0;
+    const p = await context.newPage();
+    p.on('request', (r) => { if (SEND_URL.test(r.url())) sends.push(r.url()); if (/analytics\.getgymbo\.com/.test(r.url())) all.push(r.url()); });
+    p.on('console', (m) => all.push(`console: ${m.text()}`));
+    p.on('pageerror', (e) => all.push(`pageerror: ${e.message}`));
+    if (init) await p.addInitScript(init);
+    await p.goto(url);
+    await p.waitForLoadState('networkidle');
+    await p.close();
+    return sends.length;
+  };
+  const real = () => Object.defineProperty(navigator, 'webdriver', { get: () => false, configurable: true });
+  // POSITIVE CONTROL first: a normal browser fires, so a zero below means the hook, not a blocked script.
+  expect(await visit('/', real), `positive control: a normal browser must still send; saw ${JSON.stringify(all)}`).toBeGreaterThan(0);
+  expect(await visit('/'), 'navigator.webdriver visit sent a hit').toBe(0);
+  expect(await visit('/?ml_test=1', real), '?ml_test=1 visit sent a hit').toBe(0);
+  expect(await visit('/', () => { real(); window.localStorage.setItem('umami.disabled', '1'); }), 'umami.disabled visit sent a hit').toBe(0);
 });
