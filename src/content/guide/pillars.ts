@@ -1177,6 +1177,13 @@ const GUIDE_TOOLS: Record<string, RelatedLink> = {
   "train-smarter-fitness-trainer": { href: "/tools/client-measurement-sheet/", label: "Free client measurement and progress sheet" },
 };
 
+// gm-inh.30.1: the guides on getting paid, session packs and pricing link the nine-app comparison.
+const BEST_APPS_SLUGS = new Set([
+  "take-payments-upi-personal-trainer",
+  "personal-training-session-expiry",
+  "how-much-to-charge-personal-trainer-india",
+]);
+
 export function relatedFor(slug: string): RelatedLink[] {
   const slugs = GUIDE_RELATED[slug] ?? [];
   const links = slugs
@@ -1184,6 +1191,9 @@ export function relatedFor(slug: string): RelatedLink[] {
     .filter((p): p is Post => Boolean(p))
     .map((p) => ({ href: `/guide/${p.slug}/`, label: p.title }));
   if (GUIDE_TOOLS[slug]) links.push(GUIDE_TOOLS[slug]);
+  if (BEST_APPS_SLUGS.has(slug)) {
+    links.push({ href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/", label: "Best apps for independent personal trainers in India" });
+  }
   if (FAQ_AKTON_SLUGS.has(slug)) {
     links.push({ href: "/alternatives/akton/", label: "Akton vs Gymbo, gym software vs a solo-trainer tool" });
   }

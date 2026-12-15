@@ -82,7 +82,7 @@ export function ArticlePage({
             consent banner never covers it (320x568: up to 56 px hidden before). One copy shows per screen (theme.css .article-cta-top--*); the other is
             display:none, so it is neither read out nor focusable, and the DOM order always matches what is on screen. */}
         {ctaTop && <TopCta placement="phone" line={post.ctaLine} />}
-        {showDate && <p className="mt-3 text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>{formatDate(post.date)}</p>}
+        {showDate && <p className="mt-3 text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>{post.updated ? `Updated ${formatDate(post.updated)}` : formatDate(post.date)}</p>}
         {post.quickAnswer && (
           <div className="mt-6 rounded-2xl p-5 md:p-6" style={{ background: F.beigeCard, fontFamily: SANS }}>
             <span className="text-[12px] font-bold uppercase" style={{ letterSpacing: "0.09em", color: F.amberText }}>Quick answer</span>
