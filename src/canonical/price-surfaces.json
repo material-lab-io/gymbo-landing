@@ -106,6 +106,10 @@
     "tools/session-punch-card/index.html": [
       "monthlyINR"
     ],
+    "guide/client-body-measurements/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
     "guide/personal-training-session-expiry/index.html": [
       "monthlyINR",
       "annualINR"

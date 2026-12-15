@@ -642,10 +642,67 @@ A punch card shows classes used and left: [Free session punch card](/tools/sessi
 Gymbo counts the sessions left for every client. Class packs are part of Pro, ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, including GST.`,
 };
 
+// gm-cz1.30.4: week 2 trainer guide. Copy by content, verbatim (growth/pm guides/week2-client-body-measurements.md);
+// slug per pm. No byline, like week 1.
+const bodyMeasurements: Post = {
+  slug: "client-body-measurements",
+  title: "How to take a personal training client's body measurements",
+  dek: "",
+  quickAnswer:
+    "Use a soft tape at the same spots every time: waist, hips, upper arm, chest and thigh, plus weight on the same scale. Pull the tape snug without pressing into the skin. Measure every 4 weeks at the same time of day, and write each reading down with its date.",
+  date: "2026-12-24",
+  metaTitle: "How to Take a Client's Body Measurements | Gymbo",
+  metaDescription:
+    "Where to place the tape for waist, hips, arm, chest and thigh, how to keep readings comparable, and a free sheet to record them.",
+  faq: [
+    { q: "How often should I measure a client?", a: "Every 4 weeks is a practical gap. Changes take weeks to show on a tape." },
+    { q: "What if a client does not want to be measured?", a: "Skip it. Track something else they care about, such as the weight they lift or the sessions they attend." },
+    { q: "Should I use cm or inches?", a: "Either. Choose the one the client understands and do not switch." },
+  ],
+  bodyMd: `## Before you start
+
+1. Ask first. Say what you will measure and why, and let the client skip any of it.
+2. Pick a private spot. Offer to have another person present, or let the client hold the tape while you read it.
+3. Measure over light, fitted clothing, and ask for the same kind next time.
+4. Use one tape, one scale and one unit: cm or inches.
+
+## Where to put the tape
+
+The client stands upright, feet together, weight on both feet, arms relaxed.
+
+| Measure | Where | Tip |
+|---|---|---|
+| Waist | Halfway between the lowest rib and the top of the hip bone | Read after a normal breath out |
+| Hips | Around the widest part of the buttocks | Check from the side that the tape is level |
+| Upper arm | Halfway between the tip of the shoulder and the tip of the elbow, right arm | Arm hangs loose, no flexing |
+| Chest | Around the fullest part of the chest, under the arms | Read after a normal breath out |
+| Thigh | Halfway between the hip crease and the top of the kneecap, right leg | Leg relaxed |
+| Weight | Same scale on a hard, flat floor | Shoes off, pockets empty |
+
+The waist and hip steps follow the [WHO STEPS manual](https://www.who.int/teams/noncommunicable-diseases/surveillance/systems-tools/steps/manuals). The upper arm spot follows the [CDC body measurement manual](https://wwwn.cdc.gov/nchs/data/nhanes/public/2021/manuals/2021-Anthropometry-Procedures-Manual-508.pdf). The chest and thigh spots are simple ones we suggest: what matters is that you repeat them.
+
+## Keep readings comparable
+
+- Same day of the week and time of day, for example Monday before the session.
+- Same person holding the tape.
+- Take each reading twice. If the two differ by more than 1 cm, take a third and use the middle one.
+- Write it down at once. Leave a box blank if you did not measure it.
+
+## Record and share
+
+Type each date into the [free client measurement sheet](/tools/client-measurement-sheet/). It shows the change since the first entry, draws a chart and saves a sheet you can send.
+
+**Message to copy**
+
+> "Hi {name}, here are your measurements from {date} next to where you started on {first date}. Next check is on {next date}. Same time works?"
+
+Gymbo keeps each client's weight, body fat and measurements over time. Tracking clients is part of Pro, ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, including GST.`,
+};
+
 export const PILLARS: Post[] = [runBusiness, getClients, schedule, getOrganized, workSmart, brandBusiness, trainSmarter];
 
 /** The long-tail FAQ satellites (FAQPage-only JSON-LD; no HowTo). */
-export const FAQS: Post[] = [chargeFaq, upiFaq, noShowFaq, sessionExpiryFaq];
+export const FAQS: Post[] = [chargeFaq, upiFaq, noShowFaq, sessionExpiryFaq, bodyMeasurements];
 
 /** Every /guide/ page, the how-to pillars and the FAQ satellites. */
 export const ALL_GUIDES: Post[] = [...PILLARS, ...FAQS];
@@ -724,6 +781,12 @@ const GUIDE_RELATED: Record<string, string[]> = {
     "schedule-clients-personal-trainer",
     "how-much-to-charge-personal-trainer-india",
     "take-payments-upi-personal-trainer",
+  ],
+  "client-body-measurements": [
+    "train-smarter-fitness-trainer",
+    "get-organized-personal-trainer",
+    "schedule-clients-personal-trainer",
+    "personal-training-session-expiry",
   ],
   "client-no-show-policy-personal-trainer": [
     "schedule-clients-personal-trainer",
