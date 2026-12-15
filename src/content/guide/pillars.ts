@@ -642,10 +642,293 @@ A punch card shows classes used and left: [Free session punch card](/tools/sessi
 Gymbo counts the sessions left for every client. Class packs are part of Pro, ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, including GST.`,
 };
 
+// gm-705.24 (gm-705.14): trainer guide. Copy by content, as checked (growth/pm pool-15dec). No byline: the draft has none.
+const feeReminderFaq: Post = {
+  slug: "fee-reminder-messages-personal-trainer-whatsapp",
+  title: "Fee reminder messages for personal trainers: 8 WhatsApp templates",
+  dek: "",
+  date: "2026-12-15",
+  metaTitle: "Fee reminder messages for personal trainers: 8 WhatsApp templates | Gymbo",
+  metaDescription:
+    "8 short, polite WhatsApp messages for asking clients to pay: before the due date, on it, 3 days late, and more. Copy, fill the blanks, send.",
+  faq: [
+    { q: "Can I send all 8 as a broadcast?", a: "Send them one to one. A reminder is about one client's balance, and a group message exposes it to the others." },
+    { q: "What if the client does not reply?", a: "After the third message, call. Money questions are easier by voice." },
+    { q: "Should I mention a late fee?", a: "Only if it is in your terms from day one. Do not add one in a reminder." },
+  ],
+  bodyMd: `Asking a client for money is the part of training most trainers put off. A late message feels rude, so it goes unsent, and the balance grows. Short, polite, specific messages fix that. Each one below is under 300 characters, names an amount and a date, and works on WhatsApp.
+
+Fill the brackets before you send. Send one to one, from your own number.
+
+## When to send what
+
+A simple rhythm: one message before the money is due, one on the day, one a few days after if it is still unpaid. Then stop and call the client. Three messages in a row from a trainer starts to feel like pressure.
+
+## The 8 templates
+
+**1. Before the due date**
+
+> "Hi [name], a reminder that your next pack of [number] sessions is due on [date]. The amount is ₹[amount]. You can pay by UPI to [UPI ID]. Thank you!"
+
+**2. On the due date**
+
+> "Hi [name], your payment of ₹[amount] is due today. UPI to [UPI ID] works. Please send a screenshot once done so I can note it. Thank you!"
+
+**3. Three days late**
+
+> "Hi [name], I have not yet seen the payment of ₹[amount] that was due on [date]. Could you let me know when to expect it? Happy to help if there is any problem."
+
+**4. Pack about to end**
+
+> "Hi [name], you have [number] sessions left in your pack. To continue without a break, the next pack is ₹[amount]. Tell me when you would like to renew."
+
+**5. Pack ended**
+
+> "Hi [name], your pack of [number] sessions is complete. Great work this month! To book more sessions the next pack is ₹[amount]. Shall I keep your usual slots?"
+
+**6. Session missed**
+
+> "Hi [name], we missed today's session at [time]. Per our policy, a session missed without notice counts as taken. Let me know and we will fix your next slot."
+
+**7. Renewal thanks**
+
+> "Hi [name], payment of ₹[amount] received. Thank you! Your new pack of [number] sessions starts on [date]. See you at [time]."
+
+**8. Price change notice**
+
+> "Hi [name], from [date] my rate changes to ₹[amount] per [session/pack]. Your current pack stays at the old price until it ends. Thank you for training with me."
+
+Template 6 only works if the client already agreed to the policy. See our [guide on a no-show policy for personal trainers](/guide/client-no-show-policy-personal-trainer/) first.
+
+## Make them sound like you
+
+Use the client's first name and a line from your own voice. If you write in Hinglish with this client, write the reminder the same way. Keep the amount and the date in every message. A reminder with no number invites a reply of "how much?" and a day lost.
+
+Add your UPI ID when you want payment fast. Leave it out when the client pays in cash.
+
+## Know who to send them to
+
+The hard part is not the wording. It is knowing, without scrolling through chats, who owes you and how many sessions each client has left.
+
+Gymbo shows who owes you, how many classes each client has left, and what came in this month. You punch each class and add each payment (cash or UPI), and the balance updates. A client's credit changes the moment you punch a class. You can also send a client a PDF statement to ask for payment, with your logo or brand name on it on Pro.
+
+Gymbo does not message your clients and does not send reminders by itself. You choose when to ask and you send the message. The [free payment reminder tool](/tools/payment-reminder/) builds the text in your browser: pick the situation (classes running low, due today, overdue), fill in the amount and date, copy it, and paste it into WhatsApp.
+
+## What it costs
+
+Gymbo is free to start. On Free you sign up, view and export your clients' records. Recording payments and punching classes needs Pro: ₹\${PRICE_MONTHLY_INR} a month or ₹\${PRICE_ANNUAL_INR_DISPLAY} a year. It runs on the web and on iPhone, and your clients download nothing.
+
+Start free at getgymbo.com and see who owes you today.`,
+};
+
+// gm-705.24 (gm-705.19): trainer guide. Copy by content, as checked (growth/pm pool-15dec). No byline: the draft has none.
+const intakeFormFaq: Post = {
+  slug: "client-intake-form-personal-trainers",
+  title: "Client intake form for personal trainers (free template)",
+  dek: "",
+  date: "2026-12-15",
+  metaTitle: "Client intake form for personal trainers: free template and fields | Gymbo",
+  metaDescription:
+    "What to ask a new client before the first session: contact, goals, a PAR-Q health screen, consent and an emergency contact. A free field list, and what to keep private.",
+  faq: [
+    { q: "Can I write my own health questions?", a: "No. Use the PAR-Q+, a pre-participation screening form from the PAR-Q+ Collaboration, unaltered, and attach it to your intake." },
+    { q: "What if a client answers yes to a health question?", a: "A yes is not something to work around with a lighter first session. It is a reason to wait for their doctor or a qualified health professional before you start training." },
+    { q: "Where do I keep the signed PAR-Q+?", a: "Keep the signed PAR-Q+ with your own paper or file records, and use the Gymbo notes for the working details you need day to day." },
+    { q: "How often should a client fill in the health screen again?", a: "Every year, or after an injury, surgery or pregnancy. Note the date they completed it and the date to ask again." },
+  ],
+  bodyMd: `A new client walks in. You know their name and little else. An intake form fixes that in ten minutes: who they are, what they want, whether it is safe to start, and who to call if something goes wrong. It also protects you, because you have a record that you asked.
+
+This guide gives the fields in the order to ask them, with a note on the health section, which is the one trainers most often get wrong.
+
+## The five parts of an intake form
+
+### 1. Contact details
+
+- Full name
+- Phone number (the one they use on WhatsApp)
+- Email, if they use it
+- Date of birth or age
+- Preferred days and times for sessions
+
+Ask for the phone number first. It is how you will reach them about slots, and it is the key to the rest of the record.
+
+### 2. Goals and background
+
+- Main goal, in their words (lose weight, build strength, prepare for an event, recover from a break)
+- A target date, if there is one
+- What they have tried before, and what did not work
+- Current activity: how many days a week, what kind
+- Anything that would make them stop (a tight schedule, a travel month)
+
+Keep the answers short. One honest line about the goal is worth more than a paragraph.
+
+### 3. Health screen (PAR-Q+)
+
+Do not write your own medical questions. The standard tool for this is the PAR-Q+, a pre-participation screening form from the PAR-Q+ Collaboration. Page 1 has seven general health questions. If a client answers no to all of them, the form says they are cleared for unrestricted physical activity. If they answer yes to one or more, the form sends them to follow-up questions, and then, if needed, to a Qualified Exercise Professional or the ePARmed-X+ tool.
+
+Use the official form unaltered. Download it from the PAR-Q+ site and attach it to your intake. Source: [eparmedx.com](https://eparmedx.com/) (PAR-Q+ and ePARmed-X+), read 15 December 2026.
+
+Add one line of your own above it, in plain words:
+
+> If you answer yes to any question, please see a doctor or a qualified health professional before we start training. I cannot start you until we have talked.
+
+Then follow it. A yes is not something to work around with a lighter first session. It is a reason to wait for their doctor.
+
+Two more things to note beside the form: the date they completed it, and the date to ask again (every year, or after an injury, surgery or pregnancy).
+
+### 4. Consent
+
+A short written agreement that the client has read and accepts:
+
+- That they have answered the health questions honestly
+- That they will tell you about any change in health, pain or medication
+- That they may stop any exercise at any time
+- Your cancellation and missed-session policy
+- Whether you may take progress photos, and what you do with them
+
+Ask for a signature or a typed name and a date. A reply on WhatsApp that says "I agree" with the date is better than nothing, but a signed page is clearer. If you are unsure what your consent wording must say, ask a lawyer to read it once. That is a one-time cost.
+
+### 5. Emergency contact
+
+- Name
+- Relationship
+- Phone number
+- Any medical alert the client wants you to know (for example, a drug allergy)
+
+Ask for permission to call this person. Most clients say yes.
+
+## A one-page field list you can copy
+
+| Part | Field |
+|---|---|
+| Contact | Name, phone, email, age, preferred days and times |
+| Goals | Main goal, target date, past attempts, current activity |
+| Health | PAR-Q+ completed (date), result, doctor's note if needed |
+| Consent | Signed (date), policy accepted, photo permission |
+| Emergency | Contact name, relationship, phone |
+
+Paste these into a Google Doc, a form, or a printed page. Whichever you pick, use it for every client, in the same order.
+
+## What to keep private
+
+Health answers are the most sensitive thing you will hold about a client. A few simple habits:
+
+- Keep the PAR-Q+ answers out of WhatsApp groups and out of screenshots you share.
+- Do not paste a client's health details into a message to someone else, even a colleague.
+- Keep medical notes separate from your session and payment notes, and note only what you need to train them safely.
+- Do not tell one client about another's goals, weight or health.
+- Delete the record when a client leaves and asks you to, and say so to them.
+
+## How Gymbo stores client details
+
+Gymbo has a place for each client's name, contact details, notes and goals, along with the classes you punch and the payments and balances you record. You decide what to enter. Keep the signed PAR-Q+ itself with your own paper or file records, and use the Gymbo notes for the working details you need day to day.
+
+A few points from the Gymbo privacy policy ([getgymbo.com/privacy](/privacy/), last updated 14 December 2026, read 15 December 2026):
+
+- Your clients' names, phone numbers, contact details and notes are never sent to Gymbo's product analytics.
+- You can export your clients' attendance and payment records from the app at any time.
+- You can ask Gymbo to delete your account in the app.
+- A shared invoice link shows the client's first name, the invoice details and what is due, with no phone number, email or notes. It stops working after 30 days, or sooner if you send a new link, cancel it, or delete the client.
+
+Gymbo does not message your clients. Your clients download nothing.
+
+## What it costs
+
+Gymbo is free to start. On Free you can sign up, see your clients' records and export them. Pro is ₹\${PRICE_MONTHLY_INR} a month or ₹\${PRICE_ANNUAL_INR_DISPLAY} a year. It runs on the web and on iPhone.
+
+Start free at getgymbo.com, and add your first client with the five fields above.`,
+};
+
+// gm-705.24 (gm-705.18): trainer guide. Copy by content, as checked (growth/pm pool-15dec). No byline: the draft has none.
+const bangaloreFeesFaq: Post = {
+  slug: "trainer-prices-bangalore",
+  title: "How much do personal trainers charge in Bangalore (2026)?",
+  dek: "",
+  date: "2026-12-15",
+  metaTitle: "Personal trainer prices in Bangalore (2026): what 52 listings show | Gymbo",
+  metaDescription:
+    "Most independent personal trainers in Bangalore list Rs 500 to Rs 1,000 an hour, with a median of Rs 750. See the data, the sources, and how to set your own price.",
+  faq: [
+    { q: "How much do personal trainers charge per hour in Bangalore?", a: "Among 52 public UrbanPro listings with a stated hourly price, the median is Rs 750 an hour, the middle half run from Rs 500 to Rs 1,000, and the full range is Rs 150 to Rs 4,000. These are asking prices that trainers set themselves, not what clients paid." },
+    { q: "What does a month of training cost in Bangalore?", a: "If a client trains three times a week, that is about 12 sessions a month. At the median of Rs 750, a pack is Rs 9,000. At the middle-half edges, it is Rs 6,000 to Rs 12,000. This is our multiplication, not a printed price." },
+    { q: "Are online trainers cheaper?", a: "The three online-only listings have a median of Rs 500 an hour, but three is too few to read as more than a hint. The one Indian trainer page we found with full online prices lists Rs 1,500 to Rs 6,500 a month." },
+    { q: "Where do these numbers come from?", a: "Six public UrbanPro city pages for Bengaluru personal trainers, dated 6 to 14 December 2026, with 52 trainer listings that state an hourly price. The sources and dates are listed at the bottom of the page." },
+  ],
+  bodyMd: `Most independent personal trainers in Bangalore list between Rs 500 and Rs 1,000 for an hour, and the middle listing is Rs 750. Gym chains quote far more, often by the month. This guide shows where each number comes from, so you can price your own sessions and packs with evidence.
+
+## How we got these numbers
+
+We read six public UrbanPro city pages for Bengaluru personal trainers, each dated by the page itself (6 to 14 December 2026). Together they print 52 trainer listings with a stated hourly price. We used only prices printed on the page. We left out one listing located in Mumbai and the trainers who show no price.
+
+Two limits matter. These are asking prices that trainers set themselves, not what clients paid. And most trainers are listed as an hourly rate, so the monthly figures below are our arithmetic, labelled as such.
+
+## Hourly price by type (52 listings)
+
+| Type | Listings | Median | Middle half | Range |
+|---|---|---|---|---|
+| All listings | 52 | Rs 750 | Rs 500 to Rs 1,000 | Rs 150 to Rs 4,000 |
+| Home only (trainer comes to you) | 20 | Rs 750 | Rs 600 to Rs 1,150 | Rs 200 to Rs 4,000 |
+| Any listing that offers a student's home | 48 | Rs 750 | Rs 510 to Rs 1,000 | Rs 150 to Rs 4,000 |
+| Online only | 3 | Rs 500 | n/a (too few) | Rs 200 to Rs 800 |
+
+Median means half the listings are cheaper and half cost more. The online-only row has three listings, so read it as a hint only.
+
+UrbanPro prints its own averages on the pages: Rs 650 an hour in Koramangala, Mahadevapura, Yeshwanthpur and Kudlu Gate, and Rs 750 on the all-Bengaluru page. The Koramangala page also prints 12 classes a month at Rs 6,000 to Rs 9,600 for one-to-one and Rs 7,200 to Rs 12,000 for home training. Those are UrbanPro's category ranges, not individual trainers' prices.
+
+## Gym and studio prices
+
+Studios rarely print personal training prices. The only Bengaluru figures we found are from a magicpin article dated 8 May 2026, which is a blog and not a price list:
+
+- Cult.Fit personal training averages about Rs 18,000 a month in Bangalore.
+- Cult.Fit's Bangalore studio typically charges Rs 1,500 to Rs 2,500 a session.
+- Gold's Gym certified trainers run Rs 18,000 to Rs 30,000 a month across Delhi, Mumbai and Bangalore.
+
+For regular gym membership (not personal training), an LBB guide lists Bengaluru gyms from Rs 1,000 to Rs 3,000 a month. If you train clients inside a gym, the gym's fee is a separate cost to keep in mind.
+
+## Online coaching
+
+We found one Indian trainer page with online prices printed in full: Rs 1,500 a month for a customised plan without calls, Rs 3,500 a month for strength training with the app (Rs 10,000 for three months), and Rs 6,500 a month for one-to-one video training. The page does not say the trainer is in Bengaluru, so treat it as an India reference. Online monthly plans cost a fraction of in-person packs, because there is no travel and you can coach more people.
+
+## Monthly packs, worked out
+
+If a client trains three times a week, that is about 12 sessions a month. At the median of Rs 750, a pack is Rs 9,000. At the middle-half edges, it is Rs 6,000 to Rs 12,000. This is our multiplication, not a printed price. It does line up with UrbanPro's printed Rs 6,000 to Rs 12,000 ranges for 12 classes.
+
+## How to set your own price
+
+1. Start from the local median for your type: Rs 750 an hour for home, less for online.
+2. Add what is real in your case: travel time to the client's home, certifications, a niche such as rehab or pre-wedding, and peak hours.
+3. Sell packs, not single sessions. A 12-session month priced a little under 12 single sessions rewards commitment and gives you predictable income.
+4. Check yourself against the range. Under Rs 500 means you will likely be underpaid for travel. Over Rs 1,000 means you need a clear reason a client can see.
+5. Raise prices for new clients first. Existing clients keep their rate for a notice period you state in writing.
+
+## Tracking packs and what each client owes
+
+Pricing is half the work. The rest is knowing who has sessions left and who owes you money. Many Bangalore trainers do this in WhatsApp and a notebook, and it breaks as soon as you have 15 clients.
+
+Gymbo is made for this: client records, session packs, and payment status in one place, on the web and on iPhone. It is free to start. On Free you see and export your client records; recording payments and punching classes need Pro. See [getgymbo.com/pricing](/pricing/) for the current prices.
+
+## Sources and dates
+
+All fetched 15 December 2026.
+
+1. UrbanPro, Bengaluru personal trainers, page updated 10 Dec 2026: <https://www.urbanpro.com/bangalore/personal-trainer>
+2. UrbanPro, Koramangala, updated 9 Dec 2026: <https://www.urbanpro.com/bangalore/personal-trainer/koramangala/54580066>
+3. UrbanPro, Mahadevapura, updated 13 Dec 2026: <https://www.urbanpro.com/bangalore/personal-trainer/mahadevapura>
+4. UrbanPro, Yeshwanthpur, updated 13 Dec 2026: <https://www.urbanpro.com/bangalore/personal-trainer/yeshwanthpur>
+5. UrbanPro, Kudlu Gate, updated 14 Dec 2026: <https://www.urbanpro.com/bangalore/personal-trainer/kudlu-gate>
+6. UrbanPro, Doddanekundi, updated 6 Dec 2026: <https://www.urbanpro.com/bangalore/personal-trainer/doddanekundi>
+7. magicpin, personal trainer fees, updated 8 May 2026: <https://www.magicpin.in/blog/india/mumbai/fitness/personal-trainer-fees-savings>
+8. PT Distinction trainer page (online plans, no date shown): <https://www.ptdistinction.com/jayantageorge>
+9. LBB, gym memberships under Rs 3,000 (no date shown): <https://lbb.in/bangalore/gym-memberships-under-3000/>
+10. getgymbo.com pricing: <https://getgymbo.com/pricing/>
+
+Sources 1 to 6 each contain several individual trainer listings (52 in total). They are marketplace listings, not trainers' own websites.`,
+};
+
 export const PILLARS: Post[] = [runBusiness, getClients, schedule, getOrganized, workSmart, brandBusiness, trainSmarter];
 
 /** The long-tail FAQ satellites (FAQPage-only JSON-LD; no HowTo). */
-export const FAQS: Post[] = [chargeFaq, upiFaq, noShowFaq, sessionExpiryFaq];
+export const FAQS: Post[] = [chargeFaq, upiFaq, noShowFaq, sessionExpiryFaq, feeReminderFaq, intakeFormFaq, bangaloreFeesFaq];
 
 /** Every /guide/ page, the how-to pillars and the FAQ satellites. */
 export const ALL_GUIDES: Post[] = [...PILLARS, ...FAQS];
@@ -688,6 +971,7 @@ const GUIDE_RELATED: Record<string, string[]> = {
     "run-personal-training-business-india",
     "work-smart-fitness-trainer-gig",
     "get-clients-personal-trainer-india",
+    "client-intake-form-personal-trainers",
   ],
   "work-smart-fitness-trainer-gig": [
     "run-personal-training-business-india",
@@ -712,12 +996,14 @@ const GUIDE_RELATED: Record<string, string[]> = {
     "get-clients-personal-trainer-india",
     "brand-personal-training-business-india",
     "take-payments-upi-personal-trainer",
+    "trainer-prices-bangalore",
   ],
   "take-payments-upi-personal-trainer": [
     "run-personal-training-business-india",
     "work-smart-fitness-trainer-gig",
     "brand-personal-training-business-india",
     "how-much-to-charge-personal-trainer-india",
+    "fee-reminder-messages-personal-trainer-whatsapp",
   ],
   "personal-training-session-expiry": [
     "client-no-show-policy-personal-trainer",
@@ -730,6 +1016,24 @@ const GUIDE_RELATED: Record<string, string[]> = {
     "train-smarter-fitness-trainer",
     "get-organized-personal-trainer",
     "how-much-to-charge-personal-trainer-india",
+    "fee-reminder-messages-personal-trainer-whatsapp",
+  ],
+  "fee-reminder-messages-personal-trainer-whatsapp": [
+    "client-no-show-policy-personal-trainer",
+    "take-payments-upi-personal-trainer",
+    "personal-training-session-expiry",
+    "how-much-to-charge-personal-trainer-india",
+  ],
+  "client-intake-form-personal-trainers": [
+    "get-organized-personal-trainer",
+    "client-no-show-policy-personal-trainer",
+    "run-personal-training-business-india",
+  ],
+  "trainer-prices-bangalore": [
+    "how-much-to-charge-personal-trainer-india",
+    "take-payments-upi-personal-trainer",
+    "get-clients-personal-trainer-india",
+    "personal-training-session-expiry",
   ],
 };
 
