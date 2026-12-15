@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, Check } from "lucide-react";
+import { Copy, Check, RotateCcw } from "lucide-react";
 import { F, SERIF, SANS, RADIUS } from "../../forge-ui";
 import { REMINDER_TOOL } from "../../content/tools/tools";
 import { ToolLayout, Field, Card, ActionButton, fieldClass, fieldStyle } from "./ToolLayout";
@@ -23,9 +23,12 @@ export function ReminderTool() {
   const [upi, setUpi] = useState("");
   const [trainer, setTrainer] = useState("");
   const [copied, setCopied] = useState(false);
+  // gm-rskm.2: null = the message follows the fields; a string = the trainer's own edit, which no field change overwrites.
+  const [edited, setEdited] = useState<string | null>(null);
 
   const amt = readAmount(amount);
-  const text = reminderText(tone, { client, amount: amt.value, due, left, upi, trainer });
+  const template = reminderText(tone, { client, amount: amt.value, due, left, upi, trainer });
+  const text = edited ?? template;
 
   const copy = async () => {
     try {
@@ -71,9 +74,19 @@ export function ReminderTool() {
 
         <div className="flex flex-col gap-4 lg:sticky lg:top-6">
           <label htmlFor="reminder-text" className="text-[19px] font-black" style={{ fontFamily: SERIF, color: F.ink }}>Your message</label>
-          <textarea id="reminder-text" readOnly value={text} rows={9} className="w-full p-5 text-[15px] resize-none [overflow-wrap:anywhere] gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2" style={{ background: "var(--g-color-neutral-light-0)", border: "1px solid var(--c-line)", borderRadius: RADIUS.lg, color: F.ink, fontFamily: SANS, lineHeight: 1.6 }} />
+          <textarea id="reminder-text" value={text} onChange={(e) => setEdited(e.target.value)} rows={9} className="w-full p-5 text-[15px] resize-y [overflow-wrap:anywhere] gy-focus-ring-light focus-visible:outline-none focus-visible:ring-2" style={{ background: "var(--g-color-neutral-light-0)", border: "1px solid var(--c-line)", borderRadius: RADIUS.lg, color: F.ink, fontFamily: SANS, lineHeight: 1.6 }} />
           <div className="flex flex-wrap items-center gap-3">
             <ActionButton onClick={copy} ariaLive>{copied ? <><Check size={18} /> Copied</> : <><Copy size={18} /> Copy message</>}</ActionButton>
+            {edited !== null && (
+              <button
+                type="button"
+                onClick={() => setEdited(null)}
+                className="inline-flex items-center justify-center gap-2 h-12 min-w-11 px-5 rounded-full font-bold text-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 gy-focus-ring-light"
+                style={{ background: "var(--g-color-neutral-light-0)", color: F.ink, border: "1px solid var(--g-color-grey-icon-muted-light)", fontFamily: SANS }}
+              >
+                <RotateCcw size={18} /> Reset to template
+              </button>
+            )}
             <span className="text-[13px]" style={{ color: F.inkLabel, fontFamily: SANS }}>Paste it in WhatsApp and send it yourself. Nothing you type into the reminder is saved or sent.</span>
           </div>
         </div>
