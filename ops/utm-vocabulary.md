@@ -21,6 +21,10 @@ The first four rows are FROZEN: they cannot change without a store resubmit or s
 | youtube | social | bio | /yt redirect, 302 | gm-fbn.3.1, marketer 15 Dec |
 | whatsapp | social | kaushik | /wa redirect, 302 | gm-fbn.3.1, marketer 15 Dec |
 | email | email | kaushik-signature | /em redirect, 302 | gm-fbn.3.1, marketer 15 Dec |
+| email | email | waitlist-2612 | /wl-em redirect, 302 | gm-jh8o, marketer 15 Dec |
+| whatsapp | social | waitlist-2612 | /wl-wa redirect, 302 | gm-jh8o, marketer 15 Dec |
+| whatsapp | social | blr-intro-2612 | /blr-wa redirect, 302 | gm-jh8o, marketer 15 Dec |
+| email | email | blr-intro-2612 | /blr-em redirect, 302 | gm-jh8o, marketer 15 Dec |
 
 ## RESERVED VALUES - defined, not yet emitted (each needs its child bead before it ships)
 

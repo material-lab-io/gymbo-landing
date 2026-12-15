@@ -226,6 +226,8 @@
       ["served line","X-Robots-Tag: noindex","observed"]
     ],
     "/_redirects": [
+      ["served line","/blr-em https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=blr-intro-2612 302","observed"],
+      ["served line","/blr-wa https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=blr-intro-2612 302","observed"],
       ["served line","/em https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=kaushik-signature 302","observed"],
       ["served line","/ig https://getgymbo.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio 301","observed"],
       ["served line","/ld https://getgymbo.com/?utm_source=linkedin&utm_medium=social&utm_campaign=damini 302","observed"],
@@ -235,10 +237,13 @@
       ["served line","/trainer-crm /client-management-app-for-trainers/ 301","observed"],
       ["served line","/trainer-crm/ /client-management-app-for-trainers/ 301","observed"],
       ["served line","/wa https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=kaushik 302","observed"],
+      ["served line","/wl-em https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=waitlist-2612 302","observed"],
+      ["served line","/wl-wa https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=waitlist-2612 302","observed"],
       ["served line","/yt https://getgymbo.com/?utm_source=youtube&utm_medium=social&utm_campaign=bio 302","observed"],
       ["served line","# A rule here sent the LITERAL \":token\" as utm_campaign, because Pages does not","observed"],
       ["served line","# gm-fbn.3.1: short links per channel. 302 so a target can change; /ig above stays 301, frozen.","observed"],
       ["served line","# gm-inh.28.1: two thin buyer pages merged into their siblings.","observed"],
+      ["served line","# gm-jh8o: outreach short links, tagged apart from Kaushik's own /wa and /em. Signed by marketer 15 Dec.","observed"],
       ["served line","# Instagram bio short-link → UTM-tagged homepage (so Umami attributes IG traffic)","observed"],
       ["served line","# Referral short-link /r/<token> is NOT here: it is functions/r/[token].js (gy-3jb0t).","observed"],
       ["served line","# substitute placeholders in the query string.","observed"],
