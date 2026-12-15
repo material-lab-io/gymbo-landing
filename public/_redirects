@@ -3,6 +3,14 @@
 # Instagram bio short-link → UTM-tagged homepage (so Umami attributes IG traffic)
 /ig https://getgymbo.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio 301
 
+# gm-fbn.3.1: short links per channel. 302 so a target can change; /ig above stays 301, frozen.
+# Values signed by marketer 15 Dec and listed in ops/utm-vocabulary.md; tests/utm-vocabulary.test.mjs pins them.
+/li https://getgymbo.com/?utm_source=linkedin&utm_medium=social&utm_campaign=kaushik 302
+/ld https://getgymbo.com/?utm_source=linkedin&utm_medium=social&utm_campaign=damini 302
+/yt https://getgymbo.com/?utm_source=youtube&utm_medium=social&utm_campaign=bio 302
+/wa https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=kaushik 302
+/em https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=kaushik-signature 302
+
 # Referral short-link /r/<token> is NOT here: it is functions/r/[token].js (gy-3jb0t).
 # A rule here sent the LITERAL ":token" as utm_campaign, because Pages does not
 # substitute placeholders in the query string.

@@ -79,6 +79,30 @@ function checkIg(redirects, vocab) {
   }
 }
 
+// 1a'. gm-fbn.3.1: the five channel short links. Exact strings, 302, lowercase, no placeholder syntax,
+//      each inside the LIVE table; /ig stays a 301.
+const SHORT_LINKS = {
+  "/li": "https://getgymbo.com/?utm_source=linkedin&utm_medium=social&utm_campaign=kaushik",
+  "/ld": "https://getgymbo.com/?utm_source=linkedin&utm_medium=social&utm_campaign=damini",
+  "/yt": "https://getgymbo.com/?utm_source=youtube&utm_medium=social&utm_campaign=bio",
+  "/wa": "https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=kaushik",
+  "/em": "https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=kaushik-signature",
+};
+function checkShortLinks(redirects, vocab) {
+  const targets = redirectTargets(redirects);
+  for (const [from, to] of Object.entries(SHORT_LINKS)) {
+    const rows = targets.filter((p) => p[0] === from);
+    assert.equal(rows.length, 1, `${from} must appear exactly once in _redirects`);
+    assert.equal(rows[0][1], to, `${from} target drifted`);
+    assert.equal(rows[0][2], "302", `${from} must be a 302 so it can change`);
+    assert.equal(rows[0][1], rows[0][1].toLowerCase(), `${from} target must be lowercase`);
+    assert.ok(!/[:<>{}%`[\]]/.test(rows[0][1].replace("https:", "")), `${from} carries placeholder syntax`);
+    assert.ok(inTable(vocab, triple(rows[0][1])), `${from} emits ${rows[0][1]}, outside the LIVE table`);
+  }
+  const ig = targets.find((p) => p[0] === "/ig");
+  assert.equal(ig[2], "301", "/ig is frozen at 301");
+}
+
 // 1b. /r/: for a spread of tokens, every emitted triple is inside the table; the shape is pinned.
 const GOOD_TOKENS = ["priya-jan", "Priya-Jan", "abc", "a".repeat(32), "testtoken001"];
 function checkReferral(mod, vocab) {
@@ -204,8 +228,8 @@ test("a placeholder-shaped token never reaches utm_campaign", async () => {
 test("the vocabulary doc leads with the measurement rule and keeps the closed sets", () => {
   checkDoc(DOC);
 });
-test("the doc table parses to the four live rows", () => {
-  assert.equal(VOCAB.live.length, 4);
+test("the doc table parses to the nine live rows (four frozen, five short links)", () => {
+  assert.equal(VOCAB.live.length, 9);
   assert.deepEqual([...VOCAB.mediums].sort(), ["email", "listing", "product", "referral", "social"]);
 });
 
@@ -222,6 +246,21 @@ function mutate(src, from, to) {
 test("CONTROL 1a: an /ig campaign outside the table turns checkIg red", () => {
   const bad = mutate(REDIRECTS, "utm_campaign=bio 301", "utm_campaign=bio2 301");
   assert.throws(() => checkIg(bad, VOCAB), /instagram|vocabulary/);
+});
+test("gm-fbn.3.1: the five short links emit exactly the signed strings as 302s", () => {
+  checkShortLinks(REDIRECTS, VOCAB);
+});
+test("CONTROL 1d: a misspelt /li source turns checkShortLinks red", () => {
+  const bad = mutate(REDIRECTS, "utm_source=linkedin&utm_medium=social&utm_campaign=kaushik 302", "utm_source=linkdin&utm_medium=social&utm_campaign=kaushik 302");
+  assert.throws(() => checkShortLinks(bad, VOCAB), /drifted/);
+});
+test("CONTROL 1d': an /em turned into a 301 turns checkShortLinks red", () => {
+  const bad = mutate(REDIRECTS, "utm_campaign=kaushik-signature 302", "utm_campaign=kaushik-signature 301");
+  assert.throws(() => checkShortLinks(bad, VOCAB), /302/);
+});
+test("CONTROL 1d'': a placeholder-shaped campaign on /yt turns checkShortLinks red", () => {
+  const bad = mutate(REDIRECTS, "utm_source=youtube&utm_medium=social&utm_campaign=bio 302", "utm_source=youtube&utm_medium=social&utm_campaign=:bio 302");
+  assert.throws(() => checkShortLinks(bad, VOCAB), /drifted/);
 });
 test("CONTROL 1a': an /ig source outside the table turns checkIg red", () => {
   const bad = mutate(REDIRECTS, "utm_source=instagram", "utm_source=insta");
