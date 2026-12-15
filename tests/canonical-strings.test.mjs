@@ -314,12 +314,12 @@ test("M1/M2 REGRESSION OF tester's attack2: a careful plain-text 399 -> 449 upda
   mkdirSync(join(dist, "compare/gymbo-vs-wellnessz"), { recursive: true });
   const body = `<meta name="description" content="flat Rs.399"><p>\u20b9<!-- -->399/mo (\u20b9<!-- -->250/mo annual)</p><p>\u20b9399 flat</p><p>Rs.399/mo</p>`;
   writeFileSync(cmp, body);
-  assert.deepEqual(checkBuiltPricePin(F, reg, dist).filter((x) => x.file.startsWith("compare/")), [], "control: at the ruled 399 the page is green in every form");
+  assert.deepEqual(checkBuiltPricePin(F, reg, dist).filter((x) => x.file === "compare/gymbo-vs-wellnessz/index.html"), [], "control: at the ruled 399 the page is green in every form");
   const prep = (t) => t.replace(/\u20b9399(?![\d,])/g, "\u20b9449");           // tester's PREP: plain text only
   writeFileSync(cmp, prep(readFileSync(cmp, "utf8")));
-  const red = checkBuiltPricePin({ ...F, monthlyINR: 449 }, reg, dist).filter((x) => x.kind === "price-unclassified" && x.file.startsWith("compare/"));
+  const red = checkBuiltPricePin({ ...F, monthlyINR: 449 }, reg, dist).filter((x) => x.kind === "price-unclassified" && x.file === "compare/gymbo-vs-wellnessz/index.html");
   assert.deepEqual(red.map((x) => x.form).sort(), ["Rs.399", "Rs.399", "\u20b9399"].sort(), "the split form (shown as read, comment dropped) and both Rs. forms are named; the updated plain one is not");
-  assert.equal(checkBuiltPricePin({ ...F, monthlyINR: 449 }, reg, dist).filter((x) => x.kind === "price-stale" && x.file.startsWith("compare/")).length, 0, "presence of the new amount alone was the old pass; it no longer decides");
+  assert.equal(checkBuiltPricePin({ ...F, monthlyINR: 449 }, reg, dist).filter((x) => x.kind === "price-stale" && x.file === "compare/gymbo-vs-wellnessz/index.html").length, 0, "presence of the new amount alone was the old pass; it no longer decides");
 });
 
 test("M3 (gy-53qq5.1) PRESENCE IS VISIBLE: a listed page whose only statement of the ruled price sits in a tag attribute (meta, alt) or a script FAILS as price-stale; the same amount in the body passes", () => {

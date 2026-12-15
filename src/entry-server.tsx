@@ -11,6 +11,7 @@ import { ArticlePage } from "./pages/ArticlePage";
 import { POSTS } from "./content/blog/posts";
 import { ALTERNATIVES, ALT_RELATED } from "./content/alternatives/pages";
 import { BUYER_PAGES, BUYER_RELATED } from "./content/buyer/pages";
+import { COMPARE_PAGES, COMPARE_RELATED } from "./content/compare/pages";
 import { ALL_GUIDES, relatedFor, pillarLinks, RESEARCH_LINK } from "./content/guide/pillars";
 import { REPORTS, reportRelated } from "./content/research/reports";
 import { InvoiceTool } from "./pages/tools/InvoiceTool";
@@ -52,6 +53,9 @@ for (const p of POSTS) {
 }
 for (const p of ALTERNATIVES) {
   ELEMENTS[`alt-${p.slug}`] = <ArticlePage post={p} back={{ href: "/", label: "← gymbo" }} showDate={false} related={ALT_RELATED[p.slug]} />;
+}
+for (const p of COMPARE_PAGES) {
+  ELEMENTS[`compare-${p.slug}`] = <ArticlePage post={p} back={{ href: "/", label: "← gymbo" }} showDate={false} related={COMPARE_RELATED[p.slug]} ctaTop />;
 }
 for (const p of BUYER_PAGES) {
   ELEMENTS[`buyer-${p.slug}`] = <ArticlePage post={p} back={{ href: "/", label: "← gymbo" }} showDate={false} related={BUYER_RELATED[p.slug]} ctaTop />;
