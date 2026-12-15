@@ -104,20 +104,20 @@
     },
     {
       "id": "site.meta.description",
-      "surface": "getgymbo.com home meta description (118 chars)",
-      "text": "For personal trainers in India: track session packs, record UPI and cash fees, send WhatsApp reminders. Free to start.",
+      "surface": "getgymbo.com home meta description (138 chars)",
+      "text": "For personal trainers in India: track session packs, record UPI and cash fees, and send your own fee reminders on WhatsApp. Free to start.",
       "source": "v9 2026-12-13 gy-smys1d pm ruling, gm-inh.54 search CTR"
     },
     {
       "id": "site.meta.og",
       "surface": "home og:description and JSON-LD description",
-      "text": "For personal trainers in India: track session packs, record UPI and cash fees, send WhatsApp reminders. Free to start.",
+      "text": "For personal trainers in India: track session packs, record UPI and cash fees, and send your own fee reminders on WhatsApp. Free to start.",
       "source": "v9 2026-12-13 gy-smys1d pm ruling, gm-inh.54 search CTR"
     },
     {
       "id": "site.meta.twitter",
       "surface": "home twitter:description",
-      "text": "For personal trainers in India: session packs, fees and WhatsApp reminders.",
+      "text": "For personal trainers in India: session packs, fees and reminders you send yourself on WhatsApp.",
       "source": "v9 2026-12-13 gy-smys1d pm ruling, gm-inh.54 search CTR"
     },
     {
