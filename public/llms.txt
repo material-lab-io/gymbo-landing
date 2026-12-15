@@ -18,7 +18,8 @@ Gymbo is built for the independent personal trainer, not a gym chain or dietitia
 - Free: ₹0. Sign up, view and export your clients' records.
 - Pro, monthly: ₹399/month
 - Pro, annual: ₹2,999 per year (₹250/month effective, save 37%)
-- Pro is paid on the web with Razorpay. There is no trial.
+- Sign up on the web and get 30 days of Pro free. No card needed.
+- Pro is paid on the web with Razorpay, or on iPhone through the App Store.
 
 ## Links
 

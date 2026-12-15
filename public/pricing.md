@@ -1,6 +1,6 @@
 # Gymbo pricing
 
-Gymbo is a business app for independent personal trainers in India. Start free, and upgrade to Pro when you are ready. Pro is paid on the web with Razorpay.
+Gymbo is a business app for independent personal trainers in India. Start free, and upgrade to Pro when you are ready. Sign up on the web and get 30 days of Pro free. No card needed. Pro is paid on the web with Razorpay, or on iPhone through the App Store.
 
 ## Plans
 

@@ -423,7 +423,7 @@ test('pricing shows the Free and Pro plans and their numbers (option A, no trial
   for (const gone of ['Monthly', 'Annual', 'Quarterly']) await expect(pricing.getByRole('heading', { name: gone, exact: true })).toHaveCount(0);
   for (const amount of ['₹0', '₹399']) await expect(pricing.getByText(amount, { exact: true })).toBeVisible();
   await expect(pricing.getByText(/₹2,999 a year/)).toBeVisible();
-  await expect(pricing.getByText('Pro is paid on the web with Razorpay.')).toBeVisible();
+  await expect(pricing.getByText('Pro is paid on the web with Razorpay, or on iPhone through the App Store.')).toBeVisible();
   await expect(pricing.getByText(/trial/i)).toHaveCount(0);
   await expect(pricing.locator('a[data-cta="start-free"]')).toHaveCount(2);
 });
