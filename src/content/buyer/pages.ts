@@ -325,5 +325,6 @@ export const BUYER_RELATED: Record<string, { href: string; label: string }[]> = 
   "client-management-app-for-trainers": [
     { href: "/guide/get-organized-personal-trainer/", label: "Get organised as a personal trainer" },
     { href: "/guide/run-personal-training-business-india/", label: "Run a personal training business in India" },
+    { href: "/online-personal-training-software/", label: "Online personal training software for trainers in India" },
   ],
 };
