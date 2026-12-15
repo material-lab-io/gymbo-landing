@@ -125,6 +125,26 @@
     "tools/session-price-calculator/index.html": [
       "monthlyINR",
       "annualINR"
+    ],
+    "trainerize-pricing-india/index.html": [
+      "monthlyINR",
+      "annualINR",
+      "annualMonthlyEquivalentINR"
+    ],
+    "everfit-pricing-india/index.html": [
+      "monthlyINR",
+      "annualINR",
+      "annualMonthlyEquivalentINR"
+    ],
+    "truecoach-pricing-india/index.html": [
+      "monthlyINR",
+      "annualINR",
+      "annualMonthlyEquivalentINR"
+    ],
+    "fitbudd-pricing-india/index.html": [
+      "monthlyINR",
+      "annualINR",
+      "annualMonthlyEquivalentINR"
     ]
   },
   "thirdPartyAmounts": {
@@ -878,6 +898,327 @@
         "amount": 5,
         "kind": "editorial",
         "reason": "Razorpay card or UPI set-up charge of Rs 5 for the 30-day web trial, refunded (Terms version B, gy-8qj1c8.8, Kaushik yes 15 Dec); a refunded verification charge, not a Gymbo price"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 2300,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 92.27,
+        "reason": "USD->INR rate stated in the competitor-price note (open.er-api.com 15 Dec 2026, or ECB 14 Dec 2026), not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 2310,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 0,
+        "reason": "Trainerize's free plan price (competitor)",
+        "kind": "editorial"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 920,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 830,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 2120,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 12460,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 25370,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 22880,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 25400,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 1850,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 4150,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 15590,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 5540,
+        "reason": "Trainerize price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "trainerize-pricing-india/index.html",
+        "amount": 10,
+        "unit": "percent",
+        "reason": "Trainerize's own advertised yearly saving (competitor)"
+      },
+      {
+        "file": "everfit-pricing-india/index.html",
+        "amount": 16,
+        "unit": "percent",
+        "reason": "Everfit's own advertised yearly saving (competitor)"
+      },
+      {
+        "file": "truecoach-pricing-india/index.html",
+        "amount": 2766,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "truecoach-pricing-india/index.html",
+        "amount": 6457,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "truecoach-pricing-india/index.html",
+        "amount": 5351,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "truecoach-pricing-india/index.html",
+        "amount": 92.27,
+        "reason": "USD->INR rate stated in the competitor-price note (open.er-api.com 15 Dec 2026, or ECB 14 Dec 2026), not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "truecoach-pricing-india/index.html",
+        "amount": 2430,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "truecoach-pricing-india/index.html",
+        "amount": 33196,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "truecoach-pricing-india/index.html",
+        "amount": 29166,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "truecoach-pricing-india/index.html",
+        "amount": 77487,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "truecoach-pricing-india/index.html",
+        "amount": 64211,
+        "reason": "TrueCoach price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 2489,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 4333,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 8021,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 7283,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 99.145,
+        "reason": "USD->INR rate stated in the competitor-price note (open.er-api.com 15 Dec 2026, or ECB 14 Dec 2026), not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 92.19,
+        "reason": "USD->INR rate stated in the competitor-price note (open.er-api.com 15 Dec 2026, or ECB 14 Dec 2026), not a Gymbo price",
+        "kind": "editorial"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 1383,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 369,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 14659,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 73663,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 13737,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "fitbudd-pricing-india/index.html",
+        "amount": 138198,
+        "reason": "FitBudd price converted to rupees, or a rupee total of it (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
       }
     ]
   },
