@@ -117,6 +117,18 @@ export const svcHeaders = (key) => ({
 // wger's strings, not ours. "Render attribution directly from stored provenance"
 // means we are, by design, putting someone else's text into our page. An author
 // field containing markup would otherwise be script execution on our own domain.
+// gm-31d5 item 5: true only for an absolute http(s) URL. `new URL` drops the tabs and newlines a browser also
+// drops ("java\nscript:"), so what is tested is what the browser would run.
+export function isHttpUrl(u) {
+  if (typeof u !== "string" || !u.trim()) return false;
+  try {
+    const p = new URL(u.trim()).protocol;
+    return p === "http:" || p === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

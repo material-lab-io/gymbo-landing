@@ -4,7 +4,7 @@
 // Run: node --test tests/token-pages-no-transform.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { onRequest } from "../functions/_middleware.js";
+import { onRequest, PAGE_SECURITY_HEADERS } from "../functions/_middleware.js";
 
 const run = (path, { status = 200, headers = {}, method = "GET" } = {}) =>
   onRequest({ request: new Request(`https://getgymbo.com${path}`, { method }), next: async () => new Response("<html></html>", { status, headers }) });
@@ -41,3 +41,26 @@ test("Pages routes every token path through the middleware", async () => {
   assert.ok(routes.include.includes("/*"));
   assert.deepEqual(routes.exclude.filter((r) => /^\/(w|m|auth)(\/|$)/.test(r)), []);
 });
+
+// gm-31d5 item 4: /w/ and /m/ carry the same security headers /i/ sends. Every status, refusals included.
+for (const path of ["/w/abc", "/m/abc", "/m/takedown"]) {
+  for (const status of [200, 404]) {
+    test(`gm-31d5 ${path} ${status}: CSP, X-Frame-Options, Referrer-Policy and nosniff are set`, async () => {
+      const res = await run(path, { status });
+      for (const [k, v] of Object.entries(PAGE_SECURITY_HEADERS)) assert.equal(res.headers.get(k), v, k);
+      assert.match(res.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+      assert.match(res.headers.get("content-security-policy"), /form-action 'self'/);
+      assert.doesNotMatch(res.headers.get("content-security-policy"), /script-src|unsafe-eval/);
+      assert.equal(res.headers.get("x-frame-options"), "DENY");
+      assert.equal(res.headers.get("referrer-policy"), "no-referrer");
+    });
+  }
+}
+
+for (const path of ["/auth/callback", "/", "/music", "/webinar", "/tools/invoice-generator/", "/i/abc"]) {
+  test(`gm-31d5 PLANTED CONTROL ${path}: the page security headers are not added`, async () => {
+    const res = await run(path);
+    assert.equal(res.headers.get("x-frame-options"), null);
+    assert.equal(res.headers.get("content-security-policy"), null);
+  });
+}

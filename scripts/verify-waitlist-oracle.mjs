@@ -85,7 +85,9 @@ function stubContext(rpc, payload, notify = "ok") {
     throw new Error(`unexpected fetch to ${u}`);
   };
   return {
-    request: { json: async () => payload },
+    // gm-31d5: the handler refuses a post with no same-site Origin or no fill time before it asks the database,
+    // so the stub carries both. The two worlds must still differ in nothing the visitor can see.
+    request: { json: async () => ({ ft: 5000, ...payload }), headers: new Headers({ Origin: "https://getgymbo.com" }), url: "https://getgymbo.com/api/waitlist" },
     env: { WAITLIST_NOTIFY_URL: NOTIFY_URL, WAITLIST_NOTIFY_SECRET: "shared-secret" },
     waitUntil: (p) => { waiting.push(p); },
     seen,

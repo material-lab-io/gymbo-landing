@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { useFormGuard } from "../lib/useFormGuard";
 import { ArrowRight } from "lucide-react";
 import { F } from "../forge-ui";
 import { getAttributionSource } from "../lib/attribution";
@@ -35,6 +36,7 @@ function trackSubmitError(reason: SubmitErrorReason) {
 
 export function WaitlistForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const guard = useFormGuard(); // gm-31d5: hidden field + fill time for /api/waitlist
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -137,7 +139,7 @@ export function WaitlistForm() {
         // by now the visitor may be several client-side navigations past the
         // tagged landing URL. The server re-normalises whatever we send; this
         // value is client-asserted and is attribution, never authorisation.
-        body: JSON.stringify({ name, email: sendEmail, phone: sendPhone, source: getAttributionSource() }),
+        body: JSON.stringify({ name, email: sendEmail, phone: sendPhone, source: getAttributionSource(), ...guard.signals() }),
       });
       if (!res.ok) {
         // The server applies the same shape rule. If it refused the email, say so exactly as the form
@@ -234,6 +236,7 @@ export function WaitlistForm() {
       noValidate
       className="w-full max-w-[440px] flex flex-col gap-3"
     >
+      {guard.field}
       <input
         type="text"
         name="name"

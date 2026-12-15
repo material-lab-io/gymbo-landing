@@ -26,6 +26,7 @@ const run = (handler) => spawnSync(process.execPath, [VERIFIER], { encoding: "ut
 function copyWith(mutate) {
   let src = readFileSync(REAL, "utf8");
   src = src.replace('"../../src/lib/sourceSlug.mjs"', JSON.stringify(pathToFileURL(join(ROOT, "src/lib/sourceSlug.mjs")).href));
+  src = src.replace('"./_waitlist_guard.js"', JSON.stringify(pathToFileURL(join(ROOT, "functions/api/_waitlist_guard.js")).href)); // gm-31d5
   src = src.replace('"../../src/lib/emailShape.mjs"', JSON.stringify(pathToFileURL(join(ROOT, "src/lib/emailShape.mjs")).href));
   const out = mutate(src);
   const file = join(scratch, `handler-${++n}.mjs`);

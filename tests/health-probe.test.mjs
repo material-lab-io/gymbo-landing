@@ -29,7 +29,8 @@ const stub = ({ w = ok, m = ok } = {}) => {
   globalThis.fetch = async (url) => (String(url).includes("/rpc/shared_workout_page") ? w() : m());
 };
 const run = async (env = {}) => {
-  const { onRequestGet } = await import(MOD);
+  const { onRequestGet, _resetProbeMemoForTests } = await import(MOD);
+  _resetProbeMemoForTests(); // gm-31d5: the route memoises for 15 s; each case here must probe afresh
   const res = await onRequestGet({ env });
   return { res, b: JSON.parse(await res.clone().text()), text: await res.text() };
 };
@@ -60,7 +61,7 @@ test("a REVOKED anon grant on /w/ is caught alone, with /m/ still ok", async () 
     assert.equal(b.w_rpc, "denied");
     assert.equal(b.m_rpc, "ok");
     assert.equal(res.status, 503, "a dead /w/ must not return 200 just because /m/ is up");
-    assert.match(b.w_rpc_detail, /\/w\/ is dead/);
+    assert.equal(b.w_rpc_detail, undefined, "gm-31d5: the public body names no RPC and no remedy");
   } finally { globalThis.fetch = realFetch; }
 });
 
@@ -71,7 +72,7 @@ test("a REVOKED anon grant on /m/ is caught alone, with /w/ still ok", async () 
     assert.equal(b.m_rpc, "denied");
     assert.equal(b.w_rpc, "ok");
     assert.equal(res.status, 503);
-    assert.match(b.m_rpc_detail, /\/m\/ is dead/);
+    assert.equal(b.m_rpc_detail, undefined);
   } finally { globalThis.fetch = realFetch; }
 });
 
@@ -101,7 +102,7 @@ test("an unrecognised non-OK status reports 'error' with the status, not ok", as
     const { res, b } = await run();
     assert.equal(res.status, 503);
     assert.equal(b.w_rpc, "error");
-    assert.equal(b.w_rpc_status, 500);
+    assert.equal(b.w_rpc_status, undefined, "gm-31d5: no upstream status in the public body");
   } finally { globalThis.fetch = realFetch; }
 });
 
@@ -148,5 +149,31 @@ test("🔴 no key or token value appears in a response body", async () => {
     const { text } = await run({ SUPABASE_SERVICE_ROLE_KEY: "SUPER_SECRET_KEY" });
     assert.ok(!text.includes("SUPER_SECRET_KEY"));
     assert.ok(!text.includes("0".repeat(32)), "the probe token must not be echoed");
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test("gm-31d5: the public body carries the verdicts and nothing else, even when both surfaces fail", async () => {
+  stub({ w: denied("shared_workout_page"), m: missing });
+  try {
+    const { b, text } = await run();
+    assert.deepEqual(Object.keys(b).sort(), ["m_rpc", "w_rpc"]);
+    assert.doesNotMatch(text, /shared_workout_page|media_page|GRANT|migration|EXECUTE/);
+  } finally { globalThis.fetch = realFetch; }
+});
+
+test("gm-31d5: a second call inside the memo window does not probe upstream again; after a reset it does", async () => {
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return ok(); };
+  try {
+    const { onRequestGet, _resetProbeMemoForTests } = await import(MOD);
+    _resetProbeMemoForTests();
+    await onRequestGet({ env: {} });
+    const first = calls;
+    assert.equal(first, 2);
+    await onRequestGet({ env: {} });
+    assert.equal(calls, first, "memoised");
+    _resetProbeMemoForTests();
+    await onRequestGet({ env: {} });
+    assert.equal(calls, first + 2);
   } finally { globalThis.fetch = realFetch; }
 });
