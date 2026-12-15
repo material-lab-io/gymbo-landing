@@ -32,9 +32,13 @@ const pricing: Post = {
   metaTitle: `Gymbo pricing for personal trainers: Free, ₹${PRICE_MONTHLY_INR}/month, ₹${PRICE_ANNUAL_INR_DISPLAY}/year`,
   metaDescription: `Start free, no payment needed. ${PRO_PRICE_SENTENCE}, GST included.`,
   faq: [
-    { q: "Is Gymbo free?", a: `Yes, to start. ${TRIAL_LINE} On Free you see your records and export them. Punching classes and recording payments need Pro.` },
+    { q: "Is Gymbo free, and what do I get without paying?", a: `Yes. Sign up and you can view your clients' records and export them as PDF or CSV, for as long as you like. Adding clients, punching classes and recording payments need Pro, which is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included. New web sign-ups also get 30 days of Pro free.` },
+    { q: "Do I need a card to start the 30 days?", a: "No. Sign up on the web and the 30 days of Pro start without any payment details. You only meet a payment step if you choose to subscribe during the trial. Then Razorpay takes ₹5 from your card or UPI to set it up and refunds it. Your first Pro payment is on the day the trial ends." },
+    { q: "What happens after the 30 days?", a: "Your account moves to the Free plan unless you subscribed to Pro. On Free you can still sign in, view your clients' records and export them. Adding clients, punching classes and recording payments need Pro again. The trial is once per account." },
     { q: "Is GST extra?", a: "No. Prices include GST." },
-    { q: "Do my clients pay or download anything?", a: "They download nothing: you punch the class and your clients just train." },
+    { q: "Does Gymbo message my clients?", a: "No. Gymbo does not send messages to your clients. Your clients download nothing and pay nothing to Gymbo. You punch the class and they train. If you want to ask a client for payment, Gymbo makes a PDF statement with your name on it, and you send it yourself, the way you already talk to that client." },
+    { q: "Can I cancel anytime, and will I lose my records?", a: "Yes. On the web, cancel in Settings whenever you like, and Pro stays until the end of the period you paid for. On iPhone, cancel in your Apple ID subscriptions. Your records stay in your account on the Free plan, and you can export them as PDF or CSV. To delete your account and your data, open Settings, then Account, at app.getgymbo.com. Delete my account can be undone for 30 days. Permanently delete now does not wait." },
+    { q: "Does it work on Android?", a: "Gymbo runs in your Android browser, on your phone or laptop, with nothing to install. There is an iPhone app on the App Store. The Android app is coming soon, and until then the browser version does the same job. Pro is paid on the web with Razorpay, so you can subscribe from an Android browser too." },
   ],
   bodyMd: `${TRIAL_LINE}
 

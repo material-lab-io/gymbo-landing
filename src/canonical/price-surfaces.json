@@ -2055,6 +2055,18 @@
         "amount": 250,
         "kind": "editorial",
         "reason": "Gymbo Pro billed yearly, per month (the ruled annualMonthlyEquivalentINR), carried in this page bundle; the page compare/trainerize-vs-everfit/index.html is the pinned surface for it"
+      },
+      {
+        "file": "pricing/index.html",
+        "amount": 5,
+        "kind": "editorial",
+        "reason": "Razorpay set-up charge of ₹5 on subscribing during the trial, refunded; stated in the live Terms (Plans and payment); not a Gymbo plan price"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 5,
+        "kind": "editorial",
+        "reason": "Razorpay set-up charge of ₹5 on subscribing during the trial, refunded; stated in the live Terms (Plans and payment); not a Gymbo plan price"
       }
     ]
   },
