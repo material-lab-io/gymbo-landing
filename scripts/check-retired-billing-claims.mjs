@@ -27,7 +27,9 @@ export const RETIRED = [
   // marketer claim-truth verdicts on gy-1vd9qy.10.2 (22 Nov): the web app does not load offline (only a two-write outbox), the contact picker is Android Chrome
   // only, "any" browser is untested, and the free plan needs no payment rather than "no card".
   ["works-offline", /\bworks? offline\b|\bwork offline\b/iu],
-  ["no-card-needed", /\bno card needed\b/iu],
+  // 15 Dec 2026 (Kaushik yes 10:49Z, gy-8qj1c8.8): the 30-day web trial needs no card, so "No card needed" is true ONLY as the tail of that one line.
+  // Anywhere else it stays banned: the free plan needs no payment, which is not the same claim.
+  ["no-card-needed", /(?<!30 days of pro free\.\s)\bno card needed\b/iu],
   ["any-phone-or-laptop", /\bany phone or laptop\b/iu],
   ["import-from-phone-contacts", /\bsaved in your phone'?s contacts\b/iu],
 ];

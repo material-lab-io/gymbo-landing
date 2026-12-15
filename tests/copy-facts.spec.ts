@@ -8,6 +8,8 @@ import {
   PRICE_ANNUAL_INR_DISPLAY,
   PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR,
   PRICING_PAYMENT_LINE,
+  TRIAL_LINE,
+  GYMBO_FREE_ROW,
 } from '../src/lib/trialAccess';
 
 /**
@@ -114,6 +116,13 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
     expect(privacySource).toContain('app.getgymbo.com');
   });
 
+
+  test('the 30-day web trial line is one constant, shown once on / and once on /pricing/ (Kaushik yes 15 Dec, gy-8qj1c8.8)', () => {
+    expect(TRIAL_LINE).toBe('Sign up on the web and get 30 days of Pro free. No card needed.');
+    expect(GYMBO_FREE_ROW).toBe('30 days of Pro free, no card');
+    expect(PRICING_PAYMENT_LINE).toContain('App Store');
+    expect(appSource.split('{HOME.pricing.trial}').length - 1).toBe(1);
+  });
 
   test('App.tsx states the payment line once, from PRICING_PAYMENT_LINE (Pro is paid on the web)', () => {
     expect(appSource.split('payment: PRICING_PAYMENT_LINE,').length - 1).toBe(1);
