@@ -25,6 +25,9 @@ Gymbo is built for the independent personal trainer, not a gym chain or dietitia
 - [Home](https://getgymbo.com/): product overview, features, and how to start free
 - [Pricing](https://getgymbo.com/pricing.md): plans and what's included
 - [Gymbo vs WellnessZ](https://getgymbo.com/compare/gymbo-vs-wellnessz/): how Gymbo compares to a nutrition-first alternative
+- [Trainerize vs Everfit for trainers in India](https://getgymbo.com/compare/trainerize-vs-everfit/): plan prices at 5, 10 and 20 clients, and where Gymbo is the simpler pick
+- [Online personal training software in India](https://getgymbo.com/online-personal-training-software/): what the software must do and where Gymbo fits
+- [Personal trainer spreadsheet vs an app](https://getgymbo.com/guide/personal-trainer-spreadsheet-vs-app/): when a sheet is enough, with a free template
 
 ## Notes
 

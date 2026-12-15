@@ -493,6 +493,7 @@ export const ALT_RELATED: Record<string, { href: string; label: string }[]> = Ob
   ALTERNATIVES.map((p) => [p.slug, [
     { href: "/pricing/", label: "Pricing" },
     ...(["trainerize", "akton", "coachfit", "everfit", "my-pt-hub", "fitbudd"].includes(p.slug) ? [{ href: "/session-pack-tracker/", label: "Session pack tracker" }] : []),
+    ...(["trainerize", "everfit"].includes(p.slug) ? [{ href: "/compare/trainerize-vs-everfit/", label: "Trainerize vs Everfit for trainers in India" }] : []),
     ...(p.slug === "coachfit" ? [{ href: "/blog/best-apps-for-independent-personal-trainers-in-india-2026/", label: "Best apps for independent personal trainers in India" }] : []),
     ...ALTERNATIVES.filter((o) => o.slug !== p.slug).map((o) => ({ href: `/alternatives/${o.slug}/`, label: `${ALT_NAMES[o.slug]} alternative` })),
   ]]),

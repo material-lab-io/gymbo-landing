@@ -23,6 +23,7 @@ import { REPORTS } from "./content/research/reports";
 import { ALL_GUIDES } from "./content/guide/pillars";
 import { BUYER_PAGES } from "./content/buyer/pages";
 import { TOOLS } from "./content/tools/tools";
+import { COMPARE_PAGES } from "./content/compare/pages";
 
 const STATIC_ROUTES: RouteDef[] = [
   { key: "main", entry: "index.html", url: "/", priority: "1.0", changefreq: "weekly" },
@@ -92,4 +93,13 @@ const TOOL_ROUTES: RouteDef[] = TOOLS.map((t) => ({
   changefreq: "monthly",
 }));
 
-export const ROUTES: RouteDef[] = [...STATIC_ROUTES, ...POST_ROUTES, ...ALT_ROUTES, ...GUIDE_ROUTES, ...RESEARCH_ROUTES, ...BUYER_ROUTES, ...TOOL_ROUTES];
+// gm-705.23: one route per /compare/<slug>/ comparison page (each needs a matching compare/<slug>/index.html).
+const COMPARE_ROUTES: RouteDef[] = COMPARE_PAGES.map((p) => ({
+  key: `compare-${p.slug}`,
+  entry: `compare/${p.slug}/index.html`,
+  url: `/compare/${p.slug}/`,
+  priority: "0.8",
+  changefreq: "monthly",
+}));
+
+export const ROUTES: RouteDef[] = [...STATIC_ROUTES, ...COMPARE_ROUTES, ...POST_ROUTES, ...ALT_ROUTES, ...GUIDE_ROUTES, ...RESEARCH_ROUTES, ...BUYER_ROUTES, ...TOOL_ROUTES];
