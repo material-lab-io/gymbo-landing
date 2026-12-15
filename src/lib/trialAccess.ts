@@ -72,4 +72,4 @@ export const APP_SIGNUP_URL = "https://app.getgymbo.com/signup?src=landing";
 export const APP_LOGIN_URL = "https://app.getgymbo.com/login";
 
 /** Gymbo's own cell in the comparison tables' trial row (src/content/alternatives/pages.ts, blog, compare page). */
-export const GYMBO_FREE_ROW = "30 days of Pro free, no card";
+export const GYMBO_FREE_ROW = "30 days of Pro free on web sign-up, no card";

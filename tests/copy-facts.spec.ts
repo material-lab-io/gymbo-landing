@@ -117,11 +117,16 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
   });
 
 
-  test('the 30-day web trial line is one constant, shown once on / and once on /pricing/ (Kaushik yes 15 Dec, gy-8qj1c8.8)', () => {
+  test('the 30-day web trial line is one constant, shown once on / and twice on /pricing/: the opening line and the 'Is Gymbo free?' answer (Kaushik yes 15 Dec, gy-8qj1c8.8)', () => {
     expect(TRIAL_LINE).toBe('Sign up on the web and get 30 days of Pro free. No card needed.');
-    expect(GYMBO_FREE_ROW).toBe('30 days of Pro free, no card');
+    expect(GYMBO_FREE_ROW).toBe('30 days of Pro free on web sign-up, no card');
     expect(PRICING_PAYMENT_LINE).toContain('App Store');
     expect(appSource.split('{HOME.pricing.trial}').length - 1).toBe(1);
+    const buyerSource = readFileSync(path.resolve(__dirname, '../src/content/buyer/pages.ts'), 'utf-8');
+    const pricingPost = buyerSource.slice(buyerSource.indexOf('slug: "pricing"'));
+    expect(pricingPost.split('${TRIAL_LINE}').length - 1).toBe(2);
+    const pricingHtml = readFileSync(path.resolve(__dirname, '../pricing/index.html'), 'utf-8');
+    expect(pricingHtml).toContain('Yes, to start. ' + TRIAL_LINE + ' On Free you see');
   });
 
   test('App.tsx states the payment line once, from PRICING_PAYMENT_LINE (Pro is paid on the web)', () => {
