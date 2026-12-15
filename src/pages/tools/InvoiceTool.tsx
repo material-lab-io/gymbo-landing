@@ -145,6 +145,22 @@ export function InvoiceTool() {
           </div>
         </div>
       </div>
+      <section aria-label="Worked example" className="mt-12 max-w-[680px]">
+        <h2 className="text-[clamp(20px,2.6vw,26px)] font-black" style={{ fontFamily: SERIF, letterSpacing: "-0.02em", color: F.ink }}>Worked example</h2>
+        <p className="mt-3 text-[15.5px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.7 }}>Example with made-up numbers. Asha trains Rohit twice a week. For 12 classes this month she types a rate of ₹800.</p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left text-[14.5px]" style={{ color: F.ink, fontFamily: SANS }}>
+            <thead>
+              <tr><th scope="col" className="py-2 pr-3">Line</th><th scope="col" className="py-2 pr-3">Classes</th><th scope="col" className="py-2 pr-3">Rate</th><th scope="col" className="py-2 text-right">Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr><td className="py-2 pr-3">Personal training, December</td><td className="py-2 pr-3">12</td><td className="py-2 pr-3">₹800</td><td className="py-2 text-right">₹9,600</td></tr>
+              <tr><th scope="row" className="py-2 pr-3">Total</th><td className="py-2 pr-3" /><td className="py-2 pr-3" /><td className="py-2 text-right font-bold">₹9,600</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-[15.5px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.7 }}>She adds her UPI ID and a due date, saves the invoice as a PDF and sends the file to Rohit on WhatsApp. If Rohit pays ₹9,600 by UPI, she writes it against his classes in her own records.</p>
+      </section>
     </ToolLayout>
   );
 }

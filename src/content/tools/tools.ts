@@ -12,17 +12,20 @@ export interface ToolDef {
 
 export const INVOICE_TOOL: ToolDef = {
   slug: "invoice-generator",
-  title: "Free invoice generator for personal trainers",
-  dek: "Fill in your classes and rate, add your UPI ID, then save the invoice as a PDF. Prices in ₹. Nothing you type into the invoice leaves this page.",
+  title: "Free invoice app for personal trainers",
+  dek: "Fill in your classes and rate, add your UPI ID, then save the invoice as a PDF. It runs in your browser with nothing to install, and nothing you type leaves this page.",
   faq: [
     { q: "Is what I type into the invoice saved or sent anywhere?", a: "No. The invoice is built in your browser. Nothing you type into the invoice is stored or sent, so close the tab and it is gone." },
     { q: "How do I save the invoice as a PDF?", a: "Tap Save as PDF. In the print window, set the printer to Save as PDF. On an iPhone, tap Share in that window, then Save to Files." },
     { q: "Does this tool add GST?", a: "No. It adds no tax and states no tax rate. If you are registered, type your GSTIN and ask your CA which rate applies to you." },
     { q: "What should a trainer invoice show?", a: "Your name, the client's name, an invoice number, the date, the classes with their rate, the total and how to pay." },
+    { q: "Is this an app I have to install?", a: "No. It is a page that runs in your browser, on your phone or laptop. Gymbo itself is a separate app, with an iPhone app and a web version." },
+    { q: "Can Gymbo keep my clients and payments so I do not retype them?", a: `Yes. In Gymbo you record each payment against a client's classes, and you can export a client's records as a PDF or CSV file. Adding clients and recording payments need Pro: ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year. New web sign-ups get 30 days of Pro free with no card.` },
   ],
   related: [
     { href: "/tools/payment-reminder/", label: "Payment reminder message generator" },
     { href: "/fee-reminders/", label: "Fee reminders for personal trainers" },
+    { href: "/gym-fees-app/", label: "Gym fees app for personal trainers" },
     { href: "/session-pack-tracker/", label: "Session pack tracker" },
     { href: "/tools/client-measurement-sheet/", label: "Client measurement and progress sheet" },
     { href: "/tools/session-price-calculator/", label: "Session price calculator" },

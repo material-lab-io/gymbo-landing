@@ -159,6 +159,18 @@
       "monthlyINR",
       "annualINR",
       "annualMonthlyEquivalentINR"
+    ],
+    "free-personal-trainer-software/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "personal-trainer-booking-app/index.html": [
+      "monthlyINR",
+      "annualINR"
+    ],
+    "tools/invoice-generator/index.html": [
+      "monthlyINR",
+      "annualINR"
     ]
   },
   "thirdPartyAmounts": {
@@ -2055,6 +2067,303 @@
         "amount": 250,
         "kind": "editorial",
         "reason": "Gymbo Pro billed yearly, per month (the ruled annualMonthlyEquivalentINR), carried in this page bundle; the page compare/trainerize-vs-everfit/index.html is the pinned surface for it"
+      },
+      {
+        "file": "alternatives/fitbudd/index.html",
+        "amount": 92.27,
+        "kind": "editorial",
+        "reason": "USD to INR rate used for the conversions (open.er-api.com, 15 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "alternatives/fitbudd/index.html",
+        "amount": 50,
+        "kind": "editorial",
+        "reason": "rounding step in 'nearest ₹50', not a Gymbo price"
+      },
+      {
+        "file": "alternatives/trainerize/index.html",
+        "amount": 92.27,
+        "kind": "editorial",
+        "reason": "USD to INR rate used for the conversions (open.er-api.com, 15 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "alternatives/trainerize/index.html",
+        "amount": 50,
+        "kind": "editorial",
+        "reason": "rounding step in 'nearest ₹50', not a Gymbo price"
+      },
+      {
+        "file": "alternatives/truecoach/index.html",
+        "amount": 92.27,
+        "kind": "editorial",
+        "reason": "USD to INR rate used for the conversions (open.er-api.com, 15 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "alternatives/truecoach/index.html",
+        "amount": 50,
+        "kind": "editorial",
+        "reason": "rounding step in 'nearest ₹50', not a Gymbo price"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 92.27,
+        "kind": "editorial",
+        "reason": "USD to INR rate used for the conversions (open.er-api.com, 15 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 50,
+        "kind": "editorial",
+        "reason": "rounding step in 'nearest ₹50', not a Gymbo price"
+      },
+      {
+        "file": "free-personal-trainer-software/index.html",
+        "amount": 92.27,
+        "kind": "editorial",
+        "reason": "USD to INR rate used for the conversions (open.er-api.com, 15 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "free-personal-trainer-software/index.html",
+        "amount": 50,
+        "kind": "editorial",
+        "reason": "rounding step in 'nearest ₹50', not a Gymbo price"
+      },
+      {
+        "file": "personal-trainer-booking-app/index.html",
+        "amount": 92.27,
+        "kind": "editorial",
+        "reason": "USD to INR rate used for the conversions (open.er-api.com, 15 Dec 2026), not a Gymbo price"
+      },
+      {
+        "file": "personal-trainer-booking-app/index.html",
+        "amount": 50,
+        "kind": "editorial",
+        "reason": "rounding step in 'nearest ₹50', not a Gymbo price"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 50,
+        "kind": "editorial",
+        "reason": "rounding step in 'nearest ₹50', not a Gymbo price"
+      },
+      {
+        "file": "alternatives/fitbudd/index.html",
+        "amount": 4350,
+        "reason": "FitBudd US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 4350,
+        "reason": "FitBudd US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "alternatives/fitbudd/index.html",
+        "amount": 7300,
+        "reason": "FitBudd US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 7300,
+        "reason": "FitBudd US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "alternatives/fitbudd/index.html",
+        "amount": 9150,
+        "reason": "FitBudd US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 9150,
+        "reason": "FitBudd US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "FitBudd",
+        "source": "https://www.fitbudd.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "alternatives/trainerize/index.html",
+        "amount": 2100,
+        "reason": "Trainerize US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 2100,
+        "reason": "Trainerize US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "alternatives/trainerize/index.html",
+        "amount": 6550,
+        "reason": "Trainerize US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 6550,
+        "reason": "Trainerize US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "alternatives/truecoach/index.html",
+        "amount": 2450,
+        "reason": "TrueCoach US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 2450,
+        "reason": "TrueCoach US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "alternatives/truecoach/index.html",
+        "amount": 5350,
+        "reason": "TrueCoach US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/alternatives-main.js",
+        "amount": 5350,
+        "reason": "TrueCoach US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "TrueCoach",
+        "source": "https://truecoach.co/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "blog/how-india-independent-trainers-run-their-business/index.html",
+        "amount": 2100,
+        "reason": "Trainerize US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "free-personal-trainer-software/index.html",
+        "amount": 850,
+        "reason": "Trainerize US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 850,
+        "reason": "Trainerize US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Trainerize",
+        "source": "https://www.trainerize.com/pricing/",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "personal-trainer-booking-app/index.html",
+        "amount": 450,
+        "reason": "Setmore US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Setmore",
+        "source": "https://www.setmore.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "personal-trainer-booking-app/index.html",
+        "amount": 1100,
+        "reason": "Setmore US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Setmore",
+        "source": "https://www.setmore.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "personal-trainer-booking-app/index.html",
+        "amount": 900,
+        "reason": "Calendly US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Calendly",
+        "source": "https://calendly.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 450,
+        "reason": "Setmore US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Setmore",
+        "source": "https://www.setmore.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 1100,
+        "reason": "Setmore US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Setmore",
+        "source": "https://www.setmore.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/buyer-main.js",
+        "amount": 900,
+        "reason": "Calendly US dollar price converted to rupees at the rate in src/lib/fx.ts, nearest ₹50 (competitor)",
+        "kind": "competitor",
+        "competitor": "Calendly",
+        "source": "https://calendly.com/pricing",
+        "asOf": "2026-12-15"
+      },
+      {
+        "file": "assets/tools-main.js",
+        "amount": 800,
+        "kind": "editorial",
+        "reason": "worked-example rate (Asha and Rohit, made-up numbers), not a Gymbo price"
+      },
+      {
+        "file": "assets/tools-main.js",
+        "amount": 9600,
+        "kind": "editorial",
+        "reason": "worked-example total (12 classes at ₹800, made-up numbers), not a Gymbo price"
       }
     ]
   },

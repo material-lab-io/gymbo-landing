@@ -107,15 +107,15 @@ Gymbo is **one flat plan, two ways to pay: ₹${PRICE_MONTHLY_INR}/mo, or ₹${P
 
 const trainerize: Post = {
   slug: "trainerize",
-  title: "Trainerize alternative for personal trainers in India",
-  dek: "Trainerize is a strong coaching platform, priced in US dollars. If you train clients in India and are paid by UPI or cash, compare the two below before you choose.",
+  title: "Trainerize alternative for personal trainers in India, priced in rupees",
+  dek: `At 20 or 30 clients Trainerize Pro costs $71 a month billed yearly, about ₹${inrFromUsd(71)}. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month at any client count, and you send the reminders yourself.`,
   date: "2026-06-23",
   // metaTitle/metaDescription are unused (no code reads them — see the static
   // build entry instead) but kept in sync so a future edit here isn't a false fix.
   // The served <title>/<meta description> live in alternatives/trainerize/index.html.
-  metaTitle: "Trainerize Alternative for Personal Trainers in India | Gymbo",
+  metaTitle: "Trainerize alternative, with prices in rupees | Gymbo",
   metaDescription:
-    "Trainerize or Gymbo for trainers in India: rupee prices, UPI, session packs and how to move. Trainerize details read in December 2026.",
+    `Trainerize costs about ₹${inrFromUsd(71)} a month at 20 or 30 clients, billed yearly. Gymbo is ₹${PRICE_MONTHLY_INR} for any number of clients. Read 15 December 2026.`,
   faq: [
     {
       q: "Is there a Trainerize alternative for Indian personal trainers?",
@@ -132,6 +132,10 @@ const trainerize: Post = {
     {
       q: "Is Gymbo cheaper than Trainerize?",
       a: "For more than one client, yes, on list price. Gymbo Pro is one price for any number of clients. Trainerize's price rises with clients and add-ons.",
+    },
+    {
+      q: "Is there a free trial for Gymbo and for Trainerize?",
+      a: "Yes, for both. New web sign-ups get 30 days of Pro free with no card on Gymbo. Trainerize also gives 30 days with no card.",
     },
   ],
   bodyMd: `Here's an honest look at both, so you can pick what's actually right for you.
@@ -153,17 +157,26 @@ const trainerize: Post = {
 | Branded client app | Not yet | ✅ (paid add-on) |
 | Free trial | ${GYMBO_FREE_ROW} | 30 days, no card |
 
-*Trainerize details read from trainerize.com/pricing and trainerize.com/features on 14 December 2026. Prices are per month, billed yearly; monthly billing is about 10% higher. Rupees at about ₹${USD_INR} to the US dollar (ECB reference rate, 29 October 2026). Check their pages for current details.*
+*Trainerize details read from trainerize.com/pricing and trainerize.com/features on 14 December 2026. Prices are per month, billed yearly; monthly billing is about 10% higher. Rupees at about ₹${USD_INR} to the US dollar (open.er-api.com, 15 December 2026). Check their pages for current details.*
 
 ## monthly price by number of clients
 
-| Clients | Trainerize | Trainerize in rupees, about | Gymbo Pro |
-|---|---|---|---|
-| 1 | Free | ₹0 | ₹${PRICE_MONTHLY_INR} |
-| 2 | Grow, $9 | ₹${inrFromUsd(9)} | ₹${PRICE_MONTHLY_INR} |
-| 5 | Pro, from $23 | ₹${inrFromUsd(23)} | ₹${PRICE_MONTHLY_INR} |
+What it costs a month, read 15 December 2026:
 
-Trainerize dollar prices read on trainerize.com on 13 December 2026, billed yearly, before taxes and add-ons. Rupees at about ₹${USD_INR} to the dollar (ECB reference rate, 29 October 2026). Gymbo includes GST, and Gymbo Free lets you view and export records but not add clients.
+| Clients | Trainerize, billed yearly | Gymbo Pro |
+|---|---|---|
+| 2 | Grow, $9, about ₹${inrFromUsd(9)} | ₹${PRICE_MONTHLY_INR} |
+| 5 | Pro 5, $23, about ₹${inrFromUsd(23)} | ₹${PRICE_MONTHLY_INR} |
+| 20 | Pro 30, $71, about ₹${inrFromUsd(71)} | ₹${PRICE_MONTHLY_INR} |
+| 30 | Pro 30, $71, about ₹${inrFromUsd(71)} | ₹${PRICE_MONTHLY_INR} |
+
+Trainerize sells seats in steps, so 20 clients fall in the 30-client tier. Prices are in US dollars per month on annual billing, before tax and add-ons such as payments, nutrition or a custom branded app. Billed monthly, Pro 30 is $79 on their page. Source: trainerize.com/pricing, read 15 December 2026. Rupees at about ₹${USD_INR} to the dollar (open.er-api.com, 15 December 2026), rounded to the nearest ₹50. Gymbo: getgymbo.com/pricing, GST included. The yearly plan is ₹${PRICE_ANNUAL_INR_DISPLAY}.
+
+New web sign-ups get 30 days of Pro free with no card. Trainerize also gives 30 days with no card.
+
+## who it suits
+
+Gymbo suits a trainer who sees clients in person, is paid by UPI or cash, and wants one rupee price for packs and payments from a phone. Trainerize suits a trainer who coaches online and wants a client app with programs, meal tracking and messaging. Gymbo has no client app and does not message your clients.
 
 ## where trainerize is genuinely better
 
@@ -440,21 +453,23 @@ Adding clients and recording payments are part of Pro.`,
 
 const fitbudd: Post = {
   slug: "fitbudd",
-  title: "FitBudd alternative for personal trainers in India",
-  dek: "FitBudd prices in dollars by client count and sells a white-label app on its higher plans. Gymbo is for independent trainers in India who punch classes, record UPI and cash payments and send statements themselves.",
+  title: "FitBudd alternatives for personal trainers in India, priced in rupees",
+  dek: `At 10 clients FitBudd costs $47 a month, about ₹${inrFromUsd(47)}, and at 30 clients $99, about ₹${inrFromUsd(99)}. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month at any client count, and the trainer sends the reminders.`,
   date: "2026-12-10",
-  metaTitle: "FitBudd alternative for personal trainers in India | Gymbo",
-  metaDescription: "FitBudd or Gymbo for trainers in India: price, session packs, UPI and how to move. FitBudd details read on their site in December 2026.",
+  metaTitle: "FitBudd alternatives, with prices in rupees | Gymbo",
+  metaDescription: `FitBudd costs $47 to $99 a month at 10 to 30 clients, about ₹${inrFromUsd(47)} to ₹${inrFromUsd(99)}. Gymbo is ₹${PRICE_MONTHLY_INR} for any number of clients. Read 15 December 2026.`,
   faq: [
-    { q: "Is Gymbo cheaper than FitBudd?", a: `FitBudd Starter is $15 a month for 2 clients, plus $4 a month for each extra client. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year for any number of clients.` },
+    { q: "Is Gymbo cheaper than FitBudd?", a: `FitBudd Starter is $15 a month for 2 clients, plus $4 a month for each extra client, so $47 at 10 clients, about ₹${inrFromUsd(47)}. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year for any number of clients.` },
     { q: "Does FitBudd have a free plan?", a: `No free plan is listed. FitBudd offers a 30-day trial with no card. Gymbo has a Free plan where you view and export your records.` },
     { q: "Can I use Gymbo on my phone?", a: `Yes. Gymbo for iPhone is on the App Store. Android app coming soon: until then Gymbo runs in your Android browser.` },
+    { q: "What does FitBudd cost in rupees for 20 clients?", a: `FitBudd Pro is $79 a month for 20 clients, about ₹${inrFromUsd(79)} at ₹${USD_INR} to the dollar, billed monthly. Gymbo Pro is ₹${PRICE_MONTHLY_INR} a month for 20 clients or any other number.` },
+    { q: "Do I need a card to try Gymbo?", a: `No. New web sign-ups get 30 days of Pro free, no card. After that, adding clients, punching classes and recording payments need Pro at ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year. The Free plan lets you sign up, view and export your records.` },
     { q: "Does Gymbo track session packs?", a: `Yes. Set a pack for each client. The balance updates when you punch a class, and clients with 3 or fewer classes left are due to renew.` },
   ],
   bodyMd: `| | Gymbo | FitBudd |
 |---|---|---|
-| Price | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included | Starter $15 a month or $159 a year for 2 clients |
-| Client limit | One price, no per-client tiers | Starter: 2 clients, then $4 a month per extra client |
+| Price | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included | Starter $15 a month for 2 clients, Pro $79 for 20 clients, both billed monthly |
+| Client limit | One price, no per-client tiers | Per-client charge on every plan above the included clients |
 | Free plan | View and export your records | No free plan listed. 30-day trial, no card |
 | Rupee pricing | Yes | Not listed on their site |
 | UPI or cash payments | Record them against each client's balance | Stripe, Razorpay, PayPal and Apple Pay shown on their site. |
@@ -463,7 +478,41 @@ const fitbudd: Post = {
 | Session packs | Pack per client; the balance drops when you punch a class | Not listed on the pages we read |
 | Client data export | PDF or CSV | Not listed on the pages we read |
 
-FitBudd details are from fitbudd.com and help.fitbudd.com. Read 10, 13 and 14 December 2026. Prices shown in dollars. Check their site for current terms.
+FitBudd prices read 15 December 2026 on fitbudd.com/pricing; other rows read 10, 13 and 14 December 2026. Prices shown in dollars. Check their site for current terms.
+
+## What it costs a month at 10, 20 and 30 clients
+
+Read 15 December 2026:
+
+| Clients | FitBudd, billed monthly | Gymbo Pro |
+|---|---|---|
+| 10 | Starter, $47, about ₹${inrFromUsd(47)} | ₹${PRICE_MONTHLY_INR} (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month on the yearly plan) |
+| 20 | Pro, $79, about ₹${inrFromUsd(79)} | ₹${PRICE_MONTHLY_INR} |
+| 30 | Pro, $99, about ₹${inrFromUsd(99)} | ₹${PRICE_MONTHLY_INR} |
+
+How the FitBudd figures come out: Starter is $15 for 2 clients plus $4 for each extra client, so 10 clients is $47. At 20 clients Starter would be $87, so the Pro plan ($79 for 20 clients, then $2 for each extra) is the cheaper one, and it is the plan with a branded app theme and website. At 30 clients Pro is $99. Prices are per month, billed monthly, in US dollars. FitBudd's Super Pro plan, with a fully branded app in the app stores, is $149 for 20 clients plus a one-time setup fee of $75. Source: fitbudd.com/pricing, read 15 December 2026. Rupees at ₹${USD_INR} to the dollar (open.er-api.com, 15 December 2026), rounded to the nearest ₹50; your card statement will use the bank's rate on the day. Gymbo: getgymbo.com/pricing, GST included. The yearly plan is ₹${PRICE_ANNUAL_INR_DISPLAY}.
+
+New web sign-ups get 30 days of Pro free, no card. FitBudd also offers a 30-day trial with no card.
+
+## FitBudd, Gymbo and three other apps
+
+Prices read 15 December 2026 on each vendor's own pricing page. Rupees at ₹${USD_INR} to the dollar where we convert, rounded to the nearest ₹50.
+
+| App | Free plan | Paid price read | Client app | Suits |
+|---|---|---|---|---|
+| Gymbo | View and export your records. Adding clients, punching classes and recording payments need Pro | ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, any number of clients | iPhone app and web, works in an Android browser. No client app | In-person trainers paid by UPI or cash |
+| FitBudd | None listed. 30-day trial, no card | $15 a month for 2 clients, plus $4 each extra (Starter) | Yes, iOS and Android | Trainers who want a branded app and online payments |
+| Everfit | Up to 5 clients, free | Priced by client count. See [Trainerize vs Everfit](/compare/trainerize-vs-everfit/) for the plans at 5, 10 and 20 clients | Yes, iOS and Android | Online coaches with programs and nutrition tracking |
+| Trainerize | 1 client, free | Pro from $23 a month at 5 client seats; the price rises with seats | Yes, iOS and Android | Online coaches who want programs, habits and messaging |
+| My PT Hub | 1 client, free | Starter €25 a month for 3 clients; Premium €59 for unlimited clients | Yes, iOS and Android | Coaches who want bookings and a client app, with card payments |
+
+Sources: everfit.io/pricing, trainerize.com/pricing, mypthub.net/pricing, all read 15 December 2026. My PT Hub showed euros when we read it, so no rupee figure is given. Trainerize sells seats in steps, so check the price for your client count on their page.
+
+Each of these has its own page on this site: [Everfit](/alternatives/everfit/), [Trainerize](/alternatives/trainerize/), [My PT Hub](/alternatives/my-pt-hub/).
+
+## Who it suits
+
+Gymbo suits a trainer who sees clients in person, is paid by UPI or cash, and wants to run packs and payments from a phone for one rupee price. FitBudd suits a trainer who wants a client app under their own brand and online payments from clients. Gymbo's clients cannot book, and Gymbo does not message them, so you send each reminder yourself.
 
 ## Which to pick
 
