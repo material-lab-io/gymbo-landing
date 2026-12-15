@@ -131,7 +131,9 @@ test.describe('AC1 gate: every visible-block ruled string must be visible, not m
     // canonical-strings.mjs's checkCanonical. Printing the split here means a new ruled entry
     // that nobody wired into either mechanism shows up as neither renderable nor acknowledged.
     for (const r of skipped) {
+      // v12 (gm-705.41): the home title is ruled too, read from <title>, og:title and twitter:title: no layout box either.
       expect(['metadata description', 'metadata og:description', 'metadata twitter:description',
+        'document title', 'metadata og:title', 'metadata twitter:title',
         'JSON-LD $.description', 'JSON-LD $.mainEntity[].acceptedAnswer.text', 'served line']
         .includes(r.surface) || !r.route, `ruled id ${r.id} (surface=${r.surface}, route=${r.route}) is neither renderable nor a known non-visual surface -- it is falling through both gates uncovered`).toBe(true);
     }

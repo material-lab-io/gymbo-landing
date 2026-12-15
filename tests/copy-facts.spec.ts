@@ -87,12 +87,15 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
     expect(softwareApp.sameAs).toEqual(['https://apps.apple.com/in/app/id6760103629']);
   });
 
-  test('meta description says it is free to start, with no price and no trial claim (canonical v9, gy-smys1d)', () => {
+  // canonical v12 (gm-705.41, growth pm decision, Gymbo-v1 PR 4037): the description now carries the 30-day web offer
+  // ("30 days of Pro free on the web, no card") and no longer says "Free to start". Still no price and never the word "trial".
+  test('meta description carries the v12 offer line, with no price and no trial claim (canonical v12, gm-705.41)', () => {
     const match = indexHtml.match(/<meta name="description" content="([^"]*)"\s*\/>/);
     expect(match).toBeTruthy();
     const description = match![1];
     expect(description).not.toContain('₹');
-    expect(description).toContain('Free to start');
+    expect(description).toContain('30 days of Pro free on the web, no card');
+    expect(description).not.toContain('Free to start');
     expect(description.toLowerCase()).not.toContain('trial');
   });
 
