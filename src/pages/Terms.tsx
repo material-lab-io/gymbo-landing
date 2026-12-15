@@ -7,7 +7,7 @@ export function Terms() {
     <PageShell>
       <Prose
         title="Terms of service"
-        updated="Last updated 13 December 2026"
+        updated="Last updated 15 December 2026"
         intro="These terms govern your use of Gymbo, made by Material Lab. By using Gymbo, you agree to them."
       >
         <section className="flex flex-col gap-3">
@@ -35,7 +35,7 @@ export function Terms() {
 
         <section className="flex flex-col gap-3">
           <h2>Plans and payment</h2>
-          <p>Gymbo is free to start. On the Free plan you can view and export your data. Gymbo Pro lets you add and edit your clients and use the rest of the app. There is no free trial on the web: you choose Pro when you want it, and you pay then.</p>
+          <p>Gymbo is free to start. On the Free plan you can view and export your data. Gymbo Pro lets you add and edit your clients and use the rest of the app. If you are new to Gymbo and sign up on the web, you get Gymbo Pro free for 30 days, once per account. We ask for no payment details to start this trial. When it ends, your account moves to the Free plan unless you have subscribed to Pro. If you subscribe on the web during the trial, your first Pro payment is on the day the trial ends. Razorpay takes ₹5 from your card or UPI to set this up, and refunds it.</p>
           <p>Gymbo Pro costs ₹399 per month or ₹2,999 per year (₹250 per month effective). On the web you pay through Razorpay. On iPhone, the App Store takes the payment and handles billing under Apple's terms, including any introductory offer Apple shows you when you subscribe. Subscriptions are billed in advance and renew until you cancel. On the web, cancel anytime in Settings. On iPhone, cancel in your Apple ID subscriptions. Access continues until the end of the period you have paid for. Prices may change, with notice.</p>
           <p>Gymbo records the payments you log between you and your clients. It does not process those payments or handle your money.</p>
         </section>

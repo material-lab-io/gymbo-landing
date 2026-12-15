@@ -95,12 +95,14 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
   });
 
   // Terms.tsx and Privacy.tsx are legal copy (pm ruling gm-pzp): literal text, asserted not interpolated. Wording from compliance (gy-1vd9qy.10.7).
-  test('Terms.tsx states the prices, Razorpay on the web and no web trial (literal legal text, not interpolated)', () => {
+  test('Terms.tsx states the prices, Razorpay on the web and the 30-day web trial (version B, literal legal text, not interpolated)', () => {
     expect(termsSource).toContain(`₹${PRICE_MONTHLY_INR} per month`);
     expect(termsSource).toContain(`₹${PRICE_ANNUAL_INR_DISPLAY} per year`);
     expect(termsSource).toContain(`₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} per month effective`);
     expect(termsSource).toContain('On the web you pay through Razorpay.');
-    expect(termsSource).toContain('There is no free trial on the web');
+    expect(termsSource).toContain('you get Gymbo Pro free for 30 days, once per account');
+    expect(termsSource).toContain('Razorpay takes ₹5 from your card or UPI to set this up, and refunds it.');
+    expect(termsSource).not.toContain('no free trial');
     expect(termsSource).not.toMatch(/free for 7 days/i);
   });
 
