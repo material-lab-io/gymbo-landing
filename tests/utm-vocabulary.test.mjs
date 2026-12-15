@@ -4,7 +4,7 @@
 // against an in-memory mutation of that code (must throw). A check that cannot go red is not a test.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -79,7 +79,7 @@ function checkIg(redirects, vocab) {
   }
 }
 
-// 1a'. gm-fbn.3.1: the five channel short links. Exact strings, 302, lowercase, no placeholder syntax,
+// 1a'. gm-fbn.3.1: the channel and outreach short links. Exact strings, 302, lowercase, no placeholder syntax,
 //      each inside the LIVE table; /ig stays a 301.
 const SHORT_LINKS = {
   "/li": "https://getgymbo.com/?utm_source=linkedin&utm_medium=social&utm_campaign=kaushik",
@@ -87,6 +87,11 @@ const SHORT_LINKS = {
   "/yt": "https://getgymbo.com/?utm_source=youtube&utm_medium=social&utm_campaign=bio",
   "/wa": "https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=kaushik",
   "/em": "https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=kaushik-signature",
+  // gm-jh8o: outreach links, signed by marketer 15 Dec.
+  "/wl-em": "https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=waitlist-2612",
+  "/wl-wa": "https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=waitlist-2612",
+  "/blr-wa": "https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=blr-intro-2612",
+  "/blr-em": "https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=blr-intro-2612",
 };
 function checkShortLinks(redirects, vocab) {
   const targets = redirectTargets(redirects);
@@ -228,8 +233,8 @@ test("a placeholder-shaped token never reaches utm_campaign", async () => {
 test("the vocabulary doc leads with the measurement rule and keeps the closed sets", () => {
   checkDoc(DOC);
 });
-test("the doc table parses to the nine live rows (four frozen, five short links)", () => {
-  assert.equal(VOCAB.live.length, 9);
+test("the doc table parses to the thirteen live rows (four frozen, nine short links)", () => {
+  assert.equal(VOCAB.live.length, 13);
   assert.deepEqual([...VOCAB.mediums].sort(), ["email", "listing", "product", "referral", "social"]);
 });
 
@@ -247,8 +252,17 @@ test("CONTROL 1a: an /ig campaign outside the table turns checkIg red", () => {
   const bad = mutate(REDIRECTS, "utm_campaign=bio 301", "utm_campaign=bio2 301");
   assert.throws(() => checkIg(bad, VOCAB), /instagram|vocabulary/);
 });
-test("gm-fbn.3.1: the five short links emit exactly the signed strings as 302s", () => {
+test("gm-fbn.3.1: the nine short links emit exactly the signed strings as 302s", () => {
   checkShortLinks(REDIRECTS, VOCAB);
+});
+test("gm-jh8o: the four outreach paths collide with no static file, page folder or function route", () => {
+  for (const p of ["wl-em", "wl-wa", "blr-wa", "blr-em"]) {
+    for (const base of ["public", "functions", "."]) {
+      for (const cand of [p, `${p}.js`, `${p}.html`, `${p}/index.html`, `${p}.ts`]) {
+        assert.ok(!existsSync(join(ROOT, base, cand)), `/${p} collides with ${base}/${cand}`);
+      }
+    }
+  }
 });
 test("CONTROL 1d: a misspelt /li source turns checkShortLinks red", () => {
   const bad = mutate(REDIRECTS, "utm_source=linkedin&utm_medium=social&utm_campaign=kaushik 302", "utm_source=linkdin&utm_medium=social&utm_campaign=kaushik 302");
