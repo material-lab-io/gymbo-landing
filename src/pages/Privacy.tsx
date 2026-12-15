@@ -7,7 +7,7 @@ export function Privacy() {
     <PageShell>
       <Prose
         title="Privacy policy"
-        updated="Last updated 14 December 2026"
+        updated="Last updated 15 December 2026"
         intro="Gymbo is made by Material Lab for independent personal trainers in India. This policy explains what we collect, why, and the choices you have. Plain language, no surprises."
       >
         <section className="flex flex-col gap-3">
@@ -169,6 +169,7 @@ export function Privacy() {
           <h2>Keeping and deleting your data</h2>
           <p>We keep your data while your account is active. You can export your clients' attendance and payment records from the app at any time, and you can ask us to delete your account in the app.</p>
           <p>If you join the waitlist or request access, we keep the details you submit in our database for up to 180 days after your request or our last contact with you, whichever is later, and then delete them from it. When you submit, we also email your name and contact details to two members of our team and send you a confirmation email; those emails are not part of the 180 days and are kept until we delete them. You can ask us to delete your details at any time.</p>
+          <p><strong>Delete your account.</strong> In the app, open Settings, then Account, then "Delete account &amp; all data". Your account stays recoverable for 30 days if you sign in again, then it is permanently erased. If you cannot use the app, the steps are at <a href="/delete-account/">getgymbo.com/delete-account</a>.</p>
         </section>
 
         <section className="flex flex-col gap-3">
