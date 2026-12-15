@@ -386,6 +386,7 @@ export function CompareWellnessZ() {
               <a href={`${HOME}#pricing`} className="inline-flex items-center min-h-11 text-[13px] transition-colors" style={{ color: F.boneMuted, fontFamily: SANS }}>Pricing</a>
               <a href="/privacy/" className="inline-flex items-center min-h-11 text-[13px] transition-colors" style={{ color: F.boneMuted, fontFamily: SANS }}>Privacy</a>
               <a href="/terms/" className="inline-flex items-center min-h-11 text-[13px] transition-colors" style={{ color: F.boneMuted, fontFamily: SANS }}>Terms</a>
+              <a href="/delete-account/" className="inline-flex items-center min-h-11 text-[13px] transition-colors" style={{ color: F.boneMuted, fontFamily: SANS }}>Delete account</a>
               <a href="/m/takedown" className="inline-flex items-center min-h-11 text-[13px] transition-colors" style={{ color: F.boneMuted, fontFamily: SANS }}>Request video removal</a>
               <a href="mailto:hello@getgymbo.com" className="inline-flex items-center min-h-11 text-[13px] transition-colors" style={{ color: F.boneMuted, fontFamily: SANS }}>Contact</a>
               <CookieSettingsButton className="text-[13px]" style={{ color: F.boneMuted }} />
