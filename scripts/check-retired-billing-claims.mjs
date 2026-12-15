@@ -30,6 +30,9 @@ export const RETIRED = [
   // 15 Dec 2026 (Kaushik yes 10:49Z, gy-8qj1c8.8): the 30-day web trial needs no card, so "No card needed" is true ONLY as the tail of that one line.
   // Anywhere else it stays banned: the free plan needs no payment, which is not the same claim.
   ["no-card-needed", /(?<!30 days of pro free\.\s)\bno card needed\b/iu],
+  // 15 Dec 2026 (pm, gm-705.8): Terms version B grants the web trial, so no page may DENY it. This catches the old 22 Nov sentence and the old
+  // "Free plan, no trial needed" table row. Narrow on purpose: a competitor's "no free trial" is not matched.
+  ["trial-denied", /\bno (?:free )?trial on the web\b|\bthere is no (?:free )?trial\b|\bno trial needed\b|\bgymbo (?:has|offers|gives) no (?:free )?trial\b/iu],
   ["any-phone-or-laptop", /\bany phone or laptop\b/iu],
   ["import-from-phone-contacts", /\bsaved in your phone'?s contacts\b/iu],
 ];
@@ -68,6 +71,7 @@ export const PLANTED = {
   "private-alpha": "Gymbo is in private alpha.",
   "works-offline": "Does it work offline? Yes.",
   "no-card-needed": "Start free in your browser. No card needed.",
+  "trial-denied": "There is no free trial on the web.",
   "any-phone-or-laptop": "Runs in your browser on any phone or laptop.",
   "import-from-phone-contacts": "If your clients are saved in your phone's contacts, yes.",
 };
