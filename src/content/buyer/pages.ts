@@ -321,7 +321,7 @@ Read from each vendor's own pricing page on 15 December 2026.
 |---|---|---|---|
 | Gymbo | View and export only | 30 days of Pro, no card | getgymbo.com/pricing |
 | Trainerize | 1 client, mobile app, workout programs, basic meal tracking and messaging | 30 days, no card | trainerize.com/pricing |
-| Everfit | Starter, up to 5 clients | 30 days on paid plans, no card | everfit.io/pricing |
+| Everfit | Starter, up to 5 clients | Free trial on paid plans, no card | everfit.io/pricing |
 | TrueCoach | None listed | 14 days, no card | truecoach.co/pricing |
 | My PT Hub | Lite, 1 client with a client app | 30 days, no card | mypthub.net/pricing |
 
@@ -433,6 +433,7 @@ export const BUYER_RELATED: Record<string, { href: string; label: string }[]> = 
   ],
   pricing: [
     { href: "/", label: "Gymbo home" },
+    { href: "/free-personal-trainer-software/", label: "Free personal trainer software: what stops" },
     { href: "/trainerize-pricing-india/", label: "Trainerize pricing in India" },
     { href: "/everfit-pricing-india/", label: "Everfit pricing in India" },
     { href: "/truecoach-pricing-india/", label: "TrueCoach pricing in India" },
