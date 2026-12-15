@@ -401,7 +401,8 @@ export default function App() {
                   })}
                 </div>
                 <Reveal className="mt-3">
-                  <p className="text-[13px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.pricing.payment}</p>
+                  <p className="text-[14px] font-semibold" style={{ color: F.bone, fontFamily: SANS }}>{HOME.pricing.trial}</p>
+                  <p className="mt-1 text-[13px]" style={{ color: F.boneLabel, fontFamily: SANS }}>{HOME.pricing.payment}</p>
                 </Reveal>
               </div>
             </div>

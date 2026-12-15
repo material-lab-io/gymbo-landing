@@ -13,6 +13,7 @@ import {
   ANNUAL_SAVINGS_PERCENT,
   PRICING_FREE_LINE,
   PRICING_PAYMENT_LINE,
+  TRIAL_LINE,
   NO_PAYMENT_LINE,
   RUNS_IN_BROWSER_LINE,
   IPHONE_LIVE_LINE,
@@ -30,11 +31,13 @@ const pricing: Post = {
   metaTitle: `Gymbo pricing for personal trainers: Free, ₹${PRICE_MONTHLY_INR}/month, ₹${PRICE_ANNUAL_INR_DISPLAY}/year`,
   metaDescription: `Start free, no payment needed. ${PRO_PRICE_SENTENCE}, GST included.`,
   faq: [
-    { q: "Is Gymbo free?", a: "Yes, to start. On Free you see your records and export them. Punching classes and recording payments need Pro." },
+    { q: "Is Gymbo free?", a: `Yes, to start. ${TRIAL_LINE} On Free you see your records and export them. Punching classes and recording payments need Pro.` },
     { q: "Is GST extra?", a: "No. Prices include GST." },
     { q: "Do my clients pay or download anything?", a: "They download nothing: you punch the class and your clients just train." },
   ],
-  bodyMd: `| Plan | Price | What to know |
+  bodyMd: `${TRIAL_LINE}
+
+| Plan | Price | What to know |
 |---|---|---|
 | Free | ₹${PRICE_FREE_INR} | ${PRICING_FREE_LINE} |
 | Pro monthly | ₹${PRICE_MONTHLY_INR} a month | Pay month by month. |

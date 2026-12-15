@@ -75,3 +75,8 @@ test("the legal pages may describe iPhone App Store billing and an introductory 
     assert.ok(scanText(planted, "/terms/", "x").some((f) => f.id === id), `${id} on /terms/`);
   }
 });
+
+test("no-card-needed: allowed only as the tail of the 30-day trial line (gy-8qj1c8.8), still red anywhere else", () => {
+  assert.deepEqual(scanText("Sign up on the web and get 30 days of Pro free. No card needed.", "/", "x"), []);
+  assert.ok(scanText("Start free in your browser. No card needed.", "/", "x").length > 0);
+});

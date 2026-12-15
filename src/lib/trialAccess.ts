@@ -19,7 +19,9 @@
 // again. index.html's JSON-LD/meta cannot import this module (static HTML),
 // so tests/copy-facts.spec.ts cross-checks it against these constants instead.
 
-// gy-1vd9qy.10.4 (Kaushik ruling 22 Nov, option A): Gymbo is on the web, Free + Pro, NO trial, Pro is paid on the web with Razorpay,
+// gy-1vd9qy.10.4 (Kaushik ruling 22 Nov, option A): Gymbo is on the web, Free + Pro, NO trial, Pro is paid on the web with Razorpay. SUPERSEDED 15 Dec 2026 (Kaushik yes 10:49Z, gy-8qj1c8.8, Terms version B):
+// a new web sign-up gets 30 days of Pro free, once per account, no card (TRIAL_LINE). Pro also sells on iPhone through the App Store.
+//
 // the iPhone app is on the App Store since 9 Dec (gy-pedlp6), the Android app is "coming soon". The trial / App Store billing / iPhone-only / private-alpha facts that lived here are gone on purpose:
 // scripts/check-trial-eligibility.mjs and the price gate (gy-76z5i) now fail the build if a trial or App Store billing claim comes back.
 export const STATUS_LANGUAGE = "Now on the web";
@@ -60,7 +62,9 @@ export const FINAL_CTA_SUB = `Start free in your browser. ${NO_PAYMENT_LINE}`;
 export const PRICING_HEADING = "Start free. Upgrade when you are ready.";
 export const PRICING_FREE_LINE = "Sign up, view and export your clients' records.";
 export const PRICING_PRO_ANNUAL_LINE = `Or ₹${PRICE_ANNUAL_INR_DISPLAY} a year (₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month, save ${ANNUAL_SAVINGS_PERCENT}%).`;
-export const PRICING_PAYMENT_LINE = "Pro is paid on the web with Razorpay.";
+export const PRICING_PAYMENT_LINE = "Pro is paid on the web with Razorpay, or on iPhone through the App Store.";
+// gy-8qj1c8.8 (Kaushik yes 15 Dec 10:49Z): the one trial line, shown once on / and once on /pricing/. Terms.tsx holds the conditions.
+export const TRIAL_LINE = "Sign up on the web and get 30 days of Pro free. No card needed.";
 export const START_FREE_LABEL = "Start free";
 export const LOG_IN_LABEL = "Log in";
 // Sign-up keeps ?src into the trainer row (gy-1vd9qy.10, E3.1 first-touch). One place for both app URLs.
@@ -68,4 +72,4 @@ export const APP_SIGNUP_URL = "https://app.getgymbo.com/signup?src=landing";
 export const APP_LOGIN_URL = "https://app.getgymbo.com/login";
 
 /** Gymbo's own cell in the comparison tables' trial row (src/content/alternatives/pages.ts, blog, compare page). */
-export const GYMBO_FREE_ROW = "Free plan, no trial needed";
+export const GYMBO_FREE_ROW = "30 days of Pro free on web sign-up, no card";

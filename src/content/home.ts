@@ -8,6 +8,7 @@ import {
   PRICING_FREE_LINE,
   PRICING_PRO_ANNUAL_LINE,
   PRICING_PAYMENT_LINE,
+  TRIAL_LINE,
 } from "../lib/trialAccess";
 
 // artAlt: what a card's screenshot shows, for a screen reader (marketer, gy-sk86p2.3). Cards whose art is a clip are labelled by the card title.
@@ -114,6 +115,7 @@ export const HOME = {
       { name: "Free", tagline: "Free", note: PRICING_FREE_LINE },
       { name: "Pro", tagline: "Pro", period: "/month", note: PRICING_PRO_ANNUAL_LINE },
     ],
+    trial: TRIAL_LINE,
     payment: PRICING_PAYMENT_LINE,
   },
 
@@ -122,7 +124,7 @@ export const HOME = {
     eyebrow: null as string | null,
     heading: null as string | null,
     items: [
-      { q: "Is it free?", a: `Yes, to start. Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, paid on the web.` },
+      { q: "Is it free?", a: `Yes, to start. Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, paid on the web or on iPhone through the App Store.` },
       { q: "Do my clients need to download anything?", a: "No: you punch the class and your clients just train." },
       { q: "Can I export my clients' records?", a: "Yes: attendance and payment records, from the app, any time." },
       { q: "Is there an iPhone app?", a: "Yes. Gymbo for iPhone is on the App Store, free to download. Android app coming soon: until then Gymbo runs in your Android browser.", waitlist: true, store: true },

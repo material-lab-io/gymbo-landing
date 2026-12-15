@@ -8,6 +8,8 @@ import {
   PRICE_ANNUAL_INR_DISPLAY,
   PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR,
   PRICING_PAYMENT_LINE,
+  TRIAL_LINE,
+  GYMBO_FREE_ROW,
 } from '../src/lib/trialAccess';
 
 /**
@@ -95,12 +97,14 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
   });
 
   // Terms.tsx and Privacy.tsx are legal copy (pm ruling gm-pzp): literal text, asserted not interpolated. Wording from compliance (gy-1vd9qy.10.7).
-  test('Terms.tsx states the prices, Razorpay on the web and no web trial (literal legal text, not interpolated)', () => {
+  test('Terms.tsx states the prices, Razorpay on the web and the 30-day web trial (version B, literal legal text, not interpolated)', () => {
     expect(termsSource).toContain(`₹${PRICE_MONTHLY_INR} per month`);
     expect(termsSource).toContain(`₹${PRICE_ANNUAL_INR_DISPLAY} per year`);
     expect(termsSource).toContain(`₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} per month effective`);
     expect(termsSource).toContain('On the web you pay through Razorpay.');
-    expect(termsSource).toContain('There is no free trial on the web');
+    expect(termsSource).toContain('you get Gymbo Pro free for 30 days, once per account');
+    expect(termsSource).toContain('Razorpay takes ₹5 from your card or UPI to set this up, and refunds it.');
+    expect(termsSource).not.toContain('no free trial');
     expect(termsSource).not.toMatch(/free for 7 days/i);
   });
 
@@ -112,6 +116,18 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
     expect(privacySource).toContain('app.getgymbo.com');
   });
 
+
+  test('the 30-day web trial line is one constant, shown once on / and twice on /pricing/: the opening line and the Is-Gymbo-free answer (Kaushik yes 15 Dec, gy-8qj1c8.8)', () => {
+    expect(TRIAL_LINE).toBe('Sign up on the web and get 30 days of Pro free. No card needed.');
+    expect(GYMBO_FREE_ROW).toBe('30 days of Pro free on web sign-up, no card');
+    expect(PRICING_PAYMENT_LINE).toContain('App Store');
+    expect(appSource.split('{HOME.pricing.trial}').length - 1).toBe(1);
+    const buyerSource = readFileSync(path.resolve(__dirname, '../src/content/buyer/pages.ts'), 'utf-8');
+    const pricingPost = buyerSource.slice(buyerSource.indexOf('slug: "pricing"'));
+    expect(pricingPost.split('${TRIAL_LINE}').length - 1).toBe(2);
+    const pricingHtml = readFileSync(path.resolve(__dirname, '../pricing/index.html'), 'utf-8');
+    expect(pricingHtml).toContain('Yes, to start. ' + TRIAL_LINE + ' On Free you see');
+  });
 
   test('App.tsx states the payment line once, from PRICING_PAYMENT_LINE (Pro is paid on the web)', () => {
     expect(appSource.split('payment: PRICING_PAYMENT_LINE,').length - 1).toBe(1);
