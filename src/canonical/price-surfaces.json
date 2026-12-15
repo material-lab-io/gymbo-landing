@@ -151,9 +151,6 @@
       "annualINR",
       "annualMonthlyEquivalentINR"
     ],
-    "assets/compare-trainerize-vs-everfit.js": [
-      "annualMonthlyEquivalentINR"
-    ],
     "guide/personal-trainer-spreadsheet-vs-app/index.html": [
       "monthlyINR",
       "annualINR"
@@ -162,9 +159,6 @@
       "monthlyINR",
       "annualINR",
       "annualMonthlyEquivalentINR"
-    ],
-    "assets/buyer-main.js": [
-      "freeINR"
     ]
   },
   "thirdPartyAmounts": {
@@ -2055,6 +2049,12 @@
         "amount": 16,
         "unit": "percent",
         "reason": "Everfit's own advertised yearly saving (competitor)"
+      },
+      {
+        "file": "assets/compare-trainerize-vs-everfit.js",
+        "amount": 250,
+        "kind": "editorial",
+        "reason": "Gymbo Pro billed yearly, per month (the ruled annualMonthlyEquivalentINR), carried in this page bundle; the page compare/trainerize-vs-everfit/index.html is the pinned surface for it"
       }
     ]
   },
