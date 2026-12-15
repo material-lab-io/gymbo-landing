@@ -19,6 +19,7 @@ import {
   ANDROID_SOON_LINE,
   HERO_SMALL_PRINT,
 } from "../../lib/trialAccess";
+import { PRICING_INDIA_PAGES, PRICING_INDIA_RELATED } from "./pricing-india";
 
 const PRO_PRICE_SENTENCE = `Pro is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year`;
 
@@ -193,7 +194,7 @@ Build workouts from a template library and assign them. Share a workout as a lin
 ${PAGE_END_LINE}`,
 };
 
-export const BUYER_PAGES: Post[] = [pricing, sessionPackTracker, feeReminders, gymFeesApp, attendanceApp, clientManagementApp];
+export const BUYER_PAGES: Post[] = [pricing, sessionPackTracker, feeReminders, gymFeesApp, attendanceApp, clientManagementApp, ...PRICING_INDIA_PAGES];
 
 export function buyerPageBySlug(slug: string): Post | undefined {
   return BUYER_PAGES.find((p) => p.slug === slug);
@@ -201,8 +202,13 @@ export function buyerPageBySlug(slug: string): Post | undefined {
 
 /** Related links per buyer page (only pages that are live in the same build). */
 export const BUYER_RELATED: Record<string, { href: string; label: string }[]> = {
+  ...PRICING_INDIA_RELATED,
   pricing: [
     { href: "/", label: "Gymbo home" },
+    { href: "/trainerize-pricing-india/", label: "Trainerize pricing in India" },
+    { href: "/everfit-pricing-india/", label: "Everfit pricing in India" },
+    { href: "/truecoach-pricing-india/", label: "TrueCoach pricing in India" },
+    { href: "/fitbudd-pricing-india/", label: "FitBudd pricing in India" },
     { href: "/guide/how-much-to-charge-personal-trainer-india/", label: "How much to charge as a personal trainer in India" },
     { href: "/guide/take-payments-upi-personal-trainer/", label: "Take payments by UPI" },
   ],
