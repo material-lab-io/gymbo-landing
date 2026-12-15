@@ -24,7 +24,9 @@ async function post(body, { origin = ORIGIN, ip = "203.0.113.7", url = `${ORIGIN
     const headers = {};
     if (origin) headers.Origin = origin;
     if (ip) headers["CF-Connecting-IP"] = ip;
-    const request = new Request(url, { method: "POST", headers, body: JSON.stringify(body) });
+    // A plain Headers object, not `new Request`: the Fetch spec lists Origin as a forbidden header name and a
+    // Request may drop it. Cloudflare passes the real header, and the handler only calls .headers.get and .json.
+    const request = { url, method: "POST", headers: new Headers(headers), json: async () => JSON.parse(JSON.stringify(body)) };
     const res = await onRequestPost({ request, env: {}, waitUntil: () => {} });
     return { status: res.status, body: await res.json().catch(() => null), rpcCalls };
   } finally {
