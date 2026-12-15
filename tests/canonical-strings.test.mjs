@@ -763,13 +763,14 @@ function fixtureDist(canon) {
   for (const [id, m] of Object.entries(canon.map)) for (const t of m.targets) {
     const text = t.waiver ? t.waiver.observed : byId.get(id);
     const page = pages.get(t.route) || { head: [], body: [], lines: [] }; pages.set(t.route, page);
-    if (t.surface.startsWith("metadata ")) { const n = t.surface.slice(9); page.head.push(`<meta ${n.includes(":") && n.startsWith("og") ? "property" : "name"}="${n}" content="${text}">`); }
+    if (t.surface === "document title") page.title = text; // v12 (gm-705.41): site.meta.title is read from <title>
+    else if (t.surface.startsWith("metadata ")) { const n = t.surface.slice(9); page.head.push(`<meta ${n.includes(":") && n.startsWith("og") ? "property" : "name"}="${n}" content="${text}">`); }
     else if (t.surface.startsWith("JSON-LD ")) page.head.push(`<script type="application/ld+json">${JSON.stringify(jsonAt(t.surface.slice(8), text))}</script>`);
     else if (t.surface === "served line") page.lines.push(text);
     else page.body.push(`<p>${text}</p>`);
   }
   for (const [route, p] of pages) {
-    if (route.endsWith("/")) { mkdirSync(join(dist, route), { recursive: true }); writeFileSync(join(dist, route, "index.html"), `<!doctype html><html><head><title>t</title>${p.head.join("")}</head><body><main>${p.body.join("")}</main></body></html>`); }
+    if (route.endsWith("/")) { mkdirSync(join(dist, route), { recursive: true }); writeFileSync(join(dist, route, "index.html"), `<!doctype html><html><head><title>${p.title ?? "t"}</title>${p.head.join("")}</head><body><main>${p.body.join("")}</main></body></html>`); }
     else writeFileSync(join(dist, route), p.lines.join("\n") + "\n");
   }
   const reg = loadPriceSurfaces(REAL), f = canon.doc.facts;
