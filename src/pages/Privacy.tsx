@@ -7,7 +7,7 @@ export function Privacy() {
     <PageShell>
       <Prose
         title="Privacy policy"
-        updated="Last updated 14 December 2026"
+        updated="Last updated 15 December 2026"
         intro="Gymbo is made by Material Lab for independent personal trainers in India. This policy explains what we collect, why, and the choices you have. Plain language, no surprises."
       >
         <section className="flex flex-col gap-3">
@@ -34,6 +34,7 @@ export function Privacy() {
                     'To withdraw consent or delete your details, email <!--email_off--><a href="mailto:hello@getgymbo.com">hello@getgymbo.com</a><!--/email_off-->. Withdrawing does not affect anything done before.',
                 }}
               />
+              <p><strong>Delete your account.</strong> In the app, open Settings, then Account, then "Delete account &amp; all data". Your account stays recoverable for 30 days if you sign in again, then it is permanently erased. If you cannot use the app, the steps are at <a href="/delete-account/">getgymbo.com/delete-account</a>.</p>
             </li>
             <li><strong>Website analytics.</strong> Privacy-friendly, cookieless analytics (Umami and Cloudflare Web Analytics) on getgymbo.com: aggregate page views and events, with no personal profiles and no cross-site tracking. If you accept cookies, Google Analytics and Google Ads measurement also run; see <a href="#analytics-and-cookies">Analytics and cookies</a> below.</li>
             <li><strong>Product analytics in the app.</strong> We record how the app is used (screens opened, features used, and errors) with PostHog. So we can tell one trainer's sessions apart, this includes a stable user ID for your Gymbo account, plus <strong>your own</strong> name and phone number, and, when an action is about a client, figures such as the payment amount, the number of classes added, or the class balance left, but never anything that identifies that client. Your clients' names, phone numbers, contact details, notes, and internal IDs are never sent. You control this under Settings → Privacy; when it is off, we send no usage events and none of your name, phone number, or activity. The app does still briefly contact PostHog's servers at launch to fetch configuration, which shares your device's IP address but no personal or usage data.</li>

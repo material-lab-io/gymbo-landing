@@ -38,9 +38,9 @@ export function DeleteAccount() {
 
         <section className="flex flex-col gap-3">
           <h2>What we keep</h2>
-          <p>Some records stay after deletion: Razorpay keeps its own payment records. Sign-in and SMS delivery records expire on their own schedule (the longest is 365 days). Emails and system backups may keep copies for longer. Ask us if you want details.</p>
+          <p>Some records stay after deletion: Razorpay keeps its own payment records, and we keep a record that you turned AI on or off, for up to one year. Sign-in and SMS delivery records expire on their own schedule (the longest is 365 days). Emails and system backups may keep copies for longer. Ask us if you want details.</p>
           <p>If you joined the waitlist or requested access, we keep that database record for up to 180 days after your request or our last contact, whichever is later. The emails sent then are kept until we delete them.</p>
-          <p>Want a copy of your records? Export them in the app before you delete.</p>
+          <p>Want a copy of your client list? Export it at <a href="https://app.getgymbo.com/">app.getgymbo.com</a>, Settings, Data &amp; privacy, before you delete.</p>
           <p><a href="/privacy/">Privacy policy</a></p>
         </section>
       </Prose>
