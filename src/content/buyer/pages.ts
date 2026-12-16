@@ -33,7 +33,7 @@ const pricing: Post = {
   metaTitle: `Gymbo pricing for personal trainers: Free, ₹${PRICE_MONTHLY_INR}/month, ₹${PRICE_ANNUAL_INR_DISPLAY}/year`,
   metaDescription: `Start free, no payment needed. ${PRO_PRICE_SENTENCE}, GST included.`,
   faq: [
-    { q: "Is Gymbo free, and what do I get without paying?", a: `Yes. Sign up and you can view your clients' records and export them as PDF or CSV, for as long as you like. Adding clients, punching classes and recording payments need Pro, which is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included. New web sign-ups also get 30 days of Pro free.` },
+    { q: "Is Gymbo free, and what do I get without paying?", a: `Yes. Sign up and you can view your clients' records and export them as PDF or CSV, for as long as you like. Adding clients, punching classes and recording payments need Pro, which is ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included. ${TRIAL_LINE}` },
     { q: "Do I need a card to start the 30 days?", a: "No. Sign up on the web and the 30 days of Pro start without any payment details. You only meet a payment step if you choose to subscribe during the trial. Then Razorpay takes ₹5 from your card or UPI to set it up and refunds it. Your first Pro payment is on the day the trial ends." },
     { q: "What happens after the 30 days?", a: "Your account moves to the Free plan unless you subscribed to Pro. On Free you can still sign in, view your clients' records and export them. Adding clients, punching classes and recording payments need Pro again. The trial is once per account." },
     { q: "Is GST extra?", a: "No. Prices include GST." },
