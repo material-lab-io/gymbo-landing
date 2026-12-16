@@ -180,6 +180,18 @@
     "bead": "gy-uu7mt",
     "comment": "01a0d59b-e6e3-7806-a9cd-a8390ab5f7c7"
    }
+  },
+  {
+   "route": "/privacy/",
+   "kinds": [
+    "visible"
+   ],
+   "sentence": "GitHub: hosts the web app's pages at app.getgymbo.com and logs your IP address for security.",
+   "reason": "legal-text",
+   "ruling": {
+    "bead": "gy-gkfx3.11",
+    "comment": "01a279bf-0acf-79d2-b447-a5d9624db872"
+   }
   }
  ]
 }
