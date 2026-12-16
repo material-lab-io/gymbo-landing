@@ -92,6 +92,8 @@ const SHORT_LINKS = {
   "/wl-wa": "https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=waitlist-2612",
   "/blr-wa": "https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=blr-intro-2612",
   "/blr-em": "https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=blr-intro-2612",
+  // gm-inh.69
+  "/blr-ig": "https://getgymbo.com/?utm_source=instagram&utm_medium=social&utm_campaign=blr-ig",
 };
 function checkShortLinks(redirects, vocab) {
   const targets = redirectTargets(redirects);
@@ -233,8 +235,8 @@ test("a placeholder-shaped token never reaches utm_campaign", async () => {
 test("the vocabulary doc leads with the measurement rule and keeps the closed sets", () => {
   checkDoc(DOC);
 });
-test("the doc table parses to the thirteen live rows (four frozen, nine short links)", () => {
-  assert.equal(VOCAB.live.length, 13);
+test("the doc table parses to the fourteen live rows (four frozen, ten short links)", () => {
+  assert.equal(VOCAB.live.length, 14);
   assert.deepEqual([...VOCAB.mediums].sort(), ["email", "listing", "product", "referral", "social"]);
 });
 
@@ -252,11 +254,11 @@ test("CONTROL 1a: an /ig campaign outside the table turns checkIg red", () => {
   const bad = mutate(REDIRECTS, "utm_campaign=bio 301", "utm_campaign=bio2 301");
   assert.throws(() => checkIg(bad, VOCAB), /instagram|vocabulary/);
 });
-test("gm-fbn.3.1: the nine short links emit exactly the signed strings as 302s", () => {
+test("gm-fbn.3.1: the ten short links emit exactly the signed strings as 302s", () => {
   checkShortLinks(REDIRECTS, VOCAB);
 });
-test("gm-jh8o: the four outreach paths collide with no static file, page folder or function route", () => {
-  for (const p of ["wl-em", "wl-wa", "blr-wa", "blr-em"]) {
+test("gm-jh8o: the five outreach paths collide with no static file, page folder or function route", () => {
+  for (const p of ["wl-em", "wl-wa", "blr-wa", "blr-em", "blr-ig"]) {
     for (const base of ["public", "functions", "."]) {
       for (const cand of [p, `${p}.js`, `${p}.html`, `${p}/index.html`, `${p}.ts`]) {
         assert.ok(!existsSync(join(ROOT, base, cand)), `/${p} collides with ${base}/${cand}`);

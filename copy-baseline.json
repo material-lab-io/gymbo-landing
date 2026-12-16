@@ -229,6 +229,7 @@
     ],
     "/_redirects": [
       ["served line","/blr-em https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=blr-intro-2612 302","observed"],
+      ["served line","/blr-ig https://getgymbo.com/?utm_source=instagram&utm_medium=social&utm_campaign=blr-ig 302","observed"],
       ["served line","/blr-wa https://getgymbo.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=blr-intro-2612 302","observed"],
       ["served line","/em https://getgymbo.com/?utm_source=email&utm_medium=email&utm_campaign=kaushik-signature 302","observed"],
       ["served line","/ig https://getgymbo.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio 301","observed"],
