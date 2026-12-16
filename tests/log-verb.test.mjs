@@ -308,7 +308,7 @@ test("DEFAULT files: with no flags the gate reads the checked-in registry and th
   const r = spawnSync(process.execPath, [SCRIPT, "--root", site()], { encoding: "utf8", cwd: ROOT });
   assert.equal(r.status, 1);   // the fixture ships none of the sentences, so every entry is stale
   assert.match(r.stderr, new RegExp(`log-verb registry: ${n} entries`));
-  assert.match(r.stderr, /rulings 8e53ebc1dd52/);
+  assert.match(r.stderr, /rulings e21f2ada6032/);
 });
 
 test("THE REAL REGISTRY is valid against content's REAL vendored rulings, whose bytes match the recorded sha256", () => {
@@ -378,7 +378,7 @@ test("THE PROVENANCE RECORD TELLS THE TRUTH: the drift order is NOT claimed to r
   // provenance must be a commit that exists on main, never a PR-branch head that a squash-merge orphans
   assert.equal(src.mergedToMain, true);
   assert.match(src.commit, /^[0-9a-f]{40}$/);
-  assert.match(src.branch, new RegExp(`squash-merged .* as ${src.commit}`));
+  assert.match(src.branch, new RegExp(`(?:squash-)?merged .* as ${src.commit}`)); // a squash or a merge commit: both live on main
   assert.doesNotMatch(src.branch, /NOT MERGED|will NOT survive/);
   const gate = readFileSync(SCRIPT, "utf8");
   assert.match(gate, /THAT ORDER DOES NOT EXIST YET/);

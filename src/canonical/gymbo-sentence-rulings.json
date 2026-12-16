@@ -1,5 +1,5 @@
 {
- "_comment": "Content-owned, byte-checked copy of sentence-level log-verb rulings. Source of truth is the bd comment named by commentId on the named bead; each entry is valid only while that comment still exists, is by content, contains the exact line 'RULED <class>: <sentence>' (whitespace-normalised) and its sha256 matches. Regenerate with docs/rulings/vendor_sentence_rulings.py; never hand-edit. A scheduled order compares this file to live beads and files on divergence.",
+ "_comment": "Byte-checked copy of sentence-level log-verb rulings. Source of truth is the bd comment named by commentId on the named bead; each entry is valid only while that comment still exists, is by an allowed ruling author (content or pm), contains the exact line 'RULED <class>: <sentence>' (whitespace-normalised) and its sha256 matches. Regenerate with docs/rulings/vendor_sentence_rulings.py; never hand-edit. A scheduled order compares this file to live beads and files on divergence.",
  "version": 1,
  "updated": "2026-09-25",
  "bead": "gy-uu7mt",
@@ -323,6 +323,16 @@
    "commentAuthor": "gymbo/gymbo-crew.content",
    "commentCreatedAt": "2026-09-24T22:49:19Z",
    "commentSha256": "d75854968d6551a5e549c89c545c8088a57cc565eaaf3032a28d0af058f08757"
+  },
+  {
+   "sentence": "GitHub: hosts the web app's pages at app.getgymbo.com and logs your IP address for security.",
+   "class": "legal-text",
+   "ruling": "RULED",
+   "bead": "gy-gkfx3.11",
+   "commentId": "01a279bf-0acf-79d2-b447-a5d9624db872",
+   "commentAuthor": "gymbo/gymbo-crew.pm",
+   "commentCreatedAt": "2026-12-15T12:48:13Z",
+   "commentSha256": "e79cce7769ffc712c37e859c13f683203b8b4e2fffe2bfe2645ced2a227ab380"
   }
  ]
 }
