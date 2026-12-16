@@ -132,7 +132,7 @@ We've written the practical fix separately: [how to run a personal training busi
 
 ## where gymbo fits
 
-We built **Gymbo** for the trainer who's hit this exact wall: class punches in a couple of taps, automatic balances, UPI payments, PDF statements, reminders you send yourself on WhatsApp, a workout builder, and Ask Gymbo, at ₹${PRICE_MONTHLY_INR}/mo, priced for an Indian roster, not a Western one.
+We built **Gymbo** for the trainer who's hit this exact wall: class punches in a couple of taps, automatic balances, UPI payments, [PDF statements](/tools/invoice-generator/), reminders you send yourself on WhatsApp, a workout builder, and Ask Gymbo, at ₹${PRICE_MONTHLY_INR}/mo, [priced for an Indian roster](/pricing/), [not a Western one](/alternatives/trainerize/).
 
 We're not the right tool for a gym chain or a remote coach billing in dollars. We're the right tool for the one-person training business that's outgrown the notebook.`,
 };
