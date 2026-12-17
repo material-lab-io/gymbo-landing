@@ -58,8 +58,8 @@ export const HOME = {
       ],
     },
     brand: {
-      title: "Your logo and brand",
-      intro: "With Pro, put your logo or brand name on your PDF statements.",
+      title: "Statements and a profile card",
+      intro: "With Pro, put your logo on your PDF statements.",
       bullets: [
         "Send a client their statement to ask for payment.",
         "Share a profile card with a QR code that opens your WhatsApp or website.",
@@ -96,7 +96,7 @@ export const HOME = {
       payments: { caption: "What came in, month by month", alt: "Gymbo class history showing ₹45,663 in payments recorded for June" },
       workouts: { caption: "Build and assign workouts", alt: "A full-body strength workout template in Gymbo with squat, bench press and barbell row" },
       ai: { caption: "Ask Gymbo", alt: "The Ask Gymbo chat screen" },
-      export: { caption: "A statement with your name on it", alt: "Exporting a client's statement as a PDF or CSV file in Gymbo" },
+      export: { caption: "A client's statement, as PDF or CSV", alt: "Exporting a client's statement as a PDF or CSV file in Gymbo" },
     },
   },
 
@@ -104,7 +104,7 @@ export const HOME = {
     label: "Why we built Gymbo",
     eyebrow: null as string | null,
     heading: "Built in India for Indian trainers",
-    body: "Trainers keep session counts in their head, payments in UPI history and schedules in WhatsApp. Classes go uncounted and payments get missed. Gymbo keeps classes, payments and schedule in one place. With Pro, you can put your brand on your statements. Gymbo does not message your clients.",
+    body: "Trainers keep session counts in their head, payments in UPI history and schedules in WhatsApp. Classes go uncounted and payments get missed. Gymbo keeps classes, payments and schedule in one place. With Pro, you can put your logo on your statements. Gymbo does not message your clients.",
   },
 
   pricing: {

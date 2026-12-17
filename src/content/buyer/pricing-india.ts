@@ -94,7 +94,7 @@ A 5 client trainer who adds Business and Video Coaching to Pro 5 pays $60 a mont
 
 Gymbo source: [getgymbo.com](/) and [getgymbo.com/pricing](/pricing/), read 15 Dec 2026. Trainerize source: [trainerize.com/pricing](https://www.trainerize.com/pricing/), read 15 Dec 2026.
 
-Gymbo Pro adds clients, class punching, payment records, class packs, workouts and your brand on statements. On Free you view and export records only. Gymbo does not message your clients. Gymbo for iPhone is on the [App Store](${APP_STORE_URL}).
+Gymbo Pro adds clients, class punching, payment records, class packs, workouts and your logo on statements. On Free you view and export records only. Gymbo does not message your clients. Gymbo for iPhone is on the [App Store](${APP_STORE_URL}).
 
 ## Who should pick which
 

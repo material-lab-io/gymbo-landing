@@ -346,7 +346,7 @@ CoachFit details are from coachfit.in. Read 10, 13 and 14 December 2026. Check t
 
 Pick CoachFit if you want reminders sent for you, or a lower monthly price.
 
-Pick Gymbo if you want to decide what your clients receive, and, with Pro, your logo or brand name on each PDF statement.
+Pick Gymbo if you want to decide what your clients receive, and, with Pro, your logo on each PDF statement.
 
 ## Move from CoachFit to Gymbo
 
