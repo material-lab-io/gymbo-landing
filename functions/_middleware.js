@@ -6,10 +6,10 @@
 // static directories out of this function.
 const APEX = "getgymbo.com";
 
-// gm-e0h.1 (compliance gy-2awu9x): /w/ and /m/ carry a link token in the path and /auth/ carries one in the URL. Cloudflare
+// gm-e0h.1 (compliance gy-2awu9x): /w/, /m/ and /i/ (shared invoice, gm-pnp3) carry a link token in the path and /auth/ carries one in the URL. Cloudflare
 // injects its Web Analytics beacon into HTML it is allowed to change, which would send that path to it. `no-transform` is
 // Cloudflare's opt-out. Set here, not in public/_headers: _headers does not apply to Function responses (/w/, /m/).
-const TOKEN_PATH = /^\/(w|m|auth)(\/|$)/;
+const TOKEN_PATH = /^\/(w|m|i|auth)(\/|$)/;
 export const TOKEN_CACHE_CONTROL = "no-store, no-transform";
 
 export async function onRequest(context) {
