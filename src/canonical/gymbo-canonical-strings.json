@@ -1,8 +1,8 @@
 {
   "_comment": "Machine-readable ruled strings. SOURCE OF TRUTH for the positive-pin wording gate (gy-uu7mt). Owner: content. Byte-exact: consumers must compare with ==, never retype. Entries with verbatimIn also appear verbatim in that doc. Template entries contain {placeholders}. Any change here is a content ruling and bumps `version`.",
-  "version": 11,
+  "version": 12,
   "guideVersion": "v19",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "terms": {
     "brandVerb": "punch",
     "aiFeature": "Ask Gymbo",
@@ -103,22 +103,28 @@
       "verbatimIn": "docs/GYMBO-PAYWALL-ASO-VOICE-SPEC.md"
     },
     {
+      "id": "site.meta.title",
+      "surface": "getgymbo.com home <title>, og:title and twitter:title (41 chars)",
+      "text": "Gymbo: app for personal trainers in India",
+      "source": "v12 2026-12-15 gm-705.41 growth pm decision (title A); no 'send WhatsApp reminders': Gymbo does not message clients"
+    },
+    {
       "id": "site.meta.description",
-      "surface": "getgymbo.com home meta description (118 chars)",
-      "text": "For personal trainers in India: track session packs, record UPI and cash fees, send WhatsApp reminders. Free to start.",
-      "source": "v9 2026-12-13 gy-smys1d pm ruling, gm-inh.54 search CTR"
+      "surface": "getgymbo.com home meta description (152 chars)",
+      "text": "For personal trainers in India: track session packs, record UPI and cash fees, and send your own fee reminders. 30 days of Pro free on the web, no card.",
+      "source": "v12 2026-12-15 gm-705.41 growth pm decision (title A); no 'send WhatsApp reminders': Gymbo does not message clients"
     },
     {
       "id": "site.meta.og",
       "surface": "home og:description and JSON-LD description",
-      "text": "For personal trainers in India: track session packs, record UPI and cash fees, send WhatsApp reminders. Free to start.",
-      "source": "v9 2026-12-13 gy-smys1d pm ruling, gm-inh.54 search CTR"
+      "text": "For personal trainers in India: track session packs, record UPI and cash fees, and send your own fee reminders. 30 days of Pro free on the web, no card.",
+      "source": "v12 2026-12-15 gm-705.41 growth pm decision (title A); no 'send WhatsApp reminders': Gymbo does not message clients"
     },
     {
       "id": "site.meta.twitter",
       "surface": "home twitter:description",
-      "text": "For personal trainers in India: session packs, fees and WhatsApp reminders.",
-      "source": "v9 2026-12-13 gy-smys1d pm ruling, gm-inh.54 search CTR"
+      "text": "For personal trainers in India: session packs, fees and your own fee reminders.",
+      "source": "v12 2026-12-15 gm-705.41 growth pm decision (title A); no 'send WhatsApp reminders': Gymbo does not message clients"
     },
     {
       "id": "site.gallery.schedule.caption",
@@ -191,6 +197,7 @@
     "v2": "2026-09-24: trial.detail replaced by trial.eligibilityNote.",
     "v1": "2026-09-24: initial 19 strings.",
     "v4": "2026-09-24: added 3 site.home.* pins (gy-afarz.2 C2 a/b/c). Existing strings and facts unchanged from v3.",
-    "v6": "2026-11-22: web trial strings retired (trial.line, trial.eligibilityNote, trial.comparisonRow); facts.trialDays removed; facts.freeINR=0 added; site.meta.description rewritten with no trial. iOS paywall keys (cta.*, finePrint.*, disclosure.*) unchanged: iOS submission is held and iOS trial wording is a separate decision."
+    "v6": "2026-11-22: web trial strings retired (trial.line, trial.eligibilityNote, trial.comparisonRow); facts.trialDays removed; facts.freeINR=0 added; site.meta.description rewritten with no trial. iOS paywall keys (cta.*, finePrint.*, disclosure.*) unchanged: iOS submission is held and iOS trial wording is a separate decision.",
+    "v12": "2026-12-15 (gm-705.41): home title (new id site.meta.title), meta description, og and twitter description rewritten: 'send your own fee reminders' replaces 'send WhatsApp reminders' (Gymbo does not message clients); the description names the 30 free days of Pro on the web. No other string and no fact changed."
   }
 }

@@ -103,8 +103,8 @@ test("canonicalRuled derives ruled entries from content's file and never from a 
 test("REAL FILES: the vendored file's sha256 equals SOURCE.json, and content's stated hash", () => {
   const c = loadCanonical(REAL);
   assert.equal(c.sha, c.source.sha256);
-  assert.equal(c.sha, "caeaacc2c4755dbe69e1f8496eafa8652a1f13066f0117646f84405241271248");
-  assert.equal(c.doc.strings.filter((s) => c.source.webSurfaceIdPrefixes.some((p) => s.id.startsWith(p))).length, 7);
+  assert.equal(c.sha, "15c140365cb3c2929e9d6d511d3dd92963e42c5f5c248fc1f44c69ce272dafab");
+  assert.equal(c.doc.strings.filter((s) => c.source.webSurfaceIdPrefixes.some((p) => s.id.startsWith(p))).length, 8);
   for (const id of c.doc.strings.map((s) => s.id).filter((i) => /^(site|trial)\./.test(i))) assert.ok(c.map[id], `${id} unmapped`);
 });
 
@@ -763,13 +763,14 @@ function fixtureDist(canon) {
   for (const [id, m] of Object.entries(canon.map)) for (const t of m.targets) {
     const text = t.waiver ? t.waiver.observed : byId.get(id);
     const page = pages.get(t.route) || { head: [], body: [], lines: [] }; pages.set(t.route, page);
-    if (t.surface.startsWith("metadata ")) { const n = t.surface.slice(9); page.head.push(`<meta ${n.includes(":") && n.startsWith("og") ? "property" : "name"}="${n}" content="${text}">`); }
+    if (t.surface === "document title") page.title = text; // v12 (gm-705.41): site.meta.title is read from <title>
+    else if (t.surface.startsWith("metadata ")) { const n = t.surface.slice(9); page.head.push(`<meta ${n.includes(":") && n.startsWith("og") ? "property" : "name"}="${n}" content="${text}">`); }
     else if (t.surface.startsWith("JSON-LD ")) page.head.push(`<script type="application/ld+json">${JSON.stringify(jsonAt(t.surface.slice(8), text))}</script>`);
     else if (t.surface === "served line") page.lines.push(text);
     else page.body.push(`<p>${text}</p>`);
   }
   for (const [route, p] of pages) {
-    if (route.endsWith("/")) { mkdirSync(join(dist, route), { recursive: true }); writeFileSync(join(dist, route, "index.html"), `<!doctype html><html><head><title>t</title>${p.head.join("")}</head><body><main>${p.body.join("")}</main></body></html>`); }
+    if (route.endsWith("/")) { mkdirSync(join(dist, route), { recursive: true }); writeFileSync(join(dist, route, "index.html"), `<!doctype html><html><head><title>${p.title ?? "t"}</title>${p.head.join("")}</head><body><main>${p.body.join("")}</main></body></html>`); }
     else writeFileSync(join(dist, route), p.lines.join("\n") + "\n");
   }
   const reg = loadPriceSurfaces(REAL), f = canon.doc.facts;

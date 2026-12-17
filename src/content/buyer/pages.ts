@@ -33,9 +33,14 @@ const pricing: Post = {
   metaTitle: `Gymbo pricing for personal trainers: Free, ₹${PRICE_MONTHLY_INR}/month, ₹${PRICE_ANNUAL_INR_DISPLAY}/year`,
   metaDescription: `Start free, no payment needed. ${PRO_PRICE_SENTENCE}, GST included.`,
   faq: [
-    { q: "Is Gymbo free?", a: `Yes, to start. ${TRIAL_LINE} On Free you see your records and export them. Punching classes and recording payments need Pro.` },
-    { q: "Is GST extra?", a: "No. Prices include GST." },
-    { q: "Do my clients pay or download anything?", a: "They download nothing: you punch the class and your clients just train." },
+    { q: "Is Gymbo free, and what do I get without paying?", a: `Yes, there is a Free plan. On it, you can view your clients' records and export them as PDF or CSV, for as long as you like. Adding clients, punching classes and recording payments need Pro: ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year, GST included. ${TRIAL_LINE}` },
+    { q: "Do I need a card to start the 30 days?", a: `No. Sign up on the web and the 30 days start without any payment details. If you subscribe on the web during the 30 days, Razorpay takes ₹5 from your card or UPI to set up the payment, then refunds it. Your first Pro payment is on the day the trial ends.` },
+    { q: "What happens after the 30 days?", a: `Your account moves to Free, unless you've subscribed to Pro. You can still sign in, view your clients' records and export them. Adding clients, punching classes and recording payments need Pro again. You get one trial per account.` },
+    { q: "Does Gymbo message my clients?", a: `No, Gymbo does not message your clients. They download nothing and pay Gymbo nothing: you punch their classes yourself. To ask a client for payment, make a PDF statement in Gymbo and send it yourself.` },
+    { q: "Can I cancel anytime, and will I lose my records?", a: `Yes, you can cancel anytime, and your records stay. On the web, cancel in Settings. On iPhone, cancel in your Apple ID subscriptions. Either way, Pro stays until the end of the period you paid for. Then you're on Free, where you can view your records and export them as PDF or CSV.
+
+If you pay through the App Store, cancel there before you delete your account. To delete your account and your data, open Settings, then Account, at app.getgymbo.com. "Delete my account" can be undone for 30 days. "Permanently delete now instead" does not wait.` },
+    { q: "Does it work on Android?", a: `Yes, in your Android browser, with nothing to install. You can subscribe to Pro there too, with Razorpay. The Android app is coming soon. On iPhone, Gymbo is on the App Store.` },
   ],
   bodyMd: `${TRIAL_LINE}
 
@@ -290,7 +295,7 @@ const freePersonalTrainerSoftware: Post = {
   dek: `Gymbo's Free plan lets you sign up, view your records and export them. Adding clients, punching classes and recording payments need Pro, at ₹${PRICE_MONTHLY_INR} a month or ₹${PRICE_ANNUAL_INR_DISPLAY} a year. New web sign-ups get 30 days of Pro free with no card.`,
   date: "2026-12-15",
   ctaLine: CTA_LINE,
-  metaTitle: "Free personal trainer software and what stops | Gymbo",
+  metaTitle: "Free personal trainer software: what stays free | Gymbo",
   metaDescription: "What stays free in Gymbo, what needs Pro, and how four other trainer apps compare on free plans and trials. Read 15 December 2026.",
   faq: [
     { q: "Is there free personal trainer software for India?", a: "Yes. Gymbo is free to sign up, view and export. Everfit Starter is free for up to 5 clients and Trainerize Free for 1, and both price their paid plans in US dollars." },

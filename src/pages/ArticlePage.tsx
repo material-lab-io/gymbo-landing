@@ -123,7 +123,9 @@ export function ArticlePage({
                       <Plus size={15} strokeWidth={2.4} />
                     </span>
                   </summary>
-                  <p className="pb-5 pr-10 text-[14px] md:text-[15px]" style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.6 }}>{item.a}</p>
+                  {item.a.split("\n\n").map((para, i, all) => (
+                    <p key={i} className={(i === all.length - 1 ? "pb-5" : "pb-3") + " pr-10 text-[14px] md:text-[15px]"} style={{ color: F.inkMuted, fontFamily: SANS, lineHeight: 1.6 }}>{para}</p>
+                  ))}
                 </details>
               ))}
             </div>
