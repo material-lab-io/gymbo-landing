@@ -12,6 +12,19 @@ const APEX = "getgymbo.com";
 const TOKEN_PATH = /^\/(w|m|auth)(\/|$)/;
 export const TOKEN_CACHE_CONTROL = "no-store, no-transform";
 
+// gm-31d5 item 4 (security review gm-705.11): /w/ and /m/ answered without the headers /i/ sends. Same set, set
+// here so every response from these routes carries it, refusals and 404s included. The CSP is /i/'s with the two
+// differences these pages need: they show a demo image or video (https only, no script ever) and /w/ and
+// /m/takedown post a form to themselves. There is no script, frame, object or base URI on either page.
+const HARDENED_PATH = /^\/(w|m)(\/|$)/;
+export const PAGE_SECURITY_HEADERS = {
+  "Content-Security-Policy":
+    "default-src 'none'; style-src 'unsafe-inline'; img-src https: data:; media-src https:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+};
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (url.hostname === `www.${APEX}`) {
@@ -23,6 +36,7 @@ export async function onRequest(context) {
     const res = await context.next();
     const headers = new Headers(res.headers);
     headers.set("Cache-Control", TOKEN_CACHE_CONTROL);
+    if (HARDENED_PATH.test(url.pathname)) for (const [k, v] of Object.entries(PAGE_SECURITY_HEADERS)) headers.set(k, v);
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   }
   if (url.pathname === "/404") {

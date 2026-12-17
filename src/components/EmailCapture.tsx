@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from "react";
+import { useFormGuard } from "../lib/useFormGuard";
 import { F, SANS, ctaVisual } from "../forge-ui";
 import { looksLikeEmail, normalizeEmail } from "../lib/emailShape.mjs";
 import { getAttributionSource } from "../lib/attribution";
@@ -26,6 +27,7 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
   const [status, setStatus] = useState<Status>("idle");
   const [email, setEmail] = useState("");
   const inflight = useRef(false);
+  const guard = useFormGuard(); // gm-31d5: hidden field + fill time for /api/waitlist
   if (!captureEnabled()) return null;
 
   async function submit(e: React.FormEvent) {
@@ -48,6 +50,7 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
           form,
           consent_version: CONSENT_VERSION,
           source: getAttributionSource(),
+          ...guard.signals(),
         }),
       });
       const body = await res.json().catch(() => null);
@@ -74,6 +77,7 @@ export function EmailCapture({ form, dark = false }: { form: string; dark?: bool
         </p>
       ) : (
         <form onSubmit={submit} noValidate>
+          {guard.field}
           <label htmlFor={inputId} className="block text-[15px] font-bold" style={{ color: F.ink, fontFamily: SANS }}>
             {CAPTURE_LINE}
           </label>

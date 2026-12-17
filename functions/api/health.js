@@ -113,7 +113,20 @@ async function probeAnonRpc(env, rpc, args, surface) {
   return { state: "error", status: res.status, detail: `the anon ${rpc} RPC returned a non-OK status.` };
 }
 
+// gm-31d5 item 3 (security review gm-705.11): this route is PUBLIC and anonymous, so it names only the verdict
+// per surface ("ok", "denied", "missing", "error", "unreachable"). The failing RPC, the HTTP status and the
+// remedy text go to the server log (console.error), where the on-call reads them, and not into the response.
+// A short in-isolate memo (PROBE_TTL_MS) means a caller hammering this URL costs one pair of upstream probes per
+// window instead of one per request. Prod Watch polls far slower than the TTL, so a dead surface still shows.
+const PROBE_TTL_MS = 15_000;
+let memo = null; // { at, status, body }
+export function _resetProbeMemoForTests() {
+  memo = null;
+}
+
 export async function onRequestGet({ env }) {
+  if (memo && Date.now() - memo.at < PROBE_TTL_MS) return json(memo.status, memo.body);
+
   // BOTH are probed on every request, and neither short-circuits the other: they
   // are different surfaces and either can be dead while the other serves.
   const [w, m] = await Promise.all([
@@ -121,12 +134,12 @@ export async function onRequestGet({ env }) {
     probeAnonRpc(env, MEDIA_PAGE_RPC, { p_media_id: PROBE_MEDIA_ID }, "/m/"),
   ]);
 
-  const body = { w_rpc: w.state, m_rpc: m.state };
-  // Only ever a verdict and a reason — never rows, counts, ids, or tokens.
-  if (w.status !== undefined) body.w_rpc_status = w.status;
-  if (w.detail) body.w_rpc_detail = w.detail;
-  if (m.status !== undefined) body.m_rpc_status = m.status;
-  if (m.detail) body.m_rpc_detail = m.detail;
+  for (const [surface, p] of [["/w/", w], ["/m/", m]]) {
+    if (p.state !== "ok") console.error("[health]", surface, p.state, p.status ?? "", p.detail ?? "");
+  }
 
-  return json(w.state === "ok" && m.state === "ok" ? 200 : 503, body);
+  const body = { w_rpc: w.state, m_rpc: m.state };
+  const status = w.state === "ok" && m.state === "ok" ? 200 : 503;
+  memo = { at: Date.now(), status, body };
+  return json(status, body);
 }

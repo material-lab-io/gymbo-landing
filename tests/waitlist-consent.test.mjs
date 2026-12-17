@@ -11,7 +11,12 @@ async function post(body, rpc = () => Response.json("00000000-0000-4000-8000-000
     return rpc();
   };
   try {
-    const request = new Request("https://getgymbo.com/api/waitlist", { method: "POST", body: JSON.stringify(body) });
+    // gm-31d5: a real form post carries Origin and its fill time; these tests are about page + consent, not the guard.
+    const request = new Request("https://getgymbo.com/api/waitlist", {
+      method: "POST",
+      headers: { Origin: "https://getgymbo.com" },
+      body: JSON.stringify({ ft: 5000, ...body }),
+    });
     const res = await onRequestPost({ request, env: {}, waitUntil: () => {} });
     return { status: res.status, calls };
   } finally {

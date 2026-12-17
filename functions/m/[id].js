@@ -15,7 +15,7 @@
 // cannot be rewritten. Every id served here must therefore be stable forever,
 // which is why the importer UPSERTs on the natural key instead of
 // delete-then-insert (ratified by pm). Treat this URL shape as an external API.
-import { esc, attributionIsComplete, fetchMediaPage, publicObjectUrl } from "./_shared.js";
+import { esc, attributionIsComplete, fetchMediaPage, isHttpUrl, publicObjectUrl } from "./_shared.js";
 import { rootVars } from "../_forge.js";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -151,6 +151,10 @@ export async function onRequestGet(context) {
   // further reuse terms, so there is deliberately no "do not share" or "for
   // personal use" copy near this media -- that would be a licence breach
   // authored in the design layer.
+  // gm-31d5 item 5: these three URLs come from the database and went straight into href. An href of
+  // javascript: or data: is script on click, so only http(s) becomes a link; anything else is shown as plain
+  // text, so the credit stays and the attribution is not lost.
+  const link = (url, label) => (isHttpUrl(url) ? `<a href="${esc(url)}" rel="noopener nofollow">${label}</a>` : label);
   let attribution;
   if (m.source === "wger") {
     const author = esc(m.author);
@@ -158,15 +162,13 @@ export async function onRequestGet(context) {
     // against the live wger API on 2026-09-09, license_author_url is empty on 78
     // of 78 videos, so today every credit is plain text and this branch is
     // dormant until wger starts supplying the URI.
-    const authorHtml = m.author_url
-      ? `<a href="${esc(m.author_url)}" rel="noopener nofollow">${author}</a>`
-      : author;
+    const authorHtml = link(m.author_url, author);
     attribution = `<div class="attr">
 <span class="src">Creative Commons</span><br>
 Video by ${authorHtml}, via
-<a href="${esc(m.source_url)}" rel="noopener nofollow">wger</a>.
+${link(m.source_url, "wger")}.
 <span class="lic">Licensed under
-<a href="${esc(m.licence_url)}" rel="noopener nofollow">${esc(m.licence_name)}</a>.</span>
+${link(m.licence_url, esc(m.licence_name))}.</span>
 ${String(m.modification_note ?? "").trim() ? `<br>Modified by Gymbo: ${esc(m.modification_note)}` : ""}
 </div>`;
   } else {

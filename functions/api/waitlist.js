@@ -11,6 +11,8 @@
 import { sourceSlug } from "../../src/lib/sourceSlug.mjs";
 // gy-e60uc.2 — the same name@domain.tld rule the form applies, re-applied here because the client is not trusted.
 import { looksLikeEmail, normalizeEmail } from "../../src/lib/emailShape.mjs";
+// gm-31d5 — Origin, per-visitor limit, honeypot, fill time and length caps, all before the RPC.
+import { checkBody, isRateLimited, sameOrigin } from "./_waitlist_guard.js";
 
 const SUPABASE_URL = "https://kpvhnbemumjmgpmmgfjp.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtwdmhuYmVtdW1qbWdwbW1nZmpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzNDMwNjUsImV4cCI6MjA4ODkxOTA2NX0.eQukPgVNv28Anq_hbe_SswQYfAuBdC_qb0bEpJrfskw";
@@ -86,7 +88,19 @@ async function notifyReceipt(context, receipt) {
 
 export async function onRequestPost(context) {
   try {
-    const body = await context.request.json().catch(() => ({}));
+    // gm-31d5 item 1: a plain 4xx for each refusal, never a 200. The form shows its normal error text.
+    if (!sameOrigin(context.request)) {
+      return Response.json({ error: "refused" }, { status: 403 });
+    }
+    if (await isRateLimited(context.request.headers?.get?.("CF-Connecting-IP"))) {
+      return Response.json({ error: "too many requests" }, { status: 429, headers: { "Retry-After": "600" } });
+    }
+    const parsed = await context.request.json().catch(() => ({}));
+    const body = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    const refused = checkBody(body);
+    if (refused) {
+      return Response.json({ error: refused.error }, { status: refused.status });
+    }
     const email = normalizeEmail(body.email);
     const phone = String(body.phone || "").trim();
     const name = String(body.name || "").trim();

@@ -250,3 +250,20 @@ test("the incomplete-provenance refusal NAMES the media id in the log", async ()
     `the refusal log must name the media id, got: ${JSON.stringify(line)}`,
   );
 });
+
+// gm-31d5 item 5: database-supplied URLs become links only when they are http(s).
+test("gm-31d5: javascript:, data:, a split-up javascript: and a relative URL are never an href; the credit text stays", async () => {
+  for (const bad of ["javascript:alert(1)", "data:text/html,<script>1</script>", " JaVaScRiPt:alert(1)", "java\nscript:alert(1)", "/relative/path", "//evil.example/x", "vbscript:x"]) {
+    const { status, html } = await render([{ ...WGER_OK, author: "Goulart", author_url: bad, source_url: bad, licence_url: bad }]);
+    assert.equal(status, 200, bad);
+    assert.doesNotMatch(html, /href="[^"]*(javascript|data|vbscript):/i, bad);
+    assert.doesNotMatch(html, /href="(\/relative|\/\/evil)/, bad);
+    assert.match(html, /Goulart/, "the author credit stays as plain text");
+    assert.match(html, /Creative Commons Attribution Share Alike 4/, "the licence name stays as plain text");
+  }
+});
+
+test("gm-31d5: an https author URL is still a link, with rel noopener nofollow", async () => {
+  const { html } = await render([{ ...WGER_OK, author_url: "https://wger.de/en/user/profile/9" }]);
+  assert.match(html, /<a href="https:\/\/wger\.de\/en\/user\/profile\/9" rel="noopener nofollow">Goulart<\/a>/);
+});
