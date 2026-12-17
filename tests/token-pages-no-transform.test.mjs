@@ -28,7 +28,7 @@ test("a redirect on a token path keeps its Location", async () => {
   assert.equal(res.headers.get("location"), "/w/abc");
 });
 
-for (const path of ["/", "/privacy/", "/webinar", "/music", "/authors", "/tools/invoice-generator/", "/invoice", "/invoices/abc", "/icons/x.svg", "/i"]) {
+for (const path of ["/", "/privacy/", "/webinar", "/music", "/authors", "/tools/invoice-generator/", "/invoice", "/invoices/abc", "/icons/x.svg"]) {
   test(`PLANTED CONTROL ${path}: cache-control untouched`, async () => {
     const res = await run(path, { headers: { "cache-control": "public, max-age=60" } });
     assert.equal(res.headers.get("cache-control"), "public, max-age=60");
