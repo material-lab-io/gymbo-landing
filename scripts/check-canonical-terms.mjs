@@ -46,10 +46,6 @@ export const EXCEPTIONS = [
     reason: "guide/get-organized: spreadsheet comparison, not Gymbo's action",
     context: /a spreadsheet can hold this, but it doesn't log a session with one tap between clients/i,
   },
-  {
-    reason: "privacy, Android analytics: 'log' belongs to 'a payment', not to the class before the comma (gy-6anzza)",
-    context: /punch a class, log a payment/i,
-  },
 ];
 
 const TEXT_ENDPOINTS = ["llms.txt", "pricing.md"];

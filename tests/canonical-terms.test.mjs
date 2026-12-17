@@ -193,14 +193,7 @@ test("the removed testimonial's sentence is NO LONGER waived: it is flagged like
   assert.equal(scanText(quote, "/", "visible text").length >= 1, true, "a permit for a sentence that no longer ships is a loophole for its return");
   assert.equal(scanText(`${quote} Gymbo lets you log your sessions.`, "/", "visible text").length >= 1, true);
   assert.equal(EXCEPTIONS.some((e) => e.context.test(quote)), false, "no standing exception matches the retired sentence");
-  assert.equal(EXCEPTIONS.length, 2, "only the spreadsheet-comparison and punch-then-payment exceptions remain");
-});
-
-test("the punch-then-payment exception is one phrase: 'log' next to a class still fails", () => {
-  const privacy = "a record when you add a client, punch a class, log a payment or make an export";
-  assert.equal(scanText(privacy, "/privacy/", "visible text").length, 0);
-  assert.equal(scanText(`${privacy}. Gymbo lets you log a class in one tap.`, "/privacy/", "visible text").length, 1);
-  assert.equal(scanText("Gymbo: punch a class, log it.", "/privacy/", "visible text").length, 1);
+  assert.equal(EXCEPTIONS.length, 1, "only the spreadsheet-comparison exception remains");
 });
 
 test("an exact-phrase hit is reported once, not again by the family that also matches it", () => {
