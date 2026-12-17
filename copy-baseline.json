@@ -5295,7 +5295,7 @@
       ["visible block","If you press Accept, Google's tags look on the page you are on, including forms you fill in, for your name, email address, phone number and postal address. They may send what they find to Google. Name, email, phone and street are sent in hashed form. City, state, postal code and country are not hashed. Google can match these details to a Google account, so we can measure visits and which of our ads brought you. We do not use them to show you personalised ads.","observed"],
       ["visible block","In the current version of the iPhone and iPad app, the Ask Gymbo microphone and the add exercise microphone turn speech into text on your device. A recorded workout note is different: its audio goes through our servers to Groq. The web app microphone also sends audio through our servers to Groq. Earlier app versions send Ask Gymbo microphone audio straight from your phone to Groq: update the app to stop this. Use: to turn speech into text.","observed"],
       ["visible block","Keeping and deleting your data","observed"],
-      ["visible block","Last updated 15 December 2026","observed"],
+      ["visible block","Last updated 17 December 2026","observed"],
       ["visible block","LinkedIn","observed"],
       ["visible block","Log in","observed"],
       ["visible block","Messages when you leave Pro. When you cancel Pro you can send Kaushik, the founder, a short message about what was missing. We keep the message and your account ID for up to 12 months, then delete them, or sooner if you delete your account. We use the message only to improve Gymbo.","observed"],
