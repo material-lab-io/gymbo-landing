@@ -147,7 +147,7 @@ export function Privacy() {
           <h3>The rest of our infrastructure</h3>
           <ul>
             <li><strong>Supabase</strong>: hosts our database, sign-in, and backend services. Your clients, schedule, payments, and attendance records are stored here, on infrastructure located outside India, in Singapore.</li>
-            <li><strong>Resend</strong>: delivers the emails we send you (sign-in codes, PIN-reset codes, reminders, account notices, and welcome and getting-started mail after you sign up, and a notice before your Pro trial ends). Welcome, getting-started and trial-ending mails carry a link to stop them.</li>
+            <li><strong>Resend</strong>: delivers the emails we send you (sign-in codes, reminders, account notices, and welcome and getting-started mail after you sign up, and a notice before your Pro trial ends). Welcome, getting-started and trial-ending mails carry a link to stop them.</li>
             <li><strong>Google</strong>: Google Sign-In, if you choose it, to authenticate your account; our mailbox, where mail you send us is stored; and on getgymbo.com, only if you accept, Google Analytics and Google Ads (see Analytics and cookies).</li>
             <li><strong>Razorpay</strong>: takes the payment when you subscribe to Gymbo Pro on the web. See "Payments for Gymbo Pro" above.</li>
             <li><strong>PostHog</strong>: product analytics. The iOS app sends this to PostHog's European Union region, so that data is processed in the EU. A data-processing agreement with PostHog is in place.</li>
@@ -187,7 +187,7 @@ export function Privacy() {
 
         <section className="flex flex-col gap-3">
           <h2>Where we operate</h2>
-          <p>Gymbo is operated from India, and your data may be processed there and by our service providers outside India. Specifically: your account and app data are stored in <strong>Singapore</strong> (Supabase); the AI features described above use Anthropic and Groq, which may process data in the United States and other countries outside India; app usage analytics are processed in the <strong>European Union</strong> from the iOS app (PostHog); login SMS is sent from <strong>India</strong> (MSG91); and website analytics, if you accept cookies, are processed by Google, which may process data in the United States and other countries.</p>
+          <p>Gymbo is operated from India, and your data may be processed there and by our service providers outside India. Specifically: your account and app data are stored in <strong>Singapore</strong> (Supabase); the AI features described above use Anthropic and Groq, which may process data in the United States and other countries outside India; app usage analytics are processed in the <strong>European Union</strong> from the iOS app (PostHog); login SMS is sent through MSG91, which may process data outside India; and website analytics, if you accept cookies, are processed by Google, which may process data in the United States and other countries.</p>
         </section>
 
         <section className="flex flex-col gap-3">
