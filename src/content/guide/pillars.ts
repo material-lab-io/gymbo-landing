@@ -712,7 +712,7 @@ Add your UPI ID when you want payment fast. Leave it out when the client pays in
 
 The hard part is not the wording. It is knowing, without scrolling through chats, who owes you and how many sessions each client has left.
 
-Gymbo shows who owes you, how many classes each client has left, and what came in this month. You punch each class and add each payment (cash or UPI), and the balance updates. A client's credit changes the moment you punch a class. You can also send a client a PDF statement to ask for payment, with your logo or brand name on it on Pro.
+Gymbo shows who owes you, how many classes each client has left, and what came in this month. You punch each class and add each payment (cash or UPI), and the balance updates. A client's credit changes the moment you punch a class. You can also send a client a PDF statement to ask for payment. With Pro, it carries your logo.
 
 Gymbo does not message your clients and does not send reminders by itself. You choose when to ask and you send the message. The [free payment reminder tool](/tools/payment-reminder/) builds the text in your browser: pick the situation (classes running low, due today, overdue), fill in the amount and date, copy it, and paste it into WhatsApp.
 

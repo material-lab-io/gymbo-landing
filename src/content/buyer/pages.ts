@@ -50,7 +50,7 @@ If you pay through the App Store, cancel there before you delete your account. T
 | Pro monthly | ₹${PRICE_MONTHLY_INR} a month | Pay month by month. |
 | Pro yearly | ₹${PRICE_ANNUAL_INR_DISPLAY} a year | Works out to ₹${PRICE_ANNUAL_MONTHLY_EQUIVALENT_INR} a month. Save ${ANNUAL_SAVINGS_PERCENT}%. |
 
-Pro adds: add clients, punch classes, record payments, class packs, workouts, your brand.
+Pro adds: add clients, punch classes, record payments, class packs, workouts, your logo on statements.
 
 ${NO_PAYMENT_LINE} ${PRICING_PAYMENT_LINE}
 
@@ -101,7 +101,7 @@ const feeReminders: Post = {
   metaDescription: "See who owes you, export a PDF or CSV statement and send it yourself on WhatsApp. Gymbo does not message your clients.",
   faq: [
     { q: "Does Gymbo send reminders automatically?", a: "No. You decide when to ask and you send the message." },
-    { q: "Can the statement carry my brand?", a: "Yes. With Pro, put your logo or brand name on your PDF statements." },
+    { q: "Can the statement carry my logo?", a: "Yes. With Pro, put your logo on your PDF statements." },
     { q: "Can I export on the free plan?", a: "Yes. Free lets you view and export your records." },
   ],
   bodyMd: `## How to ask for a payment
@@ -228,7 +228,7 @@ Independent personal trainers in India who work alone, coach some clients in per
 - **Show who owes you.** Payments come in by UPI and cash, often late. You need a balance per client, not a search through chat history.
 - **Deliver workouts.** Build a plan, assign it, see whether the client followed it.
 - **Show progress.** Before and after photos, plus how closely a client follows the plan.
-- **Look like your business.** A statement with your name on it when you ask for payment.
+- **Look like your business.** A statement with your logo on it when you ask for payment.
 - **Price in rupees.** A tool priced per client in dollars adds currency conversion to every month's bill.
 
 ## What Gymbo does
@@ -240,7 +240,7 @@ Gymbo is an app for one trainer's books and training plans. It runs in a browser
 - See what came in this month and what each client owes.
 - Build workouts from templates, assign them, and share a workout as a link your client opens without signing in.
 - Compare a client's before and after photos side by side.
-- Send a client their statement to ask for payment. With Pro, your logo or brand name goes on it.
+- Send a client their statement to ask for payment. With Pro, your logo goes on it.
 - Export attendance and payment records as PDF or CSV.
 
 Your clients download nothing. You send reminders yourself on WhatsApp: Gymbo does not message your clients.
