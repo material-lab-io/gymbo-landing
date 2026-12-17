@@ -34,6 +34,7 @@ export function DeleteAccount() {
             <li>The plan and subscription records Gymbo keeps, including Razorpay's subscription ID</li>
           </ul>
           <p>A live web subscription is cancelled so it does not charge again.</p>
+          <p>An App Store subscription is not cancelled. Apple keeps charging until you cancel it: on your iPhone, open Settings, tap your name, then Subscriptions, and cancel Gymbo.</p>
         </section>
 
         <section className="flex flex-col gap-3">
