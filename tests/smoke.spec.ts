@@ -225,7 +225,7 @@ test('round 2: four numbered cards in her order, drawn on the dark art, and no t
   await page.goto('/');
   const why = page.locator('#why');
   await expect(why.getByRole('heading', { level: 2 })).toHaveText([
-    'Track your revenue', 'All your clients in one place', 'Your logo and brand', 'Build and track workouts',
+    'Track your revenue', 'All your clients in one place', 'Statements and a profile card', 'Build and track workouts',
   ]);
   await expect(why.locator('[data-testid^="pillar-numeral-"]')).toHaveText(['1', '2', '3', '4']);
   for (const id of ['revenue', 'organized', 'brand', 'workouts']) {
