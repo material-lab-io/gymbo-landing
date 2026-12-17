@@ -129,7 +129,7 @@ test.describe('copy facts: index.html JSON-LD, Terms and Privacy must not drift 
     const pricingPost = buyerSource.slice(buyerSource.indexOf('slug: "pricing"'));
     expect(pricingPost.split('${TRIAL_LINE}').length - 1).toBe(2);
     const pricingHtml = readFileSync(path.resolve(__dirname, '../pricing/index.html'), 'utf-8');
-    expect(pricingHtml).toContain('which is ₹399 a month or ₹2,999 a year, GST included. ' + TRIAL_LINE + '"}}');
+    expect(pricingHtml).toContain('need Pro: ₹399 a month or ₹2,999 a year, GST included. ' + TRIAL_LINE + '"}}');
   });
 
   test('App.tsx states the payment line once, from PRICING_PAYMENT_LINE (Pro is paid on the web)', () => {
